@@ -12,9 +12,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import kotlin.math.roundToInt
-import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Slider
 import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -118,8 +115,6 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
     val curl = rememberCurlState((startPage - 1).coerceIn(0, Quran.PAGES - 1))
     val page = curl.current + 1
     var chrome by rememberSaveable { mutableStateOf(true) }
-    // Where the scrubber is while a finger is on it; null otherwise.
-    var scrubbing by remember { mutableStateOf<Float?>(null) }
     var selected by rememberSaveable { mutableStateOf<Int?>(null) }
     val night = remember { LocalTime.now().let { it.hour >= 19 || it.hour < 6 } }
     val colors = PageColors.of(settings.theme, night)
@@ -130,10 +125,11 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
     BackHandler { if (selected != null) selected = null else onClose() }
     KeepScreenOn()
 
-    // Full-screen reading: the bars step aside a few seconds after they appear or a page turns,
-    // and the phone's own bars with them. A tap on the page brings everything back.
-    LaunchedEffect(chrome, page, scrubbing) {
-        if (chrome && scrubbing == null && selected == null) {
+    // Full-screen reading: the bars step aside a few seconds after they appear, and the phone's
+    // own bars with them; taking a page to turn it puts them away at once, so every turn is the
+    // same full page. A tap on the page brings everything back.
+    LaunchedEffect(chrome, selected) {
+        if (chrome && selected == null) {
             delay(3500)
             chrome = false
         }
@@ -146,7 +142,8 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
     }
 
     // The page's time: counted only while the reader is in front, and only once a day per page.
-    var seconds by remember(page) { mutableIntStateOf(0) }
+    // Time already spent on it today is kept, so turning away and back carries on from there.
+    var seconds by remember(page) { mutableIntStateOf(store.secondsOn(page, today)) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(page, pageRead) {
         if (pageRead) return@LaunchedEffect
@@ -154,6 +151,7 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
             while (seconds < settings.secondsPerPage) {
                 delay(1000)
                 seconds++
+                store.setSecondsOn(page, seconds, today)
             }
             store.markRead(page)
         }
@@ -185,6 +183,7 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
             curl, mushaf, layouts, colors, selected,
             onAyah = { selected = it },
             onBackground = { chrome = !chrome },
+            onTurnStart = { chrome = false },
             // Inset by the phone's bars even while they're hidden, so the page never jumps.
             pageModifier = Modifier.windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
                 .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility).padding(top = 52.dp, bottom = 44.dp),
@@ -209,9 +208,15 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
                         style = Type.caption.copy(color = colors.ink.copy(alpha = 0.6f), lineHeight = 14.sp),
                     )
                 }
-                Box(Modifier.align(Alignment.CenterEnd)) { PageTimer({ seconds }, settings.secondsPerPage, pageRead, colors) }
             }
         }
+
+        // The page's time stays in view when the bars step aside: it's what the reading counts by.
+        Box(
+            Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
+                .height(56.dp).padding(end = Space.s),
+            contentAlignment = Alignment.Center,
+        ) { PageTimer({ seconds }, settings.secondsPerPage, pageRead, colors) }
 
         // Today's reading, at the foot of the page.
         AnimatedVisibility(chrome, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.align(Alignment.BottomCenter)) {
@@ -221,31 +226,11 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
                     .padding(start = Space.l, end = Space.l, bottom = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // While scrubbing: the page, its surah and juz, above the finger.
-                val at = scrubbing?.let { it.roundToInt().coerceIn(1, Quran.PAGES) }
                 Text(
-                    if (at != null) stringResource(R.string.quran_scrub_label, at, Quran.latinNames[mushaf.surahsOfPage(at).last() - 1], mushaf.juzOfPage(at))
-                    else stringResource(R.string.quran_today_progress, readToday.coerceAtMost(goal), goal),
+                    stringResource(R.string.quran_today_progress, readToday.coerceAtMost(goal), goal),
                     style = Type.caption.copy(color = colors.ink, fontSize = 13.sp),
                     modifier = Modifier.background(colors.band, RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 6.dp),
                 )
-                // The scrubber runs right to left, like the mushaf: page 1 at the right.
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    Slider(
-                        value = scrubbing ?: page.toFloat(),
-                        onValueChange = { scrubbing = it },
-                        onValueChangeFinished = {
-                            scrubbing?.let { curl.snapTo(it.roundToInt().coerceIn(1, Quran.PAGES) - 1) }
-                            scrubbing = null
-                        },
-                        valueRange = 1f..Quran.PAGES.toFloat(),
-                        colors = SliderDefaults.colors(
-                            thumbColor = colors.accent, activeTrackColor = colors.accent.copy(alpha = 0.7f),
-                            inactiveTrackColor = colors.frame.copy(alpha = 0.25f),
-                        ),
-                        modifier = Modifier.fillMaxWidth().height(32.dp),
-                    )
-                }
             }
         }
     }

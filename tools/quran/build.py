@@ -2,13 +2,16 @@
 Qur'an Printing Complex's own files:
 
   * the 604 page fonts of the Madinah mushaf, 1421 AH print (QCF2001..QCF2604), used here only to
-    measure: every word is drawn at its printed width, so each page's lines can be recovered exactly
-    (every line of a page fills the same width). They are NOT shipped in the app.
+    measure: every word is drawn at its printed width, and every full line of a page fills the same
+    width. They are NOT shipped in the app.
+  * the printed line of every word of that print (Quran.com's V2 layout, fetched by fetch_lines.py),
+    checked against those widths. A line clearly narrower than the page's full lines is one the print
+    centres (the last line of some surahs).
   * the Uthmanic Hafs font (v22) and its text, shipped unchanged: one 300 KB font for the whole
     mushaf, drawn line by line with the printed line breaks.
 
 Output: mushaf.txt (the lines of every page), quran.txt (the text, one ayah per line) and the font.
-Run: python tools/quran/build.py   (downloads into tools/quran/.cache once)
+Run: python tools/quran/fetch_lines.py, then python tools/quran/build.py   (both download into tools/quran/.cache once)
 """
 import json
 import math
@@ -32,13 +35,9 @@ AYAHS = [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 12
 REFS = [(s + 1, a + 1) for s, n in enumerate(AYAHS) for a in range(n)]
 # Pause marks the Complex sometimes draws as a glyph of their own after the word.
 MARKS = {chr(c) for c in range(0x06D6, 0x06DD)} | {"۩"}
-# Pages 1 and 2 are set in a smaller frame whose lines narrow towards the top and bottom, so equal
-# widths don't find their breaks; their lines are written out here from the printed mushaf.
-OPENING_LINES = {1: 7, 2: 6}
-OPENING = {
-    1: ["H1", "L 0:0-3e", "L 1:0-3e", "L 2:0-1e 3:0-2e", "L 4:0-3e 5:0-0", "L 5:1-2e 6:0-2", "L 6:3-7", "L 6:8-8e"],
-    2: ["H2", "B", "L 7:0-0e 8:0-5", "L 8:6-6e 9:0-3", "L 9:4-7e 10:0-0", "L 10:1-7", "L 10:8-11e 11:0-1", "L 11:2-7e"],
-}
+# Pages 1 and 2 are set in a smaller frame whose lines narrow towards the top and bottom: their lines
+# aren't measured against a full width, and they keep only the lines they print (8 each).
+OPENING = (1, 2)
 
 
 def fetch(url: str, path: Path):
@@ -122,38 +121,84 @@ def assign(stream, codes):
     return counts
 
 
-def break_lines(widths, n, forced):
-    """Splits a page's glyphs into n lines of as equal width as possible; a line never crosses a forced break."""
-    m = len(widths)
-    pre = [0]
-    for w in widths:
-        pre.append(pre[-1] + w)
-    target = pre[-1] / n
-    inf = float("inf")
-    best = [[inf] * (m + 1) for _ in range(n + 1)]
-    back = [[0] * (m + 1) for _ in range(n + 1)]
-    best[0][0] = 0
-    for k in range(1, n + 1):
-        for j in range(1, m + 1):
-            lo = max((b for b in forced if b < j), default=0)
-            for i in range(lo, j):
-                if best[k - 1][i] < inf and (i == lo or i not in forced or True):
-                    if any(i < b < j for b in forced):
-                        continue
-                    c = best[k - 1][i] + (pre[j] - pre[i] - target) ** 2
-                    if c < best[k][j]:
-                        best[k][j] = c
-                        back[k][j] = i
-    if best[n][m] == inf:
-        return None, None
-    out, j = [], m
-    for k in range(n, 0, -1):
-        i = back[k][j]
-        out.append((i, j))
-        j = i
-    out.reverse()
-    worst = max(abs((pre[j] - pre[i]) / target - 1) for i, j in out)
-    return out, worst
+# Where the line data's words differ from the text's: (surah, ayah) -> for each word of the text, the
+# data's word it begins. The data splits these words in two (and lays both halves on one line).
+SPLIT = {(15, 7): [0, 2, 3, 4, 5, 6, 7], (27, 20): [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11], (36, 22): [0, 2, 3, 4, 5, 6, 7]}
+# A full line is never wider than TOO_WIDE times the page's full width; a line narrower than CENTRED
+# times it is one the print centres (the narrowest full lines come to 0.97, the widest centred 0.91).
+TOO_WIDE = 1.03
+CENTRED = 0.95
+
+
+def printed_lines(hafs):
+    """The printed (page, line) of every word, as {(ayah, word): (page, line)}, word -1 being the ayah's
+    number, from .cache/lines_v2 (see fetch_lines.py). Returns it and notes on the ayahs whose words
+    didn't match the text one for one."""
+    src = CACHE / "lines_v2"
+    if not (src / "114.json").exists():
+        raise SystemExit("run tools/quran/fetch_lines.py first: it fetches the printed line of every word")
+    index = {f"{s}:{a}": i for i, (s, a) in enumerate(REFS)}
+    data = {}
+    for s in range(1, 115):
+        for v in json.loads((src / f"{s}.json").read_text()):
+            data[index[v["key"]]] = v["words"]
+    where, notes = {}, []
+    for i in range(6236):
+        words = [w for w in hafs[i].split(" ") if w]
+        toks = [(p, l) for p, l, t in data[i] if t == "word"]
+        ends = [(p, l) for p, l, t in data[i] if t == "end"]
+        assert len(ends) == 1 and data[i][-1][2] == "end", REFS[i]
+        if len(toks) == len(words):
+            m = list(range(len(words)))
+        elif words[0] == "۞" and len(toks) == len(words) - 1:
+            # The data has no word for the ۞ that opens a quarter of a hizb: it goes with the word after it.
+            m = [0] + list(range(len(toks)))
+        elif REFS[i] in SPLIT:
+            m = SPLIT[REFS[i]]
+            notes.append(f"{REFS[i]}: {len(words)} words, the data {len(toks)}: a word split in two, both halves on one line")
+        elif len(toks) == len(words) - 1:
+            # Two words of the text are one in the data ("بَعۡدَ مَا"): its lines follow the page fonts
+            # word by word, so they are taken in order and the last word takes the last line.
+            m = [min(j, len(toks) - 1) for j in range(len(words))]
+            notes.append(f"{REFS[i]}: {len(words)} words, the data {len(toks)}: two words joined, taken in order")
+        else:
+            raise SystemExit(f"{REFS[i]}: {len(words)} words, the line data {len(toks)}")
+        for j, t in enumerate(m):
+            where[(i, j)] = toks[t]
+        # An ayah's number is never on a line before its last word.
+        where[(i, -1)] = max(ends[0], where[(i, len(words) - 1)])
+        if where[(i, -1)] != ends[0]:
+            notes.append(f"{REFS[i]}: its number put on its last word's line, {where[(i, -1)][1]}, not {ends[0][1]}")
+    return where, notes
+
+
+def even_out(lines, width, notes, p):
+    """A line wider than the page's full lines (TOO_WIDE) can't be printed so: the data has a word on
+    the wrong line. It moves to the line before or after, if that brings both to a full width.
+    Returns the page's full width."""
+    full = sorted(width(l["items"]) for l in lines)[len(lines) // 2]
+    for _ in range(4):
+        moved = False
+        for k, line in enumerate(lines):
+            if width(line["items"]) <= full * TOO_WIDE:
+                continue
+            options = []
+            if k > 0 and lines[k - 1]["n"] == line["n"] - 1:
+                options.append((k - 1, 0))
+            if k + 1 < len(lines) and lines[k + 1]["n"] == line["n"] + 1:
+                options.append((k + 1, -1))
+            for other, at in options:
+                item = line["items"][at]
+                a = [x for x in line["items"] if x != item]
+                b = lines[other]["items"] + [item] if at == 0 else [item] + lines[other]["items"]
+                if a and all(1 / TOO_WIDE <= width(x) / full <= TOO_WIDE for x in (a, b)):
+                    notes.append(f"page {p}: {REFS[item[0]]} word {item[1]} moved from line {line['n']} to {lines[other]['n']}, as the widths say")
+                    line["items"], lines[other]["items"] = a, b
+                    moved = True
+                    break
+        if not moved:
+            break
+    return full
 
 
 def align_words(words, glyph_widths, word_widths):
@@ -210,7 +255,6 @@ def main():
 
     # Every glyph: (page, width, ayah index, word index in the ayah or -1 for the ayah's number).
     glyphs = []
-    stream_codes = {}
     pos = 0
     for i, n in enumerate(counts):
         words = [w for w in hafs[i].split(" ") if w]
@@ -221,61 +265,76 @@ def main():
         for k in range(n):
             g = (stream[pos + k][0], stream[pos + k][2], i, owner[k] if k < n - 1 else -1)
             glyphs.append(g)
-            stream_codes[id(g)] = stream[pos + k][1]
         pos += n
+
+    where, notes = printed_lines(hafs)
+    item_width = {}
+    for g in glyphs:
+        item_width[(g[2], g[3])] = item_width.get((g[2], g[3]), 0) + g[1]
+        assert where[(g[2], g[3])][0] == g[0], (REFS[g[2]], g[0], where[(g[2], g[3])])
+    width = lambda items: sum(item_width[x] for x in items)
+    by_page = {}
+    for item, (p, n) in where.items():
+        by_page.setdefault(p, {}).setdefault(n, []).append(item)
+    order = lambda item: (item[0], item[1] if item[1] >= 0 else 10 ** 6)
+
+    # Lines with no words are surah headings, each with its basmala: on the line (or two) before the
+    # surah's first ayah, which may be the last of the page before (an-Nisa's heading ends page 76).
+    heads = {}
+    slots = [(p, n) for p in range(1, 605) for n in range(1, 16)]
+    starts = sorted({where[(i, 0)] for i in range(6236) if REFS[i][1] == 1})
+    for p, n in starts:
+        k = slots.index((p, n))
+        s = REFS[min(i for i in range(6236) if where[(i, 0)] == (p, n) and REFS[i][1] == 1)][0]
+        if s in (1, 9):
+            heads[slots[k - 1]] = f"H{s}"
+        else:
+            heads[slots[k - 2]], heads[slots[k - 1]] = f"H{s}", "B"
 
     lines_out = []
     debug = {}
-    report = []
+    centred = []
     for p in range(1, 605):
-        page = [g for g in glyphs if g[0] == p]
-        starts = sorted({g[2] for g in page if REFS[g[2]][1] == 1 and g[3] in (0, -1)})
-        starts = [i for i in starts if page[0][2] != i or True]
-        first_glyph = {}
-        for idx, g in enumerate(page):
-            first_glyph.setdefault(g[2], idx)
-        surah_starts = [i for i in starts if first_glyph[i] == min(k for k, g in enumerate(page) if g[2] == i)]
-        heads = [REFS[i][0] for i in surah_starts]
-        header_lines = sum(1 if s in (1, 9) else 2 for s in heads)
-        n = OPENING_LINES.get(p, 15 - header_lines)
-        forced = {first_glyph[i] for i in surah_starts if first_glyph[i] > 0}
-        breaks, worst = break_lines([g[1] for g in page], n, forced)
-        if breaks is None:
-            raise SystemExit(f"page {p}: can't make {n} lines")
-        if p not in OPENING_LINES:
-            report.append((worst, p))
-        debug[p] = [[stream_codes[id(g)] for g in page[a:b]] for a, b in breaks]
         lines_out.append(f"P{p}")
-        if p in OPENING:
-            lines_out += OPENING[p]
-            continue
-        for a, b in breaks:
-            first = page[a]
-            if first[2] in surah_starts and a == first_glyph[first[2]]:
-                s = REFS[first[2]][0]
-                lines_out.append(f"H{s}")
-                if s not in (1, 9):
-                    lines_out.append("B")
+        lines = [{"n": n, "items": sorted(items, key=order)} for n, items in sorted(by_page[p].items())]
+        full = None if p in OPENING else even_out(lines, width, notes, p)
+        texts = {l["n"]: l["items"] for l in lines}
+        last = max(texts) if p in OPENING else 15
+        empty = [n for n in range(1, last + 1) if n not in texts]
+        if empty != [n for (q, n) in heads if q == p]:
+            raise SystemExit(f"page {p}: no words on lines {empty}, but headings due on {[n for (q, n) in heads if q == p]}")
+        debug[p] = []
+        for n in range(1, last + 1):
+            if (p, n) in heads:
+                lines_out.append(heads[(p, n)])
+                continue
+            items = texts[n]
             # A line: runs of "ayahIndex:firstWord-lastWord" with "e" when the ayah's number ends it.
             runs = []
-            for g in page[a:b]:
-                if runs and runs[-1][0] == g[2]:
-                    if g[3] >= 0:
-                        runs[-1][2] = g[3]
-                        if runs[-1][1] is None:
-                            runs[-1][1] = g[3]
-                    else:
-                        runs[-1][3] = True
+            for ay, w in items:
+                if not runs or runs[-1][0] != ay:
+                    runs.append([ay, None, None, False])
+                if w < 0:
+                    runs[-1][3] = True
                 else:
-                    runs.append([g[2], g[3] if g[3] >= 0 else None, g[3] if g[3] >= 0 else None, g[3] < 0])
+                    runs[-1][1] = w if runs[-1][1] is None else runs[-1][1]
+                    runs[-1][2] = w
             parts = []
             for ay, w0, w1, end in runs:
                 span = "" if w0 is None else f"{w0}-{w1}"
                 parts.append(f"{ay}:{span}{'e' if end else ''}")
-            lines_out.append("L " + " ".join(parts))
-    report.sort(reverse=True)
-    print("pages over 3%:", len([1 for w, p in report if w > 0.03]), "over 6%:", [p for w, p in report if w > 0.06])
-    print("widest line deviation, worst pages:", [(p, round(w, 3)) for w, p in report[:12]])
+            share = width(items) / full if full else 1
+            debug[p].append((n, round(share, 3)))
+            # A line well short of the full width is set at its natural width, centred ("C").
+            if share < CENTRED:
+                centred.append((p, n, round(share, 2)))
+            lines_out.append(("C " if share < CENTRED else "L ") + " ".join(parts))
+    print("matched by rule or adjusted:")
+    for note in notes:
+        print("  " + note)
+    print(f"centred lines: {len(centred)}", centred)
+    wide = [(p, n, w) for p, ws in debug.items() for n, w in ws if w > TOO_WIDE]
+    print("lines still wider than a full line (the page font's widths are off there):", wide)
 
     (CACHE / "debug_lines.json").write_text(json.dumps(debug))
     OUT.mkdir(parents=True, exist_ok=True)

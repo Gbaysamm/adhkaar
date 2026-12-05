@@ -101,6 +101,34 @@ class QuranStore private constructor(context: Context) {
         }
     }
 
+    /**
+     * Time already spent today on pages not yet read, so a page turned away from and back to carries
+     * on where it was, even after the reader or the app is closed. Kept for today only.
+     */
+    fun secondsOn(page: Int, today: LocalDate = LocalDate.now()): Int = pageTime(today)[page] ?: 0
+
+    fun setSecondsOn(page: Int, seconds: Int, today: LocalDate = LocalDate.now()) {
+        val times = pageTime(today).toMutableMap().apply { put(page, seconds) }
+        pageTimes = today to times
+        prefs.edit().putString(KEY_PAGE_TIME, "$today|" + times.entries.joinToString(",") { "${it.key}:${it.value}" }).apply()
+    }
+
+    private var pageTimes: Pair<LocalDate, Map<Int, Int>>? = null
+
+    private fun pageTime(today: LocalDate): Map<Int, Int> {
+        pageTimes?.let { (day, times) -> if (day == today) return times }
+        val saved = prefs.getString(KEY_PAGE_TIME, "")!!
+        val times = if (saved.substringBefore('|') == today.toString()) {
+            saved.substringAfter('|').split(',').mapNotNull { e ->
+                val page = e.substringBefore(':').toIntOrNull()
+                val secs = e.substringAfter(':').toIntOrNull()
+                if (page != null && secs != null) page to secs else null
+            }.toMap()
+        } else emptyMap()
+        pageTimes = today to times
+        return times
+    }
+
     fun passStarted(): LocalDate? = prefs.getString(KEY_PASS_STARTED, null)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
 
     /** How many times the whole Qur'an has been read here. */
@@ -139,6 +167,7 @@ class QuranStore private constructor(context: Context) {
         private const val KEY_PASS_STARTED = "pass_started"
         private const val KEY_PASSES = "passes"
         private const val KEY_SAVED = "saved_ayahs"
+        private const val KEY_PAGE_TIME = "page_time"
 
         @Volatile private var instance: QuranStore? = null
         fun get(context: Context): QuranStore = instance ?: synchronized(this) {

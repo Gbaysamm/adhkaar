@@ -33,6 +33,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -153,7 +155,15 @@ fun MushafPage(
                         }
                         ready.words.forEach { w ->
                             translate(w.x, w.top) {
-                                scale(w.scaleX, 1f, pivot = Offset.Zero) { drawText(w.layout, color = colors.ink) }
+                                scale(w.scaleX, w.scaleY, pivot = Offset.Zero) {
+                                    // Fill said outright: a text layout keeps the last style it was drawn
+                                    // with, so on a redraw it would otherwise be the stroke below, hollow.
+                                    drawText(w.layout, color = colors.ink, drawStyle = Fill)
+                                    // The print's pen is broader than the font's: the words are traced
+                                    // once more around their edge to carry the same weight. The ayah
+                                    // numbers keep their fine ornament.
+                                    if (!w.number) drawText(w.layout, color = colors.ink, drawStyle = Stroke(width = w.layout.layoutInput.style.fontSize.toPx() * PEN))
+                                }
                             }
                         }
                     }
@@ -163,6 +173,9 @@ fun MushafPage(
         }
     }
 }
+
+/** How much broader the print's pen is than the font's, as a share of the type size. */
+private const val PEN = 0.014f
 
 /** The page number between two short rules, the rules level with the middle of the digits. */
 @Composable

@@ -45,7 +45,7 @@ class MushafScreenshotTest {
             state = rememberCurlState(0)
             CurlPager(state, mushaf, layouts, PageColors.sepia, null, {}, {}, Modifier.fillMaxSize().padding(top = 40.dp, bottom = 30.dp))
         }
-        for (p in listOf(1, 2, 9, 10, 50, 176, 590, 604)) {
+        for (p in listOf(1, 2, 3, 50, 69, 76, 77, 81, 192, 205, 207, 208, 400, 486, 586, 602, 604)) {
             compose.runOnIdle { state.snapTo(p - 1) }
             repeat(6) {
                 Thread.sleep(250)
@@ -53,6 +53,24 @@ class MushafScreenshotTest {
             }
             compose.onRoot().captureRoboImage("build/mushaf/page-$p.png")
         }
+    }
+
+    /** A page turned away from and back to is drawn as it was the first time (once, it came back hollow). */
+    @Test
+    fun revisit() {
+        compose.setContent {
+            val context = LocalContext.current
+            val density = LocalDensity.current
+            val mushaf = remember { Mushaf.get(context) }
+            val layouts = remember { PageLayouts(context, density) }
+            state = rememberCurlState(2)
+            CurlPager(state, mushaf, layouts, PageColors.sepia, null, {}, {}, Modifier.fillMaxSize().padding(top = 40.dp, bottom = 30.dp))
+        }
+        for (p in listOf(3, 4, 3, 4, 3)) {
+            compose.runOnIdle { state.snapTo(p - 1) }
+            repeat(4) { Thread.sleep(250); compose.waitForIdle() }
+        }
+        compose.onRoot().captureRoboImage("build/mushaf/revisit-page-3.png")
     }
 
     /** Half-way through a drag each way: forward (finger to the right) and back (finger to the left). */

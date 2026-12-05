@@ -80,6 +80,8 @@ fun CurlPager(
     onAyah: (Int) -> Unit,
     onBackground: () -> Unit,
     pageModifier: Modifier = Modifier,
+    /** A page has been taken and is starting to turn. */
+    onTurnStart: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -129,6 +131,7 @@ fun CurlPager(
                 val origin = drag.position
                 scope.launch { tip.snapTo(start) }
                 turn = t
+                onTurnStart()
                 var velocity = 0f
                 horizontalDrag(drag.id) { change ->
                     velocity = change.positionChange().x
@@ -160,7 +163,10 @@ fun CurlPager(
                     Box(
                         Modifier
                             .fillMaxSize()
-                            .zIndex(if (role == Role.Folding) 2f else if (role == Role.Beneath) 1f else 0f)
+                            // The page in hand is on top, so it's the one a tap lands on. The pages kept
+                            // either side are invisible but still there: on top, they'd take the tap, and
+                            // a word tapped would open the ayah at that spot on the next page.
+                            .zIndex(if (role == Role.Folding || role == Role.Flat) 2f else if (role == Role.Beneath) 1f else 0f)
                             .graphicsLayer {
                                 alpha = if (role == Role.Hidden) 0f else 1f
                                 if (role == Role.Folding) {

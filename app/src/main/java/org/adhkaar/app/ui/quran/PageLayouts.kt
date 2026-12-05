@@ -23,8 +23,30 @@ import org.adhkaar.app.ui.theme.UthmanicHafs
  * lines by drawing letters longer or shorter; a line here is scaled across within these bounds,
  * which the eye doesn't notice, and any remainder goes into the spaces between words.
  */
-private const val STRETCH_MAX = 1.08f
-private const val SQUEEZE_MAX = 0.84f
+private const val STRETCH_MAX = 1.05f
+private const val SQUEEZE_MAX = 0.90f
+
+/** The least space between two words, as a share of a normal space: words never run together. */
+private const val MIN_GAP = 0.45f
+
+/**
+ * A line too long for the bounds above may go a little further, narrower and closer, before it is
+ * made smaller: a touch of narrowing is less noticeable than a line smaller than its neighbours.
+ */
+private const val SQUEEZE_LONG = 0.87f
+private const val MIN_GAP_LONG = 0.35f
+
+/**
+ * The type size, against the size at which a typical line just fills the width. In one font the
+ * printed lines range from about 0.6 to 1.5 times a typical line's width (the print evens them out
+ * with its calligraphy), so the type is set a little smaller. Then all but about 90 of the 8,820
+ * lines fit within the bounds below; those are set smaller as a whole (most by under 3%), never
+ * crushed. Lines short of the edges are filled with [Kashida].
+ */
+private const val TYPE_SCALE = 0.95f
+
+/** The space between words that a line is filled towards, as a share of a normal space: print sets its words close. */
+private const val IDEAL_GAP = 0.75f
 
 /** Where the baseline sits in a line's slot. */
 private const val BASELINE = 0.64f
@@ -33,7 +55,10 @@ private const val BASELINE = 0.64f
 enum class Ink { FRAME, TEXT }
 
 /** A word (or an ayah's number) placed on the page. */
-class Placed(val layout: TextLayoutResult, val x: Float, val top: Float, val scaleX: Float, val ayah: Int, val box: Rect)
+class Placed(val layout: TextLayoutResult, val x: Float, val top: Float, val scaleX: Float, val scaleY: Float, val ayah: Int, val box: Rect) {
+    /** An ayah's number (drawn as its ornament) rather than a word. */
+    val number: Boolean = layout.layoutInput.text.text.all { it in '٠'..'٩' }
+}
 
 /** A heading glyph placed on the page. */
 class Ornament(val layout: TextLayoutResult, val x: Float, val top: Float, val ink: Ink)
@@ -80,6 +105,13 @@ class PageLayouts(context: Context, private val density: Density) {
 
     private fun key(page: Int, width: Float, height: Float) = "$page:${width.toInt()}:${height.toInt()}"
 
+    /** How much one more kashida lengthens a word, at [style]'s size: two minus one, so the joins cancel. */
+    private fun kashidaWidth(style: TextStyle): Float {
+        val one = measurer.measure("بـب", style, softWrap = false).size.width
+        val two = measurer.measure("بـــب", style, softWrap = false).size.width
+        return (two - one) / 2f
+    }
+
     private fun textStyle(family: FontFamily, sizeSp: Float, direction: TextDirection = TextDirection.Rtl) =
         TextStyle(fontFamily = family, fontSize = sizeSp.sp, textDirection = direction)
 
@@ -93,6 +125,17 @@ class PageLayouts(context: Context, private val density: Density) {
         return (probe * width / widths[widths.size / 2]).also { sizeFor = width to it }
     }
 
+    /** The opening pages' size: larger than the rest, but no larger than lets their widest line fit [room]. */
+    private fun openingSize(mushaf: Mushaf, page: Mushaf.Page, wanted: Float, room: Float): Float {
+        val style = textStyle(UthmanicHafs, wanted)
+        val space = measurer.measure(" ", style).size.width.toFloat()
+        val widest = page.lines.filterIsInstance<Mushaf.Line.Text>().maxOf { line ->
+            val toks = tokens(mushaf, line)
+            toks.sumOf { measurer.measure(it.second, style, softWrap = false).size.width } + space * IDEAL_GAP * (toks.size - 1)
+        }
+        return if (widest > room) wanted * room / widest else wanted
+    }
+
     /**
      * The heading font keeps its glyphs on Latin codes, some of them brackets ("]" is al-Fatihah's
      * name). Set right to left they would be mirrored into other glyphs, so they are set left to right.
@@ -102,15 +145,16 @@ class PageLayouts(context: Context, private val density: Density) {
 
     private fun layOut(mushaf: Mushaf, number: Int, width: Float, height: Float): PageLayout {
         val opening = number <= 2
-        val base = lineSize(mushaf, width)
-        val size = if (opening) base * 1.12f else base
-        val style = textStyle(UthmanicHafs, size)
+        val base = lineSize(mushaf, width) * TYPE_SCALE
         val page = mushaf.pages[number - 1]
+        val size = if (opening) openingSize(mushaf, page, base * 1.22f, width * 0.94f) else base
+        val style = textStyle(UthmanicHafs, size)
         val slot = height / 15
         // The opening pages sit in the middle, in a smaller block; the others fill all fifteen lines.
         val step = if (opening) slot * 1.3f else slot
         var y = if (opening) (height - step * page.lines.size) / 2 else 0f
         val space = measurer.measure(" ", style).size.width.toFloat()
+        val kashida = kashidaWidth(style)
         val words = mutableListOf<Placed>()
         val ornaments = mutableListOf<Ornament>()
         val marks = mutableListOf<MarginMark>()
@@ -122,26 +166,56 @@ class PageLayouts(context: Context, private val density: Density) {
                     val toks = tokens(mushaf, line)
                     if (toks.any { '\u06DE' in it.second }) marks += MarginMark(y + step / 2, sajdah = false)
                     if (toks.any { '\u06E9' in it.second }) marks += MarginMark(y + step / 2, sajdah = true)
-                    val measured = toks.map { measurer.measure(it.second, style, softWrap = false) }
+                    var measured = toks.map { measurer.measure(it.second, style, softWrap = false) }
+                    if (!opening && !line.centered) {
+                        // A line short of the edges is filled as print fills it, by drawing letters out,
+                        // rather than by opening wide gaps between the words.
+                        val short = width - (measured.sumOf { it.size.width } + space * IDEAL_GAP * (toks.size - 1))
+                        if (short > 0) {
+                            val drawn = Kashida.elongate(toks.map { it.second }, short, kashida, longest = space * 4f)
+                            measured = measured.mapIndexed { i, m -> if (drawn[i] == toks[i].second) m else measurer.measure(drawn[i], style, softWrap = false) }
+                        }
+                    }
                     val sum = measured.sumOf { it.size.width }.toFloat()
                     val natural = sum + space * (toks.size - 1)
-                    val scaleX: Float
-                    val gap: Float
+                    var scaleX: Float
+                    var gap: Float
+                    // The whole line's size, below 1 only for a line too long to fit otherwise.
+                    var fit = 1f
                     var x: Float
-                    if (opening) {
-                        scaleX = 1f
-                        gap = space
-                        x = (width + natural) / 2
+                    if (opening || line.centered) {
+                        // Set at its natural size in the middle, as the print sets the opening pages
+                        // and a short line that ends a surah (narrowed only if it would overrun the edges).
+                        // Its words as close as the rest of the mushaf's.
+                        val close = sum + space * IDEAL_GAP * (toks.size - 1)
+                        scaleX = if (line.centered) minOf(1f, width / close) else 1f
+                        gap = space * IDEAL_GAP * scaleX
+                        x = (width + close * scaleX) / 2
                     } else {
-                        scaleX = (width / natural).coerceIn(SQUEEZE_MAX, STRETCH_MAX)
-                        gap = if (toks.size > 1) (width - sum * scaleX) / (toks.size - 1) else 0f
+                        val joins = (toks.size - 1).toFloat()
+                        val tight = sum * SQUEEZE_MAX + space * MIN_GAP * joins
+                        val tightest = sum * SQUEEZE_LONG + space * MIN_GAP_LONG * joins
+                        if (tightest > width) {
+                            // Still too long: the whole line a little smaller, its proportions kept.
+                            fit = width / tightest
+                            scaleX = SQUEEZE_LONG * fit
+                            gap = space * MIN_GAP_LONG * fit
+                        } else if (tight > width) {
+                            // A long line: narrower and closer, just as far as it needs, both together.
+                            val t = (tight - width) / (tight - tightest)
+                            scaleX = SQUEEZE_MAX - t * (SQUEEZE_MAX - SQUEEZE_LONG)
+                            gap = space * (MIN_GAP - t * (MIN_GAP - MIN_GAP_LONG))
+                        } else {
+                            scaleX = (width / natural).coerceIn(SQUEEZE_MAX, STRETCH_MAX)
+                            gap = if (toks.size > 1) (width - sum * scaleX) / (toks.size - 1) else 0f
+                        }
                         x = if (toks.size > 1) width else (width + sum * scaleX) / 2
                     }
                     // Right to left: the first word ends at the right edge.
                     toks.zip(measured).forEach { (tok, m) ->
                         val w = m.size.width * scaleX
                         x -= w
-                        words += Placed(m, x, baseline - m.firstBaseline, scaleX, tok.first, Rect(x - gap / 2, y, x + w + gap / 2, y + step))
+                        words += Placed(m, x, baseline - m.firstBaseline * fit, scaleX, fit, tok.first, Rect(x - gap / 2, y, x + w + gap / 2, y + step))
                         x -= gap
                     }
                 }

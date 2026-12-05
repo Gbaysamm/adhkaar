@@ -9,6 +9,9 @@ import android.content.Context
  *  * mushaf.txt: every page's lines. "P590" starts a page, "H85" is surah 85's heading, "B" the
  *    basmala, and "L 5908:0-8e 5909:0-2" a line of text: ayah 5908 (0-based, in order) words 0–8
  *    then its number, then ayah 5909 words 0–2. A run with no words ("5911:e") is a number alone.
+ *    "C" in place of "L" is a line the print centres at its natural width instead of filling it
+ *    (the last line of some surahs). Pages have 15 lines, but for the opening two, which have 8; a
+ *    heading may end one page with its basmala starting the next.
  */
 @androidx.compose.runtime.Stable
 class Mushaf private constructor(val ayahs: List<List<String>>, val pages: List<Page>) {
@@ -20,7 +23,8 @@ class Mushaf private constructor(val ayahs: List<List<String>>, val pages: List<
     sealed interface Line {
         data class Header(val surah: Int) : Line
         data object Basmala : Line
-        data class Text(val runs: List<Run>) : Line
+        /** [centered]: set at its natural width in the middle of the line, as the print sets a short line. */
+        data class Text(val runs: List<Run>, val centered: Boolean = false) : Line
     }
 
     /** [number] is 1-based, as printed. */
@@ -76,7 +80,8 @@ class Mushaf private constructor(val ayahs: List<List<String>>, val pages: List<
                         }
                         raw.startsWith("H") -> lines += Line.Header(raw.substring(1).toInt())
                         raw == "B" -> lines += Line.Basmala
-                        raw.startsWith("L ") -> lines += Line.Text(raw.substring(2).split(' ').map(::parseRun))
+                        raw.startsWith("L ") || raw.startsWith("C ") ->
+                            lines += Line.Text(raw.substring(2).split(' ').map(::parseRun), centered = raw[0] == 'C')
                     }
                 }
             }
