@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import org.adhkaar.app.R
 import org.adhkaar.app.data.SessionState
 import org.adhkaar.app.data.SessionType
+import org.adhkaar.app.session.QuranReminders
 import org.adhkaar.app.session.SessionLauncher
 import org.adhkaar.app.ui.session.SessionScreen
 import org.adhkaar.app.ui.theme.AdhkaarTheme
@@ -63,13 +64,36 @@ class SessionActivity : ComponentActivity() {
             if (SessionLauncher.isLockdownActive(this@SessionActivity)) {
                 Toast.makeText(this@SessionActivity, getString(R.string.session_lockdown_toast), Toast.LENGTH_SHORT).show()
             } else {
+                closeQuranReminder()
                 finish()
             }
         }
 
         setContent {
             val held = collection
-            if (held != null) {
+            if (held == QuranReminders.QURAN) {
+                // The day's Qur'an: the reader, on the next page, counting. Its share read, it lets go.
+                // Closed as a pop-up, it's dismissed; under Lockdown the way out is a pause.
+                val today = java.time.LocalDate.now()
+                val start = androidx.compose.runtime.remember { QuranReminders.startPage(this, today) }
+                AdhkaarTheme(aura = Auras.of(type)) {
+                    org.adhkaar.app.ui.quran.QuranReader(
+                        start,
+                        onClose = {
+                            closeQuranReminder()
+                            finish()
+                        },
+                        onTargetMet = { finish() },
+                        counting = true,
+                        locked = { SessionLauncher.isLockdownActive(this) },
+                        breakOptions = { breakOptions() },
+                        onBreak = { minutes ->
+                            SessionLauncher.takeBreak(this, minutes)
+                            finish()
+                        },
+                    )
+                }
+            } else if (held != null) {
                 // Read or closed (with the usual confirmation), the reminder lets go.
                 org.adhkaar.app.ui.session.CollectionSessionScreen(held, onFinish = {
                     SessionLauncher.endCollection(this, held)
@@ -81,6 +105,19 @@ class SessionActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /** A Qur'an pop-up closed without Lockdown: it was seen, so it lets go. */
+    private fun closeQuranReminder() {
+        if (collection == QuranReminders.QURAN && !SessionLauncher.isLockdownActive(this)) SessionLauncher.endCollection(this, QuranReminders.QURAN)
+    }
+
+    /** The pauses offered under Lockdown: the ones that end before the reminder's hour does. Empty otherwise. */
+    private fun breakOptions(): List<Int> {
+        if (!SessionLauncher.isLockdownActive(this)) return emptyList()
+        val pending = SessionState.get(this).pending ?: return emptyList()
+        val end = org.adhkaar.app.session.AlertPolicy.windowEndMillis(pending, SessionLauncher.windowMinutes(this, pending))
+        return org.adhkaar.app.session.AlertPolicy.breakOptions(System.currentTimeMillis(), end)
     }
 
     override fun onNewIntent(intent: Intent) {

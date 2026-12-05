@@ -42,7 +42,7 @@ The owner's view: the app isn't yet at the level it should be. Everything below 
 - **Q2. Daily portion done properly.** Set how much to read a day (pages exist; maybe also by juz/hizb or minutes) and the pace (seconds per page: today 1:00, 1:30, 2:00 only).
 - **Q3. Choose the surahs to read.** The "Surahs I choose" order exists and the app can store a list (`chosenSurahs`), but there's no screen to pick them.
 - **Q4. Qur'an reminder**, like the adhkaar reminder: a time the user sets (or a random time in a window); it opens the reader at the right page; the page counts when read. Settings fields `reminderOn`/`reminderMinute` exist, but there's no UI and nothing schedules it.
-- **Q5. Search** in Arabic and English (meaning): results list, tap one to jump to the ayah.
+- **Q5. Search** in Arabic and English (meaning): results list, tap one to jump to the ayah. *(Done 2026-12-05: header 🔍 on the Qur'an tab.)*
 - **Q6. Al-Mulk at night notification** doesn't exist (only a card on the Qur'an tab at night). Al-Kahf on Friday works (`session/CalendarReminders.kt`). Build Mulk like Kahf, with its own setting.
 - Plus the Qur'an items under "Next up" above.
 
@@ -51,6 +51,108 @@ The owner's view: the app isn't yet at the level it should be. Everything below 
 - **B1. Battery and resource use**: audit and reduce (services, wakeups, the Lockdown watchdog, widgets updating, the reader).
 - **A1. Alarm system reliability**: audit that every reminder fires on time and is "in control" across phone brands; tighten what isn't.
 - Owner: "and a lot of other things" — add as they come up.
+
+**Progress 2026-12-05 (branch `quran-engine`; on the phone as a debug build):**
+- Q1 done: the timer counts by itself only for the day's reading (daily card, al-Kahf/al-Mulk cards, reminders); opened from the lists it shows a **Count** button.
+- Q3 done (to become part of goals): surah picker in Qur'an settings for "My surahs"/"Random".
+- Q4 done: daily Qur'an reminder, set time or random time in a window; opens the reader on the next page, counting; quiet once today's target is met. (No Full-screen style yet.)
+- Q6 done: al-Mulk at night notification (after Isha +30 or a set time), quiet if al-Mulk was read; its own switch.
+- Q2 partly: page times now 0:30–3:00. The rest becomes **reading goals** (below).
+- Both reminders are in Settings › Help › Test kit.
+
+**Reading goals (agreed 2026-12-05):** a goal = what (pages, juz, chosen surahs, or the whole Qur'an N times) + by when (every day, this week, this month, Ramadan, a date). Each day shows *today's share* = what's left ÷ days left (reading ahead lowers it, a missed day is spread over the rest). **One goal at a time**; it can be ended early (e.g. to start a Ramadan goal). The goal **replaces "Pages a day"** in settings, provided it covers everything that did. Finished/ended goals kept as history (for the reward system).
+
+**Reading goals: built 2026-12-05 (not yet seen on the phone).**
+- `data/quran/ReadingGoal.kt`: the goal, its status, today's share, history records, and Ramadan dates from the user's own hijri calendar.
+- `QuranStore`: `goal`, `history`, `setGoal`, `endGoal`.
+- Qur'an tab: `GoalCard` replaces the Today card. The ring shows today's share and the bar shows the whole goal and the days left; both fill on open. "Change" pill; a success haptic when the goal is met; "Set a new goal" once a goal is finished or its time has passed.
+- `GoalEditor`:
+  - what: Daily / Juz / Surahs / Khatm;
+  - how much: stepper, or the surah picker;
+  - by when: chips for a week, a month, before Ramadan, in Ramadan, or a date (our own glass month calendar);
+  - a live pace preview, Start (success haptic), End goal.
+- Settings: a "Reading goal" row replaces "Pages a day". "My surahs" is gone from the order choice (the Surahs goal replaces it).
+- `SurahPicker` now edits a draft. `GoalMathTest` has 10 tests, all passing. Installed with installDebug.
+- Not done: a screen to see the goal history (needed with R1, the reward system).
+
+**Redesign after the owner's review, 2026-12-05.** The owner's view: the tab didn't make the Qur'an the focus; the cards and the editor were crowded and generic; they want to pick by juz or hizb; the settings button was too big.
+- Qur'an tab: `TodayPage` shows the real mushaf page you'll open, on its paper, fading toward the foot. It has a ribbon bookmark that fills with today's share, the surah in Arabic, and a gold arrow. `GoalLine` is one slim line under it. GoalCard is gone.
+- Goal editor: a sentence, "Read | 5 juz | this month". The tapped part gets one control below it: Pages/Juz/Portions/Qur'an plus a number dial, or chips for when ("every day" for the habit). "End current goal" is now a text link.
+- Goal kinds: SURAHS became PORTIONS (surahs, juz and hizb), and PAGES (a number of pages by a date) was added. `Quran.hizbStarts` comes from Quran.com, with `Mushaf.pagesOfSurah/Juz/Hizb`.
+- `PortionPicker` has Surahs/Juz/Hizb tabs. Settings has a slim goal row with a chevron.
+- Review board: `GoalScreenshotTest` writes `docs/screenshots/quran-*.png`, listed at the top of `docs/screens.html`. Never use Claude artifacts.
+
+**Owner's review on the phone, 2026-12-05 (second round).** To do:
+1. The page on the tab nearly touches the goal line below it: needs clear separation.
+2. Corners are too round on short containers (the goal line especially). The radius should follow the height; the tab bar's radius is right.
+3. Separate goals from settings: two buttons on the tab, one for the goal (everything about it) and one for reading settings. Remove the goal row from the settings sheet.
+4. The daily Qur'an reminder should also appear in the main Settings (same setting, either place).
+5. "al-Mulk at night": capitalise the first letter.
+6. The daily Qur'an reminder gets three levels, like the adhkaar: notification (default), a pop-up you can dismiss, and lockdown (must read unless paused). It must stay as unintrusive as possible.
+7. Bug: setting the daily reminder's time from the reading settings is broken.
+8. Find a better progress mark on the page than the ribbon.
+9. Add a Hizb tab next to Surahs and Juz on the Qur'an tab.
+10. Search (Q5): find the right place and build it.
+
+Done the same day (installed): 1, 2, 3, 5, 7 (the times were full-width buttons squeezed into a row; now compact chips), 8 (today's marks: one per page of the share, lit as read), 9.
+4 and 6 done: "quran" is now a held collection (`SettingsStore.ENFORCEABLE`), with its level in both the reading settings and the main Settings ("Daily Qur'an", beside Before sleep).
+- Gentle: the notification, as before.
+- Full screen: the reader comes up on the next page and can be closed (closing lets it go).
+- Lockdown: held for up to 60 min until today's share is read; back and the top-left control offer a pause (10/20/30/60 min, only ones that end in time). The cover reads "Your Qur'an pages are waiting".
+- Reading the share anywhere releases it (`QuranReminders.releaseIfDone`, called from the reader).
+- Caveats: Lockdown needs Usage Access and the overlay permission. The setup/home checks only look at the adhkaar level, so a Qur'an Lockdown without those permissions quietly falls back to Full screen. The foreground service's Play description mentions adhkaar only.
+- Still to do: 10 (search). Owner to try the levels on the phone (Test kit → daily Qur'an).
+
+**Owner's third round, 2026-12-05.** Their concerns:
+- Counting was confusing: Count had to be tapped on every page, the time before tapping was lost, and counting a page that was only looked up moved "where I stopped".
+- The tab was long, and the surah list sat too low.
+- There were too many things to understand ("needing onboarding shows a gap").
+- The goal appeared twice.
+- There was too little motion.
+- The settings were cluttered.
+
+We studied the Quran app (top-bar search with live results, Recent pages). The agreed plan has four steps. **All four built and rendered the same day:**
+1. **Counting.** The Count button is gone.
+   - Each page's time is always kept quietly; time with an ayah sheet open doesn't count.
+   - Opened from a list or a search, the reader is "looking up": a grey ring and "Looking up · read on and it counts".
+   - Two pages in a row read through count both, and from then on everything counts. The reader says "Counted as your reading", with Undo (`QuranStore.unmarkRead`).
+   - Tapping the ring explains it and offers "Count from this page".
+   - "Where I stopped" (`lastPage`) moves only when a page is counted. A half-read page keeps its time for the day.
+2. **Tab.**
+   - The header has 🔍 / flag / settings. Search (`data/quran/QuranSearch.kt`, 7 tests) finds a surah by name or number, an ayah (2:255), a page or a juz, and Arabic words (no harakat needed) or English meaning words, with the words lit.
+   - A found ayah lights up in the reader for 4s.
+   - A **Recent** row shows the last pages the reader was left on (`QuranStore.recent`).
+   - Below that: Surahs / Juz / Hizb / Saved. Saved became a tab.
+   - The page card carries the goal as a small tag, with "2 of 4 pages today" and bigger marks.
+3. **Your reading** (the flag, `ui/quran/GoalPage.kt`):
+   - the goal, its bar and today's share, with Change goal (or "Set a new goal" once it's done);
+   - Through the Qur'an;
+   - the reminders, moved out of reading settings;
+   - past goals.
+
+   Reading settings now hold only page time, theme, what each day opens on, and surahs of the day.
+4. **Motion.**
+   - Starting a goal closes the page, and the goal tag drops onto the card with a spring and a click.
+   - Pages read since last seen light their marks one by one, with a tick each.
+   - Meeting the day's share gives a gold glow around the page and the success haptic.
+
+Caveat: in Arabic search, Bismillah is drawn as one ligature by the Uthmanic font, so it is lit as a whole.
+
+**Owner's fourth round, 2026-12-05.** Rule from the owner: **glass only**; the mushaf page card is the one paper exception. Done:
+- **Header.** Three round buttons became two (goal, settings), plus a full-width "Search the Qur'an" bar under the title.
+- **Search.**
+  - Tapping the bar folds the title away and the bar rises; the magnifier turns into a back arrow. There is no Cancel button: the arrow, the phone's back, or a tap on empty space closes it (with text typed, a tap only hides the keyboard).
+  - Before anything is typed: "Try" chips (Al-Kahf, 2:255, Yasin, Juz 30, Page 1, mercy, الرحمن) and Recent.
+- **Results** are glass cards that settle in one after another:
+  - Go-to cards for an ayah show the Arabic and its meaning;
+  - surah cards have a number badge and the Arabic name;
+  - ayah cards carry a reference tag, the surah and page, the Arabic, then the English, with the searched words lit as one block;
+  - footnote marks are stripped from the meanings.
+- **Recent tiles** are glass. Each has a ring for the time already spent on the page (a tick once read), the Arabic name, the name and the page. Two tiles share the width; more scroll.
+- The full test suite hangs when every screenshot test runs together. Run the screenshot tests by name, e.g. `--tests "...GoalScreenshotTest.tab*"`.
+
+
+**Builds:** use `./gradlew :app:installDebug` for quick checks (~1–2.5 min); the optimised `installBenchmarkRelease` (R8) takes 3–6 min, only before a release or to judge smoothness.
 
 ## Open issues
 

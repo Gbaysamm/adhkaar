@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Cancel
@@ -149,6 +150,12 @@ fun TestKitScreen(onBack: () -> Unit, onOpenSetup: () -> Unit) {
             }
             TryCard(Icons.Rounded.CalendarMonth, R.string.kit_calendar, R.string.kit_calendar_expect) {
                 later(context) { Notifications.showCalendar(it, it.getString(R.string.kit_calendar_sample_title), it.getString(R.string.kit_calendar_sample_body)) }
+            }
+            TryCard(Icons.AutoMirrored.Rounded.MenuBook, R.string.kit_quran, R.string.kit_quran_expect) {
+                later(context) { org.adhkaar.app.session.QuranReminders.showDaily(it, always = true) }
+            }
+            TryCard(Icons.Rounded.Bedtime, R.string.kit_mulk, R.string.kit_mulk_expect) {
+                later(context) { Notifications.showMulk(it) }
             }
             Spacer(Modifier.height(Space.xxl))
         }

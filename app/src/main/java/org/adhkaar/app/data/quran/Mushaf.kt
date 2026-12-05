@@ -49,6 +49,25 @@ class Mushaf private constructor(val ayahs: List<List<String>>, val pages: List<
 
     fun pageOfJuz(juz: Int): Int = pageOfAyah(Quran.index(Quran.juzStarts[juz - 1].first, Quran.juzStarts[juz - 1].second))
 
+    /**
+     * The pages ayahs [from] up to (not including) [until] are on, as 0-based indices; [until] past
+     * the last ayah runs to the end. The page [until] begins on counts when the part ends partway down it.
+     */
+    fun pagesOfAyahs(from: Int, until: Int): IntRange {
+        val first = pageOfAyah(from)
+        if (until >= ayahs.size) return first..Quran.PAGES
+        val next = pageOfAyah(until)
+        val last = if (pages[next - 1].ayahIndices.first() == until) next - 1 else next
+        return first..last.coerceAtLeast(first)
+    }
+
+    fun pagesOfSurah(surah: Int): IntRange =
+        pagesOfAyahs(Quran.firstAyah(surah), if (surah == 114) ayahs.size else Quran.firstAyah(surah + 1))
+
+    fun pagesOfJuz(juz: Int): IntRange = pagesOfAyahs(Quran.index(Quran.juzStarts[juz - 1].first, Quran.juzStarts[juz - 1].second), if (juz == 30) ayahs.size else Quran.index(Quran.juzStarts[juz].first, Quran.juzStarts[juz].second))
+
+    fun pagesOfHizb(hizb: Int): IntRange = pagesOfAyahs(Quran.index(Quran.hizbStarts[hizb - 1].first, Quran.hizbStarts[hizb - 1].second), if (hizb == 60) ayahs.size else Quran.index(Quran.hizbStarts[hizb].first, Quran.hizbStarts[hizb].second))
+
     /** The juz the page's first ayah is in, as the page's heading shows it. */
     fun juzOfPage(page: Int): Int = Quran.juzOf(pages[page - 1].ayahIndices.first())
 
@@ -130,6 +149,16 @@ object Quran {
         1 to 1, 2 to 142, 2 to 253, 3 to 93, 4 to 24, 4 to 148, 5 to 82, 6 to 111, 7 to 88, 8 to 41,
         9 to 93, 11 to 6, 12 to 53, 15 to 1, 17 to 1, 18 to 75, 21 to 1, 23 to 1, 25 to 21, 27 to 56,
         29 to 46, 33 to 31, 36 to 28, 39 to 32, 41 to 47, 46 to 1, 51 to 31, 58 to 1, 67 to 1, 78 to 1,
+    )
+
+    /** Where each of the 60 hizb begins, as (surah, ayah): two to a juz (from Quran.com's data). */
+    val hizbStarts = listOf(
+        1 to 1, 2 to 75, 2 to 142, 2 to 203, 2 to 253, 3 to 15, 3 to 93, 3 to 171, 4 to 24, 4 to 88,
+        4 to 148, 5 to 27, 5 to 82, 6 to 36, 6 to 111, 7 to 1, 7 to 88, 7 to 171, 8 to 41, 9 to 34,
+        9 to 93, 10 to 26, 11 to 6, 11 to 84, 12 to 53, 13 to 19, 15 to 1, 16 to 51, 17 to 1, 17 to 99,
+        18 to 75, 20 to 1, 21 to 1, 22 to 1, 23 to 1, 24 to 21, 25 to 21, 26 to 111, 27 to 56, 28 to 51,
+        29 to 46, 31 to 22, 33 to 31, 34 to 24, 36 to 28, 37 to 145, 39 to 32, 40 to 41, 41 to 47, 43 to 24,
+        46 to 1, 48 to 18, 51 to 31, 55 to 1, 58 to 1, 62 to 1, 67 to 1, 72 to 1, 78 to 1, 87 to 1,
     )
 
     fun juzOf(index: Int): Int = juzStarts.indexOfLast { index(it.first, it.second) <= index } + 1

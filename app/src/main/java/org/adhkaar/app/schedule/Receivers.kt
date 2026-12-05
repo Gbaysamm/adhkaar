@@ -24,6 +24,8 @@ class SessionAlarmReceiver : BroadcastReceiver() {
             ACTION_SILENCE -> SessionLauncher.silence(context)
             ACTION_CALENDAR -> CalendarReminders.onEveningCheck(context)
             ACTION_FRIDAY -> CalendarReminders.onFriday(context)
+            ACTION_QURAN -> org.adhkaar.app.session.QuranReminders.onDaily(context, day(intent))
+            ACTION_MULK -> org.adhkaar.app.session.QuranReminders.onMulk(context, day(intent))
             ACTION_COLLECTION -> {
                 AlarmScheduler.scheduleCollections(context)
                 intent.getStringExtra(EXTRA_COLLECTION)?.let { SessionLauncher.onCollectionTime(context, it) }
@@ -35,6 +37,9 @@ class SessionAlarmReceiver : BroadcastReceiver() {
             }
         }
     }
+
+    private fun day(intent: Intent): java.time.LocalDate =
+        intent.getStringExtra(EXTRA_DAY)?.let { runCatching { java.time.LocalDate.parse(it) }.getOrNull() } ?: java.time.LocalDate.now()
 
     companion object {
         const val ACTION_SESSION = "org.adhkaar.app.action.SESSION"
@@ -52,6 +57,10 @@ class SessionAlarmReceiver : BroadcastReceiver() {
         const val ACTION_FRIDAY = "org.adhkaar.app.action.FRIDAY"
         const val ACTION_COLLECTION = "org.adhkaar.app.action.COLLECTION"
         const val ACTION_SALAH = "org.adhkaar.app.action.SALAH"
+        /** The daily Qur'an reminder, and al-Mulk at night; [EXTRA_DAY] is the day each is for. */
+        const val ACTION_QURAN = "org.adhkaar.app.action.QURAN"
+        const val ACTION_MULK = "org.adhkaar.app.action.MULK"
+        const val EXTRA_DAY = "day"
         const val EXTRA_TYPE = "type"
         const val EXTRA_COLLECTION = "collection"
         /** A [Prayer.id]. */

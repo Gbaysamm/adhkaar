@@ -11,6 +11,27 @@
     <!-- %1$d = page, %2$d = juz. -->
     <string name="quran_page_juz">Page %1$d · Juz %2$d</string>
     <!-- At the foot of the reader. %1$d = pages read today, %2$d = today's target. -->
+    <string name="quran_set_reminder">Daily reminder</string>
+    <string name="quran_set_reminder_hint">A nudge for today\'s reading, opening on your next page</string>
+    <string name="quran_rem_fixed">At a set time</string>
+    <string name="quran_rem_random">At a random time</string>
+    <string name="quran_rem_time">Time</string>
+    <string name="quran_rem_between">Between</string>
+    <string name="quran_rem_between_hint">A different time each day</string>
+    <string name="quran_set_mulk">Al-Mulk at night</string>
+    <string name="quran_set_mulk_hint">A reminder to read Surah Al-Mulk before sleep</string>
+    <string name="quran_mulk_after_isha">After Isha</string>
+    <string name="quran_mulk_set">Set a time</string>
+    <string name="quran_pick_title">Your surahs</string>
+    <string name="quran_pick_search">Find a surah, by name or number</string>
+    <string name="quran_pick_none">None chosen yet</string>
+    <string name="quran_pick_all">All of the Qur\'an, or choose some</string>
+    <string name="quran_pick_field">Your surahs</string>
+    <string name="quran_pick_button">Choose</string>
+    <plurals name="quran_pick_count">
+        <item quantity="one">%1$d surah · %2$d pages</item>
+        <item quantity="other">%1$d surahs · %2$d pages</item>
+    </plurals>
     <string name="quran_today_progress">Today · %1$d of %2$d pages</string>
     <string name="quran_today">Today</string>
     <!-- %1$d = pages still to read today. -->
@@ -56,10 +77,10 @@
     <string name="quran_theme_night">Night</string>
     <string name="quran_theme_white">White</string>
     <string name="quran_set_order">Each day opens on</string>
-    <string name="quran_set_order_hint">Where you stopped, your chosen surahs in order, or a page at random</string>
+    <string name="quran_set_order_hint">Where you stopped, or a page at random. A goal of chosen surahs opens on its next page.</string>
     <string name="quran_order_continue">Where I stopped</string>
     <string name="quran_order_chosen">My surahs</string>
     <string name="quran_order_random">Random</string>
     <string name="quran_set_sunnah">Surahs of the day</string>
-    <string name="quran_set_sunnah_hint">al-Kahf on Fridays, al-Mulk at night</string>
+    <string name="quran_set_sunnah_hint">Al-Kahf on Fridays, Al-Mulk at night</string>
 </resources>

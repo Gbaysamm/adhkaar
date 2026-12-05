@@ -29,21 +29,56 @@ data class QuranSettings(
     val order: ReadingOrder = ReadingOrder.CONTINUE,
     /** Chosen surahs (1–114) for [ReadingOrder.CHOSEN] and RANDOM, in the order to read them; empty = all. */
     val chosenSurahs: List<Int> = emptyList(),
-    /** Daily reminder on, at [reminderMinute] (minutes after midnight). */
+    /**
+     * The daily Qur'an reminder ("Time for today's Qur'an: N pages"), off by default. It opens the
+     * reader at the next page to read, counting, and stays quiet once today's target is met.
+     */
     val reminderOn: Boolean = false,
+    /** Its fixed time, in minutes after midnight (default 6:15), when [reminderRandom] is off. */
     val reminderMinute: Int = 6 * 60 + 15,
+    /**
+     * A different time each day, somewhere between [reminderWindowStart] and [reminderWindowEnd]
+     * (minutes after midnight; default 9:00 to 21:00), in place of [reminderMinute]. A window that
+     * ends before it starts runs past midnight.
+     */
+    val reminderRandom: Boolean = false,
+    val reminderWindowStart: Int = 9 * 60,
+    val reminderWindowEnd: Int = 21 * 60,
     /** A larger target through Ramadan (pages a day), 0 = off. */
     val ramadanPages: Int = 20,
     /** al-Kahf on Fridays and al-Mulk at night, offered on the Qur'an tab. */
     val sunnahSurahs: Boolean = true,
-)
+    /**
+     * A notification at night to read Surah al-Mulk, on by default, separate from [sunnahSurahs]
+     * (which is only the tab's cards). Quiet when al-Mulk's pages were already read that day; it
+     * opens the reader at al-Mulk, counting.
+     */
+    val mulkReminder: Boolean = true,
+    /** al-Mulk's time in minutes after midnight, or [MULK_AFTER_ISHA] (the default): the user's Isha time + 30 minutes. */
+    val mulkMinute: Int = MULK_AFTER_ISHA,
+) {
+    companion object {
+        /** [mulkMinute]: follow the user's Isha time (+30 minutes) rather than a fixed time. */
+        const val MULK_AFTER_ISHA = -1
+    }
+
+    /** Whether anything differs that the reminders' alarms depend on. */
+    internal fun remindersDiffer(other: QuranSettings) =
+        reminderOn != other.reminderOn || reminderMinute != other.reminderMinute || reminderRandom != other.reminderRandom ||
+            reminderWindowStart != other.reminderWindowStart || reminderWindowEnd != other.reminderWindowEnd ||
+            mulkReminder != other.mulkReminder || mulkMinute != other.mulkMinute
+}
+
+/** The Qur'an's two reminders, by the key that records the day each was last shown. */
+enum class QuranReminder(internal val key: String) { DAILY("reminder_shown"), MULK("mulk_shown") }
 
 /**
  * Everything the Qur'an keeps on the phone: its settings, where you stopped, the pages read each
  * day, your pass through the whole Qur'an, and saved ayahs. Nothing leaves the phone.
  */
 class QuranStore private constructor(context: Context) {
-    private val prefs: SharedPreferences = context.applicationContext.getSharedPreferences("quran", Context.MODE_PRIVATE)
+    private val appContext: Context = context.applicationContext
+    private val prefs: SharedPreferences = appContext.getSharedPreferences("quran", Context.MODE_PRIVATE)
 
     private val settingsState = MutableStateFlow(readSettings())
     val settings: StateFlow<QuranSettings> = settingsState.asStateFlow()
@@ -56,6 +91,10 @@ class QuranStore private constructor(context: Context) {
     /** Pages read, as "2026-09-27|590". */
     val log: StateFlow<Set<String>> = logState.asStateFlow()
 
+    private val recentState = MutableStateFlow(prefs.getString(KEY_RECENT, "")!!.split(',').mapNotNull { it.toIntOrNull() }.filter { it in 1..Quran.PAGES })
+    /** Pages the reader was last left on, newest first: a page looked up, or a reading left half done. */
+    val recent: StateFlow<List<Int>> = recentState.asStateFlow()
+
     private val passState = MutableStateFlow(readPass())
     /** Pages read in the current pass through the whole Qur'an. */
     val pass: StateFlow<Set<Int>> = passState.asStateFlow()
@@ -64,8 +103,48 @@ class QuranStore private constructor(context: Context) {
     /** Saved ayahs, by 0-based index. */
     val saved: StateFlow<Set<Int>> = savedState.asStateFlow()
 
+    private val goalState = MutableStateFlow(readGoal())
+    /** The reading goal: one at a time; a daily habit (from "pages a day") until another is set. */
+    val goal: StateFlow<ReadingGoal> = goalState.asStateFlow()
+
+    private val historyState = MutableStateFlow(readHistory())
+    /** Goals that were finished or ended, newest first. */
+    val history: StateFlow<List<GoalRecord>> = historyState.asStateFlow()
+
+    /**
+     * Starts [next], ending the goal before it. A goal with an end (juz, surahs, whole readings) goes
+     * into the history with what was read of it, finished or not; a daily habit just gives way.
+     */
+    fun setGoal(next: ReadingGoal, today: LocalDate = LocalDate.now()) {
+        val current = goalState.value
+        if (current.kind != GoalKind.DAILY && current != next) {
+            val st = GoalMath.status(current, logState.value, today)
+            val record = GoalRecord(current, st.complete, st.done, today)
+            val list = (listOf(record) + historyState.value).take(50)
+            prefs.edit().putString(KEY_HISTORY, list.joinToString("\n") { it.encode() }).apply()
+            historyState.value = list
+        }
+        prefs.edit().putString(KEY_GOAL, next.encode()).apply()
+        if (next.kind == GoalKind.DAILY) prefs.edit().putInt("daily_pages", next.amount).apply()
+        goalState.value = next
+    }
+
+    /** Ends the current goal before its end: back to the daily habit. */
+    fun endGoal(today: LocalDate = LocalDate.now()) = setGoal(ReadingGoal.daily(settingsState.value.dailyPages, today), today)
+
+    private fun readGoal(): ReadingGoal =
+        prefs.getString(KEY_GOAL, null)?.let(ReadingGoal::decode) ?: ReadingGoal.daily(prefs.getInt("daily_pages", 1), LocalDate.now())
+
+    private fun readHistory(): List<GoalRecord> =
+        prefs.getString(KEY_HISTORY, "")!!.split("\n").mapNotNull(GoalRecord::decode)
+
+    /**
+     * Saves a settings change. When it touches the reminders (on/off, times, window, al-Mulk), their
+     * alarms are re-armed here, so callers need do nothing more.
+     */
     fun update(change: (QuranSettings) -> QuranSettings) {
-        val next = change(settingsState.value)
+        val before = settingsState.value
+        val next = change(before)
         prefs.edit()
             .putInt("daily_pages", next.dailyPages.coerceIn(1, 604))
             .putInt("seconds_per_page", next.secondsPerPage)
@@ -76,13 +155,50 @@ class QuranStore private constructor(context: Context) {
             .putInt("reminder_minute", next.reminderMinute)
             .putInt("ramadan_pages", next.ramadanPages)
             .putBoolean("sunnah_surahs", next.sunnahSurahs)
+            .putBoolean("reminder_random", next.reminderRandom)
+            .putInt("reminder_window_start", next.reminderWindowStart)
+            .putInt("reminder_window_end", next.reminderWindowEnd)
+            .putBoolean("mulk_reminder", next.mulkReminder)
+            .putInt("mulk_minute", next.mulkMinute)
             .apply()
         settingsState.value = next
+        if (next.remindersDiffer(before)) org.adhkaar.app.schedule.AlarmScheduler.scheduleQuran(appContext)
+    }
+
+    /** The last day the daily reminder ([QuranReminder.DAILY]) or al-Mulk's was shown, so a day never gets two. */
+    fun reminderShownOn(reminder: QuranReminder): LocalDate? =
+        prefs.getString(reminder.key, null)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+
+    fun setReminderShown(reminder: QuranReminder, day: LocalDate) {
+        prefs.edit().putString(reminder.key, day.toString()).apply()
     }
 
     fun setLastPage(page: Int) {
         prefs.edit().putInt(KEY_LAST_PAGE, page).apply()
         lastPageState.value = page
+    }
+
+    /** The reader was left on [page]: it goes to the front of the recent pages. */
+    fun addRecent(page: Int) {
+        val next = (listOf(page) + recentState.value.filter { it != page }).take(6)
+        if (next == recentState.value) return
+        prefs.edit().putString(KEY_RECENT, next.joinToString(",")).apply()
+        recentState.value = next
+    }
+
+    /**
+     * Takes back pages counted a moment ago (the reader's Undo): out of today's log and, if this
+     * pass had them only from today, out of the pass.
+     */
+    fun unmarkRead(pages: Collection<Int>, today: LocalDate = LocalDate.now()) {
+        val keys = pages.map { "$today|$it" }.toSet()
+        val log = logState.value - keys
+        prefs.edit().putStringSet(KEY_LOG, log).apply()
+        logState.value = log
+        val readBefore = pages.filter { p -> log.any { it.endsWith("|$p") } }.toSet()
+        val pass = passState.value - (pages.toSet() - readBefore)
+        prefs.edit().putString(KEY_PASS, pass.sorted().joinToString(",")).apply()
+        passState.value = pass
     }
 
     /** A page was open long enough: it counts for today and for the current pass. */
@@ -156,6 +272,11 @@ class QuranStore private constructor(context: Context) {
         reminderMinute = prefs.getInt("reminder_minute", 6 * 60 + 15),
         ramadanPages = prefs.getInt("ramadan_pages", 20),
         sunnahSurahs = prefs.getBoolean("sunnah_surahs", true),
+        reminderRandom = prefs.getBoolean("reminder_random", false),
+        reminderWindowStart = prefs.getInt("reminder_window_start", 9 * 60),
+        reminderWindowEnd = prefs.getInt("reminder_window_end", 21 * 60),
+        mulkReminder = prefs.getBoolean("mulk_reminder", true),
+        mulkMinute = prefs.getInt("mulk_minute", QuranSettings.MULK_AFTER_ISHA),
     )
 
     private fun readPass(): Set<Int> = prefs.getString(KEY_PASS, "")!!.split(',').mapNotNull { it.toIntOrNull() }.toSet()
@@ -167,7 +288,10 @@ class QuranStore private constructor(context: Context) {
         private const val KEY_PASS_STARTED = "pass_started"
         private const val KEY_PASSES = "passes"
         private const val KEY_SAVED = "saved_ayahs"
+        private const val KEY_GOAL = "goal"
+        private const val KEY_HISTORY = "goal_history"
         private const val KEY_PAGE_TIME = "page_time"
+        private const val KEY_RECENT = "recent_pages"
 
         @Volatile private var instance: QuranStore? = null
         fun get(context: Context): QuranStore = instance ?: synchronized(this) {
@@ -180,9 +304,8 @@ class QuranStore private constructor(context: Context) {
 object QuranPlan {
     fun pagesReadOn(log: Set<String>, date: LocalDate): Int = log.count { it.startsWith("$date|") }
 
-    /** Today's target: the daily pages, or the Ramadan target while Ramadan lasts. */
-    fun target(settings: QuranSettings, ramadan: Boolean): Int =
-        if (ramadan && settings.ramadanPages > 0) maxOf(settings.dailyPages, settings.ramadanPages) else settings.dailyPages
+    /** Today's pages: the daily habit's, or the goal's share of what's left over the days left. */
+    fun target(goal: ReadingGoal, log: Set<String>, today: LocalDate): Int = GoalMath.status(goal, log, today).share
 
     /**
      * The page today's reading opens on. CONTINUE: the page after the last one read (or the last
@@ -194,8 +317,19 @@ object QuranPlan {
         lastPage: Int,
         pass: Set<Int>,
         today: LocalDate,
+        goal: ReadingGoal? = null,
+        log: Set<String> = emptySet(),
         pagesOfSurah: (Int) -> IntRange,
     ): Int {
+        // A goal of chosen surahs reads them through in order: the first of their pages not yet read in it.
+        if (goal != null && goal.kind == GoalKind.PORTIONS && goal.pageSet.isNotEmpty()) {
+            val read = log.mapNotNull { e ->
+                val date = runCatching { LocalDate.parse(e.substringBefore('|')) }.getOrNull()
+                if (date != null && date >= goal.start) e.substringAfter('|').toIntOrNull() else null
+            }.toSet()
+            val ordered = goal.pages.flatMap { it.toList() }.distinct()
+            return ordered.firstOrNull { it !in read } ?: ordered.first()
+        }
         val pool = settings.chosenSurahs.flatMap { pagesOfSurah(it).toList() }.distinct()
         return when (settings.order) {
             ReadingOrder.CONTINUE -> if (lastPage in pass) (lastPage % Quran.PAGES) + 1 else lastPage

@@ -287,7 +287,7 @@ class SettingsStore private constructor(context: Context) {
         /** Set once settings are saved after every reminder became on by default; see read. */
         private const val REMINDERS_ON = "reminders_on_v1"
         /** Collections whose reminder can be made firmer than a notification. */
-        val ENFORCEABLE = listOf("after_salah", "before_sleep")
+        val ENFORCEABLE = listOf("after_salah", "before_sleep", "quran")
 
         /** The before-sleep reminder's default, 10:00 PM. */
         const val DEFAULT_BEDTIME = 22 * 60

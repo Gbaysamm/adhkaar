@@ -245,9 +245,16 @@ class PageLayouts(context: Context, private val density: Density) {
                     ornaments += Ornament(word, left + name.size.width + gap, nameBaseline - word.firstBaseline, Ink.TEXT)
                 }
                 Mushaf.Line.Basmala -> {
+                    // Centred by its ink, not the font's line box (which sits high, and lifted the tall
+                    // letters into the surah frame above), and never taller than most of its line.
                     val probe = heading(Quran.HEADING_BASMALA, 100f)
-                    val b = heading(Quran.HEADING_BASMALA, 100f * width * 0.62f / probe.size.width)
-                    ornaments += Ornament(b, (width - b.size.width) / 2, y + (step - b.size.height) / 2, Ink.TEXT)
+                    val (probeTop, probeBottom) = ink(Quran.HEADING_BASMALA, 100f)
+                    val byWidth = 100f * width * 0.62f / probe.size.width
+                    val byHeight = 100f * step * 0.86f / (probeBottom - probeTop)
+                    val bSize = minOf(byWidth, byHeight)
+                    val b = heading(Quran.HEADING_BASMALA, bSize)
+                    val bBaseline = y + step / 2 - inkMiddle(Quran.HEADING_BASMALA, bSize)
+                    ornaments += Ornament(b, (width - b.size.width) / 2, bBaseline - b.firstBaseline, Ink.TEXT)
                 }
             }
             y += step

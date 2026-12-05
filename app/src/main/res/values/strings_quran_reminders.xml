@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Qur'an reminders' notifications (English only, like the rest of the Qur'an strings). -->
+    <!-- The daily Qur'an reminder. %1$d = pages still to read today. -->
+    <plurals name="quran_notif_daily_title">
+        <item quantity="one">Time for today\'s Qur\'an: %1$d page</item>
+        <item quantity="other">Time for today\'s Qur\'an: %1$d pages</item>
+    </plurals>
+    <!-- %1$d = the page it opens at. -->
+    <string name="quran_notif_daily_text">Tap to read from page %1$d. Each page counts as you read it.</string>
+    <!-- Surah al-Mulk at night. -->
+    <string name="quran_notif_mulk_title">Surah al-Mulk before you sleep</string>
+    <string name="quran_notif_mulk_text">The Prophet ﷺ would not sleep until he had recited Surah al-Mulk (at-Tirmidhi 2892). Tap to read it.</string>
+    <!-- The day's Qur'an held as a pop-up or under Lockdown. -->
+    <string name="quran_held_title">Today\'s Qur\'an</string>
+    <string name="quran_held_text">Your reading is waiting · a few pages, then you\'re done</string>
+    <!-- Fills "Your %1$s are waiting" on the Lockdown cover. -->
+    <string name="quran_held_cover">Qur\'an pages</string>
+    <string name="quran_pause">Pause</string>
+    <string name="quran_pause_title">Pause the reading</string>
+    <string name="quran_pause_hint">The reading comes back when the pause ends.</string>
+    <string name="quran_pause_none">The reminder ends soon. Read a little more, and it lets go.</string>
+    <!-- %1$d = minutes. -->
+    <string name="quran_pause_for">For %1$d minutes</string>
+    <!-- The day's Qur'an in the main Settings, beside the adhkaar reminders. -->
+    <string name="settings_quran_reminder">Daily Qur\'an</string>
+    <string name="settings_quran_hint">A reminder for today\'s reading</string>
+    <!-- %1$s and %2$s = times. -->
+    <string name="settings_quran_between">At a random time, %1$s – %2$s</string>
+    <string name="collection_mode_hint_quran">Gentle is a notification. Full screen brings the page up, and you can close it. Lockdown keeps it up for up to an hour, until today\'s share is read; you can pause it.</string>
+    <string name="quran_set_level">How it reminds you</string>
+</resources>

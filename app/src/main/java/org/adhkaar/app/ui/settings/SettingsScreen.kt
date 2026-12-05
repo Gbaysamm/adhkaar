@@ -67,6 +67,7 @@ import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
@@ -136,6 +137,7 @@ fun SettingsScreen(onOpenSetup: () -> Unit, onOpenPrayerTimes: () -> Unit, onOpe
     var languageDialog by remember { mutableStateOf(false) }
     var fridayPicker by remember { mutableStateOf(false) }
     var bedtimePicker by remember { mutableStateOf(false) }
+    var quranPicker by remember { mutableStateOf(false) }
 
     Column(
         Modifier
@@ -233,6 +235,32 @@ fun SettingsScreen(onOpenSetup: () -> Unit, onOpenPrayerTimes: () -> Unit, onOpe
             )
             if (settings.bedtimeMinute >= 0) {
                 CollectionModeRow("before_sleep", listOf(Strictness.GENTLE, Strictness.FULL_SCREEN, Strictness.LOCKDOWN), settings.collectionMode("before_sleep"))
+            }
+            RowDivider()
+            // The day's Qur'an: the same setting as in the Qur'an tab's reading settings.
+            val quranStore = remember { org.adhkaar.app.data.quran.QuranStore.get(context) }
+            val quran by quranStore.settings.collectAsState()
+            SettingsRow(
+                stringResource(R.string.settings_quran_reminder),
+                when {
+                    !quran.reminderOn -> stringResource(R.string.settings_off)
+                    quran.reminderRandom -> stringResource(R.string.settings_quran_between, minuteText(context, quran.reminderWindowStart), minuteText(context, quran.reminderWindowEnd))
+                    else -> stringResource(R.string.settings_quran_hint)
+                },
+                Icons.Rounded.MenuBook,
+                onClick = if (quran.reminderOn && !quran.reminderRandom) ({ quranPicker = true }) else null,
+                trailing = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (quran.reminderOn && !quran.reminderRandom) {
+                            ValueText(minuteText(context, quran.reminderMinute))
+                            Spacer(Modifier.width(Space.m))
+                        }
+                        GlassSwitch(quran.reminderOn, { on -> quranStore.update { it.copy(reminderOn = on) } })
+                    }
+                },
+            )
+            if (quran.reminderOn) {
+                CollectionModeRow("quran", listOf(Strictness.GENTLE, Strictness.FULL_SCREEN, Strictness.LOCKDOWN), settings.collectionMode("quran"))
             }
             RowDivider()
             SettingsRow(stringResource(R.string.settings_islamic_calendar), stringResource(R.string.settings_islamic_calendar_hint), Icons.Rounded.CalendarMonth, trailing = {
@@ -350,6 +378,14 @@ fun SettingsScreen(onOpenSetup: () -> Unit, onOpenPrayerTimes: () -> Unit, onOpe
             style = Type.caption, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(112.dp))
+    }
+
+    if (quranPicker) {
+        val quranStore = remember { org.adhkaar.app.data.quran.QuranStore.get(context) }
+        TimeDialog(quranStore.settings.value.reminderMinute, onDismiss = { quranPicker = false }) { minute ->
+            quranPicker = false
+            quranStore.update { it.copy(reminderMinute = minute) }
+        }
     }
 
     if (bedtimePicker) {
@@ -517,9 +553,22 @@ private fun CollectionModeRow(id: String, allowed: List<Strictness>, current: St
             updateSettings(context) { s -> s.copy(collectionModes = s.collectionModes + (id to allowed[i])) }
         }
         Spacer(Modifier.height(Space.xs))
-        Text(stringResource(if (id == "after_salah") R.string.collection_mode_hint_salah else R.string.collection_mode_hint_sleep), style = Type.caption)
+        Text(
+            stringResource(
+                when (id) {
+                    "after_salah" -> R.string.collection_mode_hint_salah
+                    "quran" -> R.string.collection_mode_hint_quran
+                    else -> R.string.collection_mode_hint_sleep
+                },
+            ),
+            style = Type.caption,
+        )
     }
 }
+
+/** A minute of the day as the phone writes times. */
+private fun minuteText(context: android.content.Context, minute: Int): String =
+    formatTime(context, ZonedDateTime.now().withHour(minute / 60).withMinute(minute % 60))
 
 @Composable
 private fun AlertSoundSetting(sound: AlertSound) {

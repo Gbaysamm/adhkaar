@@ -43,7 +43,13 @@ object Notifications {
     const val COLLECTION_ID = 1004
     const val SALAH_ID = 1005
     const val MISSED_ID = 1006
+    const val QURAN_ID = 1007
+    const val MULK_ID = 1008
     const val EXTRA_OPEN_COLLECTION = "open_collection"
+    /** MainActivity: open the Qur'an reader at this page (Int, 1-based). Sent by the Qur'an reminders. */
+    const val EXTRA_QURAN_PAGE = "quran_page"
+    /** MainActivity: with [EXTRA_QURAN_PAGE], read in counting mode (Boolean); true from both Qur'an reminders. */
+    const val EXTRA_QURAN_COUNTING = "quran_counting"
 
     fun createChannels(context: Context) {
         val channel = NotificationChannel(
@@ -110,6 +116,43 @@ object Notifications {
             ))
             .build())
     }
+
+    /** "Time for today's Qur'an: N pages": a reminder the user set, so it rings like the others. Opens the reader at [page], counting. */
+    fun showQuranDaily(context: Context, pages: Int, page: Int) {
+        val text = context.getString(R.string.quran_notif_daily_text, page)
+        post(context, QURAN_ID, NotificationCompat.Builder(context, CHANNEL_REMINDER)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.resources.getQuantityString(R.plurals.quran_notif_daily_title, pages, pages))
+            .setContentText(text)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setAutoCancel(true)
+            .setContentIntent(openQuran(context, 308, page))
+            .build())
+    }
+
+    /** Surah al-Mulk at night: quiet, like al-Kahf on Friday. Opens the reader at al-Mulk, counting. */
+    fun showMulk(context: Context) {
+        val body = context.getString(R.string.quran_notif_mulk_text)
+        post(context, MULK_ID, NotificationCompat.Builder(context, CHANNEL_GENTLE)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.quran_notif_mulk_title))
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setAutoCancel(true)
+            .setContentIntent(openQuran(context, 309, org.adhkaar.app.schedule.QuranReminderTimes.MULK_PAGES.first))
+            .build())
+    }
+
+    /** Brings the app forward (onNewIntent when it's open) with the reader's page and counting mode. */
+    private fun openQuran(context: Context, requestCode: Int, page: Int): PendingIntent =
+        PendingIntent.getActivity(
+            context, requestCode,
+            Intent(context, MainActivity::class.java)
+                .putExtra(EXTRA_QURAN_PAGE, page)
+                .putExtra(EXTRA_QURAN_COUNTING, true)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
 
     /** A gentle nudge that opens a collection (after salah, before sleep). */
     fun showCollection(context: Context, collectionId: String) {
@@ -202,6 +245,7 @@ object Notifications {
     private fun collectionTitle(context: Context): String? = when (SessionState.get(context).pending?.collection) {
         "after_salah" -> context.getString(R.string.moment_title_after_salah)
         "before_sleep" -> context.getString(R.string.moment_title_before_sleep)
+        QuranReminders.QURAN -> context.getString(R.string.quran_held_title)
         else -> null
     }
 
@@ -212,6 +256,7 @@ object Notifications {
             val windowEnd = AlertPolicy.windowEndMillis(pending, SessionLauncher.windowMinutes(context, pending))
             return context.getString(R.string.break_notification, clock(context, pending.pausedUntilMillis), clock(context, windowEnd))
         }
+        if (pending?.collection == QuranReminders.QURAN) return context.getString(R.string.quran_held_text)
         if (pending?.collection != null) return context.getString(R.string.notif_collection_text)
         return context.getString(if (type == SessionType.MORNING) R.string.notif_session_text_morning else R.string.notif_session_text_evening)
     }

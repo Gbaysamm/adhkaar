@@ -90,6 +90,13 @@ class MainActivity : ComponentActivity() {
     /** A collection a reminder notification asked us to open. */
     private val openRequest = mutableStateOf<String?>(null)
 
+    /** A page of the mushaf a Qur'an reminder asked us to open, and whether its pages count by themselves. */
+    private val quranRequest = mutableStateOf<Pair<Int, Boolean>?>(null)
+
+    private fun quranRequestOf(intent: Intent): Pair<Int, Boolean>? =
+        intent.getIntExtra(Notifications.EXTRA_QURAN_PAGE, 0).takeIf { it in 1..604 }
+            ?.let { it to intent.getBooleanExtra(Notifications.EXTRA_QURAN_COUNTING, true) }
+
     override fun attachBaseContext(base: android.content.Context) {
         super.attachBaseContext(org.adhkaar.app.data.Languages.wrap(base))
     }
@@ -98,12 +105,18 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (ResumeState.actsOnLaunchIntent(intent.flags, restored = savedInstanceState != null)) {
             openRequest.value = intent.getStringExtra(Notifications.EXTRA_OPEN_COLLECTION)
+            quranRequest.value = quranRequestOf(intent)
         }
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
         )
-        setContent { AppRoot(openRequest.value, onRequestHandled = { openRequest.value = null }) }
+        setContent {
+            AppRoot(
+                openRequest.value, onRequestHandled = { openRequest.value = null },
+                quranRequest = quranRequest.value, onQuranHandled = { quranRequest.value = null },
+            )
+        }
         // The moon-sighting list, at most twice a day; a plain download of a public file.
         Thread { org.adhkaar.app.data.MoonSighting.refreshIfDue(applicationContext) }.start()
         // Whether a newer testing build is out, at most twice a day (see AppUpdate).
@@ -115,6 +128,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(Notifications.EXTRA_OPEN_COLLECTION)?.let { openRequest.value = it }
+        quranRequestOf(intent)?.let { quranRequest.value = it }
     }
 
     // The process can outlive a service the phone stopped (Full screen has no watchdog), so
@@ -126,7 +140,12 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun AppRoot(openCollectionRequest: String? = null, onRequestHandled: () -> Unit = {}) {
+fun AppRoot(
+    openCollectionRequest: String? = null,
+    onRequestHandled: () -> Unit = {},
+    quranRequest: Pair<Int, Boolean>? = null,
+    onQuranHandled: () -> Unit = {},
+) {
     val context = LocalContext.current
     val tabs = listOf(
         Tab(stringResource(R.string.tab_today), Icons.Rounded.WbTwilight),
@@ -157,6 +176,21 @@ fun AppRoot(openCollectionRequest: String? = null, onRequestHandled: () -> Unit 
         var openCollection by rememberSaveable { mutableStateOf<String?>(null) }
         // The mushaf open on a page, and the reading settings.
         var quranPage by rememberSaveable { mutableStateOf<Int?>(null) }
+        // Whether the pages count by themselves (the day's reading) or wait to be asked (browsing).
+        var quranCounting by rememberSaveable { mutableStateOf(true) }
+        // An ayah to light up as the mushaf opens (found by a search, or saved).
+        var quranAyah by rememberSaveable { mutableStateOf<Int?>(null) }
+        // Your reading: the goal, the pass, the reminders.
+        var showQuranGoal by rememberSaveable { mutableStateOf(false) }
+        // A Qur'an reminder (the day's reading, al-Mulk) opens the mushaf on its page.
+        LaunchedEffect(quranRequest) {
+            quranRequest?.let { (page, counting) ->
+                quranCounting = counting
+                quranAyah = null
+                quranPage = page
+                onQuranHandled()
+            }
+        }
         var showQuranSettings by rememberSaveable { mutableStateOf(false) }
         // A shelf Today asked the Adhkaar tab to open (Everyday duas is a list, not a session).
         var shelfRequest by rememberSaveable { mutableStateOf<String?>(null) }
@@ -175,9 +209,10 @@ fun AppRoot(openCollectionRequest: String? = null, onRequestHandled: () -> Unit 
             }
         }
         val haze = remember { HazeState() }
-        BackHandler(enabled = showSetup || showPrayerTimes || showGuide || showTestKit || showContact || tab != 0 || openCollection != null || quranPage != null) {
+        BackHandler(enabled = showSetup || showPrayerTimes || showGuide || showTestKit || showContact || tab != 0 || openCollection != null || quranPage != null || showQuranGoal) {
             when {
                 quranPage != null -> quranPage = null
+                showQuranGoal -> showQuranGoal = false
                 openCollection != null -> openCollection = null
                 showPrayerTimes -> showPrayerTimes = false
                 showGuide -> showGuide = false
@@ -224,7 +259,11 @@ fun AppRoot(openCollectionRequest: String? = null, onRequestHandled: () -> Unit 
                                     openShelf = shelfRequest,
                                     onShelfOpened = { shelfRequest = null },
                                 )
-                                2 -> QuranScreen(onRead = { quranPage = it }, onOpenSettings = { showQuranSettings = true })
+                                2 -> QuranScreen(
+                                    onRead = { page, counting, ayah -> quranCounting = counting; quranAyah = ayah; quranPage = page },
+                                    onOpenSettings = { showQuranSettings = true },
+                                    onOpenGoal = { showQuranGoal = true },
+                                )
                                 3 -> InsightsScreen()
                                 else -> SettingsScreen(onOpenSetup = { showSetup = true }, onOpenPrayerTimes = { showPrayerTimes = true }, onOpenGuide = { showGuide = true }, onOpenContact = { showContact = true }, onOpenTestKit = { showTestKit = true })
                             }
@@ -298,6 +337,15 @@ fun AppRoot(openCollectionRequest: String? = null, onRequestHandled: () -> Unit 
                 lastCollection?.let { key(it) { CollectionSessionScreen(it, onFinish = { openCollection = null }) } }
             }
 
+            // Your reading, pushed like Setup.
+            AnimatedVisibility(
+                visible = showQuranGoal,
+                enter = slideInHorizontally(Motion.enter()) { it } + fadeIn(Motion.enter()),
+                exit = slideOutHorizontally(Motion.enter()) { it } + fadeOut(Motion.exit()),
+            ) {
+                AuraBackground(Modifier.fillMaxSize()) { org.adhkaar.app.ui.quran.GoalPage(onBack = { showQuranGoal = false }) }
+            }
+
             // The mushaf rises over everything, like a collection.
             var lastQuranPage by remember { mutableStateOf(1) }
             if (quranPage != null) lastQuranPage = quranPage!!
@@ -306,7 +354,7 @@ fun AppRoot(openCollectionRequest: String? = null, onRequestHandled: () -> Unit 
                 enter = slideInVertically(Motion.enter()) { it / 3 } + fadeIn(Motion.enter()),
                 exit = slideOutVertically(Motion.enter()) { it / 3 } + fadeOut(Motion.exit()),
             ) {
-                key(lastQuranPage) { org.adhkaar.app.ui.quran.QuranReader(lastQuranPage, onClose = { quranPage = null }) }
+                key(lastQuranPage) { org.adhkaar.app.ui.quran.QuranReader(lastQuranPage, onClose = { quranPage = null }, counting = quranCounting, focusAyah = quranAyah) }
             }
             if (showQuranSettings) org.adhkaar.app.ui.quran.QuranSettingsSheet { showQuranSettings = false }
         }

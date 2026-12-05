@@ -248,6 +248,11 @@ class EnforcementService : Service() {
     private fun showOverlay(type: SessionType) {
         if (overlay.isShowing) return
         val collection = SessionState.get(this).pending?.collection
+        if (collection == org.adhkaar.app.session.QuranReminders.QURAN) {
+            // The Qur'an's share is counted in pages, not adhkaar: the cover just names it.
+            overlay.show(type, 0, started = false, title = getString(org.adhkaar.app.R.string.quran_held_cover))
+            return
+        }
         val targets = if (collection != null) {
             org.adhkaar.app.data.CollectionsRepository.get(this, collection)?.items.orEmpty().map { it.id to it.count }
         } else {

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reading goals: what to read, and by when. One at a time. -->
+    <string name="goal_title">Reading goal</string>
+
+    <!-- The editor reads as a sentence: "Read | 5 juz | this month". -->
+    <string name="goal_read">Read</string>
+    <string name="goal_unit_pages">Pages</string>
+    <string name="goal_unit_juz">Juz</string>
+    <string name="goal_unit_portions">Portions</string>
+    <string name="goal_unit_quran">Qur\'an</string>
+    <plurals name="goal_what_pages">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
+    </plurals>
+    <plurals name="goal_what_juz">
+        <item quantity="one">%1$d juz</item>
+        <item quantity="other">%1$d juz</item>
+    </plurals>
+    <string name="goal_what_quran_once">the whole Qur\'an</string>
+    <!-- %1$d = times. -->
+    <string name="goal_what_quran">the whole Qur\'an %1$d×</string>
+    <string name="goal_what_portions_none">what you choose</string>
+    <plurals name="goal_what_portions">
+        <item quantity="one">%1$d portion</item>
+        <item quantity="other">%1$d portions</item>
+    </plurals>
+    <string name="goal_when_daily">every day</string>
+    <string name="goal_when_week">this week</string>
+    <string name="goal_when_month">this month</string>
+    <string name="goal_when_before_ramadan">before Ramadan</string>
+    <string name="goal_when_ramadan">in Ramadan</string>
+    <!-- %1$s = a date. -->
+    <string name="goal_when_date">by %1$s</string>
+    <string name="goal_when_pick_date">by a date…</string>
+    <string name="goal_portions_choose">Choose</string>
+    <string name="goal_portions_hint">Surahs, juz or hizb, read through</string>
+
+    <!-- The pace a goal asks for, under the sentence. %1$d = pages, %2$s = a date. -->
+    <plurals name="goal_pace">
+        <item quantity="one">About %1$d page a day, until %2$s</item>
+        <item quantity="other">About %1$d pages a day, until %2$s</item>
+    </plurals>
+    <string name="goal_pace_daily">Every day, with no end date</string>
+    <string name="goal_pace_pick">Choose what to read to see the pace</string>
+    <!-- %1$s = the first day of Ramadan. -->
+    <string name="goal_starts_on">Begins with Ramadan, on %1$s</string>
+    <!-- %1$s = the current goal, e.g. "3 juz · this week". -->
+    <string name="goal_replaces">Replaces %1$s</string>
+    <string name="goal_start">Start this goal</string>
+    <string name="goal_end">End current goal</string>
+    <string name="goal_choose_date">Finish by</string>
+    <string name="goal_set_date">Set date</string>
+
+    <!-- Goal names: "5 pages a day", "3 juz · this month". -->
+    <plurals name="goal_name_daily">
+        <item quantity="one">%1$d page a day</item>
+        <item quantity="other">%1$d pages a day</item>
+    </plurals>
+    <plurals name="goal_name_juz_daily">
+        <item quantity="one">%1$d juz a day</item>
+        <item quantity="other">%1$d juz a day</item>
+    </plurals>
+    <!-- A goal and when it's for. %1$s = what, %2$s = when ("this month", "by 4 Jan"). -->
+    <string name="goal_named">%1$s · %2$s</string>
+
+    <!-- The open page on the Qur'an tab, and the goal under it. -->
+    <!-- %1$d = pages of today's share still to read. -->
+    <plurals name="goal_today_left">
+        <item quantity="one">%1$d more page today</item>
+        <item quantity="other">%1$d more pages today</item>
+    </plurals>
+    <string name="goal_today_done">Today\'s reading is done</string>
+    <!-- %1$d = days until the goal begins. -->
+    <plurals name="goal_starts_in">
+        <item quantity="one">Begins tomorrow</item>
+        <item quantity="other">Begins in %1$d days</item>
+    </plurals>
+    <string name="goal_complete">Complete, alhamdulillah. Set a new goal</string>
+    <string name="goal_overdue">The time has passed. Set a new goal</string>
+    <!-- %1$d = pages read, %2$d = pages in all. -->
+    <string name="goal_progress">%1$d of %2$d pages</string>
+    <!-- %1$d = pages read today. -->
+    <plurals name="goal_read_today">
+        <item quantity="one">%1$d page read today</item>
+        <item quantity="other">%1$d pages read today</item>
+    </plurals>
+    <string name="goal_none_today">Nothing read yet today</string>
+    <!-- %1$d = days left, today included. -->
+    <plurals name="goal_days_left">
+        <item quantity="one">last day</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <string name="goal_open_page">Open the mushaf</string>
+
+    <!-- Choosing portions. -->
+    <string name="portion_title">What to read</string>
+    <string name="portion_surahs">Surahs</string>
+    <string name="portion_juz">Juz</string>
+    <string name="portion_hizb">Hizb</string>
+    <string name="portion_none">Nothing chosen yet</string>
+    <!-- %1$d = how many chosen, %2$d = pages they take. -->
+    <plurals name="portion_count">
+        <item quantity="one">%1$d chosen · %2$d pages</item>
+        <item quantity="other">%1$d chosen · %2$d pages</item>
+    </plurals>
+    <!-- %1$s = where it begins ("Al-Baqarah 75"), %2$d = pages. -->
+    <plurals name="portion_meta">
+        <item quantity="one">From %1$s · %2$d page</item>
+        <item quantity="other">From %1$s · %2$d pages</item>
+    </plurals>
+    <!-- %1$d = hizb number. -->
+    <string name="portion_hizb_n">Hizb %1$d</string>
+</resources>

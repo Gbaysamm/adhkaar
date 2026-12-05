@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reading or looking up, in the reader. -->
+    <!-- At the foot of the reader while a page was opened from a list or a search. -->
+    <string name="quran_looking">Looking up · read on and it counts</string>
+    <!-- Shown when two pages in a row were read through while looking up. -->
+    <string name="quran_counted_auto">Counted as your reading</string>
+    <string name="quran_counted_undo">Undo</string>
+    <!-- Under the page's ring, when it's tapped. -->
+    <string name="quran_ring_counting">This page counts as read when the ring fills. Time with an ayah open doesn\'t count.</string>
+    <string name="quran_ring_looking">You opened this page to look something up, so it isn\'t counting yet. Read two pages through in a row and they count by themselves.</string>
+    <string name="quran_count_from_here">Count from this page</string>
+
+    <!-- The Qur'an tab. -->
+    <string name="quran_search">Search</string>
+    <string name="quran_search_hint">Surah, 2:255, page, or words</string>
+    <string name="quran_search_prompt">Search the Qur\'an</string>
+    <string name="quran_search_close">Close search</string>
+    <string name="quran_search_clear">Clear</string>
+    <string name="quran_search_try">Try</string>
+    <string name="quran_search_tips">Search by a surah\'s name or number, an ayah like 2:255, a page or a juz, or words in Arabic or English.</string>
+    <!-- %1$s = what was searched for. -->
+    <string name="quran_search_none">Nothing found for “%1$s”</string>
+    <string name="quran_search_surahs">Surahs</string>
+    <string name="quran_search_go">Go to</string>
+    <!-- %1$d = ayahs found. -->
+    <plurals name="quran_search_ayahs">
+        <item quantity="one">%1$d ayah</item>
+        <item quantity="other">%1$d ayahs</item>
+    </plurals>
+    <!-- %1$d = the most shown. -->
+    <string name="quran_search_capped">Showing the first %1$d. Add a word to narrow it.</string>
+    <!-- An ayah found: %1$s = surah, %2$d:%3$d = surah:ayah, %4$d = page. -->
+    <string name="quran_search_where">%1$s %2$d:%3$d · page %4$d</string>
+    <!-- %1$s = surah, %2$d = surah number, %3$d = ayah. -->
+    <string name="quran_search_ayah">%1$s, ayah %3$d (%2$d:%3$d)</string>
+    <string name="quran_recent">Recent</string>
+    <!-- Today's share on the page card. %1$d = read, %2$d = share. -->
+    <plurals name="quran_today_of">
+        <item quantity="one">%1$d of %2$d page today</item>
+        <item quantity="other">%1$d of %2$d pages today</item>
+    </plurals>
+    <string name="quran_goal_complete">Goal complete, alhamdulillah</string>
+    <string name="quran_goal_overdue">The goal\'s time has passed</string>
+
+    <!-- The goal and progress page (the flag). -->
+    <string name="reading_title">Your reading</string>
+    <string name="reading_subtitle">Your goal, how far you\'ve come, and when to be reminded.</string>
+    <string name="reading_goal">Goal</string>
+    <string name="reading_change_goal">Change goal</string>
+    <string name="reading_new_goal">Set a new goal</string>
+    <string name="reading_reminders">Reminders</string>
+    <string name="reading_history">Past goals</string>
+    <!-- %1$s = when it closed. -->
+    <string name="reading_history_done">Completed · %1$s</string>
+    <!-- %1$d = pages read, %2$d = pages in all, %3$s = when it ended. -->
+    <string name="reading_history_ended">%1$d of %2$d pages · ended %3$s</string>
+</resources>

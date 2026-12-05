@@ -21,10 +21,10 @@ object SessionLauncher {
     private const val TEST_MINUTES = 10
 
     /**
-     * How long a collection's reminder holds: after salah is a short moment between prayers, and
-     * before sleep has an hour.
+     * How long a collection's reminder holds: after salah is a short moment between prayers;
+     * before sleep and the day's Qur'an have an hour.
      */
-    private val COLLECTION_MINUTES = mapOf("after_salah" to 20, "before_sleep" to 60)
+    private val COLLECTION_MINUTES = mapOf("after_salah" to 20, "before_sleep" to 60, "quran" to 60)
 
     /** The mode that applies to what's waiting: a collection's own, or the morning/evening one. */
     fun strictnessFor(context: Context, pending: PendingSession?): Strictness {

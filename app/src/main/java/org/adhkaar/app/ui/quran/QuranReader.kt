@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.rounded.IosShare
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.graphics.graphicsLayer
@@ -100,29 +101,58 @@ import java.time.LocalTime
 
 /**
  * The mushaf, page by page. Pages turn right to left, as in print. A page counts as read after
- * it has been open for the set time (the ring at the top fills, then shows a tick); the page you
- * are on is kept, so the reading continues from it next time. Tap an ayah for its meaning.
+ * it has been open for the set time (the ring at the top fills, then shows a tick), and the
+ * reading continues after the last page counted. Tap an ayah for its meaning.
+ *
+ * [counting]: the day's reading (from the page card or a reminder) counts from the first page.
+ * Opened from a list or a search, the reader is only looking something up: the time on each page
+ * is still kept, quietly, but nothing counts and where you stopped stays put, until two pages in
+ * a row have been read through. That is reading, so both count and the rest follow, with an Undo.
+ * Time with an ayah's sheet open never counts.
  */
 @Composable
-fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTargetMet: (() -> Unit)? = null) {
+fun QuranReader(
+    startPage: Int,
+    onClose: () -> Unit,
+    target: Int? = null,
+    onTargetMet: (() -> Unit)? = null,
+    counting: Boolean = true,
+    /** Held by a Lockdown reminder: no way out but a pause. */
+    locked: () -> Boolean = { false },
+    breakOptions: () -> List<Int> = { emptyList() },
+    onBreak: ((minutes: Int) -> Unit)? = null,
+    /** An ayah to light up as the page opens (one found by a search, or saved), fading after a moment. */
+    focusAyah: Int? = null,
+) {
     val context = LocalContext.current
     val mushaf = remember { Mushaf.get(context) }
     val store = remember { QuranStore.get(context) }
     val density = androidx.compose.ui.platform.LocalDensity.current
     val layouts = remember(density) { PageLayouts(context.applicationContext, density) }
     val settings by store.settings.collectAsState()
+    val readingGoal by store.goal.collectAsState()
     val log by store.log.collectAsState()
     val curl = rememberCurlState((startPage - 1).coerceIn(0, Quran.PAGES - 1))
     val page = curl.current + 1
     var chrome by rememberSaveable { mutableStateOf(true) }
     var selected by rememberSaveable { mutableStateOf<Int?>(null) }
+    var flash by remember { mutableStateOf(focusAyah) }
+    LaunchedEffect(Unit) {
+        if (flash != null) {
+            delay(4000)
+            flash = null
+        }
+    }
     val night = remember { LocalTime.now().let { it.hour >= 19 || it.hour < 6 } }
     val colors = PageColors.of(settings.theme, night)
     val today = LocalDate.now()
     val readToday = QuranPlan.pagesReadOn(log, today)
     val pageRead = "$today|$page" in log
 
-    BackHandler { if (selected != null) selected = null else onClose() }
+    var pausing by rememberSaveable { mutableStateOf(false) }
+    // Held by Lockdown, back asks how long to pause instead of leaving.
+    val leave = { if (locked()) pausing = true else onClose() }
+    BackHandler { if (selected != null) selected = null else leave() }
     KeepScreenOn()
 
     // Full-screen reading: the bars step aside a few seconds after they appear, and the phone's
@@ -136,28 +166,89 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
     }
     ImmersiveBars(visible = chrome)
 
-    // Where you are is where the reading continues from.
-    LaunchedEffect(page) {
-        store.setLastPage(page)
+    // The page the reader is left on joins the recent pages, so a lookup or a half-read page is
+    // one tap away on the tab, without moving where the reading stopped.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val pageNow by androidx.compose.runtime.rememberUpdatedState(page)
+    DisposableEffect(Unit) {
+        Shown.readerOpen = true
+        onDispose { Shown.readerOpen = false }
+    }
+    DisposableEffect(lifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP) store.addRecent(pageNow) }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            store.addRecent(pageNow)
+        }
     }
 
-    // The page's time: counted only while the reader is in front, and only once a day per page.
-    // Time already spent on it today is kept, so turning away and back carries on from there.
+    // Reading, or only looking something up (see above).
+    var reading by rememberSaveable { mutableStateOf(counting) }
+    // A page read through while looking up, waiting to see whether the next one is read too.
+    var held by rememberSaveable { mutableStateOf<Int?>(null) }
+    // After an Undo, this visit stays a lookup.
+    var stayLooking by rememberSaveable { mutableStateOf(false) }
+    // Pages just counted by themselves, with where the reading stood before, for the Undo.
+    var justCounted by remember { mutableStateOf<Pair<List<Int>, Int>?>(null) }
+    var explaining by rememberSaveable { mutableStateOf(false) }
+    val view = androidx.compose.ui.platform.LocalView.current
+
+    // The page's time: kept only while the reader is in front and no ayah sheet is open, and only
+    // once a day per page. Time already spent on it today is kept, so turning away and back (or
+    // coming back later) carries on from there.
     var seconds by remember(page) { mutableIntStateOf(store.secondsOn(page, today)) }
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(page, pageRead) {
-        if (pageRead) return@LaunchedEffect
+    LaunchedEffect(page, pageRead, selected != null, reading) {
+        if (selected != null) return@LaunchedEffect
+        if (pageRead) {
+            // Already read today: as good as read through, for telling reading from looking.
+            if (!reading) held = page
+            return@LaunchedEffect
+        }
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (seconds < settings.secondsPerPage) {
                 delay(1000)
                 seconds++
                 store.setSecondsOn(page, seconds, today)
             }
-            store.markRead(page)
+            if (reading) {
+                store.markRead(page)
+                store.setLastPage(page)
+                org.adhkaar.app.ui.components.Haptics.tick(view)
+            } else {
+                val before = held
+                if (!stayLooking && before != null && page == before + 1) {
+                    // Two pages in a row, each read through: this is reading.
+                    justCounted = listOf(before, page) to store.lastPage.value
+                    store.markRead(before)
+                    store.markRead(page)
+                    store.setLastPage(page)
+                    reading = true
+                    held = null
+                    org.adhkaar.app.ui.components.Haptics.confirm(view)
+                } else {
+                    held = page
+                }
+            }
+        }
+    }
+    // The note that pages were counted stays a few seconds, then goes.
+    LaunchedEffect(justCounted) {
+        if (justCounted != null) {
+            delay(6000)
+            justCounted = null
         }
     }
     LaunchedEffect(readToday) {
         if (target != null && readToday >= target) onTargetMet?.invoke()
+    }
+    // Today's share read, here or anywhere: a reminder holding the day's Qur'an lets go.
+    LaunchedEffect(log, readingGoal) {
+        val status = org.adhkaar.app.data.quran.GoalMath.status(readingGoal, log, today)
+        if (status.share > 0 && status.todayLeft == 0) {
+            org.adhkaar.app.session.QuranReminders.releaseIfDone(context, today)
+            if (target == null) onTargetMet?.invoke()
+        }
     }
 
     // Opening: the mushaf opens like a cover, turning out from its spine on the right as it comes up.
@@ -180,7 +271,7 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
     ) {
         // Turned like paper: right to left, as in a printed mushaf.
         CurlPager(
-            curl, mushaf, layouts, colors, selected,
+            curl, mushaf, layouts, colors, selected ?: flash,
             onAyah = { selected = it },
             onBackground = { chrome = !chrome },
             onTurnStart = { chrome = false },
@@ -194,11 +285,21 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
             Box(
                 Modifier.fillMaxWidth().background(colors.paper).windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility).height(56.dp).padding(horizontal = Space.s),
             ) {
-                Box(
-                    Modifier.align(Alignment.CenterStart).size(48.dp).clip(CircleShape).pressable(onClick = onClose),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.quran_close), tint = colors.ink, modifier = Modifier.size(22.dp))
+                if (locked()) {
+                    // Held: the way out is a pause, said plainly.
+                    Text(
+                        stringResource(R.string.quran_pause),
+                        style = Type.label.copy(color = colors.ink),
+                        modifier = Modifier.align(Alignment.CenterStart).clip(RoundedCornerShape(50)).background(colors.band)
+                            .pressable(onClick = { pausing = true }).padding(horizontal = 14.dp, vertical = 8.dp),
+                    )
+                } else {
+                    Box(
+                        Modifier.align(Alignment.CenterStart).size(48.dp).clip(CircleShape).pressable(onClick = onClose),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.quran_close), tint = colors.ink, modifier = Modifier.size(22.dp))
+                    }
                 }
                 Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                     val surah = mushaf.surahsOfPage(page).last()
@@ -216,18 +317,78 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
             Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
                 .height(56.dp).padding(end = Space.s),
             contentAlignment = Alignment.Center,
-        ) { PageTimer({ seconds }, settings.secondsPerPage, pageRead, colors) }
+        ) {
+            PageTimer({ seconds }, settings.secondsPerPage, pageRead, reading, colors) { explaining = !explaining }
+        }
+
+        // What the ring means while only looking, and a way to count from here.
+        AnimatedVisibility(
+            explaining, enter = fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.9f, transformOrigin = TransformOrigin(1f, 0f)),
+            exit = fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.9f, transformOrigin = TransformOrigin(1f, 0f)),
+            modifier = Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
+                .padding(top = 56.dp, end = Space.m),
+        ) {
+            TimerNote(
+                reading, colors,
+                onCount = {
+                    explaining = false
+                    reading = true
+                    held = null
+                    // A page already read through counts at once.
+                    if (seconds >= settings.secondsPerPage && !pageRead) {
+                        store.markRead(page)
+                        store.setLastPage(page)
+                    }
+                    org.adhkaar.app.ui.components.Haptics.confirm(view)
+                },
+                onDismiss = { explaining = false },
+            )
+        }
+
+        // Pages that counted by themselves, said once, with a way back.
+        AnimatedVisibility(
+            justCounted != null,
+            enter = fadeIn() + androidx.compose.animation.slideInVertically { it / 2 },
+            exit = fadeOut() + androidx.compose.animation.slideOutVertically { it / 2 },
+            modifier = Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
+                .padding(bottom = 52.dp),
+        ) {
+            Row(
+                Modifier.clip(RoundedCornerShape(50)).background(colors.ink).padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Check, null, tint = colors.paper, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.quran_counted_auto), style = Type.caption.copy(color = colors.paper, fontSize = 13.sp))
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    stringResource(R.string.quran_counted_undo),
+                    style = Type.label.copy(color = colors.paper, fontSize = 13.sp),
+                    modifier = Modifier.clip(RoundedCornerShape(50)).pressable(onClick = {
+                        justCounted?.let { (pages, before) ->
+                            store.unmarkRead(pages)
+                            store.setLastPage(before)
+                        }
+                        justCounted = null
+                        reading = false
+                        stayLooking = true
+                    }).padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+        }
 
         // Today's reading, at the foot of the page.
         AnimatedVisibility(chrome, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.align(Alignment.BottomCenter)) {
-            val goal = target ?: QuranPlan.target(settings, ramadan = false)
+            val status = org.adhkaar.app.data.quran.GoalMath.status(readingGoal, log, today)
+            val goal = target ?: status.share
             Column(
                 Modifier.fillMaxWidth().background(colors.paper).windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
                     .padding(start = Space.l, end = Space.l, bottom = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    stringResource(R.string.quran_today_progress, readToday.coerceAtMost(goal), goal),
+                    if (!reading) stringResource(R.string.quran_looking)
+                    else stringResource(R.string.quran_today_progress, (if (target != null) readToday else status.today).coerceAtMost(goal), goal),
                     style = Type.caption.copy(color = colors.ink, fontSize = 13.sp),
                     modifier = Modifier.background(colors.band, RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 6.dp),
                 )
@@ -236,21 +397,45 @@ fun QuranReader(startPage: Int, onClose: () -> Unit, target: Int? = null, onTarg
     }
 
     selected?.let { ayah -> AyahSheet(ayah, onDismiss = { selected = null }) }
+    if (pausing) PauseDialog(breakOptions(), onDismiss = { pausing = false }) { minutes ->
+        pausing = false
+        onBreak?.invoke(minutes)
+    }
 }
 
-/** A ring that fills over the page's time, then a tick. */
+/** How long to pause a held reading: the pauses that end before the reminder's hour does. */
 @Composable
-private fun PageTimer(secondsOf: () -> Int, total: Int, read: Boolean, colors: PageColors) {
+private fun PauseDialog(options: List<Int>, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+    org.adhkaar.app.ui.settings.GlassDialog(stringResource(R.string.quran_pause_title), onDismiss) {
+        Text(
+            stringResource(if (options.isEmpty()) R.string.quran_pause_none else R.string.quran_pause_hint),
+            style = Type.bodyM,
+        )
+        Spacer(Modifier.height(Space.l))
+        options.forEach { minutes ->
+            org.adhkaar.app.ui.components.SecondaryButton(stringResource(R.string.quran_pause_for, minutes)) { onPick(minutes) }
+            Spacer(Modifier.height(Space.s))
+        }
+    }
+}
+
+/**
+ * A ring that fills over the page's time, then a tick. While only looking something up it fills
+ * in the ink's own grey, not the gold: the time is kept, but it isn't counting yet.
+ */
+@Composable
+private fun PageTimer(secondsOf: () -> Int, total: Int, read: Boolean, counting: Boolean, colors: PageColors, onClick: () -> Unit) {
     // Read here, not by the reader: the tick each second redraws only this ring.
     val seconds = secondsOf()
     val left = (total - seconds).coerceAtLeast(0)
-    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+    val fill by androidx.compose.animation.animateColorAsState(if (counting || read) colors.accent else colors.ink.copy(alpha = 0.4f), tween(400), label = "ring")
+    Box(Modifier.size(48.dp).clip(CircleShape).pressable(onClick = onClick), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(38.dp)) {
             val stroke = 3.dp.toPx()
             val inset = stroke / 2
             drawArc(colors.frame.copy(alpha = 0.25f), 0f, 360f, false, Offset(inset, inset), Size(size.width - stroke, size.height - stroke), style = Stroke(stroke))
             drawArc(
-                colors.accent, -90f, 360f * (if (read) 1f else seconds / total.toFloat()), false,
+                fill, -90f, 360f * (if (read) 1f else (seconds / total.toFloat()).coerceAtMost(1f)), false,
                 Offset(inset, inset), Size(size.width - stroke, size.height - stroke), style = Stroke(stroke, cap = StrokeCap.Round),
             )
         }
@@ -258,6 +443,29 @@ private fun PageTimer(secondsOf: () -> Int, total: Int, read: Boolean, colors: P
             Icon(Icons.Rounded.Check, null, tint = colors.accent, modifier = Modifier.size(18.dp))
         } else {
             Text("${left / 60}:${"%02d".format(left % 60)}", style = Type.caption.copy(color = colors.ink, fontSize = 10.sp))
+        }
+    }
+}
+
+/** Under the ring when it's tapped: what it counts, and (while looking up) a way to count from here. */
+@Composable
+private fun TimerNote(counting: Boolean, colors: PageColors, onCount: () -> Unit, onDismiss: () -> Unit) {
+    Column(
+        Modifier.width(250.dp).clip(RoundedCornerShape(18.dp)).background(colors.band).pressable(haptic = false, onClick = onDismiss)
+            .padding(16.dp),
+    ) {
+        Text(
+            stringResource(if (counting) R.string.quran_ring_counting else R.string.quran_ring_looking),
+            style = Type.caption.copy(color = colors.ink, fontSize = 13.sp, lineHeight = 18.sp),
+        )
+        if (!counting) {
+            Spacer(Modifier.height(12.dp))
+            Text(
+                stringResource(R.string.quran_count_from_here),
+                style = Type.label.copy(color = colors.paper, fontSize = 13.sp),
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.accent).pressable(onClick = onCount)
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            )
         }
     }
 }

@@ -20,6 +20,8 @@ object AlarmScheduler {
     private const val BEDTIME_REQUEST = 906
     private const val RERING_REQUEST = 907
     private const val SALAH_REQUEST = 908
+    private const val QURAN_REQUEST = 909
+    private const val MULK_REQUEST = 910
     /** How long after the congregation to nudge for the after-salah adhkaar (time to finish praying). */
     const val AFTER_SALAH_DELAY_MINUTES = 20
     /** Evening check for tomorrow's fasts and Eid. */
@@ -46,7 +48,48 @@ object AlarmScheduler {
         scheduleCalendar(context)
         scheduleCollections(context)
         scheduleSalahReminders(context)
+        scheduleQuran(context)
     }
+
+    /**
+     * The daily Qur'an reminder and al-Mulk at night: one alarm each, only ever the next one, with
+     * the day it is for in the extras; the receiver arms the one after when it fires (see
+     * [org.adhkaar.app.session.QuranReminders]). The daily one is exact when allowed, like the
+     * bedtime reminder, since its time is the user's; al-Mulk is inexact, like al-Kahf on Friday.
+     * Called from [scheduleAll] (boot, time and timezone changes, app update, every app setting,
+     * including the Isha time al-Mulk follows) and from QuranStore.update when a reminder changes.
+     */
+    fun scheduleQuran(context: Context) {
+        val am = context.getSystemService(AlarmManager::class.java)
+        val quran = org.adhkaar.app.data.quran.QuranStore.get(context)
+        val q = quran.settings.value
+        val now = ZonedDateTime.now()
+        if (q.reminderOn) {
+            val (day, at) = QuranReminderTimes.next(now, quran.reminderShownOn(org.adhkaar.app.data.quran.QuranReminder.DAILY)) { d ->
+                if (q.reminderRandom) QuranReminderTimes.randomMinute(d, q.reminderWindowStart, q.reminderWindowEnd) else q.reminderMinute
+            }
+            setWakeup(context, at.toInstant().toEpochMilli(), quranIntent(context, QURAN_REQUEST, SessionAlarmReceiver.ACTION_QURAN, day))
+        } else {
+            am.cancel(quranIntent(context, QURAN_REQUEST, SessionAlarmReceiver.ACTION_QURAN, null))
+        }
+        if (q.mulkReminder) {
+            val isha = SettingsStore.get(context).current.prayerMinute(org.adhkaar.app.data.Prayer.ISHA)
+            val minute = QuranReminderTimes.mulkMinute(q.mulkMinute, isha)
+            val (day, at) = QuranReminderTimes.next(now, quran.reminderShownOn(org.adhkaar.app.data.quran.QuranReminder.MULK)) { minute }
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toInstant().toEpochMilli(), quranIntent(context, MULK_REQUEST, SessionAlarmReceiver.ACTION_MULK, day))
+        } else {
+            am.cancel(quranIntent(context, MULK_REQUEST, SessionAlarmReceiver.ACTION_MULK, null))
+        }
+    }
+
+    private fun quranIntent(context: Context, requestCode: Int, action: String, day: java.time.LocalDate?): PendingIntent =
+        PendingIntent.getBroadcast(
+            context, requestCode,
+            Intent(context, SessionAlarmReceiver::class.java)
+                .setAction(action)
+                .apply { if (day != null) putExtra(SessionAlarmReceiver.EXTRA_DAY, day.toString()) },
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
 
     /**
      * The next reminder to get ready for salah, at the prayer's time; the receiver schedules the

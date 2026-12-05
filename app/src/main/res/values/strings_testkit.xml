@@ -27,4 +27,8 @@
     <string name="kit_toast">Coming in 10 seconds. Open another app or lock the screen.</string>
     <string name="kit_missed">Missed adhkaar</string>
     <string name="kit_missed_expect">In 10 seconds: the card that comes when the adhkaar time ends unread, over whatever is open.</string>
+    <string name="kit_quran">Qur\'an reminder</string>
+    <string name="kit_quran_expect">In 10 seconds: today\'s Qur\'an reminder, even if today\'s pages are read. Tapping it opens the reader at the next page.</string>
+    <string name="kit_mulk">Surah al-Mulk at night</string>
+    <string name="kit_mulk_expect">In 10 seconds: the quiet night reminder for al-Mulk. Tapping it opens the reader at al-Mulk.</string>
 </resources>
