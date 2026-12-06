@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,6 +29,8 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.IosShare
+import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -83,67 +86,15 @@ import java.io.File
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** The three looks a card can take. */
-enum class CardStyle { MIDNIGHT, DAWN, PARCHMENT }
-
-private data class CardPalette(
-    val background: List<Color>,
-    val glow: Color,
-    val pattern: Color,
-    val frame: List<Color>,
-    val title: List<Color>,
-    val arabic: Color,
-    val meaning: Color,
-    val quiet: Color,
-    val swatch: Color,
-)
-
-private fun palette(style: CardStyle) = when (style) {
-    CardStyle.MIDNIGHT -> CardPalette(
-        background = listOf(Color(0xFF0B1433), Color(0xFF070B1F), Color(0xFF04060F)),
-        glow = Auras.evening.glows[0],
-        pattern = Color(0xFFF2CF8A).copy(alpha = 0.10f),
-        frame = listOf(Color(0xFFFFE9B8), Color(0xFFC9973F), Color(0xFFFFE9B8)),
-        title = listOf(Color(0xFFFFF1CC), Color(0xFFE2B866), Color(0xFFB8862F)),
-        arabic = Color(0xFFF7F3E8),
-        meaning = Color.White.copy(alpha = 0.74f),
-        quiet = Color.White.copy(alpha = 0.5f),
-        swatch = Color(0xFF16245C),
-    )
-    CardStyle.DAWN -> CardPalette(
-        background = listOf(Color(0xFF241238), Color(0xFF6B2F55), Color(0xFFD9825B)),
-        glow = Color(0xFFFFC98B),
-        pattern = Color.White.copy(alpha = 0.08f),
-        frame = listOf(Color(0xFFFFF4DE), Color(0xFFFFC98B), Color(0xFFFFF4DE)),
-        title = listOf(Color(0xFFFFF7E6), Color(0xFFFFD49A), Color(0xFFF2A76B)),
-        arabic = Color.White,
-        meaning = Color.White.copy(alpha = 0.82f),
-        quiet = Color.White.copy(alpha = 0.62f),
-        swatch = Color(0xFFB0566A),
-    )
-    CardStyle.PARCHMENT -> CardPalette(
-        background = listOf(Color(0xFFF7EFDD), Color(0xFFF1E5CB), Color(0xFFE6D3AE)),
-        glow = Color(0xFFFFFFFF),
-        pattern = Color(0xFF8A6428).copy(alpha = 0.09f),
-        frame = listOf(Color(0xFFB48A3C), Color(0xFF7A5A22), Color(0xFFB48A3C)),
-        title = listOf(Color(0xFF9A6F28), Color(0xFF7A5519), Color(0xFF9A6F28)),
-        arabic = Color(0xFF231810),
-        meaning = Color(0xFF4A3A28),
-        quiet = Color(0xFF7A6650),
-        swatch = Color(0xFFEBDCB9),
-    )
-}
-
 /**
- * A preview of the card with a style picker, then the system share sheet. The card is captured
- * exactly as shown, so what you see is what is sent.
+ * A preview of the card, then the system share sheet. The card is captured exactly as shown, so
+ * what you see is what is sent.
  */
 @Composable
 fun ShareSheet(dhikr: SessionDhikr, quran: Boolean = false, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val layer = rememberGraphicsLayer()
-    var style by rememberSaveable { mutableStateOf(CardStyle.MIDNIGHT) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(
             Modifier
@@ -161,19 +112,17 @@ fun ShareSheet(dhikr: SessionDhikr, quran: Boolean = false, onDismiss: () -> Uni
             ) {
                 ShareCard(
                     dhikr,
-                    style,
                     quran = quran,
+                    // A tall card is shown a little narrower, so it and the buttons fit on the screen.
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
+                        .fillMaxWidth(if (isLong(dhikr)) 0.8f else 1f)
+                        .clip(RoundedCornerShape(CARD_RADIUS))
                         .drawWithContent {
                             layer.record { this@drawWithContent.drawContent() }
                             drawLayer(layer)
                         },
                 )
-                Spacer(Modifier.height(Space.l))
-                StylePicker(style) { style = it }
-                Spacer(Modifier.height(Space.l))
+                Spacer(Modifier.height(Space.xl))
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
                     SecondaryButton(stringResource(R.string.share_cancel), Modifier.weight(1f), onClick = onDismiss)
                     PrimaryButton(stringResource(R.string.share_action), Modifier.weight(1f), icon = Icons.Rounded.IosShare) {
@@ -189,221 +138,169 @@ fun ShareSheet(dhikr: SessionDhikr, quran: Boolean = false, onDismiss: () -> Uni
     }
 }
 
-@Composable
-private fun StylePicker(selected: CardStyle, onSelect: (CardStyle) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-        CardStyle.entries.forEach { style ->
-            val isSelected = style == selected
-            val edge by animateColorAsState(if (isSelected) Nur.gold else Color.Transparent, label = "styleEdge")
-            Row(
-                Modifier
-                    .height(40.dp)
-                    .glass(RoundedCornerShape(50), level = if (isSelected) 2 else 1)
-                    .border(1.dp, edge, RoundedCornerShape(50))
-                    .pressable(scale = 0.95f) { onSelect(style) }
-                    .padding(start = 6.dp, end = Space.l),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    Modifier
-                        .size(28.dp)
-                        .clip(CircleShape)
-                        .background(Brush.linearGradient(palette(style).background))
-                        .border(1.dp, Color.White.copy(alpha = 0.3f), CircleShape),
-                )
-                Spacer(Modifier.width(Space.s))
-                Text(
-                    stringResource(
-                        when (style) {
-                            CardStyle.MIDNIGHT -> R.string.share_style_midnight
-                            CardStyle.DAWN -> R.string.share_style_dawn
-                            CardStyle.PARCHMENT -> R.string.share_style_parchment
-                        },
-                    ),
-                    style = Type.label.copy(fontSize = 13.sp, color = if (isSelected) Nur.textPrimary else Nur.textSecondary),
-                )
-            }
-        }
-    }
-}
+private val CARD_RADIUS = 28.dp
 
 /**
- * The card: a 4:5 poster. A mihrab arch in a fine double gold rule frames the words over a
- * faint eight-fold star lattice. Inside it, the name in gold-foil capitals, the Arabic as the
- * hero (sized to fit, never cut off), a Rub el Hizb, the meaning, and the source.
+ * The card: a 4:5 poster in the look of Today's "Reminder for today". Night glass lit warm from
+ * the top edge, everything on one centred axis: what it is in a small glass badge, its name and
+ * (in gold) its count or that it is the Qur'an, the Arabic as the hero (sized to fit, never cut),
+ * the meaning in the serif, a gold ornament, and the source in gold. The app's name, quietly, at
+ * the foot.
  */
 @Composable
-fun ShareCard(dhikr: SessionDhikr, style: CardStyle = CardStyle.MIDNIGHT, modifier: Modifier = Modifier, quran: Boolean = false) {
-    val p = palette(style)
+fun ShareCard(dhikr: SessionDhikr, modifier: Modifier = Modifier, quran: Boolean = false) {
+    // A long ayah or dua (Ayat al-Kursi, the end of al-Baqarah) gets a tall story-shaped card, so
+    // its words stay a size that can be read instead of shrinking to fit the usual 4:5.
+    val long = isLong(dhikr)
     val arabicShare = if (dhikr.arabic.isBlank()) 0f else
-        (dhikr.arabic.length / (dhikr.arabic.length + dhikr.translation.length * 0.75f)).coerceIn(0.42f, 0.68f)
+        (dhikr.arabic.length / (dhikr.arabic.length + dhikr.translation.length * 0.75f)).coerceIn(0.40f, 0.62f)
     Box(
         modifier
-            .aspectRatio(4f / 5f)
-            .background(Brush.verticalGradient(p.background)),
+            .aspectRatio(if (long) 9f / 16f else 4f / 5f)
+            .background(Brush.verticalGradient(listOf(Color(0xFF1A1726), Color(0xFF110F1B), Color(0xFF0B0A12)))),
     ) {
-        // Light and pattern behind everything.
+        // A warm light from the top edge, gone by the middle; a breath of the evening's colour
+        // low in a corner; the glass's fine rim.
         Canvas(Modifier.fillMaxSize()) {
-            drawCircle(
-                Brush.radialGradient(listOf(p.glow.copy(alpha = if (style == CardStyle.PARCHMENT) 0.5f else 0.35f), Color.Transparent), center = Offset(size.width / 2, size.height * 0.36f), radius = size.width * 0.8f),
-                radius = size.width * 0.8f, center = Offset(size.width / 2, size.height * 0.36f),
+            drawRect(
+                Brush.radialGradient(
+                    0f to Nur.gold.copy(alpha = 0.16f), 1f to Color.Transparent,
+                    center = Offset(size.width / 2, 0f), radius = size.width * 0.85f,
+                ),
+            )
+            drawRect(
+                Brush.radialGradient(
+                    0f to Auras.evening.glows[0].copy(alpha = 0.18f), 1f to Color.Transparent,
+                    center = Offset(size.width, size.height), radius = size.width * 0.9f,
+                ),
+            )
+            val r = CARD_RADIUS.toPx()
+            drawRoundRect(
+                Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.04f))),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(r),
+                style = Stroke(1.dp.toPx()),
             )
         }
-        StarLattice(p.pattern, Modifier.fillMaxSize())
-        MihrabFrame(p.frame, Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp))
 
         Column(
-            Modifier.fillMaxSize().padding(start = 36.dp, end = 36.dp, top = 72.dp, bottom = 30.dp),
+            Modifier.fillMaxSize().padding(start = 30.dp, end = 30.dp, top = 26.dp, bottom = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            KindBadge(quran)
+            Spacer(Modifier.height(12.dp))
             Text(
-                dhikr.title.uppercase() + if (dhikr.count > 1) "  ·  " + pluralStringResource(R.plurals.counter_times, dhikr.count, dhikr.count) else "",
-                style = Type.overline.copy(brush = Brush.linearGradient(p.title), letterSpacing = 2.5.sp, fontSize = 10.sp),
+                dhikr.title,
+                style = Type.caption.copy(color = Nur.textTertiary, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
                 textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            Spacer(Modifier.height(14.dp))
-            if (dhikr.arabic.isNotBlank()) {
-                Box(Modifier.fillMaxWidth().weight(arabicShare), contentAlignment = Alignment.Center) {
-                    BasicText(
-                        dhikr.arabic,
-                        // An ayah is set in the mushaf's own script.
-                        style = Type.arabicReading.copy(
-                            color = p.arabic, textAlign = TextAlign.Center, lineHeight = 1.85.em,
-                            fontFamily = if (quran) org.adhkaar.app.ui.theme.UthmanicHafs else Type.arabicReading.fontFamily,
-                        ),
-                        autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 36.sp, stepSize = 1.sp),
-                    )
+            val detail = when {
+                quran -> stringResource(R.string.share_quran)
+                dhikr.count > 1 -> pluralStringResource(R.plurals.counter_times, dhikr.count, dhikr.count)
+                else -> null
+            }
+            if (detail != null) {
+                Spacer(Modifier.height(2.dp))
+                Text(detail, style = Type.caption.copy(color = Nur.gold), textAlign = TextAlign.Center, maxLines = 1)
+            }
+            Spacer(Modifier.height(18.dp))
+            // The words stay together: the Arabic, one gap, the meaning, as one group centred in
+            // the space. Each may grow to its share of the height (that bound sizes its text), but
+            // takes only what its lines need, so no empty band opens between them.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                val gap = 18.dp
+                val room = maxHeight - gap
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (dhikr.arabic.isNotBlank()) {
+                        Box(Modifier.fillMaxWidth().heightIn(max = room * arabicShare), contentAlignment = Alignment.Center) {
+                            BasicText(
+                                dhikr.arabic,
+                                // An ayah is set in the mushaf's own script.
+                                style = Type.arabicReading.copy(
+                                    color = Nur.textPrimary, textAlign = TextAlign.Center, lineHeight = 1.85.em,
+                                    fontFamily = if (quran) org.adhkaar.app.ui.theme.UthmanicHafs else Type.arabicReading.fontFamily,
+                                ),
+                                // A short dhikr or ayah fills the card as print would; a long one steps down to fit.
+                                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = when {
+                                    dhikr.arabic.length <= 45 -> 46.sp
+                                    long -> 30.sp
+                                    else -> 34.sp
+                                }, stepSize = 1.sp),
+                            )
+                        }
+                        Spacer(Modifier.height(gap))
+                    }
+                    Box(
+                        Modifier.fillMaxWidth().heightIn(max = if (dhikr.arabic.isNotBlank()) room * (1f - arabicShare) else room + gap),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        BasicText(
+                            withHonorifics(dhikr.translation),
+                            style = androidx.compose.ui.text.TextStyle(
+                                fontFamily = org.adhkaar.app.ui.theme.InstrumentSerif,
+                                lineHeight = 1.32.em,
+                                // Lines evened out, so no word is left alone on the last one.
+                                lineBreak = androidx.compose.ui.text.style.LineBreak.Heading,
+                                color = if (dhikr.arabic.isBlank()) Nur.textPrimary else Nur.textPrimary.copy(alpha = 0.86f),
+                                textAlign = TextAlign.Center,
+                            ),
+                            autoSize = TextAutoSize.StepBased(
+                                minFontSize = if (long) 11.5.sp else 10.5.sp,
+                                maxFontSize = when {
+                                    dhikr.arabic.isBlank() -> 30.sp
+                                    dhikr.translation.length <= 80 -> 24.sp
+                                    else -> 20.sp
+                                },
+                                stepSize = 0.5.sp,
+                            ),
+                        )
+                    }
                 }
-                Spacer(Modifier.height(10.dp))
-                Ornament(p.frame, p.title)
-                Spacer(Modifier.height(10.dp))
             }
-            Box(Modifier.fillMaxWidth().weight(if (dhikr.arabic.isNotBlank()) 1f - arabicShare else 1f), contentAlignment = Alignment.Center) {
-                BasicText(
-                    withHonorifics(dhikr.translation),
-                    style = Type.bodyL.copy(
-                        fontFamily = org.adhkaar.app.ui.theme.InstrumentSerif,
-                        fontStyle = FontStyle.Italic,
-                        lineHeight = 1.35.em,
-                        color = if (dhikr.arabic.isBlank()) p.arabic else p.meaning,
-                        textAlign = TextAlign.Center,
-                    ),
-                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = if (dhikr.arabic.isBlank()) 30.sp else 19.sp, stepSize = 0.5.sp),
-                )
-            }
+            Spacer(Modifier.height(16.dp))
+            GoldOrnament(rule = 52.dp, star = 12.dp)
             Spacer(Modifier.height(12.dp))
-            Text(dhikr.reference, style = Type.caption.copy(color = p.quiet, fontSize = 11.sp), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        }
-        // Brand, quietly, in the frame's bottom band.
-        Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (style != CardStyle.PARCHMENT) NurOrb(10.dp, float = false)
-            if (style != CardStyle.PARCHMENT) Spacer(Modifier.width(5.dp))
-            Text(stringResource(R.string.app_brand_caps), style = Type.overline.copy(color = p.quiet, fontSize = 7.sp, letterSpacing = 2.sp))
+            // Where it's from in gold, then the site to credit, quieter, on its own line.
+            val source = dhikr.reference.substringBeforeLast(" · ")
+            val site = dhikr.reference.substringAfterLast(" · ", "")
+            Text(
+                source,
+                style = Type.caption.copy(color = Nur.gold, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, fontSize = 12.sp),
+                textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
+            if (site.isNotEmpty()) {
+                Spacer(Modifier.height(2.dp))
+                Text(site, style = Type.caption.copy(color = Nur.textTertiary, fontSize = 11.sp), textAlign = TextAlign.Center, maxLines = 1)
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                NurOrb(10.dp, float = false)
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.app_name), style = Type.caption.copy(color = Nur.textTertiary, fontSize = 10.sp))
+            }
         }
     }
 }
 
-/**
- * A faint lattice of eight-point stars (khatam), strongest at the edges and fading toward the
- * centre so the words sit on clear ground.
- */
+/** Past this many letters (Arabic and meaning together) the card is tall: Ayat al-Kursi is about 900. */
+private const val LONG_TEXT = 480
+
+internal fun isLong(dhikr: SessionDhikr) = dhikr.arabic.length + dhikr.translation.length > LONG_TEXT
+
+/** What it is (an ayah or a dhikr), in the small glass circle Today's card has in its corner. */
 @Composable
-private fun StarLattice(color: Color, modifier: Modifier) {
-    Canvas(modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
-        val step = 34.dp.toPx()
-        val r = step * 0.34f
-        var row = 0
-        var y = -step / 2
-        while (y < size.height + step) {
-            var x = if (row % 2 == 0) -step / 2 else 0f
-            while (x < size.width + step) {
-                star(Offset(x, y), r, color)
-                x += step
-            }
-            y += step / 2
-            row++
-        }
-        // Fade out towards the middle.
-        drawRect(
-            Brush.radialGradient(
-                0f to Color.Transparent, 0.55f to Color.Transparent, 1f to Color.Black,
-                center = center, radius = size.maxDimension * 0.62f,
-            ),
-            blendMode = BlendMode.DstIn,
+private fun KindBadge(quran: Boolean) {
+    Box(
+        Modifier
+            .size(36.dp)
+            .clip(CircleShape)
+            .background(Color.White.copy(alpha = 0.06f))
+            .border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.06f))), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.material3.Icon(
+            if (quran) Icons.AutoMirrored.Rounded.MenuBook else Icons.Rounded.FormatQuote,
+            null, tint = Nur.gold, modifier = Modifier.size(18.dp),
         )
-    }
-}
-
-private fun DrawScope.star(c: Offset, r: Float, color: Color) {
-    val stroke = Stroke(0.7.dp.toPx())
-    val s = Size(r * 1.42f, r * 1.42f)
-    val tl = Offset(c.x - s.width / 2, c.y - s.height / 2)
-    drawRect(color, tl, s, style = stroke)
-    rotate(45f, c) { drawRect(color, tl, s, style = stroke) }
-}
-
-/** A pointed mihrab arch in a double rule, with a small star at its apex. */
-@Composable
-private fun MihrabFrame(gold: List<Color>, modifier: Modifier) {
-    Canvas(modifier) {
-        fun arch(inset: Float): Path {
-            val l = inset
-            val r = size.width - inset
-            val t = inset
-            val b = size.height - inset
-            val w = r - l
-            val spring = t + w * 0.42f
-            val cx = (l + r) / 2
-            return Path().apply {
-                moveTo(l, b)
-                lineTo(l, spring)
-                cubicTo(l, spring - w * 0.24f, cx - w * 0.2f, t + w * 0.08f, cx, t)
-                cubicTo(cx + w * 0.2f, t + w * 0.08f, r, spring - w * 0.24f, r, spring)
-                lineTo(r, b)
-                close()
-            }
-        }
-        val brush = Brush.linearGradient(gold, start = Offset.Zero, end = Offset(size.width, size.height))
-        drawPath(arch(0f), brush, style = Stroke(1.4.dp.toPx()))
-        drawPath(arch(5.dp.toPx()), brush, alpha = 0.45f, style = Stroke(0.7.dp.toPx()))
-        // Apex star
-        val apex = Offset(size.width / 2, -1.dp.toPx())
-        val a = 5.dp.toPx()
-        val s = Path().apply {
-            for (i in 0 until 16) {
-                val radius = if (i % 2 == 0) a else a * 0.45f
-                val angle = Math.toRadians(i * 22.5 - 90)
-                val pt = Offset(apex.x + (radius * cos(angle)).toFloat(), apex.y + (radius * sin(angle)).toFloat())
-                if (i == 0) moveTo(pt.x, pt.y) else lineTo(pt.x, pt.y)
-            }
-            close()
-        }
-        drawPath(s, brush)
-    }
-}
-
-/** A filled eight-point star between two tapering rules. */
-@Composable
-private fun Ornament(gold: List<Color>, rule: List<Color>) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(48.dp).height(1.dp).background(Brush.horizontalGradient(listOf(Color.Transparent, rule[1]))))
-        Spacer(Modifier.width(8.dp))
-        Canvas(Modifier.size(12.dp)) {
-            val c = center
-            val a = size.minDimension / 2
-            val path = Path().apply {
-                for (i in 0 until 16) {
-                    val radius = if (i % 2 == 0) a else a * 0.5f
-                    val angle = Math.toRadians(i * 22.5 - 90)
-                    val pt = Offset(c.x + (radius * cos(angle)).toFloat(), c.y + (radius * sin(angle)).toFloat())
-                    if (i == 0) moveTo(pt.x, pt.y) else lineTo(pt.x, pt.y)
-                }
-                close()
-            }
-            drawPath(path, Brush.linearGradient(gold))
-        }
-        Spacer(Modifier.width(8.dp))
-        Box(Modifier.width(48.dp).height(1.dp).background(Brush.horizontalGradient(listOf(rule[1], Color.Transparent))))
     }
 }
 

@@ -177,6 +177,8 @@
     <string name="share_style_midnight">Midnight</string>
     <string name="share_style_dawn">Dawn</string>
     <string name="share_style_parchment">Parchment</string>
+    <!-- On a shared ayah card, under its name. -->
+    <string name="share_quran">The Noble Qur\'an</string>
     <string name="library_done_today">Done today</string>
     <string name="library_read_again">Read again</string>
     <string name="prayer_times_edit_hint">Tap a time to change it to your masjid\'s.</string>

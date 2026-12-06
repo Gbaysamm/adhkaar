@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nudges from the habit (HabitNudges): quiet notifications, at most a few a day. -->
+    <!-- Before the adhkaar time ends, with a streak going. %1$d = days in the streak. -->
+    <plurals name="nudge_streak_title">
+        <item quantity="one">Keep your %1$d-day streak</item>
+        <item quantity="other">Keep your %1$d-day streak</item>
+    </plurals>
+    <!-- %1$s = when the time ends, e.g. 7:50 PM. -->
+    <string name="nudge_streak_text_morning">Your morning adhkaar are open until %1$s. A few minutes is enough.</string>
+    <string name="nudge_streak_text_evening">Your evening adhkaar are open until %1$s. A few minutes is enough.</string>
+    <string name="nudge_open_morning">Your morning adhkaar are still open</string>
+    <string name="nudge_open_evening">Your evening adhkaar are still open</string>
+    <!-- %1$s = when the time ends. -->
+    <string name="nudge_open_text">Until %1$s. A few minutes is enough.</string>
+    <!-- The morning reminder's words after a day slipped. -->
+    <string name="nudge_comeback_one">Yesterday slipped. Start again today: a few minutes is enough.</string>
+    <string name="nudge_comeback_more">It has been a few days. Come back gently: start with this morning\'s adhkaar.</string>
+    <!-- On Today, after days that slipped. -->
+    <string name="comeback_title_one">Start again today</string>
+    <string name="comeback_text_one">Yesterday slipped. Today\'s adhkaar begin your streak again.</string>
+    <string name="comeback_title_more">Come back gently</string>
+    <!-- %1$d = days missed in a row. -->
+    <plurals name="comeback_text_more">
+        <item quantity="one">It has been %1$d day. Begin with one session today; the rest will follow.</item>
+        <item quantity="other">It has been %1$d days. Begin with one session today; the rest will follow.</item>
+    </plurals>
+    <!-- On Today before Ramadan (and in its first days) while no goal is set for it. %1$d = days to go. -->
+    <plurals name="ramadan_in">
+        <item quantity="one">Ramadan in %1$d day</item>
+        <item quantity="other">Ramadan in %1$d days</item>
+    </plurals>
+    <string name="ramadan_begun">Ramadan has begun</string>
+    <string name="ramadan_goal_title">Set your Ramadan Qur\'an goal</string>
+    <string name="ramadan_goal_text">A juz a day reads the whole Qur\'an in the month. Choose what you can keep.</string>
+</resources>

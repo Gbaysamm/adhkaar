@@ -129,7 +129,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
             val resumeTick = rememberResumeTick()
             val ready = remember(resumeTick, settings.strictness, current) {
                 current != STEPS || (
-                    Requirement.missingRequired(context, settings.strictness).isEmpty() &&
+                    Requirement.missingRequired(context, settings.strictestInUse).isEmpty() &&
                         OemAutostart.backgroundDone(context)
                     )
             }
@@ -154,7 +154,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                     else -> {
                         SetupIntro()
                         Spacer(Modifier.height(Space.xl))
-                        RequirementsList(settings.strictness)
+                        RequirementsList(settings.strictestInUse)
                     }
                 }
             }

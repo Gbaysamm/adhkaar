@@ -79,7 +79,7 @@ fun MissedSheet(missed: MissedAdhkaar.Missed, onRead: () -> Unit, onDismiss: () 
             }
             if (held.isNotEmpty()) {
                 Spacer(Modifier.height(Space.l))
-                Text(stringResource(R.string.missed_held).uppercase(), style = Type.overline)
+                Text(stringResource(R.string.missed_held), style = Type.overline)
                 held.forEach { d ->
                     Spacer(Modifier.height(Space.s))
                     GlassCard(Modifier.fillMaxWidth(), level = 2) {
@@ -96,7 +96,7 @@ fun MissedSheet(missed: MissedAdhkaar.Missed, onRead: () -> Unit, onDismiss: () 
             Text(stringResource(R.string.missed_hadith), style = Type.bodyM, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(4.dp))
             Text(
-                stringResource(R.string.missed_hadith_source).uppercase(),
+                stringResource(R.string.missed_hadith_source),
                 style = Type.overline.copy(color = LocalAura.current.accent), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
             )
         }

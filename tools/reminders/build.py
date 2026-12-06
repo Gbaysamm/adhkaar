@@ -217,6 +217,35 @@ def select_verses(verses: list[Verse], exclude: set[str]) -> list[list[Verse]]:
     return chosen
 
 
+def same_text_key(reminder: dict) -> tuple[str, str]:
+    """What a reader sees: the Arabic as bare letters and the English as bare words."""
+    return (" ".join(arabic_words(reminder.get("arabic") or "")),
+            " ".join(re.findall(r"[a-z]+", reminder["meaning"].lower())))
+
+
+def drop_repeated_verses(items: list[dict], special: list[dict]) -> tuple[list[dict], list[str]]:
+    """
+    Verses whose words repeat another's: refrains such as "Indeed, your Lord is the All-Mighty,
+    the Most Merciful" (eight times in ash-Shu'ara'), and verses a special day already shows.
+    Each is a different ayah, but the reader sees the same text again, so only the first (in
+    the order of the mushaf) stays. Same Arabic or same English counts as the same text.
+    """
+    seen: set[str] = set()
+    for r in special:
+        arabic, english = same_text_key(r)
+        seen |= {"ar:" + arabic, "en:" + english} if r["kind"] == "verse" else set()
+    kept, dropped = [], []
+    for r in items:
+        arabic, english = same_text_key(r)
+        keys = {"ar:" + arabic, "en:" + english}
+        if keys & seen:
+            dropped.append(r["id"])
+            continue
+        seen |= keys
+        kept.append(r)
+    return kept, dropped
+
+
 def verse_id(group: list[Verse]) -> str:
     first, last = group[0], group[-1]
     return f"q{first.surah}_{first.ayah}" + (f"_{last.ayah}" if last.ayah != first.ayah else "")
@@ -381,6 +410,38 @@ def xlsx_rows(path: Path) -> tuple[str, list[dict[str, str]]]:
     return notice, [{header[k]: v for k, v in r.items() if k in header} for r in rows[2:]]
 
 
+# A special-day hadith may come from the Sunan too, when HadeethEnc grades it sahih or hasan.
+# Its reference names the books HadeethEnc gives (without numbers, which it doesn't give) and
+# the grading.
+GRADES = {"صحيح": "sahih", "حسن": "hasan"}
+SUNAN_BOOKS = {
+    "أبو داود": "Sunan Abi Dawud",
+    "الترمذي": "Jami' at-Tirmidhi",
+    "النسائي": "Sunan an-Nasa'i",
+    "النسائي في الكبرى": "an-Nasa'i's as-Sunan al-Kubra",
+    "ابن ماجه": "Sunan Ibn Majah",
+    "أحمد": "Musnad Ahmad",
+    "الدارمي": "Sunan ad-Darimi",
+}
+
+
+def books_from_takhrij(takhrij_ar: str) -> list[str] | None:
+    """
+    The books in HadeethEnc's attribution "رواه أبو داود والترمذي وأحمد", in its order, or None
+    when it says anything else (a note on wording, a book not listed here): those need a person.
+    """
+    text = takhrij_ar.strip().rstrip(".")
+    if not text.startswith("رواه "):
+        return None
+    names = re.split(r"\s+و(?=\S)", text[len("رواه "):].strip())
+    return [SUNAN_BOOKS[n] for n in names] if all(n in SUNAN_BOOKS for n in names) else None
+
+
+def sunan_reference(books: list[str], grade: str) -> str:
+    listed = books[0] if len(books) == 1 else f"{', '.join(books[:-1])} and {books[-1]}"
+    return f"{listed} ({grade}) · HadeethEnc.com"
+
+
 def hadith_reminder(row: dict, numbers: dict[str, int | None]) -> dict:
     parts = [f"{BOOK_NAMES[b]} {n}" for b, n in numbers.items() if n]
     parts += [f"also in {BOOK_NAMES[b]}" for b, n in numbers.items() if not n]
@@ -492,12 +553,149 @@ HADITH_REF = re.compile(r"Sahih (al-Bukhari|Muslim) (\d+)")
 GRADE_LABEL = re.compile(r"\((sahih|hasan)[^)]*\)")
 
 
-def check_special(quran: dict[tuple[int, int], str], books: dict[str, Collection]) -> list[str]:
+def hadith_numbers(reference: str) -> set[tuple[str, str]]:
+    """("Sahih Muslim", "854") and so on, for each book number a reference cites."""
+    return {
+        (m.group(1), n)
+        for m in re.finditer(r"(Sahih al-Bukhari|Sahih Muslim) ([\d, ]+)", reference)
+        for n in re.findall(r"\d+", m.group(2))
+    }
+
+
+def hadith_sharing_numbers(everyday: list[dict], special: list[dict], distinct: list[list[str]]) -> list[str]:
+    """
+    Pairs of hadith (everyday, or everyday and special-day) citing the same book number. Most
+    such pairs are one hadith in two translations or narrations, so a reviewer either excludes
+    one in curation.json or, when they are different hadith filed under one number, lists the
+    pair under "distinct".
+    """
+    allowed = {frozenset(pair) for pair in distinct}
+    by_number: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
+    for r in special + everyday:
+        if r["kind"] != "verse":  # facts cite hadith too
+            for n in hadith_numbers(r["reference"]):
+                by_number[n].append(r["id"])
+    special_ids = {r["id"] for r in special}
+    found = set()
+    for (book, number), ids in by_number.items():
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                if not {a, b} <= special_ids and frozenset((a, b)) not in allowed:
+                    found.add(f"{a} and {b} ({book} {number})")
+    return sorted(found)
+
+
+VERSE_ID = re.compile(r"^q(\d+)_(\d+)(?:_(\d+))?$")
+# A special-day item with "source" set is the source's own text, filled in by the build; one
+# without it is the app's own wording, written by hand.
+SOURCED = {"HadeethEnc", "QuranEnc"}
+
+
+def special_ayahs(special: list[dict]) -> set[tuple[int, int]]:
+    """Every (surah, ayah) a special-day verse shows, whole or in part."""
+    ayahs = set()
+    for r in special:
+        m = VERSE_REF.match(r.get("reference", "")) if r.get("kind") == "verse" else None
+        if m:
+            first, last = int(m.group(2)), int(m.group(3) or m.group(2))
+            ayahs |= {(int(m.group(1)), a) for a in range(first, last + 1)}
+    return ayahs
+
+
+def sourced_verse(entry: dict, verses: dict[tuple[int, int], Verse]) -> tuple[dict | None, str | None]:
+    """
+    A special-day verse or passage copied from Tanzil and QuranEnc, as the everyday ones are.
+    Chosen by hand for its day, so the sentence rules don't apply; the licence's (no footnote
+    marker) and the card's (length) do.
+    """
+    m = VERSE_ID.match(entry["id"])
+    if not m:
+        return None, "a QuranEnc item's id must be q<surah>_<ayah>[_<last ayah>]"
+    surah, first, last = int(m.group(1)), int(m.group(2)), int(m.group(3) or m.group(2))
+    group = [verses.get((surah, a)) for a in range(first, last + 1)]
+    if None in group or not 1 <= len(group) <= MAX_PASSAGE_VERSES:
+        return None, "no such verses, or more than a short passage"
+    english = " ".join(v.english for v in group)
+    if FOOTNOTE.search(english):
+        return None, "has a footnote marker (docs/REMINDERS.md)"
+    if len(english) > MAX_VERSE_CHARS or not ends_a_sentence(group[-1].english):
+        return None, f"longer than {MAX_VERSE_CHARS} characters, or doesn't end a sentence"
+    return verse_reminder(group), None
+
+
+def sourced_hadith(entry: dict, rows: dict[str, dict], number) -> tuple[dict | None, str | None]:
+    """
+    A special-day hadith copied from HadeethEnc: graded sahih or hasan there, short enough for
+    the card, and from al-Bukhari or Muslim (numbered, as the everyday ones are) or the Sunan.
+    """
+    row = rows.get(entry["id"][1:]) if entry["id"].startswith("h") else None
+    if row is None:
+        return None, "not a HadeethEnc id (h<id>)"
+    grade = GRADES.get(row["grade_ar"].strip())
+    if grade is None:
+        return None, f"HadeethEnc grades it {row['grade_ar'].strip()!r}, not sahih or hasan"
+    if len(row["hadith_text"]) > MAX_HADITH_CHARS:
+        return None, f"longer than {MAX_HADITH_CHARS} characters"
+    takhrij = row["takhrij_ar"].strip()
+    if takhrij in BUKHARI_MUSLIM:
+        numbers = number(row)
+        if not any(numbers.values()):
+            return None, "no number found in al-Bukhari or Muslim"
+        return hadith_reminder(row, numbers), None
+    books = books_from_takhrij(takhrij)
+    if books is None:
+        return None, f"attribution not understood: {takhrij!r}"
+    return {
+        "id": f"h{row['id']}",
+        "kind": "hadith",
+        "arabic": row["hadith_text_ar"],
+        "meaning": row["hadith_text"],
+        "reference": sunan_reference(books, grade),
+    }, None
+
+
+def fill_sourced(special: list[dict], make) -> tuple[list[dict], list[str]]:
+    """
+    The special-day list with each sourced item's text and reference (re)filled from the source
+    by [make], keeping its place, tags and event. Hand-written items are left as they are.
+    """
+    filled, problems = [], []
+    for entry in special:
+        source = entry.get("source")
+        if source is None:
+            filled.append(entry)
+            continue
+        if source not in SOURCED:
+            problems.append(f"{entry['id']}: source must be one of {sorted(SOURCED)}")
+            continue
+        item, problem = make(entry)
+        if problem:
+            problems.append(f"{entry['id']}: {problem}")
+            continue
+        filled.append({**item, "tags": entry.get("tags", []), "event": entry.get("event"), "source": source})
+    return filled, problems
+
+
+def special_json(document: dict, reminders: list[dict], notice: list[str]) -> str:
+    """reminders.json as people edit it: two-space indents, each item's tags on one line."""
+    out = dict(document)
+    out["notice"] = notice
+    out["reminders"] = reminders
+    order = ["version", "note", "notice", "schema", "reminders"]
+    out = {k: out[k] for k in order if k in out} | {k: v for k, v in out.items() if k not in order}
+    text = json.dumps(out, ensure_ascii=False, indent=2)
+    text = re.sub(r'("tags": )\[\s*([^\]]*?)\s*\]',
+                  lambda m: m.group(1) + "[" + ", ".join(s.strip() for s in m.group(2).split(",\n")) + "]", text)
+    return text + "\n"
+
+
+def check_special(special: list[dict], quran: dict[tuple[int, int], str], books: dict[str, Collection]) -> list[str]:
     """Problems with the hand-written items; empty when every Arabic text is found as cited."""
     problems = []
-    for r in json.loads(SPECIAL.read_text(encoding="utf-8"))["reminders"]:
+    for r in special:
         arabic = r.get("arabic")
-        if not arabic:
+        # Sourced items are the source's own text, filled in by the build.
+        if not arabic or r.get("source"):
             continue
         if r["kind"] == "verse":
             m = VERSE_REF.match(r["reference"])
@@ -625,11 +823,9 @@ def main() -> None:
     # Where each hadith number came from, for the reviewers (review.tsv).
     how: dict[str, list[str]] = collections.defaultdict(list)
     links = {f"h{r['id']}": r["link"] for r in rows}
-    for r in candidates:
+    def number(r: dict) -> dict[str, int | None]:
+        """The al-Bukhari and Muslim numbers of HadeethEnc's item [r], None where not found."""
         record = snapshot["records"][r["id"]]
-        if legal_only(record["categories"]):
-            legal += 1
-            continue
         numbers = {}
         for book in BUKHARI_MUSLIM[r["takhrij_ar"].strip()]:
             found, share = books[book].find(r["hadith_text_ar"])
@@ -643,18 +839,48 @@ def main() -> None:
             numbers[book] = number if number is not None else matched
             if numbers[book] is not None:
                 how[f"h{r['id']}"].append(f"{BOOK_NAMES[book]}: {'HadeethEnc' if number is not None else 'matched'}")
+        return numbers
+
+    # Special days: the hand-written items, and the sourced ones filled in from the sources.
+    special_document = json.loads(SPECIAL.read_text(encoding="utf-8"))
+    by_ayah = {(v.surah, v.ayah): v for v in verses}
+    by_id = {r["id"]: r for r in rows}
+    special, problems = fill_sourced(
+        special_document["reminders"],
+        lambda e: sourced_verse(e, by_ayah) if e["source"] == "QuranEnc" else sourced_hadith(e, by_id, number),
+    )
+    problems += check_special(special, quran, books)
+    special_ids = {r["id"] for r in special}
+
+    for r in candidates:
+        # A hadith a special day shows is shown there, once a year, and not in the rotation too.
+        if f"h{r['id']}" in special_ids:
+            continue
+        if legal_only(snapshot["records"][r["id"]]["categories"]):
+            legal += 1
+            continue
+        numbers = number(r)
         if not any(numbers.values()):
             unnumbered += 1
             continue
         hadith.append(hadith_reminder(r, numbers))
 
-    problems = check_special(quran, books)
-    everyday = rotation([verse_reminder(p) for p in passages] + hadith)
-    special_ids = {r["id"] for r in json.loads(SPECIAL.read_text(encoding="utf-8"))["reminders"]}
+    # Likewise a verse a special day shows, whole or in part, leaves the rotation.
+    shown_on_special_days = special_ayahs(special)
+    passages_left = [p for p in passages if not {(v.surah, v.ayah) for v in p} & shown_on_special_days]
+    verse_items, repeated_verses = drop_repeated_verses([verse_reminder(p) for p in passages_left], special)
+    repeated_verses = [verse_id(p) for p in passages if p not in passages_left] + repeated_verses
+    everyday = rotation(verse_items + hadith)
     assert not special_ids & {r["id"] for r in everyday}, "an everyday id repeats a special-day id"
+    shared_numbers = hadith_sharing_numbers(everyday, special, curation.get("distinct", []))
+    if problems:
+        for p in problems:
+            print("special-day item:", p)
+        sys.exit(1)
 
     # Write
     notice = notice_lines(tanzil_notice, rowwad_version, hadeethenc_notice)
+    SPECIAL.write_text(special_json(special_document, special, notice), encoding="utf-8", newline="\n")
     OUT.mkdir(exist_ok=True)
     for old in OUT.glob("everyday-*.json"):
         old.unlink()
@@ -674,19 +900,22 @@ def main() -> None:
     }
     (OUT / "library.json").write_text(json.dumps(library, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sources.save()
-    write_review(everyday, how, links)
+    write_review(everyday + [r for r in special if r.get("source")], how, links)
     write_versions({"tanzil": version, "rowwad": rowwad_version, "hadeethenc": he_version.lstrip("v")})
 
     size = sum(p.stat().st_size for p in OUT.glob("*.json"))
-    print(f"{len(passages)} Qur'an items ({sum(len(p) > 1 for p in passages)} passages), "
+    print(f"{len(verse_items)} Qur'an items ({sum(len(p) > 1 for p in passages)} passages before repeats), "
           f"{len(hadith)} hadith ({len(candidates)} candidates, {legal} rulings-only, {unnumbered} without a number): "
           f"{len(everyday)} days, {size / 1024:.0f} KiB in {OUT.relative_to(ROOT)}")
+    print(f"{len(repeated_verses)} verses left out for repeating another's words or a special day's verse: "
+          f"{', '.join(repeated_verses)}")
+    for kind in sorted({r["event"] for r in special}):
+        pool = [r for r in special if r["event"] == kind]
+        print(f"{kind}: {len(pool)} items ({sum(1 for r in pool if r.get('source'))} from the sources)")
     for w in wrong_numbers:
         print("HadeethEnc number replaced:", w)
-    for p in problems:
-        print("special-day item:", p)
-    if problems:
-        sys.exit(1)
+    for s in shared_numbers:
+        print("same hadith number, check for a duplicate (exclude it, or list the pair as distinct):", s)
 
 
 if __name__ == "__main__":

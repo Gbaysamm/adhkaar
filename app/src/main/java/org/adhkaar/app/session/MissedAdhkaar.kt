@@ -41,7 +41,8 @@ object MissedAdhkaar {
             Missed(SessionType.EVENING, today), Missed(SessionType.MORNING, today), Missed(SessionType.EVENING, today.minusDays(1)),
         )
         for (m in candidates) {
-            if (m.date.isBefore(since) || !settings.schedule(m.type).enabled) continue
+            // The first day isn't held against anyone: installed at 9 PM, its morning was never theirs to miss.
+            if (!m.date.isAfter(since) || !settings.schedule(m.type).enabled) continue
             val closes = AdhkaarWindows.window(settings, m.type, m.date, now.zone).closes
             if (now.isBefore(closes)) continue
             if (Streaks.isDone(history, m.date, m.type)) return null

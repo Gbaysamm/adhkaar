@@ -59,7 +59,8 @@ object QuranReminders {
             SessionLauncher.onCollectionTime(context, QURAN)
             return
         }
-        Notifications.showQuranDaily(context, if (left == 0) target else left, startPage(context, day))
+        val behind = org.adhkaar.app.data.quran.GoalMath.behind(store.goal.value, store.log.value, day)
+        Notifications.showQuranDaily(context, if (left == 0) target else left, startPage(context, day), behind)
     }
 
     /**

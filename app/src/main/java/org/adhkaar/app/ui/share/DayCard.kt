@@ -293,7 +293,7 @@ private fun WeekBand(date: LocalDate, span: HijriMonthSpan, numbers: NumberForma
             ) {
                 FitText(
                     names[i],
-                    ui(7.5.sp, FontWeight.SemiBold, if (isDay) DayColors.goldInk.copy(alpha = 0.7f) else DayColors.goldText.copy(alpha = 0.75f), tracking = 0.4.sp),
+                    ui(7.5.sp, FontWeight.SemiBold, if (isDay) DayColors.goldInk.copy(alpha = 0.7f) else DayColors.goldText.copy(alpha = 0.75f)),
                     7.5.sp,
                 )
                 Spacer(Modifier.height(2.dp))
@@ -342,7 +342,7 @@ private fun ReadingPanel(reminder: DayReminder, modifier: Modifier) {
             Modifier.fillMaxSize().padding(start = 28.dp, end = 28.dp, top = 28.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            FitText(kindLabel(reminder.kind).uppercase(locale), ui(8.5.sp, FontWeight.SemiBold, DayColors.goldText, tracking = 2.2.sp), 8.5.sp)
+            FitText(kindLabel(reminder.kind), ui(8.5.sp, FontWeight.SemiBold, DayColors.goldText), 8.5.sp)
             Spacer(Modifier.height(12.dp))
             if (arabic != null) {
                 Box(Modifier.fillMaxWidth().weight(arabicShare), contentAlignment = Alignment.Center) {
@@ -377,7 +377,7 @@ private fun ReadingPanel(reminder: DayReminder, modifier: Modifier) {
                 GoldOrnament(rule = 36.dp, star = 8.dp)
                 Spacer(Modifier.height(12.dp))
             }
-            FitText(reminder.reference.uppercase(locale), ui(8.5.sp, FontWeight.SemiBold, DayColors.goldText, tracking = 1.6.sp), 8.5.sp)
+            FitText(reminder.reference, ui(8.5.sp, FontWeight.SemiBold, DayColors.goldText), 8.5.sp)
         }
     }
 }
@@ -450,7 +450,7 @@ private fun Wordmark() {
         Spacer(Modifier.width(7.dp))
         BasicText(
             stringResource(R.string.app_name),
-            style = TextStyle(fontFamily = InstrumentSerif, fontSize = 16.sp, lineHeight = 18.sp, letterSpacing = 0.2.sp, color = Color.White.copy(alpha = 0.86f)),
+            style = TextStyle(fontFamily = InstrumentSerif, fontSize = 16.sp, lineHeight = 18.sp, color = Color.White.copy(alpha = 0.86f)),
         )
     }
 }

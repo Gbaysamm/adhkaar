@@ -107,6 +107,9 @@ class QuranStore private constructor(context: Context) {
     /** The reading goal: one at a time; a daily habit (from "pages a day") until another is set. */
     val goal: StateFlow<ReadingGoal> = goalState.asStateFlow()
 
+    /** Whether the user has set a goal (otherwise [goal] is the default, a page a day from today). */
+    val goalChosen: Boolean get() = prefs.contains(KEY_GOAL)
+
     private val historyState = MutableStateFlow(readHistory())
     /** Goals that were finished or ended, newest first. */
     val history: StateFlow<List<GoalRecord>> = historyState.asStateFlow()

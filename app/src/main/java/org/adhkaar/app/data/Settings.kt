@@ -125,6 +125,13 @@ data class AppSettings(
     fun schedule(type: SessionType) = if (type == SessionType.MORNING) morning else evening
 
     fun collectionMode(id: String): Strictness = collectionModes[id] ?: Strictness.GENTLE
+
+    /**
+     * The firmest level anything is set to: the adhkaar's, or a collection's (Before sleep, the
+     * Qur'an). Permissions are asked for by this, so a Lockdown chosen only for the Qur'an still
+     * gets what Lockdown needs, rather than quietly falling back to Full screen.
+     */
+    val strictestInUse: Strictness get() = (collectionModes.values + strictness).maxBy { it.ordinal }
     val hasLocation get() = latitude != null && longitude != null
     /** The one time the whole app uses for [prayer], in minutes after midnight. */
     fun prayerMinute(prayer: Prayer) = prayerMinutes[prayer] ?: prayer.defaultMinute

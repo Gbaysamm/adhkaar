@@ -24,7 +24,7 @@
     </string-array>
 
     <!-- Streak sheet title (opened from the flame pill on Today). -->
-    <string name="streak_title">Your streak</string>
+    <string name="streak_title">Your sky</string>
     <!-- Screen reader label for the flame pill on Today, which opens the streak sheet. -->
     <string name="streak_open_cd">Streak details</string>
     <!-- Distance to the next streak milestone. %1$d = days left (chooses the plural form), %2$d = the milestone, e.g. "3 days to a 7-day streak". -->
@@ -41,4 +41,35 @@
     <!-- Today is done. -->
     <string name="streak_line_done">Today is counted. May Allah accept it from you.</string>
     <string name="streak_close">Close</string>
+    <!-- "Your sky": the streak sheet. -->
+    <plurals name="sky_days_kept">
+        <item quantity="one">day kept</item>
+        <item quantity="other">days kept</item>
+    </plurals>
+    <!-- %1$d = days of this Hijri month with Qur'an read, of 30. -->
+    <string name="sky_moon">Moon: %1$d of 30 days with Qur\'an</string>
+    <string name="sky_today">Today</string>
+    <!-- %1$d of %2$d parts of today done. -->
+    <string name="sky_today_done">%1$d of %2$d done</string>
+    <!-- The two numbers under the sky. -->
+    <string name="sky_stat_moon">Days with Qur\'an</string>
+    <string name="sky_stat_moon_sub">This Hijri month</string>
+    <string name="sky_stat_grace">Grace days</string>
+    <!-- %1$d = 7. -->
+    <string name="sky_stat_grace_sub">1 for every %1$d kept</string>
+    <!-- %1$d = the next milestone, in days. -->
+    <string name="sky_next">Next: %1$d days</string>
+    <plurals name="sky_to_go">
+        <item quantity="one">%1$d day to go</item>
+        <item quantity="other">%1$d days to go</item>
+    </plurals>
+    <plurals name="sky_graces">
+        <item quantity="one">%1$d grace day held</item>
+        <item quantity="other">%1$d grace days held</item>
+    </plurals>
+    <string name="sky_graces_none">No grace day held yet</string>
+    <!-- %1$d = 7. -->
+    <string name="sky_graces_how">Keep %1$d days in a row to earn one. A missed day then uses it, and your streak carries on.</string>
+    <string name="sky_hadith">“The most beloved of deeds to Allah are those done consistently, even if they are small.”</string>
+    <string name="sky_hadith_source">Sahih al-Bukhari 6464, Sahih Muslim 783</string>
 </resources>

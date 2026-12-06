@@ -20,7 +20,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDirection
@@ -131,14 +130,17 @@ object Glass {
     val highlight = Color.White.copy(alpha = 0.18f)
 }
 
-@OptIn(ExperimentalTextApi::class)
-private fun inter(weight: Int) = Font(
-    R.font.inter,
-    weight = FontWeight(weight),
-    variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
+/*
+ * The interface fonts are one file per weight, cut from the variable fonts and kept to the letters
+ * the app's languages use. Weights set through variation settings came out all regular on newer
+ * Android (16), so nothing here relies on them.
+ */
+val Inter = FontFamily(
+    Font(R.font.inter_regular, FontWeight.Normal),
+    Font(R.font.inter_medium, FontWeight.Medium),
+    Font(R.font.inter_semibold, FontWeight.SemiBold),
+    Font(R.font.inter_bold, FontWeight.Bold),
 )
-
-val Inter = FontFamily(inter(400), inter(500), inter(600), inter(700))
 
 val InstrumentSerif = FontFamily(
     Font(R.font.instrument_serif, FontWeight.Normal),
@@ -162,26 +164,19 @@ val ArefRuqaa = FontFamily(Font(R.font.aref_ruqaa, FontWeight.Normal))
  * (ɓ ɗ ƙ ẹ ọ ṣ ị ụ ṅ) or Arabic script, so those languages get a serif that has them, instead of
  * mixing two fonts inside one word.
  */
-@OptIn(ExperimentalTextApi::class)
-private fun notoSansArabic(weight: Int) = Font(
-    R.font.noto_sans_arabic,
-    weight = FontWeight(weight),
-    variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
-)
-
 /** Interface text in Arabic and Urdu. Phones' own Arabic fallback fonts vary widely in size and spacing. */
-val NotoSansArabic = FontFamily(notoSansArabic(400), notoSansArabic(500), notoSansArabic(600), notoSansArabic(700))
+val NotoSansArabic = FontFamily(
+    Font(R.font.noto_sans_arabic_regular, FontWeight.Normal),
+    Font(R.font.noto_sans_arabic_medium, FontWeight.Medium),
+    Font(R.font.noto_sans_arabic_semibold, FontWeight.SemiBold),
+    Font(R.font.noto_sans_arabic_bold, FontWeight.Bold),
+)
 
 fun uiFamilyFor(language: String): FontFamily = if (language == "ar" || language == "ur") NotoSansArabic else Inter
 
-@OptIn(ExperimentalTextApi::class)
 fun displayFamilyFor(language: String): FontFamily = when (language) {
-    "ha", "yo", "ig" -> FontFamily(
-        Font(
-            R.font.noto_serif_display, FontWeight.Normal,
-            variationSettings = FontVariation.Settings(FontVariation.weight(400), FontVariation.width(82f)),
-        ),
-    )
+    // Noto Serif Display at 82% width, cut as its own file (see Inter).
+    "ha", "yo", "ig" -> FontFamily(Font(R.font.noto_serif_display_condensed, FontWeight.Normal))
     "ar", "ur" -> AmiriQuran
     else -> InstrumentSerif
 }
@@ -220,8 +215,8 @@ object Type {
     val label get() = ui(sans.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.1).sp))
     val caption get() = ui(sans.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, color = Nur.textTertiary))
     val overline get() = ui(sans.copy(
-        fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.2.sp, color = Nur.textTertiary,
+        // Sentence case, untracked: small headings read as words, not as spaced-out capitals.
+        fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, color = Nur.textTertiary,
     ))
     /** Big numbers (countdown). Inter, not the serif: its "1" reads as "l". */
     val countdown get() = ui(sans.copy(

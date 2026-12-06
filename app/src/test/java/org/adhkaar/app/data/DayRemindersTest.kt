@@ -8,7 +8,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.io.File
+import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.chrono.HijrahDate
+import java.time.temporal.TemporalAdjusters
 
 class DayRemindersTest {
     private val assets = File("src/main/assets")
@@ -124,27 +127,42 @@ class DayRemindersTest {
         assertEquals(special + everyday, library.toList())
     }
 
+    // The first Friday of 1448, which shows the first Friday item.
+    private val firstFriday = LocalDate.from(HijrahDate.of(1448, 1, 1)).with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY))
+
     @Test
-    fun `special days prefer their own items`() {
-        assertEquals(EventKind.JUMUAH, DayReminders.forDate(library, friday, HijriDay(12, 4, 1448)).event)
-        assertEquals(EventKind.WHITE_DAYS, DayReminders.forDate(library, plainDay, HijriDay(14, 4, 1448)).event)
+    fun `special days show their own items`() {
+        assertEquals(EventKind.JUMUAH, DayReminders.forDate(library, firstFriday, HijriDay(5, 1, 1448)).event)
+        assertEquals(EventKind.WHITE_DAYS, DayReminders.forDate(library, plainDay, HijriDay(13, 1, 1448)).event)
         assertEquals(EventKind.ARAFAH, DayReminders.forDate(library, plainDay, HijriDay(9, 12, 1448)).event)
-        assertEquals(EventKind.RAMADAN, DayReminders.forDate(library, plainDay, HijriDay(3, 9, 1448)).event)
+        assertEquals(EventKind.RAMADAN, DayReminders.forDate(library, plainDay, HijriDay(1, 9, 1448)).event)
     }
 
     @Test
     fun `the rarer event wins`() {
         assertEquals(EventKind.ASHURA, DayReminders.forDate(library, friday, HijriDay(10, 1, 1449)).event)
         assertEquals(EventKind.LAST_TEN_NIGHTS, DayReminders.forDate(library, friday, HijriDay(27, 9, 1448)).event)
-        // The 13th is both a white day and a Friday.
-        assertEquals(EventKind.WHITE_DAYS, DayReminders.forDate(library, friday, HijriDay(13, 4, 1448)).event)
+        // The 13th of Muharram (the first white day of the year, which always has an item) on a Friday.
+        assertEquals(EventKind.WHITE_DAYS, DayReminders.forDate(library, friday, HijriDay(13, 1, 1448)).event)
     }
 
     @Test
-    fun `consecutive Fridays walk through the Friday items`() {
-        val fridays = (0 until 8).map { friday.plusWeeks(it.toLong()) }
-        val shown = fridays.map { DayReminders.forDate(library, it, HijriDay(2, 4, 1448)).id }
-        assertEquals(special.filter { it.event == EventKind.JUMUAH }.map { it.id }.toSet(), shown.toSet())
+    fun `an event day between its items shows an everyday one`() {
+        // Fewer Ramadan items than the twenty days they are spread over leave some days between.
+        val ramadan = special.count { it.event == EventKind.RAMADAN }
+        if (ramadan < 20) {
+            val between = (1..20).first { day -> (0 until ramadan).none { it * 20 / ramadan == day - 1 } }
+            assertNull(DayReminders.forDate(library, plainDay, HijriDay(between, 9, 1448)).event)
+        }
+        // The week after the first Friday of the year.
+        assertNull(DayReminders.forDate(library, firstFriday.plusWeeks(1), HijriDay(12, 1, 1448)).event)
+    }
+
+    @Test
+    fun `the Friday items are spread over the year`() {
+        val fridays = (0 until 51).map { firstFriday.plusWeeks(it.toLong()) }
+        val shown = fridays.map { DayReminders.forDate(library, it, HijriDay(2, 4, 1448)) }.filter { it.event == EventKind.JUMUAH }
+        assertEquals(special.filter { it.event == EventKind.JUMUAH }.map { it.id }, shown.map { it.id })
     }
 
     @Test

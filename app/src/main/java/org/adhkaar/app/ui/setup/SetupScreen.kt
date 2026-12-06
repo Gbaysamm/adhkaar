@@ -108,7 +108,7 @@ fun SetupScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(Space.s))
             SetupIntro()
             Spacer(Modifier.height(Space.xl))
-            RequirementsList(settings.strictness)
+            RequirementsList(settings.strictestInUse)
             Spacer(Modifier.height(Space.xxl))
         }
     }

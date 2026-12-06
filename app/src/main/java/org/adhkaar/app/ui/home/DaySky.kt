@@ -241,7 +241,7 @@ private fun sunHeightAt(t: Float) = smoothstep(0f, 1f, sin(PI * t).toFloat() * 1
 @Composable
 private fun EndLabel(end: SkyEnd, accent: Color, align: Alignment.Horizontal) {
     Column(horizontalAlignment = align) {
-        Text(end.label.uppercase(), style = Type.overline)
+        Text(end.label, style = Type.overline)
         Spacer(Modifier.height(2.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (end.done) {

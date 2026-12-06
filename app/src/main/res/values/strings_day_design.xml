@@ -23,4 +23,6 @@
     <string name="moment_title_waking">Adhkaar on waking</string>
     <string name="hero_best_until">Best before %1$s</string>
     <string name="hero_best_read_times">Best read from %1$s until %2$s.</string>
+    <!-- Under "Opens at …" while the session isn't open yet. %1$s = when its best time ends. -->
+    <string name="hero_best_read_until">Best read until %1$s</string>
 </resources>

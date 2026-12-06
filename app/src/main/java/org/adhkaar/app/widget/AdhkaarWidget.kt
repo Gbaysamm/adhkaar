@@ -87,7 +87,7 @@ data class WidgetData(
                 waiting = waiting,
                 morningDone = state.lastCompleted(SessionType.MORNING) == today,
                 eveningDone = state.lastCompleted(SessionType.EVENING) == today,
-                streak = Streaks.current(state.historyFlow.value, today),
+                streak = org.adhkaar.app.data.Habit.of(context, today).streak,
                 opensAt = if (waiting) null else opens?.let { formatTime(context, it) },
                 countdown = next?.takeIf { !waiting && Duration.between(now, it).toMinutes() >= 1 }
                     ?.let { context.getString(R.string.widget_countdown_in, formatCountdown(context, now, it)) },

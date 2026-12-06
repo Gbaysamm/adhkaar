@@ -43,6 +43,16 @@ class AdhkaarContentTest {
     }
 
     @Test
+    fun `asbahtu, ma asbaha and asbahna fathahu take their evening wording`() {
+        val evening = AdhkaarRepository.resolve(all, SessionType.EVENING).associateBy { it.id }
+        assertTrue(evening.getValue("ushhiduka").arabic.contains("أَمْسَيْتُ"))
+        assertTrue(evening.getValue("ma_asbaha_bi").arabic.contains("مَا أَمْسَى"))
+        assertTrue(evening.getValue("asbahna_fathahu").arabic.startsWith("أَمْسَيْنَا"))
+        assertEquals(4, evening.getValue("ushhiduka").count)
+        assertEquals(10, evening.getValue("salawat_10").count)
+    }
+
+    @Test
     fun `morning-only and evening-only adhkaar stay in their session`() {
         val evening = AdhkaarRepository.resolve(all, SessionType.EVENING).map { it.id }
         val morning = AdhkaarRepository.resolve(all, SessionType.MORNING).map { it.id }

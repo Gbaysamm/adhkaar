@@ -32,6 +32,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -223,61 +225,69 @@ fun AppRoot(
             }
         }
 
+        // The tabs are pages side by side: a swipe moves to the next one, and a tap on the bar
+        // slides there. The bar's drop follows the pages exactly, finger and all.
+        val pager = androidx.compose.foundation.pager.rememberPagerState(initialPage = tab) { tabs.size }
+        // A tab chosen in code (the bar, Back, a shelf to open) slides the pages there...
+        LaunchedEffect(tab) { if (pager.targetPage != tab) pager.animateScrollToPage(tab, animationSpec = tween(520, easing = Motion.emphasized)) }
+        // ...and a swipe that comes to rest makes its page the tab, felt once as it lands (a tap on
+        // the bar has already ticked, so a tap's slide lands quietly).
+        val view = androidx.compose.ui.platform.LocalView.current
+        LaunchedEffect(pager) {
+            snapshotFlow { pager.settledPage }.collect { page ->
+                if (page != tab) org.adhkaar.app.ui.components.Haptics.tick(view)
+                tab = page
+            }
+        }
+        val dragged by pager.interactionSource.collectIsDraggedAsState()
+        val shown = if (dragged || pager.isScrollInProgress) pager.targetPage else tab
+
         // The Qur'an has its own light, so reading it never looks like the adhkaar.
-        AdhkaarTheme(if (tab == 2 || quranPage != null) Auras.mushaf else aura) {
+        AdhkaarTheme(if (shown == 2 || quranPage != null) Auras.mushaf else aura) {
         Box(Modifier.fillMaxSize()) {
             // Everything under the tab bar is a haze source, so the bar blurs the aura and the content.
             AuraBackground(Modifier.fillMaxSize().hazeSource(haze)) {
-                // Each tab keeps its own state (its scroll position) while another is showing.
-                val saved = rememberSaveableStateHolder()
-                // Right-to-left languages mirror the direction of travel, like the tab bar.
-                val mirror = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
-                AnimatedContent(
-                    targetState = tab,
-                    // The page follows the tab bar: choosing a tab to the right brings its page in
-                    // from the right. A short travel with a fade, so it reads as a shift, not a push;
-                    // the old page is nearly gone before the new one appears, so they never overlap.
-                    transitionSpec = {
-                        val direction = if (targetState > initialState) mirror else -mirror
-                        (slideInHorizontally(tween(620, easing = Motion.emphasized)) { direction * it / 10 } + fadeIn(tween(420, delayMillis = 140))) togetherWith
-                            (slideOutHorizontally(tween(320, easing = Motion.emphasized)) { -direction * it / 14 } + fadeOut(tween(200)))
-                    },
-                    label = "tabs",
+                androidx.compose.foundation.pager.HorizontalPager(
+                    pager,
+                    // Only the page in view (and, while swiping, the one coming in) is composed.
+                    beyondViewportPageCount = 0,
+                    key = { it },
                 ) { current ->
-                    saved.SaveableStateProvider(current) {
-                        // A fresh line for the cards each time a page opens.
-                        CompositionLocalProvider(LocalEntrances provides remember { Entrances() }) {
-                            when (current) {
-                                0 -> TodayScreen(
-                                    onOpenSetup = { showSetup = true },
-                                    onOpenCollection = { openCollection = it },
-                                    onOpenShelf = { shelfRequest = it; tab = 1 },
-                                    onOpenPrayerTimes = { showPrayerTimes = true },
-                                )
-                                1 -> LibraryScreen(
-                                    onOpenCollection = { openCollection = it },
-                                    openShelf = shelfRequest,
-                                    onShelfOpened = { shelfRequest = null },
-                                )
-                                2 -> QuranScreen(
-                                    onRead = { page, counting, ayah -> quranCounting = counting; quranAyah = ayah; quranPage = page },
-                                    onOpenSettings = { showQuranSettings = true },
-                                    onOpenGoal = { showQuranGoal = true },
-                                )
-                                3 -> InsightsScreen()
-                                else -> SettingsScreen(onOpenSetup = { showSetup = true }, onOpenPrayerTimes = { showPrayerTimes = true }, onOpenGuide = { showGuide = true }, onOpenContact = { showContact = true }, onOpenTestKit = { showTestKit = true })
-                            }
+                    // A fresh line for the cards each time a page opens.
+                    CompositionLocalProvider(LocalEntrances provides remember { Entrances() }) {
+                        when (current) {
+                            0 -> TodayScreen(
+                                onOpenSetup = { showSetup = true },
+                                onOpenCollection = { openCollection = it },
+                                onOpenShelf = { shelfRequest = it; tab = 1 },
+                                onOpenPrayerTimes = { showPrayerTimes = true },
+                                onReadPage = { page -> quranCounting = true; quranAyah = null; quranPage = page },
+                                onOpenQuranGoal = { showQuranGoal = true },
+                            )
+                            1 -> LibraryScreen(
+                                onOpenCollection = { openCollection = it },
+                                openShelf = shelfRequest,
+                                onShelfOpened = { shelfRequest = null },
+                            )
+                            2 -> QuranScreen(
+                                onRead = { page, counting, ayah -> quranCounting = counting; quranAyah = ayah; quranPage = page },
+                                onOpenSettings = { showQuranSettings = true },
+                                onOpenGoal = { showQuranGoal = true },
+                            )
+                            3 -> InsightsScreen()
+                            else -> SettingsScreen(onOpenSetup = { showSetup = true }, onOpenPrayerTimes = { showPrayerTimes = true }, onOpenGuide = { showGuide = true }, onOpenContact = { showContact = true }, onOpenTestKit = { showTestKit = true })
                         }
                     }
                 }
             }
             GlassTabBar(
-                tabs, tab, haze,
+                tabs, shown, haze,
                 Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
                     // Same side margins as the page content, so the bar lines up with the cards.
                     .padding(start = Space.gutter, end = Space.gutter, bottom = Space.gutter),
+                position = { pager.currentPage + pager.currentPageOffsetFraction },
             ) { tab = it }
 
             // Pushed screen: slides over everything, including the tab bar.

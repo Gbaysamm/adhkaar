@@ -122,6 +122,22 @@ internal fun QuranReminderSettings() {
         ) { i ->
             org.adhkaar.app.ui.settings.updateSettings(context) { a -> a.copy(collectionModes = a.collectionModes + ("quran" to levels[i])) }
         }
+        // Lockdown without what it needs would quietly act as Full screen: say so, and a tap fixes it.
+        val resume = org.adhkaar.app.ui.components.rememberResumeTick()
+        val missing = remember(app.collectionMode("quran"), resume) {
+            if (app.collectionMode("quran") == org.adhkaar.app.data.Strictness.LOCKDOWN)
+                org.adhkaar.app.setup.Requirement.missingRequired(context, org.adhkaar.app.data.Strictness.LOCKDOWN) else emptyList()
+        }
+        if (missing.isNotEmpty()) {
+            Spacer(Modifier.height(Space.s))
+            Text(
+                stringResource(R.string.quran_lockdown_needs, missing.joinToString(", ") { context.getString(it.title) }),
+                style = Type.caption.copy(color = org.adhkaar.app.ui.theme.LocalAura.current.accent),
+                modifier = Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                    .pressable(onClick = { org.adhkaar.app.setup.Requirement.open(context, missing.first()) })
+                    .padding(vertical = 6.dp),
+            )
+        }
     }
     Spacer(Modifier.height(Space.l))
     Field(stringResource(R.string.quran_set_mulk), stringResource(R.string.quran_set_mulk_hint)) {

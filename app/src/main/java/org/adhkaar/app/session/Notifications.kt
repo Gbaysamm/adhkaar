@@ -118,8 +118,13 @@ object Notifications {
     }
 
     /** "Time for today's Qur'an: N pages": a reminder the user set, so it rings like the others. Opens the reader at [page], counting. */
-    fun showQuranDaily(context: Context, pages: Int, page: Int) {
-        val text = context.getString(R.string.quran_notif_daily_text, page)
+    fun showQuranDaily(context: Context, pages: Int, page: Int, behind: Int = 0) {
+        // Behind an even pace (a goal with an end date): said plainly, with what today asks to catch up.
+        val text = if (behind >= 2) {
+            context.resources.getQuantityString(R.plurals.quran_notif_behind_text, behind, behind, pages)
+        } else {
+            context.getString(R.string.quran_notif_daily_text, page)
+        }
         post(context, QURAN_ID, NotificationCompat.Builder(context, CHANNEL_REMINDER)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.resources.getQuantityString(R.plurals.quran_notif_daily_title, pages, pages))
@@ -221,6 +226,21 @@ object Notifications {
             .build())
     }
 
+    /** A nudge from the habit (see HabitNudges): quiet channel, opens the app. */
+    fun showNudge(context: Context, id: Int, title: String, text: String) {
+        post(context, id, NotificationCompat.Builder(context, CHANNEL_GENTLE)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setContentIntent(PendingIntent.getActivity(
+                context, 320, Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            ))
+            .build())
+    }
+
     private fun reminderCard(context: Context, requestCode: Int, kind: ReminderPopup.Kind): PendingIntent =
         PendingIntent.getActivity(
             context, requestCode, org.adhkaar.app.ui.ReminderActivity.intent(context, kind),
@@ -258,6 +278,8 @@ object Notifications {
         }
         if (pending?.collection == QuranReminders.QURAN) return context.getString(R.string.quran_held_text)
         if (pending?.collection != null) return context.getString(R.string.notif_collection_text)
+        // The morning after a day slipped: start again, kindly.
+        HabitNudges.comeback(context, type)?.let { return it }
         return context.getString(if (type == SessionType.MORNING) R.string.notif_session_text_morning else R.string.notif_session_text_evening)
     }
 

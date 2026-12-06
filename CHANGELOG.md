@@ -4,6 +4,19 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## Unreleased
 
+## 0.1.8 (testing)
+
+- **The Qur'an tab.** The Madinah mushaf, page by page, with the printed line breaks. It has page turning, search in Arabic and English, saved ayahs, and juz and hizb.
+- **Reading goals.** Choose pages a day, a juz, chosen surahs or a whole khatm, and by when (including Ramadan). Each day shows today's share, and a page counts only when it is really read.
+- **Qur'an reminders.** A daily reminder at your time, Surah al-Mulk at night, and al-Kahf on Friday on the Today screen.
+- **Your sky.** Your streak now covers your Qur'an goal too. Every 7 days kept earns a grace day for a day that slips, and the sky grows a star for each day kept.
+- **Gentle nudges.** A nudge comes before your adhkaar time ends, and the morning after a missed day says "start again", never more than 4 a day.
+- **More adhkaar.** Six more morning adhkaar from Hisn al-Muslim, each with its grading, and seven new collections: Night prayer, Ramadan (with Laylat al-Qadr), Dhul Hijjah, Travel, Worry and hardship, Rain and wind, and Illness and healing.
+- **Leaving a reminder.** Leaving the adhkaar a reminder opened now asks first, and takes a short hold. A long count can be skipped by holding the counter, once you've said it at least once.
+- **New share cards** for adhkaar and ayahs, with a tall card for long ones.
+- **Lockdown holds properly.** Changing settings, starting a test or opening another session can no longer end it early.
+- **Day reminders** no longer repeat in Ramadan, and there are more for Fridays, Ramadan and Dhul Hijjah.
+- **Clearer text** on newer Android phones, and lighter fonts.
 - The evening-before reminder for Arafah, Tasuʿa and ʿAshura no longer says "fasting today" when the fast is tomorrow.
 - The wide Today widget no longer cuts off its countdown on short home-screen rows.
 

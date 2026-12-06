@@ -6,12 +6,12 @@ sahih hadith, or on special days (Friday, the white days, Ramadan, the ten days 
 
 | | Where | Items | Written by |
 |---|---|---|---|
-| Special days | `app/src/main/assets/reminders.json` | 31 | Hand, in the app's own English |
-| Everyday rotation | `app/src/main/assets/reminders/` | 1,231 (668 Qur'an, 563 hadith) | `tools/reminders/build.py` |
+| Special days | `app/src/main/assets/reminders.json` | 62: 31 copied from HadeethEnc and QuranEnc, 31 in the app's own English | `build.py` fills in the copied ones; the rest by hand |
+| Everyday rotation | `app/src/main/assets/reminders/` | 1,163 (649 Qur'an, 514 hadith) | `tools/reminders/build.py` |
 
-The everyday rotation runs through all 1,231 items before any repeats: about 3 years and 4
-months. Verses and hadith take turns. The files come to 745 KiB (about 200 KiB compressed in
-the APK), in 13 files of 100 items; the app parses only the one holding the day it shows.
+The everyday rotation runs through all 1,163 items before any repeats: about 3 years and 2
+months. Verses and hadith take turns. The files come to about 700 KiB (about 200 KiB compressed
+in the APK), in 12 files of 100 items; the app parses only the one holding the day it shows.
 
 **Status: not yet reviewed by a scholar.** See [Review](#review) before any release.
 
@@ -142,7 +142,7 @@ about 420 verses (around another year and two months of days).
 
 ## Hadith numbers
 
-Of the 563 hadith, 278 have every number from HadeethEnc itself and 285 have at least one number
+Of the 514 hadith, 249 have every number from HadeethEnc itself and 265 have at least one number
 found by matching the Arabic against the full text of the book. The matching compares runs of
 three words with the vowel marks removed, and needs 60% of the hadith's words in one place.
 Spot checks found the matched numbers right, but in places the dataset's numbering runs a few
@@ -159,6 +159,37 @@ reporting to HadeethEnc.
 Muslim is numbered as in Fu'ad 'Abd al-Baqi's edition, as HadeethEnc and sunnah.com do.
 
 ## Special-day items
+
+Each special-day item is shown once a Hijri year, on one of its event's days, in its order in
+`reminders.json` (the 1st item on the event's first day, and so on, spread evenly when there are
+fewer items than days; see `DayReminders.forDate`). Every other day, an event day included, shows
+the everyday rotation. So the order matters for anything tied to a date: the ruling on hair and
+nails comes first in the ten days of Dhul Hijjah, "When Ramadan comes..." on the 1st of Ramadan,
+and "With the start of the ten..." on the 21st night.
+
+### Copied from the sources
+
+Items with `"source": "HadeethEnc"` or `"source": "QuranEnc"` are the source's own text, filled
+in by `build.py` exactly as the everyday ones are, and leave the everyday rotation so they are not
+shown twice. They were chosen by hand for being plainly about their day:
+
+| Event | Days a year | Items | Copied |
+|---|---|---|---|
+| Friday | about 51 | 15 | 11 |
+| White days | 32 | 4 | 1 |
+| Ramadan, 1st to 20th | 20 | 16 | 11 |
+| Last ten nights | 10 | 8 | 3 |
+| Dhul Hijjah, 1st to 8th | 8 | 8 | 5 |
+
+The rules for them: HadeethEnc grades the hadith sahih or hasan; from al-Bukhari or Muslim it
+carries its numbers as the everyday ones do; from the Sunan it names the books HadeethEnc gives,
+with the grading, as "Sunan Abi Dawud, Jami' at-Tirmidhi and Musnad Ahmad (hasan) ·
+HadeethEnc.com" (HadeethEnc gives no numbers for those, and the build has no text of those books
+to check the Arabic against). A verse must have no footnote marker. Both must fit the card (400
+and 320 characters). There is not enough such material for every Friday: the rest of the Fridays
+and Ramadan days show the everyday rotation.
+
+### Written for the app
 
 These are the app's own English wording of the sources they cite, not a published translation.
 Every Arabic text was checked against the downloaded sources:
@@ -211,8 +242,9 @@ Before release, a qualified scholar (and ideally a second reader) should go thro
 | Part | Reviewed by | Date |
 |---|---|---|
 | Special-day items | | |
-| Everyday verses (668) | | |
-| Everyday hadith (563) and their numbers | | |
+| Special-day items copied from the sources (31) | | |
+| Everyday verses (649) | | |
+| Everyday hadith (514) and their numbers | | |
 | Credits strings | | |
 
 Also worth confirming with the publishers, though their published terms already allow this use:

@@ -1,6 +1,35 @@
 {
   "version": 1,
-  "note": "Special-day reminders, shown instead of the everyday rotation on the days of their event. The everyday rotation is in reminders/, built by tools/reminders/build.py from licensed sources (docs/REMINDERS.md). The English meanings here are the app's own wording, not a published translation, and need review by a qualified scholar before release. Qur'an Arabic is the Tanzil Uthmani text letter for letter; hadith Arabic is the wording of the first reference. build.py checks both against the downloaded sources.",
+  "note": "Special-day reminders, shown instead of the everyday rotation on the days of their event, each once a Hijri year, in this order over the event's days (DayReminders.kt). The everyday rotation is in reminders/, built by tools/reminders/build.py from licensed sources (docs/REMINDERS.md). Items with a \"source\" are copied unchanged from HadeethEnc.com or QuranEnc.com: build.py fills in their text and reference, so edit only their id, place, tags and event. The other items are the app's own wording, not a published translation, and need review by a qualified scholar before release. Qur'an Arabic is the Tanzil Uthmani text letter for letter; hadith Arabic is the wording of the first reference. build.py checks both against the downloaded sources.",
+  "notice": [
+    "PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK",
+    "Tanzil Quran Text (Uthmani, Version 1.1)",
+    "Copyright (C) 2007-2026 Tanzil Project",
+    "License: Creative Commons Attribution 3.0",
+    "This copy of the Quran text is carefully produced, highly",
+    "verified and continuously monitored by a group of specialists",
+    "at Tanzil Project.",
+    "TERMS OF USE:",
+    "- Permission is granted to copy and distribute verbatim copies",
+    "of this text, but CHANGING IT IS NOT ALLOWED.",
+    "- This Quran text can be used in any website or application,",
+    "provided that its source (Tanzil Project) is clearly indicated,",
+    "and a link is made to tanzil.net to enable users to keep",
+    "track of changes.",
+    "- This copyright notice shall be included in all verbatim copies",
+    "of the text, and shall be reproduced appropriately in all files",
+    "derived from or containing substantial portion of this text.",
+    "Please check updates at: http://tanzil.net/updates/",
+    "Qur'an English: English Translation - Rowwad Translation Center, version 1.0.19, from QuranEnc.com (https://quranenc.com/en/browse/english_rwwad). Republished unmodified.",
+    "Translated Prophetic Hadiths",
+    "Language: English",
+    "Source: https://hadeethenc.com/en",
+    "Last update: 2026-05-10 17:43:35 (v1.25.0)",
+    "Check for updates: https://hadeethenc.com/en/check/en/v1.25.0",
+    "PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!",
+    "Hadith: HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths). Republished unmodified.",
+    "Built by tools/reminders/build.py; sources and licences in docs/REMINDERS.md."
+  ],
   "schema": {
     "id": "Unique, stable, snake_case. Never reuse or rename.",
     "kind": "verse | hadith | fact",
@@ -8,7 +37,8 @@
     "meaning": "The meaning in clear modern English.",
     "reference": "Where it is found, first reference first, e.g. \"Surah al-Jumu'ah 62:9\" or \"Sahih al-Bukhari 935; Sahih Muslim 852\". Outside al-Bukhari and Muslim, the grading goes in brackets after the first reference: \"Jami' at-Tirmidhi 761 (hasan)\".",
     "tags": "Themes: dhikr, mercy, patience, gratitude, provision, tawakkul, prayer, dua, forgiveness, fasting, friday, ramadan, dhul-hijjah, muharram, eid.",
-    "event": "An IslamicCalendar EventKind (JUMUAH, WHITE_DAYS, RAMADAN, LAST_TEN_NIGHTS, DHUL_HIJJAH_TEN, ARAFAH, EID_AL_FITR, EID_AL_ADHA, TASUA, ASHURA). The item is shown only on those days, and is preferred on them."
+    "event": "An IslamicCalendar EventKind (JUMUAH, WHITE_DAYS, RAMADAN, LAST_TEN_NIGHTS, DHUL_HIJJAH_TEN, ARAFAH, EID_AL_FITR, EID_AL_ADHA, TASUA, ASHURA). The item is shown only on those days, and is preferred on them.",
+    "source": "Optional. HadeethEnc (id h<HadeethEnc id>) or QuranEnc (id q<surah>_<ayah>[_<last ayah>]): the item is the source's own text, filled in by build.py; write only id, tags, event and source. HadeethEnc items must be graded sahih or hasan there."
   },
   "reminders": [
     {
@@ -20,6 +50,16 @@
       "event": "JUMUAH"
     },
     {
+      "id": "h5394",
+      "kind": "hadith",
+      "arabic": "عن عَبْدِ اللهِ بْنِ عُمَرَ رضي الله عنهما قَالَ: سَمِعْتُ رَسُولَ اللهِ صلى الله عليه وسلم يَقُولُ: «‌مَنْ ‌جَاءَ ‌مِنْكُمُ ‌الْجُمُعَةَ فَلْيَغْتَسِلْ».",
+      "meaning": "‘Abdullah ibn ‘Umar (may Allah be pleased with him and his father) reported: I heard the Messenger of Allah (may Allah's peace and blessings be upon him) say: 'Whoever of you comes to attend the Friday prayer, let him take a shower.\"",
+      "reference": "Sahih al-Bukhari 894; Sahih Muslim 844 · HadeethEnc.com",
+      "tags": ["friday"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
+    },
+    {
       "id": "jumuah_best_day",
       "kind": "hadith",
       "arabic": "خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ، فِيهِ خُلِقَ آدَمُ، وَفِيهِ أُدْخِلَ الْجَنَّةَ، وَفِيهِ أُخْرِجَ مِنْهَا",
@@ -27,6 +67,36 @@
       "reference": "Sahih Muslim 854",
       "tags": ["friday"],
       "event": "JUMUAH"
+    },
+    {
+      "id": "h3107",
+      "kind": "hadith",
+      "arabic": "عن أبِي هُرَيرةَ رضي الله عنه أنَّ رسول الله صلى الله عليه وسلمَ قال: «إذا قُلْتَ لِصَاحِبِكَ: أَنْصِتْ، يومَ الجمعةِ، والْإِمامُ يَخْطُبُ، فَقَدْ لَغَوْتَ».",
+      "meaning": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"If you say to your companion 'listen' on Friday while the Imām is delivering the sermon, you have thus engaged in idle talk.\"",
+      "reference": "Sahih al-Bukhari 934; Sahih Muslim 851 · HadeethEnc.com",
+      "tags": ["friday"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "q62_10",
+      "kind": "verse",
+      "arabic": "فَإِذَا قُضِيَتِ ٱلصَّلَوٰةُ فَٱنتَشِرُوا۟ فِى ٱلْأَرْضِ وَٱبْتَغُوا۟ مِن فَضْلِ ٱللَّهِ وَٱذْكُرُوا۟ ٱللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ",
+      "meaning": "When the prayer is over, disperse in the land and seek from the bounty of Allah, and remember Allah much so that you may be successful.",
+      "reference": "Surah al-Jumu'ah 62:10 · QuranEnc.com",
+      "tags": ["friday", "dhikr"],
+      "event": "JUMUAH",
+      "source": "QuranEnc"
+    },
+    {
+      "id": "h5320",
+      "kind": "hadith",
+      "arabic": "عن أبي هُرَيْرة رضي الله عنه قال: «كان النبي صلى الله عليه وسلم يَقْرأ فِي صلاة الفجر يَومَ الجُمُعَةِ: الم تَنْزِيلُ السَّجْدَةَ وهَلْ أتى على الإنسَان».",
+      "meaning": "Abu Hurayrah (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) used to recite two Sūrahs to read in the Fajr prayer on Friday: Sūrat As-Sajdah and Sūrat al-Insān.",
+      "reference": "Sahih Muslim 879; also in Sahih al-Bukhari · HadeethEnc.com",
+      "tags": ["friday", "prayer"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
     },
     {
       "id": "jumuah_hour",
@@ -38,6 +108,36 @@
       "event": "JUMUAH"
     },
     {
+      "id": "h10035",
+      "kind": "hadith",
+      "arabic": "عن سمرة رضي الله عنه مرفوعاً: «من توضَّأَ يوم الجُمعة فَبِهَا ونِعْمَتْ، ومن اغْتَسَل فهو أفْضَل».",
+      "meaning": "Samurah (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"Whoever performs ablution on Friday, that is good, and whoever takes a bath has done what is better.\"",
+      "reference": "Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah, Sunan ad-Darimi and Musnad Ahmad (hasan) · HadeethEnc.com",
+      "tags": ["friday"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h65767",
+      "kind": "hadith",
+      "arabic": "عن عبد الله بن عُمر وأبي هريرة رضي الله عنهما أنهما سمعا رسول الله صلى الله عليه وسلم، يقول على أعواد منبره: «لَيَنْتَهِيَنَّ أَقْوَامٌ عَنْ وَدْعِهِمُ الْجُمُعَاتِ أَوْ لَيَخْتِمَنَّ اللهُ عَلَى قُلُوبِهِمْ، ثُمَّ لَيَكُونُنَّ مِنَ الْغَافِلِينَ».",
+      "meaning": "‘Abdullah ibn ‘Umar and Abu Hurayrah (may Allah be pleased with both of them) reported that they heard the Messenger of Allah (may Allah's peace and blessings be upon him) speak on his wooden pulpit and say: \"Either some people stop abandoning the Friday prayers, or Allah will, indeed, seal their hearts, and then they will be among the heedless.\"",
+      "reference": "Sahih Muslim 865 · HadeethEnc.com",
+      "tags": ["friday", "prayer"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h5205",
+      "kind": "hadith",
+      "arabic": "عن جابِر بن عبد الله رضي الله عنهما قال: «جاء رجل والنبي صلى الله عليه وسلم يَخْطُبُ الناس يوم الجمعة، فقال: صليت يا فلان؟ قال: لا، قال: قم فاركع ركعتين، -وفي رواية: فصل ركعتين-».",
+      "meaning": "Jābir ibn ‘Abdullāh (may Allah be pleased with him) reported that a man came while the Prophet (may Allah's peace and blessings be upon him) was giving the Friday sermon. So he (the Prophet) said to him: \"O So and so, have you prayed?\" He said: 'No.' The Prophet (may Allah's peace and blessings be upon him) said: \"Get up and pray two Rak‘ahs.\" In another narration: \"Then pray two Rak‘ahs.\"",
+      "reference": "Sahih al-Bukhari 930; also in Sahih Muslim · HadeethEnc.com",
+      "tags": ["friday", "prayer"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
+    },
+    {
       "id": "jumuah_62_9_hasten",
       "kind": "verse",
       "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نُودِىَ لِلصَّلَوٰةِ مِن يَوْمِ ٱلْجُمُعَةِ فَٱسْعَوْا۟ إِلَىٰ ذِكْرِ ٱللَّهِ وَذَرُوا۟ ٱلْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
@@ -45,6 +145,46 @@
       "reference": "Surah al-Jumu'ah 62:9",
       "tags": ["friday", "prayer"],
       "event": "JUMUAH"
+    },
+    {
+      "id": "h10036",
+      "kind": "hadith",
+      "arabic": "عَنْ عَمْرِو بْنُ سُلَيْمٍ الأَنْصَارِيُّ قَالَ: أَشْهَدُ عَلَى أَبِي سَعِيدٍ قَالَ: أَشْهَدُ عَلَى رَسُولِ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «الغُسْلُ يَوْمَ الجُمُعَةِ وَاجِبٌ عَلَى كُلِّ مُحْتَلِمٍ، وَأَنْ يَسْتَنَّ، وَأَنْ يَمَسَّ طِيبًا إِنْ وَجَدَ».",
+      "meaning": "‘Amr ibn Sulaym al-Ansāri reported: I bear witness that Abu Sa‘īd said: I bear witness that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Taking a bath on Friday is obligatory for every pubescent male Muslim, and cleaning the teeth with the tooth-stick and applying perfume if available.\"",
+      "reference": "Sahih al-Bukhari 880; Sahih Muslim 846 · HadeethEnc.com",
+      "tags": ["friday"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h4449",
+      "kind": "hadith",
+      "arabic": "عن أبي هريرة رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «لا يَصُومَنَّ أحدكم يوم الجمعة، إلا أن يصومَ يومًا قبله أو بعده».",
+      "meaning": "Abu Hurayrah (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah's peace and blessings be upon him) say: \"None of you should fast on Friday, unless he fasts a day before it or a day after it.\"",
+      "reference": "Sahih al-Bukhari 1985; also in Sahih Muslim · HadeethEnc.com",
+      "tags": ["friday", "fasting"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h8955",
+      "kind": "hadith",
+      "arabic": "عن معاذ بن أنس الجهني رضي الله عنه : أن النبي صلى الله عليه وسلم نَهى عن الحِبْوَةِ يوم الجمعة والإمام يخطب.",
+      "meaning": "Mu‘ādh ibn Anas al-Juhani (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) forbade Hibwah (a sitting position) on Friday while the Imām is delivering the sermon.",
+      "reference": "Sunan Abi Dawud, Jami' at-Tirmidhi and Musnad Ahmad (hasan) · HadeethEnc.com",
+      "tags": ["friday"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h65768",
+      "kind": "hadith",
+      "arabic": "عَنْ أَبِي الْجَعْدِ الضَّمْرِيِّ رَضيَ اللهُ عنهُ، وَكَانَتْ لَهُ صُحْبَةٌ، أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «مَنْ تَرَكَ ثَلَاثَ جُمَعٍ تَهَاوُنًا بِهَا طَبَعَ اللَّهُ عَلَى قَلْبِهِ».",
+      "meaning": "Abu al-Ja‘d ad-Damri (may Allah be pleased with him), who had a companionship with the Prophet, reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Whoever abandons three Fridays out of negligence, Allah seals his heart.\"",
+      "reference": "Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah and Musnad Ahmad (sahih) · HadeethEnc.com",
+      "tags": ["friday", "prayer"],
+      "event": "JUMUAH",
+      "source": "HadeethEnc"
     },
     {
       "id": "white_days_fact",
@@ -71,6 +211,25 @@
       "reference": "Sahih al-Bukhari 1981; Sahih Muslim 721",
       "tags": ["fasting", "prayer"],
       "event": "WHITE_DAYS"
+    },
+    {
+      "id": "h10111",
+      "kind": "hadith",
+      "arabic": "عن معاذة العدوية: أنها سألتْ عائشةَ رضي الله عنها : أكانَ رسولُ اللهِ صلى الله عليه وسلم يَصُومُ مِنْ كُلِّ شَهْرٍ ثَلاَثة أيَّامٍ؟ قالتَ: نعم. فقلتُ: مِنْ أيِّ الشَّهْرِ كَانَ يَصُوم؟ قالتَ: لَمْ يَكُنْ يُبَالِي مِنْ أيِّ الشَّهْرِ يَصُومُ.",
+      "meaning": "Mu‘ādhah al-‘Adawiyah reported that she asked ‘Ā’ishah (may Allah be pleased with her): “Did the Messenger of Allah (may Allah's peace and blessings be upon him) fast three days of each month?” ‘Ā’ishah replied: 'Yes.' Mu‘ādhah asked: “In which part of the month did he fast?” ‘Ā’ishah replied: “It did not matter to him in which part of the month he fasted.”",
+      "reference": "Sahih Muslim 1160 · HadeethEnc.com",
+      "tags": ["fasting"],
+      "event": "WHITE_DAYS",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "ramadan_gates_opened",
+      "kind": "hadith",
+      "arabic": "إِذَا جَاءَ رَمَضَانُ فُتِّحَتْ أَبْوَابُ الْجَنَّةِ، وَغُلِّقَتْ أَبْوَابُ النَّارِ، وَصُفِّدَتِ الشَّيَاطِينُ",
+      "meaning": "When Ramadan comes, the gates of Paradise are opened, the gates of the Fire are closed, and the devils are chained.",
+      "reference": "Sahih Muslim 1079",
+      "tags": ["ramadan", "mercy"],
+      "event": "RAMADAN"
     },
     {
       "id": "ramadan_183_fasting_prescribed",
@@ -100,13 +259,54 @@
       "event": "RAMADAN"
     },
     {
-      "id": "ramadan_gates_opened",
+      "id": "h4498",
       "kind": "hadith",
-      "arabic": "إِذَا جَاءَ رَمَضَانُ فُتِّحَتْ أَبْوَابُ الْجَنَّةِ، وَغُلِّقَتْ أَبْوَابُ النَّارِ، وَصُفِّدَتِ الشَّيَاطِينُ",
-      "meaning": "When Ramadan comes, the gates of Paradise are opened, the gates of the Fire are closed, and the devils are chained.",
-      "reference": "Sahih Muslim 1079",
-      "tags": ["ramadan", "mercy"],
-      "event": "RAMADAN"
+      "arabic": "عن أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «تَسَحَّرُوا، فَإِنَّ فِي السَّحُورِ بَرَكَةً».",
+      "meaning": "Anas ibn Mālik (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) said: \"Have Sahūr (pre-dawn meal) for, indeed, there is a blessing in Sahūr.\"",
+      "reference": "Sahih al-Bukhari 1923; Sahih Muslim 1095 · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h6105",
+      "kind": "hadith",
+      "arabic": "عن عمرو بن العاص رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «فَصْلُ مَا بَيْنَ صِيَامِنَا وصِيَامِ أهْلِ الكِتَابِ، أكْلَةُ السَّحَرِ».",
+      "meaning": "‘Amr ibn al-‘Ās (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"The difference between our fasting and the fasting of the People of the Book is the Suhūr meal.\"",
+      "reference": "Sahih Muslim 1096 · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h4457",
+      "kind": "hadith",
+      "arabic": "عَنْ زَيْدِ بْنِ ثَابِتٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: تَسَحَّرْنَا مَعَ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، ثُمَّ قَامَ إِلَى الصَّلاةِ، قُلْتُ: كَمْ كَانَ بَيْنَ الأَذَانِ وَالسَّحُورِ؟ قَالَ: قَدْرُ خَمْسِينَ آيَةً.",
+      "meaning": "Zayd ibn Thābit (may Allah be pleased with him) reported: We had Suhūr (pre-dawn meal) with the Prophet (may Allah's peace and blessings be upon him), and then he stood for prayer. I said: How long was the time between Adhān and Suhūr? He said: The time it takes to recite fifty verses.",
+      "reference": "Sahih al-Bukhari 1921; Sahih Muslim 1097 · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h4438",
+      "kind": "hadith",
+      "arabic": "عَنْ سَهْلِ بْنِ سَعْدٍ رَضِيَ اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «لَا يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ».",
+      "meaning": "Sahl ibn Sa‘d (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"People will continue to be good as long as they hasten to break the fast.\"",
+      "reference": "Sahih al-Bukhari 1957; Sahih Muslim 1098 · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h6185",
+      "kind": "hadith",
+      "arabic": "عن أنس بن مالك رضي الله عنه قال: كان رسولُ اللهِ صلى الله عليه وسلم يُفطِر قبْل أن يصلي على رُطَبات، فإن لم تكنْ رُطَباتٌ فَتُمَيْراتٌ، فإن لم تكنْ تُمَيْراتٌ، حَسَا حَسَواتٍ مِن ماء.",
+      "meaning": "Anas ibn Mālik (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) used to break his fast before praying by having three fresh dates. If there were no fresh dates, he would have dried dates; and if there were no dried dates, he would drink a few sips of water.",
+      "reference": "Sunan Abi Dawud, Jami' at-Tirmidhi and Musnad Ahmad (hasan) · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
     },
     {
       "id": "ramadan_two_joys",
@@ -118,12 +318,101 @@
       "event": "RAMADAN"
     },
     {
-      "id": "qadr_97_3_better_than_a_thousand",
-      "kind": "verse",
-      "arabic": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
-      "meaning": "The Night of Decree is better than a thousand months.",
-      "reference": "Surah al-Qadr 97:3",
+      "id": "h6271",
+      "kind": "hadith",
+      "arabic": "عن زيد بن خالد الجهني رضي الله عنه عن النبي صلى الله عليه وسلم أنه قال: «مَنْ فَطَّرَ صائمًا، كان له مِثْلُ أجْرِهِ، غَيْرَ أنَّهُ لاَ يُنْقَصُ مِنْ أجْرِ الصَّائِمِ شَيْءٌ».",
+      "meaning": "Zayd ibn Khālid al-Juhani (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"He who feeds a fasting person will earn the same reward as him (the fasting person), without diminishing anything from the reward of the fasting person.”",
+      "reference": "Jami' at-Tirmidhi, Sunan Ibn Majah, an-Nasa'i's as-Sunan al-Kubra, Sunan ad-Darimi and Musnad Ahmad (sahih) · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h4525",
+      "kind": "hadith",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «مَنْ نَسِيَ وَهُوَ صَائِمٌ، فَأَكَلَ أَوْ شَرِبَ، فَلْيُتِمَّ صَوْمَهُ، فَإِنَّمَا أَطْعَمَهُ اللهُ وَسَقَاهُ».",
+      "meaning": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Whoever forgets while fasting and eats or drinks, let him complete his fast, for it is Allah Who fed him and gave him drink.\"",
+      "reference": "Sahih al-Bukhari 1933; Sahih Muslim 1155 · HadeethEnc.com",
+      "tags": ["ramadan", "fasting", "mercy"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h4436",
+      "kind": "hadith",
+      "arabic": "عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَقُولُ: «مَنْ صَامَ يَوْمًا فِي سَبِيلِ اللهِ بَاعَدَ اللهُ وَجْهَهُ عَنِ النَّارِ سَبْعِينَ خَرِيفًا».",
+      "meaning": "Abu Sa‘īd al-Khudri (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah's peace and blessings be upon him) say: \"Whoever fasts a day in the way of Allah, Allah will keep his face away from the Fire seventy falls.\"",
+      "reference": "Sahih al-Bukhari 2840; Sahih Muslim 1153 · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h4507",
+      "kind": "hadith",
+      "arabic": "عن عائشة رضي الله عنها : \"أن حَمْزَةَ بن عَمْرٍو الأَسْلَمِيَّ قال للنبي صلى الله عليه وسلم : أصوم في السفر؟ - وكان كثير الصيام- فقال: \"إن شئتَ فصُم، وإن شئت فَأَفْطِرْ\".",
+      "meaning": "‘Ā'ishah (may Allah be pleased with her) reported: Hamzah ibn ‘Amr al-Aslami asked the Prophet (may Allah's peace and blessings be upon him): \"Should I fast while traveling?\" - and he used to fast often - He answered: \"If you wish then fast, and if you wish then do not fast.\"",
+      "reference": "Sahih al-Bukhari 1943; also in Sahih Muslim · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h4505",
+      "kind": "hadith",
+      "arabic": "عن أَبِي الدَّرْدَاءِ رضي الله عنه قال: «خَرَجْنَا مع رسول الله صلى الله عليه وسلم في شهر رمضان، في حَرٍّ شَدِيدٍ ، حتى إن كان أَحَدُنَا لَيَضَعُ يَدَهُ على رأسهِ من شِدَّةِ الْحَرِّ. وما فِينَا صائمٌ إلا رسولُ الله صلى الله عليه وسلم وعبد ُالله بن رَوَاحَةَ».",
+      "meaning": "Abu Ad-Dardā' (may Allah be pleased with him) reported: We set out during the month of Ramadan with the Messenger of Allah (may Allah's peace and blessings be upon him) in such intense heat that one of us would place his hand over his head (to protect himself) against the excessive heat, and none of us was fasting except the Messenger of Allah and ‘Abdullāh ibn Rawahah.\"",
+      "reference": "Sahih Muslim 1122; also in Sahih al-Bukhari · HadeethEnc.com",
+      "tags": ["ramadan", "fasting"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h3591",
+      "kind": "hadith",
+      "arabic": "عن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم كان يقول: «الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ، مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ».",
+      "meaning": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"The five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided.\"",
+      "reference": "Sahih Muslim 233 · HadeethEnc.com",
+      "tags": ["ramadan", "forgiveness"],
+      "event": "RAMADAN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h4944",
+      "kind": "hadith",
+      "arabic": "عَنْ عَائِشَةَ أُمِّ المُؤْمِنينَ رَضِيَ اللهُ عَنْهَا قَالَتْ: كَانَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ إِذَا دَخَلَ الْعَشْرُ أَحْيَا اللَّيْلَ، وَأَيْقَظَ أَهْلَهُ، وَجَدَّ وَشَدَّ الْمِئْزَرَ.",
+      "meaning": "‘Ā’ishah, Mother of the Believers, (may Allah be pleased with her) reported: With the start of the ten, the Messenger of Allah (may Allah's peace and blessings be upon him) would revive the night, wake up his family, exert himself, and tighten up the lower garment.",
+      "reference": "Sahih al-Bukhari 2024; Sahih Muslim 1174 · HadeethEnc.com",
+      "tags": ["ramadan", "prayer"],
+      "event": "LAST_TEN_NIGHTS",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "qadr_seek_in_odd_nights",
+      "kind": "hadith",
+      "arabic": "تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الأَوَاخِرِ مِنْ رَمَضَانَ",
+      "meaning": "Look for the Night of Decree in the odd nights of the last ten nights of Ramadan.",
+      "reference": "Sahih al-Bukhari 2017",
       "tags": ["ramadan"],
+      "event": "LAST_TEN_NIGHTS"
+    },
+    {
+      "id": "h4495",
+      "kind": "hadith",
+      "arabic": "عَنْ عَائِشَةَ أُمِّ المُؤْمنينَ رَضِيَ اللَّهُ عَنْهَا زَوْجِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: أَنَّ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ كَانَ يَعْتَكِفُ العَشْرَ الأَوَاخِرَ مِنْ رَمَضَانَ، حَتَّى تَوَفَّاهُ اللَّهُ، ثُمَّ اعْتَكَفَ أَزْوَاجُهُ مِنْ بَعْدِهِ.",
+      "meaning": "‘Ā’ishah, Mother of the Believers (may Allah be pleased with her) and wife of the Prophet (may Allah's peace and blessings be upon him) reported: The Prophet (may Allah's peace and blessings be upon him) used to practice I‘tikāf (seclusion for worship) during the last ten of Ramadan until he died. Then his wives observed I‘tikāf after him.",
+      "reference": "Sahih al-Bukhari 2026; Sahih Muslim 1172 · HadeethEnc.com",
+      "tags": ["ramadan"],
+      "event": "LAST_TEN_NIGHTS",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "last_ten_striving",
+      "kind": "hadith",
+      "arabic": "كَانَ رَسُولُ اللَّهِ ﷺ يَجْتَهِدُ فِي الْعَشْرِ الأَوَاخِرِ مَا لاَ يَجْتَهِدُ فِي غَيْرِهِ",
+      "meaning": "The Messenger of Allah ﷺ would strive in worship during the last ten nights more than at any other time.",
+      "reference": "Sahih Muslim 1175",
+      "tags": ["ramadan", "prayer"],
       "event": "LAST_TEN_NIGHTS"
     },
     {
@@ -136,13 +425,23 @@
       "event": "LAST_TEN_NIGHTS"
     },
     {
-      "id": "qadr_seek_in_odd_nights",
-      "kind": "hadith",
-      "arabic": "تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الأَوَاخِرِ مِنْ رَمَضَانَ",
-      "meaning": "Look for the Night of Decree in the odd nights of the last ten nights of Ramadan.",
-      "reference": "Sahih al-Bukhari 2017",
+      "id": "qadr_97_3_better_than_a_thousand",
+      "kind": "verse",
+      "arabic": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+      "meaning": "The Night of Decree is better than a thousand months.",
+      "reference": "Surah al-Qadr 97:3",
       "tags": ["ramadan"],
       "event": "LAST_TEN_NIGHTS"
+    },
+    {
+      "id": "h2754",
+      "kind": "hadith",
+      "arabic": "عن أبي هريرة رضي الله عنه قال: كان النبي صلى الله عليه وسلم يعتكف في كل رمضان عشرة أيام، فلما كان العام الذي قُبِضَ فيه اعتكف عشرين يوماً.",
+      "meaning": "Abu Hurayrah (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) used to observe I‘tikāf during each Ramadan for ten days. The year in which he died, he observed I‘tikāf for twenty days.",
+      "reference": "Sahih al-Bukhari 2044 · HadeethEnc.com",
+      "tags": ["ramadan"],
+      "event": "LAST_TEN_NIGHTS",
+      "source": "HadeethEnc"
     },
     {
       "id": "qadr_dua_for_pardon",
@@ -154,13 +453,13 @@
       "event": "LAST_TEN_NIGHTS"
     },
     {
-      "id": "last_ten_striving",
+      "id": "dhul_hijjah_sacrifice_hair_nails",
       "kind": "hadith",
-      "arabic": "كَانَ رَسُولُ اللَّهِ ﷺ يَجْتَهِدُ فِي الْعَشْرِ الأَوَاخِرِ مَا لاَ يَجْتَهِدُ فِي غَيْرِهِ",
-      "meaning": "The Messenger of Allah ﷺ would strive in worship during the last ten nights more than at any other time.",
-      "reference": "Sahih Muslim 1175",
-      "tags": ["ramadan", "prayer"],
-      "event": "LAST_TEN_NIGHTS"
+      "arabic": "إِذَا دَخَلَتِ الْعَشْرُ وَأَرَادَ أَحَدُكُمْ أَنْ يُضَحِّيَ فَلاَ يَمَسَّ مِنْ شَعَرِهِ وَبَشَرِهِ شَيْئًا",
+      "meaning": "When the ten days begin, whoever intends to offer a sacrifice should not cut anything of his hair or nails until he has sacrificed.",
+      "reference": "Sahih Muslim 1977",
+      "tags": ["dhul-hijjah"],
+      "event": "DHUL_HIJJAH_TEN"
     },
     {
       "id": "dhul_hijjah_best_days",
@@ -180,13 +479,54 @@
       "event": "DHUL_HIJJAH_TEN"
     },
     {
-      "id": "dhul_hijjah_sacrifice_hair_nails",
+      "id": "h2758",
       "kind": "hadith",
-      "arabic": "إِذَا دَخَلَتِ الْعَشْرُ وَأَرَادَ أَحَدُكُمْ أَنْ يُضَحِّيَ فَلاَ يَمَسَّ مِنْ شَعَرِهِ وَبَشَرِهِ شَيْئًا",
-      "meaning": "When the ten days begin, whoever intends to offer a sacrifice should not cut anything of his hair or nails until he has sacrificed.",
-      "reference": "Sahih Muslim 1977",
+      "arabic": "عن أبي هريرة رضي الله عنه قال: سمعت النبي صلى الله عليه وسلم يقول: «مَنْ حَجَّ لِلهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ».",
+      "meaning": "Abu Hurayrah (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah’s peace and blessings be upon him) say: \"Whoever performs Hajj without engaging in rafath  (sexual relations or obscene speech) or sinning will return like the day his mother gave birth to him.\"",
+      "reference": "Sahih al-Bukhari 1521; Sahih Muslim 1350 · HadeethEnc.com",
       "tags": ["dhul-hijjah"],
-      "event": "DHUL_HIJJAH_TEN"
+      "event": "DHUL_HIJJAH_TEN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h2759",
+      "kind": "hadith",
+      "arabic": "عَنْ عَائِشَةَ أُمِّ المُؤْمِنِينَ رَضِيَ اللَّهُ عَنْهَا أَنَّهَا قَالَتْ: يَا رَسُولَ اللَّهِ، نَرَى الجِهَادَ أَفْضَلَ العَمَلِ، أَفَلاَ نُجَاهِدُ؟ قَالَ: «لَا، لَكُنَّ أَفْضَلُ الجِهَادِ: حَجٌّ مَبْرُورٌ».",
+      "meaning": "‘Ā’ishah, Mother of the Believers, (may Allah be pleased with her) reported saying: O Messenger of Allah, we consider Jihad the best deed; should we not perform Jihad? He said, \"No; rather, the best Jihad is Mabrūr (accepted) Hajj.\"",
+      "reference": "Sahih al-Bukhari 1520 · HadeethEnc.com",
+      "tags": ["dhul-hijjah"],
+      "event": "DHUL_HIJJAH_TEN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "h65627",
+      "kind": "hadith",
+      "arabic": "عَنْ عَبْدِ اللهِ بْنِ مَسْعُودٍ قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «تَابِعُوا بَيْنَ الحَجِّ وَالعُمْرَةِ، فَإِنَّهُمَا يَنْفِيَانِ الفَقْرَ وَالذُّنُوبَ كَمَا يَنْفِي الكِيرُ خَبَثَ الحَدِيدِ، وَالذَّهَبِ، وَالفِضَّةِ، وَلَيْسَ لِلْحَجَّةِ الْمَبْرُورَةِ ثَوَابٌ إِلاَّ الجَنَّةُ».",
+      "meaning": "‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Perform Hajj and ‘Umrah in succession, for they expel poverty and sins just as the bellows expels impurities from iron, gold, and silver. There is no reward for an accepted Hajj except Paradise.\"",
+      "reference": "Jami' at-Tirmidhi, Sunan an-Nasa'i and Musnad Ahmad (sahih) · HadeethEnc.com",
+      "tags": ["dhul-hijjah", "forgiveness"],
+      "event": "DHUL_HIJJAH_TEN",
+      "source": "HadeethEnc"
+    },
+    {
+      "id": "q2_198",
+      "kind": "verse",
+      "arabic": "لَيْسَ عَلَيْكُمْ جُنَاحٌ أَن تَبْتَغُوا۟ فَضْلًا مِّن رَّبِّكُمْ ۚ فَإِذَآ أَفَضْتُم مِّنْ عَرَفَـٰتٍ فَٱذْكُرُوا۟ ٱللَّهَ عِندَ ٱلْمَشْعَرِ ٱلْحَرَامِ ۖ وَٱذْكُرُوهُ كَمَا هَدَىٰكُمْ وَإِن كُنتُم مِّن قَبْلِهِۦ لَمِنَ ٱلضَّآلِّينَ",
+      "meaning": "There is no blame upon you for seeking the bounty of your Lord [by trading]. But as you leave the plains of ‘Arafāt, remember Allah at the Sacred Site [in Muzdalifah] and remember Him for having guided you, for you were previously among those who had gone astray.",
+      "reference": "Surah al-Baqarah 2:198 · QuranEnc.com",
+      "tags": ["dhul-hijjah", "dhikr"],
+      "event": "DHUL_HIJJAH_TEN",
+      "source": "QuranEnc"
+    },
+    {
+      "id": "h2971",
+      "kind": "hadith",
+      "arabic": "عَنْ أَنَسٍ رَضيَ اللهُ عنهُ قَالَ: ضَحَّى النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ بِكَبْشَيْنِ أَمْلَحَيْنِ أَقْرَنَيْنِ، ذَبَحَهُمَا بِيَدِهِ، وَسَمَّى وَكَبَّرَ، وَوَضَعَ رِجْلَهُ عَلَى صِفَاحِهِمَا.",
+      "meaning": "Anas (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) sacrificed two black and white horned rams, which he slaughtered with his hand, as he mentioned Allah's name and said: \"Allāhu Akbar\" (Allah is the Most Great), and put his foot on their necks.",
+      "reference": "Sahih al-Bukhari 5565; Sahih Muslim 1966 · HadeethEnc.com",
+      "tags": ["dhul-hijjah", "dhikr"],
+      "event": "DHUL_HIJJAH_TEN",
+      "source": "HadeethEnc"
     },
     {
       "id": "arafah_fasting",

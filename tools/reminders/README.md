@@ -26,13 +26,21 @@ python -m unittest discover tools/reminders    # tests for the selection rules (
 3. Picks HadeethEnc hadith graded sahih and attributed to Sahih al-Bukhari and/or Sahih Muslim
    alone, up to 400 characters of English, leaving out those filed only under rulings (trade,
    family law, punishments and so on). It finds each one's number (see below).
-4. Deals verses and hadith out in turns, in a fixed shuffled order, and writes them 100 to a file
+4. Keeps each text once: a verse whose words repeat another's (a refrain such as "Indeed, your Lord
+   is the All-Mighty, the Most Merciful", or a verse a special day already shows) is left out after
+   its first appearance in the mushaf. Hadith that cite the same book number as another, or as a
+   special-day item, are printed for review: exclude the duplicate in `curation.json`, or list the
+   pair under `distinct` when they are different hadith filed under one number.
+5. Deals verses and hadith out in turns, in a fixed shuffled order, and writes them 100 to a file
    (`everyday-000.json`, ...) with `library.json` holding the count. The app parses only the file
    for the day it shows. Every file carries the sources' copyright and version notices.
-5. Checks every Arabic text in `reminders.json`: verses letter for letter against Tanzil, hadith
+6. Fills in the special-day items in `reminders.json` that carry a `"source"` (HadeethEnc or
+   QuranEnc) with the source's own text and reference, and leaves them out of the rotation (see
+   "Special-day items from the sources" below). It also adds the sources' notices to that file.
+   Checks every other Arabic text in `reminders.json`: verses letter for letter against Tanzil, hadith
    against the full Arabic of the book and number cited first. Items from other books must carry
    their grading in the reference, e.g. `Jami' at-Tirmidhi 761 (hasan)`.
-6. Writes `review.tsv`, the checklist for the scholar review, and the source versions into
+7. Writes `review.tsv`, the checklist for the scholar review, and the source versions into
    `app/src/main/res/values/strings_reminder_sources.xml`.
 
 ## Verse rules
@@ -62,3 +70,25 @@ edition (the one sunnah.com and HadeethEnc cite). In places the dataset's number
 ahead of or behind the printed editions', so matched numbers are marked `matched` in
 `review.tsv` and need checking. A HadeethEnc number whose text is clearly another hadith is replaced, and the
 build prints it.
+
+## Special-day items from the sources
+
+To show a HadeethEnc hadith or a QuranEnc verse on a special day, add it to `reminders.json` with
+only its id, tags, event and source, where it should fall in its event's order, and rebuild:
+
+```json
+{ "id": "h5394", "tags": ["friday"], "event": "JUMUAH", "source": "HadeethEnc" }
+{ "id": "q62_10", "tags": ["friday"], "event": "JUMUAH", "source": "QuranEnc" }
+```
+
+The build fills in `kind`, `arabic`, `meaning` and `reference`, and stops if the item breaks a
+rule: a hadith must be graded sahih or hasan by HadeethEnc, at most 400 characters, and from
+al-Bukhari or Muslim with a number found, or from the Sunan books it knows (`SUNAN_BOOKS`); a
+verse or passage (up to three verses) must have no footnote marker, be at most 320 characters and
+end a sentence. The item then leaves the everyday rotation (a verse whenever a special day shows
+any of its ayahs), so nothing is shown twice.
+
+Each event's items are shown once a year in their order over its days (`DayReminders.forDate`),
+so keep anything tied to a date in its place, and keep each multi-day event's items at or under
+its number of days (51 Fridays, 32 white days, 20 Ramadan days, 10 nights, 8 days of Dhul Hijjah):
+a longer pool moves round year by year and its items lose their days.

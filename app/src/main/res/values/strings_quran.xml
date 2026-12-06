@@ -82,5 +82,5 @@
     <string name="quran_order_chosen">My surahs</string>
     <string name="quran_order_random">Random</string>
     <string name="quran_set_sunnah">Surahs of the day</string>
-    <string name="quran_set_sunnah_hint">Al-Kahf on Fridays, Al-Mulk at night</string>
+    <string name="quran_set_sunnah_hint">On the home page: al-Kahf on Fridays, al-Mulk at night</string>
 </resources>

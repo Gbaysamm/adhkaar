@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToKey
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureScreenRoboImage
@@ -205,4 +206,58 @@ class GoalScreenshotTest {
 
     @Test
     fun readerHeading() = shoot("24-reader-heading") { org.adhkaar.app.ui.quran.QuranReader(151, onClose = {}, counting = false) }
+
+    @Test
+    fun tabHeading() {
+        store.setLastPage(150)
+        read(1, 150)
+        shoot("25-tab-heading") { tab() }
+    }
+
+    @Test
+    fun tabNight() {
+        store.setLastPage(150)
+        read(1, 150)
+        store.update { it.copy(theme = org.adhkaar.app.data.quran.PageTheme.NIGHT) }
+        shoot("30-tab-night") { tab() }
+    }
+
+    @Test
+    fun tabSaved() {
+        val q = org.adhkaar.app.data.quran.Quran
+        listOf(q.index(2, 255), q.index(2, 286), q.index(18, 10), q.index(94, 5), q.index(94, 6)).forEach { store.toggleSaved(it) }
+        shoot("26-tab-saved", act = {
+            compose.onNodeWithText("Saved").performClick()
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.onNode(androidx.compose.ui.test.hasScrollToKeyAction()).performScrollToKey("browse")
+        }) { tab() }
+    }
+
+    @Test
+    fun readerCountingHint() {
+        org.adhkaar.app.ui.quran.ReadingHintTime.shownMillis = 600_000L
+        shoot("27-reader-counting-hint") { org.adhkaar.app.ui.quran.QuranReader(50, onClose = {}, counting = true) }
+    }
+
+    @Test
+    fun readerLookingHint() {
+        org.adhkaar.app.ui.quran.ReadingHintTime.shownMillis = 600_000L
+        shoot("28-reader-looking-hint") { org.adhkaar.app.ui.quran.QuranReader(50, onClose = {}, counting = false) }
+    }
+
+    @Test
+    fun sky() {
+        // Forty days in: one missed day a grace covered, a Qur'an goal kept most days.
+        val state = org.adhkaar.app.data.SessionState.get(context)
+        context.getSharedPreferences("session", Context.MODE_PRIVATE).edit().putString("first_seen", today.minusDays(45).toString()).commit()
+        store.setGoal(ReadingGoal.daily(2, today.minusDays(45)), today.minusDays(45))
+        for (ago in 1L..40L) {
+            if (ago == 9L) continue
+            state.complete(org.adhkaar.app.data.SessionType.MORNING, today.minusDays(ago), 6 * 60)
+            state.complete(org.adhkaar.app.data.SessionType.EVENING, today.minusDays(ago), 17 * 60)
+            read(ago, (ago * 2).toInt(), (ago * 2 + 1).toInt())
+        }
+        state.complete(org.adhkaar.app.data.SessionType.MORNING, today, 6 * 60)
+        shoot("29-sky") { org.adhkaar.app.ui.home.StreakSheet(emptySet(), today) {} }
+    }
 }

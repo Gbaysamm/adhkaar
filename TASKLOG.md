@@ -8,7 +8,7 @@ The running record of what we're doing on Adhkaar: what was asked, what was deci
 
 ## Current status (updated 2026-11-24)
 
-- **Last released build:** 0.1.7 (testing), `versionCode 8`. Released 2026-09-27.
+- **Last released build:** 0.1.8 (testing), `versionCode 9`. Released 2026-12-06: the APK is on the site, and `site/version.json` announces it in the app. Debug-signed `benchmarkRelease`, the same key as 0.1.7.
 - **Built since 0.1.7, not yet released:**
   - A new **Qur'an tab and reader**: the Madinah mushaf, 604 pages line by line from the King Fahd Complex's fonts, no downloads. A book-style page curl, full-screen reading, a page scrubber, hizb and sajdah marks, an ayah sheet, and ayahs shared as cards. Code is in `app/src/main/java/org/adhkaar/app/ui/quran/`.
   - The evening-before fasting text fix and the clipped Today widget fix (already in CHANGELOG "Unreleased").
@@ -151,8 +151,123 @@ Caveat: in Arabic search, Bismillah is drawn as one ligature by the Uthmanic fon
 - **Recent tiles** are glass. Each has a ring for the time already spent on the page (a tick once read), the Arabic name, the name and the page. Two tiles share the width; more scroll.
 - The full test suite hangs when every screenshot test runs together. Run the screenshot tests by name, e.g. `--tests "...GoalScreenshotTest.tab*"`.
 
+**Committed a8997ff (2026-12-05).** Then, the same day:
+- **Qur'an reminder gaps.**
+  - Permissions are now checked against `AppSettings.strictestInUse`: the firmest of the adhkaar level and every collection's level. Setup, onboarding and the Home notice use it, so a Lockdown chosen only for the Qur'an (or Before sleep) asks for what Lockdown needs.
+  - "Your reading" shows "Lockdown needs …. Tap to allow." when they're missing.
+  - The foreground service's Play description now mentions the daily Qur'an.
+- **A1 alarms, checked on the owner's Xiaomi (HyperOS, Android 16).**
+  - The app is battery-exempt (standby bucket 5), with background running, exact alarms and MIUI Autostart allowed.
+  - Sessions use `setAlarmClock`; after-salah, collections and the Qur'an are exact.
+  - Re-armed on boot, quick boot, update, time and timezone changes, and the exact-alarm permission changing.
+  - **Fixed:** al-Mulk and Friday al-Kahf were inexact with a 1 h window; both are now exact. The 20:00 calendar check stays inexact.
+- **B1 battery.**
+  - Since the last charge: 93 wakeups, about 16 s running in total, 1.45 mAh in the background (of 6000). That's very light.
+  - **Fixed:** the widgets' `updatePeriodMillis` was 30 min, which wakes the phone, duplicating `WidgetTicker` (which never wakes it). Set to 0.
+- **Smoothness.**
+  - `AlarmScheduler.scheduleAll` moved off the main thread in `AdhkaarApp.onCreate`.
+  - Cold start: debug build ~1.9 s, the optimised `benchmarkRelease` (R8 + baseline profile) ~0.38 s. The owner now has the optimised build installed; judge smoothness on that, never on debug.
+- **Swipe between tabs.** The tabs are a `HorizontalPager` (only the visible page composed). The tab bar's drop follows the pager's exact position (`GlassTabBar(position = …)`), with a tick when a swipe crosses into a new tab. Taps slide the pages there.
+- **Bismillah on the page card.** On the card, the line step is short for its width, so the surah frame spilled below its line and the Bismillah touched it. The Bismillah now sits between the frame's ink and its line's foot, sized to fit (`PageLayouts`). Checked on the card (page 151) and in the reader, and on the phone.
+- **Page card footer.** The owner found the floating "3 pages a day" pill confusing: nothing said it was the goal. The footer is now two parts: where you are (surah, page, the arrow), a hairline, then "⚑ Today's goal · <goal>", today's share and the marks, all on one left edge. Render: `quran-25-tab-heading`.
+- **Page card, frosted.** The footer is a frosted-glass pane (Haze over the page itself), resting in the page's fade (kept at the owner's request). It's inset 8 dp with a 14 dp radius, so its corners run parallel to the card's. It has a soft gold lift and a white top edge. Inside: the surah and page on one line, a hairline, then Today's goal with the arrow beside it (48 dp, below the line).
+- **Glass on trial: liquid vs frosted.** The owner asked to compare. The pane has both styles. *Liquid* (API 33+) redraws the page inside the pane, offset to line up, through an AGSL lens that bends it near the rim. It adds a 1.5 dp blur, a paper veil (0.55), a top sheen and a lit edge. *Frosted* is the Haze blur. Holding the pane switches between them (`Pane.liquid`, kept while the app runs). Remove the toggle and the loser once the owner picks.
+  - First liquid try failed on the phone: the copy was the unfaded page, so dark sharp words showed behind the pane's text. Now the copy is the card as it looks (page plus fade), and the fade stops at 84% paper, so a faint trace of the page runs under the glass for it to bend.
+- **Liquid glass chosen** by the owner. The toggle is removed. Frosted (Haze) stays only as the fallback below API 33.
+- **Saved tab redone.** It's grouped under each surah (Latin name left, Arabic right). `SavedCard` matches the search's `FoundCard`: a ref tag, the page, a bookmark, the Arabic right to left (2 lines), and the meaning (2 lines). Render: `quran-26-tab-saved`.
+- **Surah of the moment on Home** (the owner: al-Mulk on the Qur'an tab made no sense; it belongs where the after-salah adhkaar show). `SunnahSurahs.due` (pure, tested):
+  - al-Mulk from Isha until Fajr ("Tonight around <al-Mulk's time>" before its time, then "Before you sleep"). The night belongs to the day it began on.
+  - al-Kahf on Friday, Fajr to Maghrib.
+  - Each card goes once its pages are read (`MULK_PAGES`, `KAHF_PAGES`).
+  - `SurahMomentCard` sits with the moment cards on Home, and a tap opens the reader, counting.
+  - Removed from the Qur'an tab (`SunnahCard` deleted). The "Surahs of the day" setting still switches it.
+- **Bug: the page card's arrow didn't open the page.** The liquid glass's copy of the page swallowed taps (empty handlers). It now opens the page, and the arrow has its own press response.
+- Cards drop the mushaf's ۞ mark (`cardText`).
+- **Thin text fixed.** On the owner's Android 16 phone, every Inter label rendered at 400. The weights were set through `FontVariation` on one variable font, which newer Android ignores; Robolectric renders hid it.
+  - Inter and Noto Sans Arabic are now one static file per weight (400/500/600/700), and Noto Serif Display is a static file at 82% width (`noto_serif_display_condensed`).
+  - All were cut with fontTools and subset to the app's languages (Latin + Ext-A/B + IPA bits + Ext Additional + combining marks + punctuation; Arabic blocks for Arabic/Urdu), keeping kern/liga/mark/tnum/case/frac.
+  - Fonts went from 1,991 KB to 1,198 KB. A scan of strings, code and assets found no characters lost.
+- **Reminder for today card.**
+  - Everything is centred on one axis: the heading "Reminder for today" and the Hijri date in sentence case, no tracking; the quote; the ornament; and the source in gold, with the credited site on its own quieter line.
+  - The corners balance: the kind (a quote for a hadith, the mushaf for an ayah, a bulb for a fact) top-left, and Share top-right, in matching 36 dp glass.
+  - `ReminderReading` changed, so the sheet's source line matches too.
+- **No tracking, no forced capitals** anywhere: `Type.overline` is 12 sp sentence case with no letter-spacing, and the `.uppercase()` and positive tracking are removed across the UI and the share images. Arabic's explicit 0 spacing is kept.
+- **Qur'an on Home:** `QuranTodayCard` shows the goal, today's count with a ring, and where to go on from. A tap reads on, counting. The mushaf loads off the main thread.
+- **Qur'an in Insights:** an "Adhkaar" heading, then a "Qur'an" section with the reading streak, pages this month, through the Qur'an %, and the last 30 days as bars plus the best run (`QuranInsights`, tested).
+- **Reader opening hint:** under the ring for 5 s, pointing at it: "Counting as reading · Just looking", or "Just looking · Count it". Renders `quran-27`/`28`.
+- **Day reminders repeating** (fixed by a helper agent):
+  - Event pools were used every event day (`epochDay % pool`), so Ramadan cycled 5 items. Event items are now placed once per Hijri year across their days, and other event days fall back to the everyday rotation.
+  - 44 duplicates were removed via `tools/reminders/build.py` and `curation.json` (1231 → 1187 everyday items).
+  - Ramadan 1448 now shows 29 different reminders, and the minimum gap is 350 days. `DayReminderRepeatsTest` covers it.
+  - Open content questions are listed in the owner summary of 5 Dec.
+- **R1 rewards and the reminder ladder: built 5 Dec** (the owner approved the plan: "implement it, we'll fix it as we go").
+  - `data/Habit.kt` (tested): a day is *kept* when the enabled sessions are done and, if a Qur'an goal is set, some Qur'an that day (today: today's share). Keeping 7 days in a row earns a grace day (hold up to 2); a missed day uses one and the streak carries on. The streak everywhere (Home, Insights, widgets, session screen) uses it, through `rememberHabit`.
+  - **"Your sky"** (the streak sheet): a star per kept day (graced days fainter), a moon that waxes with this Hijri month's Qur'an days, then tiles for Qur'an days and grace days, Today (Morning, Evening, Qur'an, "1 of 3 done"), and the next milestone, then the hadith of consistency (Bukhari 6464, Muslim 783). Render `quran-29-sky`.
+    - The owner rejected the first version as congested. It was redone in three rounds: calm small stars that keep clear of the text and the moon, a true waxing moon, everything on one tile style, and the sky as the sheet's full-width header with the title in it (`GlassDialog(hero = …)`).
+  - `session/HabitNudges.kt` (tested): 45 min before a session's time ends, if undone, "Keep your N-day streak" or "still open". At most 4 nudges a day, inexact alarms (request codes 150+). The morning after a missed day, the morning reminder says "Start again today".
+  - **Comeback card** on Home after missed days. **Ramadan card** on Home from 9 Sha'ban to 3 Ramadan, if no Ramadan goal is set; it opens the goals.
+  - The daily Qur'an notification says how far behind an even pace you are (`GoalMath.behind`) on goals with an end date.
+- **Content (helper agent, 5 Dec):** every new item is verbatim from HadeethEnc/QuranEnc, sahih or hasan.
+  - Friday 4 → 15 items, White days 3 → 4, Ramadan days 1–20 5 → 16, last ten 5 → 8, Dhul Hijjah 1–8 3 → 8.
+  - Moved: hair and nails → 1 Dhul Hijjah; "when Ramadan comes" → day 1; "seek it in the odd nights" before those nights.
+  - Open for the owner: raise the 400-character limit for event items (would add the core Friday hadith); 6 Sunan items without numbers; 62:10 and 2:198 allowed outside the rules; a scholar to review `tools/reminders/review.tsv` before launch.
+- **Owner's review on the phone (5 Dec, night):**
+  - Home's cards had uneven gaps: the comeback card added space below and the next card above. All the day's cards now sit in one column with one gap (`spacedBy(Space.m)`), and no card adds its own.
+  - The streak pill hid at 0, so "Your sky" couldn't be found after a slip. It's always shown now (grey at 0), and the comeback card opens the sky too.
+  - "Your sky" title uses the display serif, like the other headers. Faint uncounted stars keep the sky from being bare at 0.
+  - The al-Mulk/al-Kahf card is now shaped like the moment card: the surah's Arabic name as its badge, and one line ("3 pages · a sunnah each night").
+  - The Qur'an card's glass was milky on the night page. On a dark page it's now smoked glass, with a dim rim and gold at its foot (render `quran-30-tab-night`).
+  - Session card before its window: the greyed-out "Opens tomorrow at 6:00 AM" button (with its clock jammed at the edge) and the "Best read from…" sentence said 6:00 three times. It's now one row: a clock badge, "Opens tomorrow at 6:00 AM", and "Best read until 8:30 AM". The button shows only when it can be pressed.
+- **Loopholes (owner, 5 Dec night):**
+  - Full screen could be closed with the X at once. A session the reminder opened (and a collection it holds) now asks "Leave your adhkaar?" with the streak and the hadith, and leaving takes a 5 s hold (`HoldConfirmDialog`, shared with the pause). Sessions opened by hand still close freely.
+  - **Hidden skip** (owner: "so it doesn't feel like a jail"): hold the counter 1.5 s on a repeated dhikr, once said at least once. It skips the rest of that count, and the session still completes and records.
+  - An audit agent found 19 issues. Fixed:
+    - **Test kit replaced a live session.** A test never replaces what the reminder holds.
+    - **Editing the end time or prayer times closed the window.** The closing time is fixed in `PendingSession` at start.
+    - **Changing a collection's mode lifted Lockdown.** The mode is fixed at start.
+    - **The collection X under Lockdown.** Now hidden, or hold-to-leave in Full screen.
+    - **A manual start replaced a held collection.** It reopens the held one; Library's "waiting" now ignores collections and tests.
+    - **Collections swapping each other.** A collection the reminder holds is busy.
+    - **Stale screens recording later.** `complete` needs the matching pending session and records its date.
+    - **Widget start carrying old counts.**
+    - Pauses stay unlimited (the owner: a cap of 2 is too restrictive). Each still takes the 5 s hold.
+    - **After a reboot, the window-end check is re-armed** (it was lost, so a session waited all day).
+    - **Catch-up after a reboot** only starts a session whose time is still open.
+    - **The install day** is neither missed nor a broken streak unless it was kept.
+  - Still open from the audit:
+    - split screen during Lockdown;
+    - the clock-change trick around a break;
+    - the streak recomputed from today's settings and goal for past days;
+    - changing the date to fix a missed day;
+    - lowering the Qur'an goal releasing its hold;
+    - `commit()` on the main thread.
+- **Adhkaar content (helper agent, 5 Dec).** Sources: the hisnmuslim.com API, HadeethEnc, the sunnah.com text (via the hadith-api) and QuranEnc, all verbatim. sunnah.com and dorar.net themselves were blocked.
+  - Morning added: tahlil ×100 (Bukhari 3293, Muslim 2691) and istighfar ×100 (Bukhari 6307, Muslim 2702). Morning now has 21, evening 18.
+  - 7 new collections: Night prayer 8, Ramadan 5 (includes Laylat al-Qadr), Dhul Hijjah 6, Travel 8, Worry and hardship 9, Rain and wind 7, Illness and healing 5. Everyday duas went from 14 to 10 (5 moved into the new collections, istikharah added).
+  - **Owner's decision: include Hisn 80, 81, 89 and 98.** They were added with honest grading lines:
+    - ushhiduka ×4 (Abu Dawud 5069; Ibn Baz hasan, al-Albani da'if);
+    - ma_asbaha_bi (Abu Dawud 5073);
+    - asbahna_fathahu (Abu Dawud 5084; the Arna'uts hasan, al-Albani da'if);
+    - salawat ×10 (at-Tabarani, al-Haythami: one chain jayyid; Sahih at-Targhib).
+  - Morning now has 25 items, evening 22. The evening vowels of Hisn 89 were added by the helper to match the morning, so they need proofreading.
+  - For the owner:
+    - The transliterations need proofreading.
+    - Some translations use Thee/Thou.
+    - The new titles aren't translated into ar/ha/ig/ur/yo.
+- **Share cards redone (owner, 6 Dec):** the arch-and-crescent cards and their 3 looks are replaced by one card in the look of Today's "Reminder for today" (the owner's choice):
+  - night glass lit warm from the top, with a fine rim;
+  - a centred glass badge (a quote for a dhikr, the mushaf for an ayah), then the name, and in gold the count or "The Noble Qur'an";
+  - the Arabic as the hero (up to 46 sp for short texts, the mushaf's script for an ayah), the meaning in the serif with balanced lines;
+  - the gold ornament, the source in gold with the credited site on its own line, and "Adhkaar" at the foot.
+  - The ayah share uses it too. Renders: `new-share-card-*`.
+  - **Long texts** (Arabic plus meaning over 480 letters, e.g. Ayat al-Kursi) get a tall 9:16 story card, so the words stay readable (Arabic up to 30 sp, meaning at least 11.5 sp). It's shown at 80% width in the share preview.
+- **Notifications list** given to the owner. Proposed additions, awaiting the owner's choice: milestones, Qur'an goal halfway/done, Ramadan and Laylat al-Qadr nights, Dhul Hijjah, a weekly summary.
+- Still open from the reward plan: a short "essentials" version for comebacks (the owner picks which adhkaar), and a Ramadan look for the sky.
+- **Goal:** Play Store test launch before Ramadan (about 8 Feb 2027).
+- **Release 0.1.8 (6 Dec):** the owner asked to commit, put the new APK on the site and push. Commit on `quran-engine`, `main` fast-forwarded to it and pushed (the site and the update notice read from `main`).
 
-**Builds:** use `./gradlew :app:installDebug` for quick checks (~1–2.5 min); the optimised `installBenchmarkRelease` (R8) takes 3–6 min, only before a release or to judge smoothness.
+
+**Builds:** use `./gradlew :app:installDebug` for quick checks (~1–2.5 min); the optimised `installBenchmarkRelease` (R8) took ~9 min at a 2.5 GB Gradle heap (raised to 4 GB, 5 Dec); use it only before a release or to judge smoothness. The owner finds 9 min too slow: check UI with installDebug.
 
 ## Open issues
 

@@ -14,7 +14,10 @@ class CollectionsContentTest {
 
     @Test
     fun `the expected collections exist`() {
-        assertEquals(listOf("after_salah", "before_sleep", "waking", "daily"), collections.map { it.id })
+        assertEquals(
+            listOf("after_salah", "before_sleep", "waking", "daily", "night_prayer", "ramadan", "dhul_hijjah", "travel", "hardship", "rain", "illness"),
+            collections.map { it.id },
+        )
     }
 
     @Test

@@ -108,7 +108,7 @@ private fun ModeCard(icon: ImageVector, title: Int, body: Int, pros: Int, cons: 
 @Composable
 private fun TradeOff(label: Int, text: Int, color: androidx.compose.ui.graphics.Color) {
     Column {
-        Text(stringResource(label).uppercase(), style = Type.overline.copy(color = color))
+        Text(stringResource(label), style = Type.overline.copy(color = color))
         Spacer(Modifier.height(Space.xs))
         Text(stringResource(text), style = Type.bodyM)
     }

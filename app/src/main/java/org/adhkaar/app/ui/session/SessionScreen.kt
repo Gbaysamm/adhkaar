@@ -157,14 +157,18 @@ fun SessionScreen(type: SessionType, onFinish: () -> Unit) {
         key = type.key,
         overline = stringResource(if (morning) R.string.session_overline_morning else R.string.session_overline_evening),
         items = items,
-        initialProgress = state.progress(),
+        // Only this session's own counts: kept counts of another day or session are never carried in.
+        initialProgress = if (state.pending?.let { it.type == type && it.collection == null } == true) state.progress() else emptyMap(),
         onProgress = { state.saveProgress(it) },
         // The page kept belongs to the pending session; one about to be started opens as usual.
         initialPage = if (state.pending?.type == type) state.page() else -1,
         onPage = { state.savePage(it) },
         showClose = pending?.test == true || !SessionLauncher.isLockdownActive(context),
-        // Closing keeps the progress saved for later, so there is nothing to confirm.
+        // Opened by hand, closing keeps the progress for later: nothing to confirm. Opened by the
+        // reminder (Full screen), leaving asks first and takes a hold, as a pause does.
         closeConfirmTitle = null,
+        holdToLeave = enforced != null && !enforced.test,
+        streak = { org.adhkaar.app.data.Habit.of(context).streak },
         bottomControls = if (enforced?.test == true) {
             {
                 // A test can be ended at any time; it records nothing.
@@ -177,7 +181,7 @@ fun SessionScreen(type: SessionType, onFinish: () -> Unit) {
                 BreakControl(
                     AlertPolicy.windowEndMillis(enforced, SessionLauncher.windowMinutes(context, enforced)),
                     remaining = { AlertPolicy.remaining(items.map { it.id to it.count }, state.progress()) },
-                    streak = { Streaks.current(state.historyFlow.value, LocalDate.now()) },
+                    streak = { org.adhkaar.app.data.Habit.of(context).streak },
                 ) { minutes ->
                     SessionLauncher.takeBreak(context, minutes)
                     onFinish()
@@ -190,7 +194,7 @@ fun SessionScreen(type: SessionType, onFinish: () -> Unit) {
             Summary(
                 adhkaar = items.size,
                 minutes = ((System.currentTimeMillis() - started) / 60_000L).toInt().coerceAtLeast(1),
-                streak = Streaks.current(state.historyFlow.value, LocalDate.now()),
+                streak = org.adhkaar.app.data.Habit.of(context).streak,
             )
         },
         completion = { summary -> CompletionView(type, summary, onDone = onFinish) },
@@ -207,6 +211,7 @@ fun SessionScreen(type: SessionType, onFinish: () -> Unit) {
  * [initialPage]: the page last shown (-1 for none) and [onPage] keeps it, for a caller that keeps
  * progress; the screen's own saved state restores the page either way.
  * [closeConfirmTitle]: when set, closing part-way (close button or back) asks first, with this title.
+ * [holdToLeave]: closing part-way (close button or back) asks with the reminder and takes a hold.
  */
 @Composable
 fun DhikrSession(
@@ -223,6 +228,8 @@ fun DhikrSession(
     onComplete: () -> Summary,
     completion: @Composable (Summary) -> Unit,
     onFinish: () -> Unit,
+    holdToLeave: Boolean = false,
+    streak: () -> Int = { 0 },
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -312,11 +319,62 @@ fun DhikrSession(
     // Leaving part-way loses the counts, so ask first; with nothing counted or all said, just close.
     val remaining = items.count { !isDone(it) }
     val askBeforeClosing = closeConfirmTitle != null && counts.values.any { it > 0 } && remaining > 0
+    val holdBeforeClosing = holdToLeave && remaining > 0 && summary == null
     var confirmingClose by rememberSaveable(key) { mutableStateOf(false) }
+    var holdingClose by rememberSaveable(key) { mutableStateOf(false) }
     fun close() {
-        if (askBeforeClosing) confirmingClose = true else onFinish()
+        when {
+            holdBeforeClosing -> holdingClose = true
+            askBeforeClosing -> confirmingClose = true
+            else -> onFinish()
+        }
     }
-    BackHandler(enabled = askBeforeClosing) { confirmingClose = true }
+    BackHandler(enabled = holdBeforeClosing || askBeforeClosing) { close() }
+    if (holdingClose) {
+        val left = remember { remaining }
+        val days = remember { streak() }
+        HoldConfirmDialog(
+            title = stringResource(R.string.leave_confirm_title),
+            left = left,
+            days = days,
+            holdText = stringResource(R.string.leave_confirm_hold),
+            onStay = { holdingClose = false },
+        ) {
+            holdingClose = false
+            onFinish()
+        }
+    }
+    // The hidden skip: holding the counter on a repeated dhikr, once it has been said at least once.
+    var skipping by rememberSaveable(key) { mutableStateOf<String?>(null) }
+    skipping?.let { id ->
+        val d = items.firstOrNull { it.id == id }
+        if (d == null) {
+            skipping = null
+        } else {
+            GlassDialog(stringResource(R.string.skip_title), onDismiss = { skipping = null }) {
+                Text(stringResource(R.string.skip_text, counts[d.id] ?: 0, d.count), style = Type.bodyM.copy(color = Nur.textSecondary))
+                Spacer(Modifier.height(Space.xl))
+                PrimaryButton(stringResource(R.string.skip_keep), Modifier.fillMaxWidth(), icon = null) { skipping = null }
+                Spacer(Modifier.height(Space.s))
+                QuietButton(stringResource(R.string.skip_confirm)) {
+                    skipping = null
+                    hasTapped = true
+                    counts[d.id] = d.count
+                    onProgress(counts.toMap())
+                    val index = items.indexOf(d)
+                    val next = nextIncomplete(index)
+                    if (next == null) {
+                        Haptics.success(view)
+                        val result = onComplete()
+                        scope.launch { delay(350); summary = result }
+                    } else {
+                        Haptics.confirm(view)
+                        scope.launch { delay(250); pager.animateScrollToPage(next, animationSpec = Motion.enter()) }
+                    }
+                }
+            }
+        }
+    }
     if (confirmingClose && closeConfirmTitle != null) {
         LeaveDialog(
             title = closeConfirmTitle,
@@ -368,6 +426,15 @@ fun DhikrSession(
                     CounterOrb(
                         currentCount, current.count,
                         readiness = { readiness.value },
+                        // Only for a count of more than one, and once it has been said at least once.
+                        onHold = {
+                            val d = items[pager.currentPage]
+                            val c = counts[d.id] ?: 0
+                            if (d.count > 1 && c in 1 until d.count) {
+                                Haptics.confirm(view)
+                                skipping = d.id
+                            }
+                        },
                         onTap = { tap(pager.currentPage) },
                     )
                 }
@@ -495,47 +562,54 @@ internal fun BreakControl(
         val minutes = chosen ?: return
         val left = remember { remaining() }
         val days = remember { streak() }
-        GlassDialog(stringResource(R.string.break_confirm_title), onDismiss = close) {
-            Text(pluralStringResource(R.plurals.break_confirm_left, left, left), style = Type.bodyL)
-            if (days > 1) {
-                Spacer(Modifier.height(Space.s))
-                Text(pluralStringResource(R.plurals.break_confirm_streak, days, days), style = Type.bodyM.copy(color = Nur.textSecondary))
-            }
-            Spacer(Modifier.height(Space.l))
-            // The reminder the whole app is built on: remembrance is what gives the heart life.
-            GlassCard(Modifier.fillMaxWidth(), level = 2) {
-                Text(
-                    "مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ",
-                    style = Type.arabicAccent,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(Space.s))
-                Text(
-                    stringResource(R.string.break_confirm_hadith),
-                    style = Type.bodyM,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(Space.xs))
-                Text(
-                    stringResource(R.string.break_confirm_source).uppercase(),
-                    style = Type.overline.copy(color = LocalAura.current.accent),
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
-            }
-            Spacer(Modifier.height(Space.xl))
-            PrimaryButton(stringResource(R.string.break_confirm_stay), Modifier.fillMaxWidth(), icon = null) {
-                close()
-            }
-            Spacer(Modifier.height(Space.s))
-            // Pausing takes a deliberate hold, with the reminder above still in view while it fills.
-            HoldButton(stringResource(R.string.break_confirm_hold, breakLength(minutes))) {
-                close()
-                onBreak(minutes)
-            }
+        HoldConfirmDialog(
+            title = stringResource(R.string.break_confirm_title),
+            left = left,
+            days = days,
+            holdText = stringResource(R.string.break_confirm_hold, breakLength(minutes)),
+            onStay = close,
+        ) {
+            close()
+            onBreak(minutes)
         }
+    }
+}
+
+/**
+ * Asked before stepping away from the adhkaar (a pause, or leaving what the reminder opened): how
+ * little is left, the streak, and the reminder that remembrance is life. Staying is the main
+ * action; going takes a deliberate hold, with the reminder still in view while it fills.
+ */
+@Composable
+private fun HoldConfirmDialog(title: String, left: Int, days: Int, holdText: String, onStay: () -> Unit, onConfirm: () -> Unit) {
+    GlassDialog(title, onDismiss = onStay) {
+        Text(pluralStringResource(R.plurals.break_confirm_left, left, left), style = Type.bodyL)
+        if (days > 1) {
+            Spacer(Modifier.height(Space.s))
+            Text(pluralStringResource(R.plurals.break_confirm_streak, days, days), style = Type.bodyM.copy(color = Nur.textSecondary))
+        }
+        Spacer(Modifier.height(Space.l))
+        GlassCard(Modifier.fillMaxWidth(), level = 2) {
+            Text(
+                "مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ",
+                style = Type.arabicAccent,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(Space.s))
+            Text(stringResource(R.string.break_confirm_hadith), style = Type.bodyM, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            Spacer(Modifier.height(Space.xs))
+            Text(
+                stringResource(R.string.break_confirm_source),
+                style = Type.overline.copy(color = LocalAura.current.accent),
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+            )
+        }
+        Spacer(Modifier.height(Space.xl))
+        PrimaryButton(stringResource(R.string.break_confirm_stay), Modifier.fillMaxWidth(), icon = null, onClick = onStay)
+        Spacer(Modifier.height(Space.s))
+        HoldButton(holdText, onConfirm)
     }
 }
 

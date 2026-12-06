@@ -28,9 +28,20 @@ object SessionLauncher {
 
     /** The mode that applies to what's waiting: a collection's own, or the morning/evening one. */
     fun strictnessFor(context: Context, pending: PendingSession?): Strictness {
+        // Fixed when the reminder started it: changing the mode mid-session doesn't soften it.
+        pending?.mode?.let { return it }
         val settings = SettingsStore.get(context).current
         return pending?.collection?.let { settings.collectionMode(it) } ?: settings.strictness
     }
+
+    /**
+     * Something the reminder is holding right now (a real session or a collection, not a test),
+     * which a test, a manual start or another collection must not replace.
+     */
+    fun holding(context: Context): PendingSession? =
+        SessionState.get(context).pending?.takeIf {
+            it.enforced && !it.test && AlertPolicy.isWindowOpen(it, windowMinutes(context, it), System.currentTimeMillis())
+        }
 
     /**
      * A collection's reminder time. Gentle is a notification and a card, as before; Full screen and
@@ -40,7 +51,9 @@ object SessionLauncher {
         val mode = SettingsStore.get(context).current.collectionMode(id)
         val state = SessionState.get(context)
         // A morning or evening already waiting keeps its place; the collection is only a nudge then.
-        val busy = state.pending?.let { it.collection == null && AlertPolicy.isWindowOpen(it, windowMinutes(context, it), System.currentTimeMillis()) } == true
+        // So does another collection the reminder is holding (the day's Qur'an isn't swapped for after salah).
+        val busy = state.pending?.let { it.collection == null && AlertPolicy.isWindowOpen(it, windowMinutes(context, it), System.currentTimeMillis()) } == true ||
+            holding(context) != null
         if (mode == Strictness.GENTLE || busy) {
             Notifications.showCollection(context, id)
             return
@@ -48,6 +61,7 @@ object SessionLauncher {
         val now = System.currentTimeMillis()
         val type = if (java.time.LocalTime.now().hour < 12) SessionType.MORNING else SessionType.EVENING
         state.startCollection(id, type, LocalDate.now(), now)
+        state.fix(now + (COLLECTION_MINUTES[id] ?: 20) * 60_000L, mode)
         AlarmScheduler.scheduleCollectionEnd(context, id, now + (COLLECTION_MINUTES[id] ?: 20) * 60_000L)
         Notifications.show(context, type, fullScreen = true)
         if (mode == Strictness.LOCKDOWN) AlarmScheduler.scheduleWatchdog(context)
@@ -71,6 +85,10 @@ object SessionLauncher {
         // A test shows how the mode behaves, then lets go by itself.
         if (pending.test) return TEST_MINUTES
         pending.collection?.let { return COLLECTION_MINUTES[it] ?: 20 }
+        // Fixed when the reminder started it, so editing the end time or prayer times can't close it early.
+        if (pending.closesAtMillis > 0L) {
+            return AlertPolicy.windowMinutes(pending.startedAtMillis, pending.closesAtMillis, settings.lockdownMaxMinutes)
+        }
         val zone = java.time.ZoneId.systemDefault()
         val started = java.time.Instant.ofEpochMilli(pending.startedAtMillis).atZone(zone)
         val closes = AdhkaarWindows.window(settings, pending.type, started.toLocalDate(), zone).closes
@@ -90,11 +108,15 @@ object SessionLauncher {
     private fun begin(context: Context, type: SessionType, test: Boolean = false) {
         val settings = SettingsStore.get(context).current
         val now = System.currentTimeMillis()
-        SessionState.get(context).start(type, LocalDate.now(), now, enforced = true, test = test)
+        // A test never takes the place of a session the reminder is holding.
+        if (test && holding(context) != null) return
+        val state = SessionState.get(context)
+        state.start(type, LocalDate.now(), now, enforced = true, test = test)
         // When the adhkaar time ends, a check: were they read? (Not for a test.)
         if (!test) {
-            val closes = AdhkaarWindows.window(settings, type, LocalDate.now(), java.time.ZoneId.systemDefault()).closes
-            AlarmScheduler.scheduleWindowEnd(context, type, closes.toInstant().toEpochMilli())
+            val closes = AdhkaarWindows.window(settings, type, LocalDate.now(), java.time.ZoneId.systemDefault()).closes.toInstant().toEpochMilli()
+            state.fix(closes, settings.strictness)
+            AlarmScheduler.scheduleWindowEnd(context, type, closes)
         }
         AdhkaarWidget.refresh(context)
         Notifications.show(context, type, fullScreen = settings.strictness != Strictness.GENTLE)
@@ -201,7 +223,11 @@ object SessionLauncher {
                 graceMinutes = windowMinutes(context, state.pending),
                 prayerTime = PrayerClock.provider(settings, type),
             )
-        }?.let { begin(context, it) }
+        }
+            // Only while its time is still open: after a reboot at 10:00 the morning that closed
+            // at 8:30 is missed, not started.
+            ?.takeIf { type -> now.isBefore(AdhkaarWindows.window(settings, type, now.toLocalDate(), now.zone).closes) }
+            ?.let { begin(context, it) }
     }
 
     /**
@@ -221,6 +247,16 @@ object SessionLauncher {
             return
         }
         val nowMillis = System.currentTimeMillis()
+        // The check at the window's end was lost with the alarms (reboot, update): arm it again,
+        // or, past it, run it now, so a session never waits forever and is never done at night.
+        if (!pending.test) {
+            val endAt = AlertPolicy.windowEndMillis(pending, windowMinutes(context, pending))
+            if (pending.collection != null) {
+                AlarmScheduler.scheduleCollectionEnd(context, pending.collection, maxOf(endAt, nowMillis + 1_000L))
+            } else if (pending.enforced) {
+                AlarmScheduler.scheduleWindowEnd(context, pending.type, maxOf(endAt, nowMillis + 1_000L))
+            }
+        }
         if (!AlertPolicy.isWindowOpen(pending, windowMinutes(context, pending), nowMillis)) return
         if (AlertPolicy.isPaused(pending, nowMillis)) {
             // The user chose to be reminded when the break ends, whatever the mode.
@@ -241,16 +277,30 @@ object SessionLauncher {
 
     /** The user opened a session from the app. Nothing is enforced. */
     fun startManual(context: Context, type: SessionType) {
+        // A collection or test the reminder is holding stays: it is opened again, not replaced.
+        holding(context)?.takeIf { it.collection != null }?.let { held ->
+            context.startActivity(Notifications.sessionIntent(context, held.type))
+            return
+        }
+        val pending = SessionState.get(context).pending
+        val waiting = pending != null && pending.type == type && pending.collection == null && !pending.test
         // Outside its time (e.g. evening adhkaar in the morning) it doesn't start; the screens say when it opens.
-        if (SessionState.get(context).pending?.type != type && !AdhkaarWindows.canStart(SettingsStore.get(context).current, type)) return
+        if (!waiting && !AdhkaarWindows.canStart(SettingsStore.get(context).current, type)) return
         SessionState.get(context).start(type, LocalDate.now(), System.currentTimeMillis(), enforced = false)
         context.startActivity(Notifications.sessionIntent(context, type))
     }
 
     fun complete(context: Context, type: SessionType) {
         val state = SessionState.get(context)
-        // A test is only a test: it leaves today's record, streak and Insights as they were.
-        if (state.pending?.test == true) state.clearPending() else state.complete(type, LocalDate.now())
+        val pending = state.pending
+        when {
+            // A test is only a test: it leaves today's record, streak and Insights as they were.
+            pending?.test == true -> state.clearPending()
+            // Recorded for the day it belongs to (a late Isha's grace can run past midnight).
+            pending != null && pending.collection == null && pending.type == type -> state.complete(type, pending.date)
+            // Nothing is waiting: a screen left open after its time ended records nothing.
+            else -> return end(context)
+        }
         end(context)
     }
 

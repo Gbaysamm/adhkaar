@@ -39,7 +39,7 @@ class StreakWidget : GlanceAppWidget() {
         val look = WidgetLook.load(context, id)
         val history = SessionState.get(context).historyFlow.value
         val today = LocalDate.now()
-        val streak = Streaks.current(history, today)
+        val streak = org.adhkaar.app.data.Habit.of(context, today).streak
         // The same week as the Today screen and the streak sheet, Sunday first.
         val week = weekOf(today, history)
         provideContent { StreakContent(context, look, streak, week) }

@@ -138,6 +138,20 @@ object GoalMath {
         return GoalStatus(done, goal.total, share, readToday, daysLeft, null, complete, !complete && today > end)
     }
 
+    /**
+     * How many pages a goal with an end date is behind an even pace, as today begins: what reading
+     * evenly from its start would have read by yesterday, less what was read. 0 when on pace,
+     * for daily goals, and before it starts.
+     */
+    fun behind(goal: ReadingGoal, log: Set<String>, today: LocalDate): Int {
+        val end = goal.end ?: return 0
+        if (goal.kind == GoalKind.DAILY || today <= goal.start || today > end) return 0
+        val s = status(goal, log, today)
+        val before = s.done - s.today
+        val expected = goal.total.toLong() * days(goal.start, today.minusDays(1)) / days(goal.start, end)
+        return (expected - before).toInt().coerceAtLeast(0)
+    }
+
     /** Pages a day a goal would ask for, read evenly from [from] to [end]: for the editor's preview. */
     fun pace(total: Int, from: LocalDate, end: LocalDate): Int = ceil(total / days(from, end).toDouble()).toInt()
 

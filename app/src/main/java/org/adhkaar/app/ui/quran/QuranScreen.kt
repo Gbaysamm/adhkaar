@@ -222,18 +222,6 @@ fun QuranScreen(
             RecentStrip(recentPages) { p -> onRead(p, false, null) }
         }
 
-        // The surahs of the day.
-        if (settings.sunnahSurahs) {
-            val friday = today.dayOfWeek == DayOfWeek.FRIDAY
-            val night = LocalTime.now().hour >= 17 || LocalTime.now().hour < 4
-            if (friday || night) item(key = "sunnah") {
-                Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
-                    if (friday) SunnahCard(18, R.string.quran_sunnah_kahf, Icons.Rounded.WbSunny, Modifier.weight(1f)) { onRead(mushaf.pageOfSurah(18), true, null) }
-                    if (night) SunnahCard(67, R.string.quran_sunnah_mulk, Icons.Rounded.DarkMode, Modifier.weight(1f)) { onRead(mushaf.pageOfSurah(67), true, null) }
-                }
-            }
-        }
-
         // Every surah, juz or hizb, and what you saved.
         item(key = "browse") {
             Spacer(Modifier.height(Space.s))
@@ -267,23 +255,50 @@ fun QuranScreen(
                     }
                 }
             }
-            else -> items(saved.sorted(), key = { "saved$it" }) { ayah ->
-                val (s, a) = Quran.ref(ayah)
-                GlassCard(Modifier.fillMaxWidth(), radius = 18.dp, padding = PaddingValues(Space.l), onClick = { onRead(mushaf.pageOfAyah(ayah), false, ayah) }) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Bookmark, null, tint = accent, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(Space.s))
-                        Text("${Quran.latinNames[s - 1]} $s:$a", style = Type.label)
+            // What you saved, under each surah's name, in the order of the mushaf.
+            else -> saved.sorted().groupBy { Quran.ref(it).first }.forEach { (surah, ayahs) ->
+                item(key = "savedSurah$surah") {
+                    Row(Modifier.padding(top = Space.s, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(Quran.latinNames[surah - 1], style = Type.label, modifier = Modifier.weight(1f))
+                        Text(Quran.arabicNames[surah - 1], style = Type.bodyM.copy(fontFamily = UthmanicHafs, fontSize = 18.sp, color = Nur.textSecondary))
                     }
-                    Spacer(Modifier.height(Space.s))
-                    Text(
-                        mushaf.ayahs[ayah].joinToString(" "),
-                        style = Type.arabicAccent.copy(fontFamily = UthmanicHafs, fontSize = 20.sp),
-                        maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
-                    )
+                }
+                items(ayahs, key = { "saved$it" }) { ayah ->
+                    SavedCard(ayah, mushaf, accent) { onRead(mushaf.pageOfAyah(ayah), false, ayah) }
                 }
             }
         }
+    }
+}
+
+/**
+ * An ayah you saved, laid out as an ayah found in search: where it is, the Arabic as in the mushaf
+ * (right to left), and its meaning, each starting from the same edge as the rest of the page.
+ */
+@Composable
+private fun SavedCard(ayah: Int, mushaf: Mushaf, accent: Color, onClick: () -> Unit) {
+    val (s, a) = Quran.ref(ayah)
+    val context = LocalContext.current
+    GlassCard(Modifier.fillMaxWidth(), radius = 20.dp, padding = PaddingValues(horizontal = 18.dp, vertical = 16.dp), onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "$s:$a",
+                style = Type.caption.copy(color = accent, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(accent.copy(alpha = 0.14f)).padding(horizontal = 10.dp, vertical = 3.dp),
+            )
+            Spacer(Modifier.width(Space.s))
+            Text(stringResource(R.string.quran_page_n, mushaf.pageOfAyah(ayah)), style = Type.caption, maxLines = 1, modifier = Modifier.weight(1f))
+            Icon(Icons.Rounded.Bookmark, null, tint = accent, modifier = Modifier.size(18.dp))
+        }
+        Spacer(Modifier.height(Space.m))
+        Text(
+            cardText(mushaf.ayahs[ayah]),
+            style = Type.bodyL.copy(fontFamily = UthmanicHafs, fontSize = 22.sp, lineHeight = 40.sp, color = Nur.textPrimary, textDirection = TextDirection.Rtl),
+            maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(Space.s))
+        val meaning = remember(ayah) { QuranSearch.meaning(context, ayah) }
+        Text(meaning, style = Type.bodyM.copy(color = Nur.textTertiary), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
     }
 }
 
@@ -459,7 +474,7 @@ private fun PlaceCard(place: QuranSearch.Place, mushaf: Mushaf, accent: Color, m
     GlassCard(modifier.fillMaxWidth(), radius = 20.dp, level = 2, padding = PaddingValues(horizontal = 18.dp, vertical = 16.dp), onClick = { onOpen(page, ayah) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.quran_search_go).uppercase(), style = Type.overline.copy(color = accent))
+                Text(stringResource(R.string.quran_search_go), style = Type.overline.copy(color = accent))
                 Spacer(Modifier.height(2.dp))
                 Text(title, style = Type.titleM)
             }
@@ -470,7 +485,7 @@ private fun PlaceCard(place: QuranSearch.Place, mushaf: Mushaf, accent: Color, m
         if (ayah != null) {
             Spacer(Modifier.height(Space.m))
             Text(
-                mushaf.ayahs[ayah].joinToString(" "),
+                cardText(mushaf.ayahs[ayah]),
                 style = Type.bodyL.copy(fontFamily = UthmanicHafs, fontSize = 22.sp, lineHeight = 40.sp, color = Nur.textPrimary, textDirection = TextDirection.Rtl),
                 maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(),
             )
@@ -537,7 +552,7 @@ private fun FoundCard(found: QuranSearch.Found, mushaf: Mushaf, accent: Color, m
                 if (i in found.hit) withStyle(lit) { append(w) } else append(w)
             }
             if (found.cut) append(" …")
-        } else androidx.compose.ui.text.AnnotatedString(mushaf.ayahs[found.index].joinToString(" "))
+        } else androidx.compose.ui.text.AnnotatedString(cardText(mushaf.ayahs[found.index]))
         Text(
             arabic,
             style = Type.bodyL.copy(
@@ -646,7 +661,7 @@ private fun PartCard(title: String, page: Int, read: Float, accent: Color, modif
 
 @Composable
 internal fun SectionTitle(text: String) {
-    Text(text.uppercase(), style = Type.overline, modifier = Modifier.padding(top = Space.m))
+    Text(text, style = Type.overline, modifier = Modifier.padding(top = Space.m))
 }
 
 @Composable
@@ -667,16 +682,6 @@ private fun SurahRow(surah: Int, page: Int, accent: Color, onClick: () -> Unit) 
             Text(stringResource(R.string.quran_surah_meta, Quran.ayahCounts[surah - 1], page), style = Type.caption)
         }
         Text(Quran.arabicNames[surah - 1], style = Type.arabicAccent.copy(fontFamily = UthmanicHafs, fontSize = 20.sp, color = Nur.textSecondary))
-    }
-}
-
-@Composable
-private fun SunnahCard(surah: Int, line: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, onClick: () -> Unit) {
-    GlassCard(modifier, padding = PaddingValues(Space.l), onClick = onClick) {
-        Icon(icon, null, tint = LocalAura.current.accent, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.height(Space.s))
-        Text(Quran.latinNames[surah - 1], style = Type.titleM)
-        Text(stringResource(line), style = Type.caption)
     }
 }
 
@@ -715,3 +720,9 @@ fun ProgressRing(fraction: Float, color: Color, modifier: Modifier, content: @Co
         content()
     }
 }
+
+/**
+ * An ayah's words as a card shows them: without the mushaf's quarter-hizb mark (۞), which belongs
+ * to the page, not to a line lifted from it.
+ */
+private fun cardText(words: List<String>): String = words.filter { it.trim() != "۞" }.joinToString(" ") { it.replace("۞", "").trim() }

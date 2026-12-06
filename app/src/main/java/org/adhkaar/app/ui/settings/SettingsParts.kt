@@ -100,7 +100,7 @@ fun updateSettings(context: Context, transform: (AppSettings) -> AppSettings) {
 @Composable
 fun GroupTitle(text: String) {
     Text(
-        text.uppercase(), style = Type.overline,
+        text, style = Type.overline,
         modifier = Modifier.padding(top = Space.xxl, bottom = Space.m),
     )
 }
@@ -272,7 +272,13 @@ private fun StepButton(icon: ImageVector, description: String, enabled: Boolean,
 
 /** A dialog drawn as a dark glass panel. */
 @Composable
-fun GlassDialog(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun GlassDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    /** Drawn edge to edge at the top in place of the title (which it then carries itself). */
+    hero: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     val accent = LocalAura.current.accent
     // It rises in: a small lift and scale, and a light that blooms across the glass and settles.
     val shown = remember { Animatable(0f) }
@@ -305,12 +311,16 @@ fun GlassDialog(title: String, onDismiss: () -> Unit, content: @Composable Colum
                         ),
                     )
                 }
-                .glass(RoundedCornerShape(Radius.hero), level = 2)
-                .padding(Space.gutter),
+                .glass(RoundedCornerShape(Radius.hero), level = 2),
         ) {
-            Text(title, style = Type.titleL)
-            Spacer(Modifier.height(Space.l))
-            content()
+            if (hero != null) hero()
+            Column(Modifier.padding(start = Space.gutter, end = Space.gutter, bottom = Space.gutter, top = if (hero != null) 0.dp else Space.gutter)) {
+                if (hero == null) {
+                    Text(title, style = Type.titleL)
+                    Spacer(Modifier.height(Space.l))
+                }
+                content()
+            }
         }
     }
 }

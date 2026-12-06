@@ -1,5 +1,12 @@
 package org.adhkaar.app.ui.components
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import kotlinx.coroutines.withTimeoutOrNull
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -72,6 +79,8 @@ fun CounterOrb(
     modifier: Modifier = Modifier,
     size: Dp = 148.dp,
     readiness: () -> Float = { 1f },
+    /** A long, deliberate hold ([HOLD_FOR_MS]) on the orb: the hidden way out of a long count. */
+    onHold: (() -> Unit)? = null,
     onTap: () -> Unit,
 ) {
     val aura = LocalAura.current
@@ -86,11 +95,28 @@ fun CounterOrb(
         }
     }
     val interaction = remember { MutableInteractionSource() }
+    // After a hold has fired, the release that ends it isn't a count.
+    var held by remember { mutableStateOf(false) }
+    val holdDetector = if (onHold == null) Modifier else Modifier.pointerInput(onHold) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false)
+            var timedOut = true
+            withTimeoutOrNull(HOLD_FOR_MS) {
+                waitForUpOrCancellation()
+                timedOut = false
+            }
+            if (timedOut) {
+                held = true
+                onHold()
+            }
+        }
+    }
     Box(
         modifier
             .size(size)
             .clip(CircleShape)
-            .pressable(scale = 0.94f, haptic = false, interaction = interaction, onClick = onTap),
+            .then(holdDetector)
+            .pressable(scale = 0.94f, haptic = false, interaction = interaction) { if (held) held = false else onTap() },
         contentAlignment = Alignment.Center,
     ) {
         Spacer(
@@ -228,3 +254,5 @@ fun WeekRings(days: List<DayRing>, modifier: Modifier = Modifier) {
     }
 }
 
+/** How long the orb must be held for its hidden skip: far longer than any count's press. */
+const val HOLD_FOR_MS = 1_500L

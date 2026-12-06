@@ -49,13 +49,14 @@ object AlarmScheduler {
         scheduleCollections(context)
         scheduleSalahReminders(context)
         scheduleQuran(context)
+        org.adhkaar.app.session.HabitNudges.schedule(context)
     }
 
     /**
      * The daily Qur'an reminder and al-Mulk at night: one alarm each, only ever the next one, with
      * the day it is for in the extras; the receiver arms the one after when it fires (see
      * [org.adhkaar.app.session.QuranReminders]). The daily one is exact when allowed, like the
-     * bedtime reminder, since its time is the user's; al-Mulk is inexact, like al-Kahf on Friday.
+     * bedtime reminder, since its time is the user's; so is al-Mulk.
      * Called from [scheduleAll] (boot, time and timezone changes, app update, every app setting,
      * including the Isha time al-Mulk follows) and from QuranStore.update when a reminder changes.
      */
@@ -76,7 +77,8 @@ object AlarmScheduler {
             val isha = SettingsStore.get(context).current.prayerMinute(org.adhkaar.app.data.Prayer.ISHA)
             val minute = QuranReminderTimes.mulkMinute(q.mulkMinute, isha)
             val (day, at) = QuranReminderTimes.next(now, quran.reminderShownOn(org.adhkaar.app.data.quran.QuranReminder.MULK)) { minute }
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toInstant().toEpochMilli(), quranIntent(context, MULK_REQUEST, SessionAlarmReceiver.ACTION_MULK, day))
+            // Exact, like the daily reading: "after Isha" means after Isha, not up to an hour later.
+            setWakeup(context, at.toInstant().toEpochMilli(), quranIntent(context, MULK_REQUEST, SessionAlarmReceiver.ACTION_MULK, day))
         } else {
             am.cancel(quranIntent(context, MULK_REQUEST, SessionAlarmReceiver.ACTION_MULK, null))
         }
@@ -182,7 +184,10 @@ object AlarmScheduler {
         context.getSystemService(AlarmManager::class.java).cancel(broadcast(context, RERING_REQUEST, SessionAlarmReceiver.ACTION_RERING))
     }
 
-    /** Daily 20:00 check for tomorrow, and the Friday reminder. Both inexact: a few minutes late is fine. */
+    /**
+     * Daily 20:00 check for tomorrow (inexact: a little late is fine), and the Friday al-Kahf
+     * reminder (exact: it's at the time the user chose).
+     */
     fun scheduleCalendar(context: Context) {
         val am = context.getSystemService(AlarmManager::class.java)
         val settings = SettingsStore.get(context).current
@@ -200,11 +205,7 @@ object AlarmScheduler {
             return t.toInstant().toEpochMilli()
         }
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextAt(CALENDAR_CHECK_MINUTE) { true }, check)
-        am.setAndAllowWhileIdle(
-            AlarmManager.RTC_WAKEUP,
-            nextAt(settings.fridayReminderMinute) { it.dayOfWeek == java.time.DayOfWeek.FRIDAY },
-            friday,
-        )
+        setWakeup(context, nextAt(settings.fridayReminderMinute) { it.dayOfWeek == java.time.DayOfWeek.FRIDAY }, friday)
     }
 
     private fun broadcast(context: Context, requestCode: Int, action: String): PendingIntent =

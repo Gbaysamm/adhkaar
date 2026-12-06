@@ -24,6 +24,15 @@ data class PendingSession(
     val test: Boolean = false,
     /** A collection (e.g. "before_sleep") held firmly by its reminder, instead of morning or evening. */
     val collection: String? = null,
+    /**
+     * When its time closes, fixed when the reminder started it (0: not fixed, worked out from the
+     * settings). Fixed, so moving the end time or prayer times mid-session can't end it early.
+     */
+    val closesAtMillis: Long = 0L,
+    /** Its mode, fixed when the reminder started it (null: from the settings), so it can't be softened mid-session. */
+    val mode: Strictness? = null,
+    /** Breaks taken so far (no limit; kept for Insights later). */
+    val breaks: Int = 0,
 )
 
 /** Completion history, stored as "2026-09-25|morning" entries. */
@@ -202,7 +211,13 @@ class SessionState private constructor(context: Context) {
     fun startBreak(untilMillis: Long) {
         val current = pending ?: return
         prefs.edit().remove(KEY_ALERT_ACK).apply()
-        writePending(current.copy(pausedUntilMillis = untilMillis))
+        writePending(current.copy(pausedUntilMillis = untilMillis, breaks = current.breaks + 1))
+    }
+
+    /** Fixes the pending session's closing time and mode, as they are when its reminder starts it. */
+    fun fix(closesAtMillis: Long, mode: Strictness) {
+        val current = pending ?: return
+        writePending(current.copy(closesAtMillis = closesAtMillis, mode = mode))
     }
 
     fun clearPending() {
@@ -216,7 +231,11 @@ class SessionState private constructor(context: Context) {
     private fun writePending(p: PendingSession) {
         // commit() rather than apply(): the process may be killed right after an alarm.
         prefs.edit()
-            .putString(KEY_PENDING, "${p.type.key}|${p.date}|${p.startedAtMillis}|${p.enforced}|${p.pausedUntilMillis}|${p.test}|${p.collection.orEmpty()}")
+            .putString(
+                KEY_PENDING,
+                "${p.type.key}|${p.date}|${p.startedAtMillis}|${p.enforced}|${p.pausedUntilMillis}|${p.test}|${p.collection.orEmpty()}" +
+                    "|${p.closesAtMillis}|${p.mode?.name.orEmpty()}|${p.breaks}",
+            )
             .commit()
         pendingState.value = p
     }
@@ -224,7 +243,7 @@ class SessionState private constructor(context: Context) {
     private fun readPending(): PendingSession? {
         val parts = prefs.getString(KEY_PENDING, null)?.split('|') ?: return null
         // Four fields were written before breaks existed; such a session has no break.
-        if (parts.size !in 4..7) return null
+        if (parts.size !in 4..10) return null
         return PendingSession(
             type = SessionType.fromKey(parts[0]) ?: return null,
             date = runCatching { LocalDate.parse(parts[1]) }.getOrNull() ?: return null,
@@ -233,6 +252,9 @@ class SessionState private constructor(context: Context) {
             pausedUntilMillis = parts.getOrNull(4)?.toLongOrNull() ?: 0L,
             test = parts.getOrNull(5).toBoolean(),
             collection = parts.getOrNull(6)?.ifEmpty { null },
+            closesAtMillis = parts.getOrNull(7)?.toLongOrNull() ?: 0L,
+            mode = parts.getOrNull(8)?.let { m -> Strictness.entries.firstOrNull { it.name == m } },
+            breaks = parts.getOrNull(9)?.toIntOrNull() ?: 0,
         )
     }
 

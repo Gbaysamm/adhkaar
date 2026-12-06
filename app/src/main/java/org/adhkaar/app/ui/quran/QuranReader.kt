@@ -2,6 +2,7 @@
 
 package org.adhkaar.app.ui.quran
 
+import org.adhkaar.app.ui.theme.Motion
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -192,6 +193,15 @@ fun QuranReader(
     // Pages just counted by themselves, with where the reading stood before, for the Undo.
     var justCounted by remember { mutableStateOf<Pair<List<Int>, Int>?>(null) }
     var explaining by rememberSaveable { mutableStateOf(false) }
+    // Said as the mushaf opens, under the ring, for a few seconds: whether this counts as
+    // reading, with the other choice one tap away.
+    var hinting by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(700)
+        hinting = true
+        delay(ReadingHintTime.shownMillis)
+        hinting = false
+    }
     val view = androidx.compose.ui.platform.LocalView.current
 
     // The page's time: kept only while the reader is in front and no ayah sheet is open, and only
@@ -321,6 +331,36 @@ fun QuranReader(
             PageTimer({ seconds }, settings.secondsPerPage, pageRead, reading, colors) { explaining = !explaining }
         }
 
+        // As it opens: counting or only looking, and the switch to the other.
+        AnimatedVisibility(
+            hinting && !explaining,
+            enter = fadeIn(tween(240)) + androidx.compose.animation.scaleIn(tween(320, easing = Motion.emphasized), initialScale = 0.85f, transformOrigin = TransformOrigin(0.92f, 0f)),
+            exit = fadeOut(tween(220)) + androidx.compose.animation.scaleOut(targetScale = 0.92f, transformOrigin = TransformOrigin(0.92f, 0f)),
+            modifier = Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
+                .padding(top = 50.dp, end = Space.s),
+        ) {
+            ReadingHint(
+                reading, colors,
+                onSwitch = {
+                    hinting = false
+                    if (reading) {
+                        // Only looking: nothing more counts until asked.
+                        reading = false
+                        stayLooking = true
+                    } else {
+                        reading = true
+                        held = null
+                        if (seconds >= settings.secondsPerPage && !pageRead) {
+                            store.markRead(page)
+                            store.setLastPage(page)
+                        }
+                    }
+                    org.adhkaar.app.ui.components.Haptics.confirm(view)
+                },
+                onDismiss = { hinting = false },
+            )
+        }
+
         // What the ring means while only looking, and a way to count from here.
         AnimatedVisibility(
             explaining, enter = fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.9f, transformOrigin = TransformOrigin(1f, 0f)),
@@ -443,6 +483,48 @@ private fun PageTimer(secondsOf: () -> Int, total: Int, read: Boolean, counting:
             Icon(Icons.Rounded.Check, null, tint = colors.accent, modifier = Modifier.size(18.dp))
         } else {
             Text("${left / 60}:${"%02d".format(left % 60)}", style = Type.caption.copy(color = colors.ink, fontSize = 10.sp))
+        }
+    }
+}
+
+/** How long the opening hint stays; tests hold it to capture it. */
+internal object ReadingHintTime {
+    var shownMillis = 5_000L
+}
+
+/**
+ * Under the ring as the mushaf opens, pointing up at it: "Counting as reading" with "Just
+ * looking" beside it, or the other way round.
+ */
+@Composable
+private fun ReadingHint(counting: Boolean, colors: PageColors, onSwitch: () -> Unit, onDismiss: () -> Unit) {
+    Column(horizontalAlignment = Alignment.End) {
+        // The pointer, under the ring's middle.
+        Box(
+            Modifier
+                .padding(end = 18.dp)
+                .size(12.dp)
+                .graphicsLayer { rotationZ = 45f; translationY = 6.dp.toPx() }
+                .background(colors.ink, RoundedCornerShape(2.dp)),
+        )
+        Row(
+            Modifier.clip(RoundedCornerShape(50)).background(colors.ink).pressable(haptic = false, onClick = onDismiss)
+                .padding(start = 14.dp, end = 5.dp, top = 5.dp, bottom = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(8.dp).clip(CircleShape).background(if (counting) colors.accent else colors.paper.copy(alpha = 0.5f)))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(if (counting) R.string.quran_hint_counting else R.string.quran_hint_looking),
+                style = Type.caption.copy(color = colors.paper, fontSize = 13.sp),
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                stringResource(if (counting) R.string.quran_hint_to_looking else R.string.quran_hint_to_counting),
+                style = Type.label.copy(color = colors.ink, fontSize = 13.sp),
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.paper).pressable(onClick = onSwitch)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+            )
         }
     }
 }

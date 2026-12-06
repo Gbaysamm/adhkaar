@@ -1,5 +1,6 @@
 package org.adhkaar.app.ui.reminder
 
+import androidx.compose.ui.text.font.FontWeight
 import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap
@@ -133,7 +134,7 @@ fun DayReminderSheet(date: LocalDate, onDismiss: () -> Unit) {
         Spacer(Modifier.height(Space.xl))
         // Reading: everything about the words is centred (DESIGN.md → Alignment).
         Text(
-            kindLabel(reminder.kind).uppercase(Locale.getDefault()),
+            kindLabel(reminder.kind),
             style = Type.overline, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(Space.l))
@@ -321,11 +322,14 @@ internal fun ReminderReading(reminder: DayReminder, arabicMaxChars: Int, meaning
         Spacer(Modifier.height(Space.xl))
         GoldOrnament()
         Spacer(Modifier.height(Space.l))
-        Text(
-            reminder.reference.uppercase(Locale.getDefault()),
-            style = Type.overline.copy(color = Nur.gold, letterSpacing = 1.6.sp),
-            textAlign = TextAlign.Center,
-        )
+        // Where it's from, then the site to credit, quieter, on its own line.
+        val source = reminder.reference.substringBeforeLast(" · ")
+        val site = reminder.reference.substringAfterLast(" · ", "")
+        Text(source, style = Type.caption.copy(color = Nur.gold, fontWeight = FontWeight.SemiBold), textAlign = TextAlign.Center)
+        if (site.isNotEmpty()) {
+            Spacer(Modifier.height(2.dp))
+            Text(site, style = Type.caption.copy(color = Nur.textTertiary), textAlign = TextAlign.Center)
+        }
     }
 }
 

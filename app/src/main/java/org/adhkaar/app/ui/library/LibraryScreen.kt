@@ -37,6 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Brightness3
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Bedtime
@@ -44,10 +45,16 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.FlightTakeoff
+import androidx.compose.material.icons.rounded.Healing
 import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.Landscape
 import androidx.compose.material.icons.rounded.Mosque
+import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Spa
+import androidx.compose.material.icons.rounded.Umbrella
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -233,6 +240,13 @@ fun shelfIcon(id: String): ImageVector = when (id) {
     "before_sleep" -> Icons.Rounded.Bedtime
     "waking" -> Icons.Rounded.WbSunny
     "daily" -> Icons.Rounded.AutoStories
+    "night_prayer" -> Icons.Rounded.NightsStay
+    "ramadan" -> Icons.Rounded.Brightness3
+    "dhul_hijjah" -> Icons.Rounded.Landscape
+    "travel" -> Icons.Rounded.FlightTakeoff
+    "hardship" -> Icons.Rounded.Spa
+    "rain" -> Icons.Rounded.Umbrella
+    "illness" -> Icons.Rounded.Healing
     MY_DUAS -> Icons.Rounded.EditNote
     else -> Icons.Rounded.Favorite
 }
@@ -351,7 +365,8 @@ private fun BeginSession(type: SessionType) {
         }
     }
     val status = AdhkaarWindows.status(settings, type, now)
-    val waiting = pending?.type == type
+    // A collection or a test the reminder holds isn't this session waiting.
+    val waiting = pending?.let { it.type == type && it.collection == null && !it.test } == true
     val opens = if (waiting) null else opensLabel(context, status, now)
     val late = if (waiting) null else lateLabel(context, status)
     if (!waiting && completed[type] == now.toLocalDate()) {

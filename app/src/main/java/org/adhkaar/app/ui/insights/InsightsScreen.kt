@@ -1,5 +1,7 @@
 package org.adhkaar.app.ui.insights
 
+import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.animation.core.animateFloatAsState
@@ -99,18 +101,22 @@ fun InsightsScreen() {
         Text(stringResource(R.string.insights_title), style = Type.displayL)
         Spacer(Modifier.height(Space.xs))
         Text(stringResource(R.string.insights_subtitle), style = Type.bodyM)
-        Spacer(Modifier.height(Space.xl))
+        // Two parts, each named: the adhkaar, then the Qur'an.
+        Text(stringResource(R.string.insights_section_adhkaar), style = Type.titleL, modifier = Modifier.padding(top = Space.xl, bottom = Space.m))
 
         Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
-            val current = Streaks.current(history, today)
+            val habit = org.adhkaar.app.ui.home.rememberHabit(today)
+            val current = habit.streak
             StatTile(Icons.Rounded.LocalFireDepartment, Nur.gold, "$current", pluralStringResource(R.plurals.insights_day_streak, current), Modifier.weight(1f))
-            StatTile(Icons.Rounded.EmojiEvents, Nur.gold, "${Streaks.best(history, today)}", stringResource(R.string.insights_best_streak), Modifier.weight(1f))
+            StatTile(Icons.Rounded.EmojiEvents, Nur.gold, "${habit.best}", stringResource(R.string.insights_best_streak), Modifier.weight(1f))
         }
         Spacer(Modifier.height(Space.m))
         Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
             StatTile(Icons.Rounded.CalendarMonth, ChartColors.evening, "${Insights.sessions(history, thisMonth)}", stringResource(R.string.insights_sessions_this_month), Modifier.weight(1f))
             StatTile(Icons.Rounded.TaskAlt, Nur.success, "${Insights.fullDays(history, thisMonth)}", stringResource(R.string.insights_full_days_this_month), Modifier.weight(1f))
         }
+
+        QuranInsightsSection(today, thisMonth)
 
         Header(stringResource(R.string.insights_section_calendar))
         DualCalendar(history, times, settings, today)
@@ -153,6 +159,61 @@ fun InsightsScreen() {
             }
         }
         Spacer(Modifier.height(Space.tabBarClearance))
+    }
+}
+
+/**
+ * The Qur'an beside the adhkaar: the reading streak and this month's pages, how far through the
+ * whole Qur'an, and the last 30 days of reading as bars.
+ */
+@Composable
+private fun QuranInsightsSection(today: LocalDate, thisMonth: YearMonth) {
+    val context = LocalContext.current
+    val store = remember { org.adhkaar.app.data.quran.QuranStore.get(context) }
+    val log by store.log.collectAsState()
+    val pass by store.pass.collectAsState()
+    val qi = org.adhkaar.app.data.quran.QuranInsights
+    Header(stringResource(R.string.insights_section_quran))
+    Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
+        val streak = remember(log, today) { qi.streak(log, today) }
+        StatTile(Icons.AutoMirrored.Rounded.MenuBook, Nur.gold, "$streak", pluralStringResource(R.plurals.insights_quran_streak, streak), Modifier.weight(1f))
+        StatTile(Icons.Rounded.AutoStories, Nur.gold, "${remember(log, thisMonth) { qi.pagesIn(log, thisMonth) }}", stringResource(R.string.insights_quran_pages_month), Modifier.weight(1f))
+    }
+    Spacer(Modifier.height(Space.m))
+    GlassCard(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.quran_pass), style = Type.label)
+                Text(stringResource(R.string.quran_pass_pages, pass.size, org.adhkaar.app.data.quran.Quran.PAGES), style = Type.caption)
+            }
+            Text("${pass.size * 100 / org.adhkaar.app.data.quran.Quran.PAGES}%", style = Type.stat.copy(fontSize = 24.sp, lineHeight = 28.sp, color = Nur.gold))
+        }
+        Spacer(Modifier.height(Space.m))
+        Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.08f))) {
+            Box(Modifier.fillMaxWidth(pass.size / org.adhkaar.app.data.quran.Quran.PAGES.toFloat()).fillMaxHeight().clip(RoundedCornerShape(50)).background(Nur.gold))
+        }
+        Spacer(Modifier.height(Space.xl))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.07f)))
+        Spacer(Modifier.height(Space.l))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.insights_quran_30_days), style = Type.label, modifier = Modifier.weight(1f))
+            val best = remember(log) { qi.best(log) }
+            Text(pluralStringResource(R.plurals.insights_quran_best, best, best), style = Type.caption)
+        }
+        Spacer(Modifier.height(Space.l))
+        val days = remember(log, today) { qi.lastDays(log, today, 30) }
+        val most = (days.maxOrNull() ?: 0).coerceAtLeast(1)
+        Row(Modifier.fillMaxWidth().height(56.dp), horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.Bottom) {
+            days.forEach { n ->
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight(if (n == 0) 0.06f else 0.15f + 0.85f * n / most)
+                        .clip(RoundedCornerShape(50))
+                        .background(if (n == 0) Color.White.copy(alpha = 0.08f) else Nur.gold),
+                )
+            }
+        }
     }
 }
 

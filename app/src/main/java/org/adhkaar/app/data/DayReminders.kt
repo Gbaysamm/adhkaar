@@ -17,10 +17,11 @@ enum class ReminderKind {
 }
 
 /**
- * One reminder of the day. The special-day items in assets/reminders.json are the app's own
- * wording; the everyday ones in assets/reminders/ are built by tools/reminders/build.py from the
- * sources in docs/REMINDERS.md and must be shown unchanged. The meaning is English in every
- * language for now; the Arabic and the reference are never translated.
+ * One reminder of the day. The everyday ones in assets/reminders/, and the special-day items in
+ * assets/reminders.json that name a source, are built by tools/reminders/build.py from the sources
+ * in docs/REMINDERS.md and must be shown unchanged; the other special-day items are the app's own
+ * wording. The meaning is English in every language for now; the Arabic and the reference are
+ * never translated.
  */
 @Serializable
 data class DayReminder(
@@ -109,24 +110,70 @@ object DayReminders {
     )
 
     /**
-     * The same date always gives the same reminder. A special day shows one of its own items;
-     * any other day takes its day in the everyday rotation, which runs through every item once
-     * before any repeats.
+     * The same date always gives the same reminder, whatever the user has seen. Nothing repeats
+     * within a Hijri year:
+     *
+     * - An event's own items are each shown once a year, in their order in reminders.json,
+     *   spread evenly over the event's days (the first item on its first day, so a dated item
+     *   such as the ruling for the ten days of Dhul Hijjah goes first), and a single-day event
+     *   takes its items in turn, one a year. Showing a pool smaller than the event every day of
+     *   it is what used to repeat the same few all through Ramadan.
+     * - Every other day, an event day included, takes its day in the everyday rotation, which is
+     *   years long and runs through every item once before any repeats.
      */
     fun forDate(all: ReminderLibrary, date: LocalDate, hijri: HijriDay): DayReminder {
         val day = date.toEpochDay()
         IslamicCalendar.eventsFor(date, hijri).sortedBy { precedence.indexOf(it.kind) }.forEach { event ->
-            val pool = all.special.filter { it.event == event.kind }
-            // Fridays are a week apart, so counting weeks walks through the Friday items in turn;
-            // the other events fall on consecutive days, so counting days does.
-            val turn = if (event.kind == EventKind.JUMUAH) Math.floorDiv(day, 7L) else day
-            if (pool.isNotEmpty()) return pool[Math.floorMod(turn, pool.size.toLong()).toInt()]
+            eventItem(all.special.filter { it.event == event.kind }, event.kind, date, hijri)?.let { return it }
         }
         // Without the everyday library (e.g. its assets failed to load) fall back to a special-day
         // item rather than dividing by zero; an earlier build crashed the calendar exactly so.
         if (all.everydayCount == 0) return all.special[Math.floorMod(day, all.special.size.toLong()).toInt()]
         return all.everyday(Math.floorMod(day, all.everydayCount.toLong()).toInt())
     }
+
+    /**
+     * The item of [pool] for this day of the event, or null when this day has none (the pool is
+     * used up for the year, or the day falls between the days its items are spread over).
+     */
+    internal fun eventItem(pool: List<DayReminder>, kind: EventKind, date: LocalDate, hijri: HijriDay): DayReminder? {
+        if (pool.isEmpty()) return null
+        val (occurrence, perYear) = occurrence(kind, date, hijri) ?: return null
+        val shown = minOf(pool.size, perYear)
+        // The slots are spread evenly over the event's days: slot j falls on occurrence j * perYear / shown.
+        val slot = (0 until shown).firstOrNull { it * perYear / shown == occurrence } ?: return null
+        // A pool longer than the event (three items for the single day of 'Arafah) moves on by
+        // what a year shows, so every item comes round. Otherwise each item keeps its day, so
+        // it comes back a whole year later and not sooner.
+        val start = if (shown < pool.size) hijri.year.toLong() * shown else 0L
+        return pool[Math.floorMod(start + slot, pool.size.toLong()).toInt()]
+    }
+
+    /**
+     * Which day of [kind] in its Hijri year this is (counted from 0), and how many days of it a
+     * year can have. Worked out from the Hijri date alone, so the Hijri offset and moon sighting
+     * are followed as the rest of the calendar follows them.
+     */
+    private fun occurrence(kind: EventKind, date: LocalDate, hijri: HijriDay): Pair<Int, Int>? = when (kind) {
+        EventKind.RAMADAN -> (hijri.day - 1) to 20
+        EventKind.LAST_TEN_NIGHTS -> (hijri.day - 21) to 10
+        EventKind.DHUL_HIJJAH_TEN -> (hijri.day - 1) to 8
+        // The 13th to 15th of every month but Ramadan; 13 Dhul Hijjah is a day of tashriq.
+        EventKind.WHITE_DAYS -> {
+            val month = if (hijri.month > 9) hijri.month - 2 else hijri.month - 1
+            (month * 3 + hijri.day - 13 - if (hijri.month == 12) 1 else 0) to 32
+        }
+        // The week of the Hijri year, counted from a start that depends on the year alone, so
+        // that no two Fridays of a year share a week even if this year's months were sighted
+        // a day or two away from the calculation.
+        EventKind.JUMUAH -> Math.floorDiv(date.toEpochDay() - yearStart(hijri.year), 7L).toInt()
+            .takeIf { it in 0 until 51 }?.let { it to 51 }
+        EventKind.ARAFAH, EventKind.EID_AL_FITR, EventKind.EID_AL_ADHA, EventKind.TASUA, EventKind.ASHURA -> 0 to 1
+    }
+
+    /** 1 Muharram of [year] by the calculated calendar, or close to it outside its range. */
+    private fun yearStart(year: Int): Long = runCatching { HijrahDate.of(year, 1, 1).toEpochDay() }
+        .getOrElse { LocalDate.of(622, 7, 19).toEpochDay() + ((year - 1) * 354.36708).toLong() }
 }
 
 /** A Hijri month laid over the Gregorian calendar: its first day, and its length when known. */

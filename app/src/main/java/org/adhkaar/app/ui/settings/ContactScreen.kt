@@ -187,7 +187,7 @@ private fun ContactForm(
         Text(stringResource(R.string.contact_intro), style = Type.bodyL)
         Spacer(Modifier.height(Space.xl))
 
-        Text(stringResource(R.string.contact_topic_label).uppercase(), style = Type.overline, modifier = Modifier.padding(bottom = Space.s))
+        Text(stringResource(R.string.contact_topic_label), style = Type.overline, modifier = Modifier.padding(bottom = Space.s))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalArrangement = Arrangement.spacedBy(Space.s)) {
             FeedbackTopic.entries.forEach { t -> TopicChip(topicLabel(t), t == topic) { onTopic(t) } }
         }

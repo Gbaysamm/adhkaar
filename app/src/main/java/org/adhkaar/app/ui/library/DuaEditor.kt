@@ -103,7 +103,7 @@ fun GlassTextField(
 ) {
     val accent = LocalAura.current.accent
     Column(modifier.fillMaxWidth()) {
-        Text(label.uppercase(), style = Type.overline, modifier = Modifier.padding(bottom = Space.s))
+        Text(label, style = Type.overline, modifier = Modifier.padding(bottom = Space.s))
         BasicTextField(
             value = value,
             onValueChange = onValueChange,

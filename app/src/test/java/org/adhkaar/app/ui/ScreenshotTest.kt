@@ -254,7 +254,7 @@ class ScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w393dp-h2300dp-xhdpi")
+    @Config(qualifiers = "w393dp-h2900dp-xhdpi")
     fun insights() {
         // Six weeks of believable history: mornings most days, evenings less often, Fridays strongest.
         val state = SessionState.get(context)
@@ -267,6 +267,15 @@ class ScreenshotTest {
             if (friday || random.nextFloat() < 0.5f) state.complete(SessionType.EVENING, d, 16 * 60 + random.nextInt(50))
             if (random.nextFloat() < 0.6f) state.logCollection("after_salah", d)
             if (random.nextFloat() < 0.35f) state.logCollection("before_sleep", d)
+        }
+        // A month of Qur'an: most days a page or a few, a run up to today.
+        val quran = org.adhkaar.app.data.quran.QuranStore.get(context)
+        var page = 1
+        for (ago in 29L downTo 0L) {
+            if (ago in 12L..14L || (ago > 14 && random.nextFloat() < 0.3f)) continue
+            val n = 1 + random.nextInt(4)
+            (page until page + n).forEach { quran.markRead(it, today.minusDays(ago)) }
+            page += n
         }
         shoot("new-insights") { Screen { org.adhkaar.app.ui.insights.InsightsScreen() } }
     }
@@ -306,18 +315,23 @@ class ScreenshotTest {
         val medium = morning.first { it.id == "sayyid_al_istighfar" }
         val long = morning.first { it.id == "ayat_al_kursi" }
         val short = morning.first { it.id == "subhanallahi_wa_bihamdihi" }
+        // An ayah, as the reader shares it: the mushaf's script, its surah and number as the name.
+        val ayah = org.adhkaar.app.data.SessionDhikr(
+            id = "ayah_94_5", title = "Ash-Sharh · 94:5", arabic = "فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا",
+            transliteration = "", translation = "So, surely with hardship comes ease.", count = 1, reference = "Qur'an 94:5 · Rowwad Translation Center, QuranEnc.com", virtue = null,
+        )
         val cases = listOf(
-            "midnight" to (medium to org.adhkaar.app.ui.share.CardStyle.MIDNIGHT),
-            "dawn" to (short to org.adhkaar.app.ui.share.CardStyle.DAWN),
-            "parchment" to (medium to org.adhkaar.app.ui.share.CardStyle.PARCHMENT),
-            "long" to (long to org.adhkaar.app.ui.share.CardStyle.MIDNIGHT),
+            "medium" to (medium to false),
+            "short" to (short to false),
+            "long" to (long to false),
+            "ayah" to (ayah to true),
         )
         // One composition per test: switch the case through state.
         var shown by androidx.compose.runtime.mutableStateOf(cases.first().second)
         compose.setContent {
             Screen {
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    org.adhkaar.app.ui.share.ShareCard(shown.first, shown.second, Modifier.padding(20.dp).clip(RoundedCornerShape(24.dp)))
+                    org.adhkaar.app.ui.share.ShareCard(shown.first, Modifier.padding(20.dp).clip(RoundedCornerShape(28.dp)), quran = shown.second)
                 }
             }
         }

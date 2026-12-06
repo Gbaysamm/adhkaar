@@ -1,5 +1,10 @@
 package org.adhkaar.app.ui.home
 
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -174,6 +179,10 @@ fun TodayScreen(
     onOpenCollection: (String) -> Unit,
     onOpenShelf: (String) -> Unit,
     onOpenPrayerTimes: () -> Unit,
+    /** Opens the mushaf at a page, counting (the surah of the moment: al-Mulk, al-Kahf). */
+    onReadPage: (Int) -> Unit = {},
+    /** Opens the Qur'an goal page (from the Ramadan card). */
+    onOpenQuranGoal: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val settings by SettingsStore.get(context).flow.collectAsState()
@@ -193,9 +202,10 @@ fun TodayScreen(
     val next = remember(settings, completed, today, resumeTick) {
         SessionType.entries.associateWith { AlarmScheduler.nextTime(context, it) }
     }
-    val missing = remember(settings.strictness, resumeTick) { Requirement.missingRequired(context, settings.strictness) }
+    val missing = remember(settings.strictestInUse, resumeTick) { Requirement.missingRequired(context, settings.strictestInUse) }
     val hero = pending?.type ?: remember(next, now) { heroSession(context, null, now) }
-    val streak = Streaks.current(history, today)
+    val habit = rememberHabit(today)
+    val streak = habit.streak
     var showStreak by rememberSaveable { mutableStateOf(false) }
     val times = remember(history) { state.completionTimes() }
     val hijri = remember(today, settings) { MoonSighting.hijriFor(context, today, settings) }
@@ -213,6 +223,20 @@ fun TodayScreen(
     val upcoming = remember(congregation, now, settings.bedtimeMinute, moment) {
         if (moment != null) null else CollectionMoments.next(now.toLocalTime(), congregation, settings.bedtimeMinute)
     }
+    // The surah the sunnah asks for now: al-Mulk at night, al-Kahf on Friday. Gone once read.
+    val quran = remember { org.adhkaar.app.data.quran.QuranStore.get(context) }
+    val quranSettings by quran.settings.collectAsState()
+    val quranLog by quran.log.collectAsState()
+    val surahDue = remember(now, prayers, quranSettings, quranLog) {
+        if (!quranSettings.sunnahSurahs) null else {
+            val at = { name: String -> prayers.first { it.name == name }.time }
+            val isha = at("Isha")
+            val mulkMinute = org.adhkaar.app.schedule.QuranReminderTimes.mulkMinute(quranSettings.mulkMinute, isha.hour * 60 + isha.minute)
+            org.adhkaar.app.data.quran.SunnahSurahs.due(
+                now.toLocalDateTime(), at("Fajr"), at("Maghrib"), isha, java.time.LocalTime.of(mulkMinute / 60, mulkMinute % 60), quranLog,
+            )
+        }
+    }
     // The same reminder the calendar shows for today.
     val dayReminder = remember(today, hijri) { DayReminders.forDate(DayReminders.all(context), today, hijri) }
     var showReminder by rememberSaveable { mutableStateOf(false) }
@@ -228,14 +252,15 @@ fun TodayScreen(
         Spacer(Modifier.height(Space.l))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(gregorianLabel(context, today).uppercase(), style = Type.overline)
+                Text(gregorianLabel(context, today), style = Type.overline)
                 Spacer(Modifier.height(2.dp))
                 Text(IslamicCalendar.label(context, hijri), style = Type.caption)
             }
-            if (streak > 0) {
+            // Always there, so "Your sky" can be opened on a day that starts again too.
+            run {
                 val streakDescription = stringResource(R.string.streak_open_cd)
                 GlassPill(
-                    "$streak", color = Nur.gold, icon = Icons.Rounded.LocalFireDepartment,
+                    "$streak", color = if (streak > 0) Nur.gold else Nur.textSecondary, icon = Icons.Rounded.LocalFireDepartment,
                     modifier = Modifier
                         .pressable(shape = RoundedCornerShape(50)) { showStreak = true }
                         .semantics { contentDescription = streakDescription },
@@ -261,41 +286,68 @@ fun TodayScreen(
         Greeting()
         Spacer(Modifier.height(Space.xl))
 
-        // In the order of the day: an after-salah (or other) moment that comes before the session
-        // sits above it, so after Asr is prayed its adhkaar come first, then the evening adhkaar.
-        val sessionAt = next[hero]
-        val momentFirst = pending == null && sessionAt != null && (moment != null || upcoming?.let { (_, at) -> now.with(at).isBefore(sessionAt) } == true)
-        val momentCards = @Composable {
-            moment?.let { m ->
-                collections.firstOrNull { it.id == m.collectionId }?.let { c ->
-                    MomentCard(c, m, Modifier.padding(top = Space.m).testTag("moment")) { openCollection(c) }
+        // The day's cards, one gap between each whichever show (no card adds its own space).
+        Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
+            // After a day (or more) slipped, before anything else: start again, kindly.
+            AnimatedVisibility(habit.streak == 0 && habit.missedInARow > 0 && habit.best > 0 && !habit.keptToday) {
+                ComebackCard(habit.missedInARow, Modifier.testTag("comeback")) { showStreak = true }
+            }
+
+            // In the order of the day: an after-salah (or other) moment that comes before the session
+            // sits above it, so after Asr is prayed its adhkaar come first, then the evening adhkaar.
+            val sessionAt = next[hero]
+            val momentFirst = pending == null && sessionAt != null && (moment != null || surahDue != null || upcoming?.let { (_, at) -> now.with(at).isBefore(sessionAt) } == true)
+            val momentCards = @Composable {
+                moment?.let { m ->
+                    collections.firstOrNull { it.id == m.collectionId }?.let { c ->
+                        MomentCard(c, m, Modifier.testTag("moment")) { openCollection(c) }
+                    }
+                }
+                upcoming?.let { (m, at) ->
+                    collections.firstOrNull { it.id == m.collectionId }?.let { c ->
+                        MomentCard(c, m, Modifier.testTag("moment"), startsAt = formatTime(context, now.with(at))) { openCollection(c) }
+                    }
+                }
+                surahDue?.let { due ->
+                    SurahMomentCard(due, Modifier.testTag("surah_moment"), startsAt = due.startsAt?.let { formatTime(context, now.with(it)) }) {
+                        onReadPage(due.kind.pages.first)
+                    }
                 }
             }
-            upcoming?.let { (m, at) ->
-                collections.firstOrNull { it.id == m.collectionId }?.let { c ->
-                    MomentCard(c, m, Modifier.padding(top = Space.m).testTag("moment"), startsAt = formatTime(context, now.with(at))) { openCollection(c) }
+            if (momentFirst) {
+                momentCards()
+                HeroCard(hero, pending, sessionAt, now, settings, windows.getValue(hero))
+            } else {
+                HeroCard(hero, pending, sessionAt, now, settings, windows.getValue(hero))
+                momentCards()
+            }
+
+            // Ramadan near (from mid-Sha'ban to its third day) and no goal for it yet: an invitation.
+            val ramadan = remember(today, hijri, settings) {
+                if ((hijri.month == 8 && hijri.day >= 9) || (hijri.month == 9 && hijri.day <= 3)) {
+                    org.adhkaar.app.data.quran.GoalMath.ramadan(today) { MoonSighting.hijriFor(context, it, settings).month }
+                } else {
+                    null
                 }
             }
-        }
-        if (momentFirst) {
-            momentCards()
-            Spacer(Modifier.height(Space.m))
-            HeroCard(hero, pending, sessionAt, now, settings, windows.getValue(hero))
-        } else {
-            HeroCard(hero, pending, sessionAt, now, settings, windows.getValue(hero))
-            momentCards()
-        }
+            val quranGoal = org.adhkaar.app.data.quran.QuranStore.get(context).goal.collectAsState().value
+            if (ramadan != null && !ramadanGoalSet(quranGoal, ramadan)) {
+                RamadanCard(java.time.temporal.ChronoUnit.DAYS.between(today, ramadan.start).toInt(), Modifier.testTag("ramadan"), onOpenQuranGoal)
+            }
 
-        DayReminderCard(dayReminder, IslamicCalendar.label(context, hijri), Modifier.padding(top = Space.m).testTag("day_reminder")) { showReminder = true }
+            QuranTodayCard(Modifier.testTag("quran_today")) { page -> onReadPage(page) }
 
-        if (events.isNotEmpty()) EventsCard(events, Modifier.padding(top = Space.m).testTag("events"))
+            DayReminderCard(dayReminder, IslamicCalendar.label(context, hijri), Modifier.testTag("day_reminder")) { showReminder = true }
 
-        AnimatedVisibility(
-            visible = missing.isNotEmpty(),
-            enter = fadeIn() + expandVertically(),
-            exit = fadeOut() + shrinkVertically(),
-        ) {
-            SetupNotice(missing, settings.strictness, Modifier.padding(top = Space.m), onOpenSetup)
+            if (events.isNotEmpty()) EventsCard(events, Modifier.testTag("events"))
+
+            AnimatedVisibility(
+                visible = missing.isNotEmpty(),
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically(),
+            ) {
+                SetupNotice(missing, settings.strictestInUse, Modifier, onOpenSetup)
+            }
         }
 
         SectionHeader(stringResource(R.string.today_section_prayer_times), nextPrayerLabel(context, prayers, now))
@@ -421,7 +473,7 @@ private fun HeroCard(
 
     GlassCard(Modifier.fillMaxWidth(), radius = Radius.hero) {
         // Plain language, top to bottom: which session, when, then one sentence for its window.
-        Text((if (pending != null) stringResource(R.string.today_hero_waiting) else name).uppercase(), style = Type.overline)
+        Text((if (pending != null) stringResource(R.string.today_hero_waiting) else name), style = Type.overline)
         Spacer(Modifier.height(Space.m))
         when {
             canStart -> Text(stringResource(R.string.today_hero_its_time), style = Type.displayL)
@@ -439,21 +491,26 @@ private fun HeroCard(
             },
             style = Type.bodyM,
         )
-        if (!canStart) {
-            Spacer(Modifier.height(Space.l))
+        Spacer(Modifier.height(Space.xl))
+        if (opens == null) {
+            PrimaryButton(
+                stringResource(if (pending != null) R.string.today_continue else R.string.today_begin_now),
+                icon = Icons.AutoMirrored.Rounded.ArrowForward,
+            ) { SessionLauncher.startManual(context, type) }
+        } else {
+            // Not open yet: no button that can't be pressed, just when it opens and how long it's best.
             Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.08f)))
             Spacer(Modifier.height(Space.l))
-            Text(
-                stringResource(R.string.hero_best_read_times, formatTime(context, bounds.opens), formatTime(context, bounds.idealEnd)),
-                style = Type.bodyM.copy(color = Nur.textSecondary),
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconBadge(Icons.Rounded.Schedule, tint = LocalAura.current.accent, size = 36.dp)
+                Spacer(Modifier.width(Space.m))
+                Column {
+                    Text(opens, style = Type.label)
+                    Spacer(Modifier.height(2.dp))
+                    Text(stringResource(R.string.hero_best_read_until, formatTime(context, bounds.idealEnd)), style = Type.caption)
+                }
+            }
         }
-        Spacer(Modifier.height(Space.xl))
-        PrimaryButton(
-            opens ?: stringResource(if (pending != null) R.string.today_continue else R.string.today_begin_now),
-            icon = if (opens == null) Icons.AutoMirrored.Rounded.ArrowForward else Icons.Rounded.Schedule,
-            enabled = opens == null,
-        ) { SessionLauncher.startManual(context, type) }
     }
 }
 
@@ -521,20 +578,43 @@ internal fun DayReminderCard(reminder: DayReminder, hijriDate: String, modifier:
                     )
                 },
         )
-        Column(Modifier.padding(Space.gutter)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.today_day_reminder).uppercase(), style = Type.overline)
-                    Spacer(Modifier.height(Space.xs))
-                    Text(hijriDate.uppercase(), style = Type.overline.copy(color = Nur.gold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Spacer(Modifier.width(Space.m))
-                QuietShareButton(onClick)
-            }
-            Spacer(Modifier.height(Space.xxl))
+        // One axis for all of it: the heading, the words and where they're from, centred. The
+        // corners hold one each, in balance: what it is (an ayah, a hadith) and sharing it.
+        Box(Modifier.align(Alignment.TopStart).padding(top = Space.l, start = Space.l)) { ReminderKindBadge(reminder.kind) }
+        Box(Modifier.align(Alignment.TopEnd).padding(top = Space.l, end = Space.l)) { QuietShareButton(onClick) }
+        Column(Modifier.fillMaxWidth().padding(horizontal = Space.gutter).padding(top = Space.gutter, bottom = Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                stringResource(R.string.today_day_reminder),
+                style = Type.caption.copy(color = Nur.textTertiary, fontWeight = FontWeight.SemiBold),
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(hijriDate, style = Type.caption.copy(color = Nur.gold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.height(Space.xl))
             ReminderReading(reminder, CARD_ARABIC_MAX_CHARS, CARD_MEANING_MAX_LINES)
-            Spacer(Modifier.height(Space.s))
         }
+    }
+}
+
+/** What the reminder is (an ayah, a hadith, a fact), in the corner across from sharing. */
+@Composable
+private fun ReminderKindBadge(kind: org.adhkaar.app.data.ReminderKind) {
+    val label = org.adhkaar.app.ui.reminder.kindLabel(kind)
+    // The share button's twin, in size and glass, but it only tells: gold, and not pressable.
+    Box(
+        Modifier
+            .size(36.dp)
+            .glass(CircleShape, level = 2)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            when (kind) {
+                org.adhkaar.app.data.ReminderKind.VERSE -> Icons.AutoMirrored.Rounded.MenuBook
+                org.adhkaar.app.data.ReminderKind.HADITH -> Icons.Rounded.FormatQuote
+                org.adhkaar.app.data.ReminderKind.FACT -> Icons.Rounded.Lightbulb
+            },
+            null, tint = Nur.gold, modifier = Modifier.size(16.dp),
+        )
     }
 }
 
@@ -740,6 +820,59 @@ private fun SessionTile(type: SessionType, subtitle: String, status: Status, mod
     }
 }
 
+/** Whether [goal] is for this Ramadan: set for it, or running through it. */
+private fun ramadanGoalSet(goal: org.adhkaar.app.data.quran.ReadingGoal, ramadan: ClosedRange<LocalDate>): Boolean {
+    if (goal.span == org.adhkaar.app.data.quran.GoalSpan.RAMADAN) return true
+    val end = goal.end ?: return false
+    return end >= ramadan.start && goal.start <= ramadan.endInclusive
+}
+
+/** Before Ramadan, and in its first days: set a Qur'an goal for it. */
+@Composable
+private fun RamadanCard(daysUntil: Int, modifier: Modifier, onClick: () -> Unit) {
+    GlassSurface(modifier.fillMaxWidth(), RoundedCornerShape(Radius.card), onClick = onClick) {
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Nur.gold.copy(alpha = 0.16f), Color.Transparent))))
+        Row(Modifier.padding(Space.gutter), verticalAlignment = Alignment.CenterVertically) {
+            IconBadge(Icons.Rounded.DarkMode, tint = Nur.gold)
+            Spacer(Modifier.width(Space.l))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    if (daysUntil > 0) pluralStringResource(R.plurals.ramadan_in, daysUntil, daysUntil) else stringResource(R.string.ramadan_begun),
+                    style = Type.overline.copy(color = Nur.gold),
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(stringResource(R.string.ramadan_goal_title), style = Type.titleM)
+                Spacer(Modifier.height(2.dp))
+                Text(stringResource(R.string.ramadan_goal_text), style = Type.caption)
+            }
+            Spacer(Modifier.width(Space.s))
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Nur.textTertiary)
+        }
+    }
+}
+
+/** After days that slipped: no blame, a way back in. */
+@Composable
+private fun ComebackCard(missed: Int, modifier: Modifier, onClick: () -> Unit) {
+    GlassSurface(modifier.fillMaxWidth(), RoundedCornerShape(Radius.card), onClick = onClick) {
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Nur.gold.copy(alpha = 0.12f), Color.Transparent))))
+        Row(Modifier.padding(Space.gutter), verticalAlignment = Alignment.CenterVertically) {
+            IconBadge(Icons.Rounded.WbSunny, tint = Nur.gold)
+            Spacer(Modifier.width(Space.l))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(if (missed == 1) R.string.comeback_title_one else R.string.comeback_title_more), style = Type.titleM)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    if (missed == 1) stringResource(R.string.comeback_text_one) else pluralStringResource(R.plurals.comeback_text_more, missed, missed),
+                    style = Type.caption,
+                )
+            }
+            Spacer(Modifier.width(Space.s))
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Nur.textTertiary)
+        }
+    }
+}
+
 /** The collection that fits this moment: after a prayer, on waking, or before sleep. */
 @Composable
 private fun MomentCard(
@@ -771,11 +904,57 @@ private fun MomentCard(
             IconBadge(shelfIcon(collection.id), tint = aura.accent)
             Spacer(Modifier.width(Space.l))
             Column(Modifier.weight(1f)) {
-                Text(overline.uppercase(), style = Type.overline.copy(color = aura.accent))
+                Text(overline, style = Type.overline.copy(color = aura.accent))
                 Spacer(Modifier.height(2.dp))
                 Text(title, style = Type.titleM)
                 Spacer(Modifier.height(2.dp))
                 Text(collection.subtitle, style = Type.caption, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            Spacer(Modifier.width(Space.s))
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Nur.textTertiary)
+        }
+    }
+}
+
+/**
+ * The surah of the moment, as the adhkaar of the moment are shown: al-Mulk before sleep, al-Kahf
+ * on Friday. A tap opens the mushaf at it, counting as reading.
+ */
+@Composable
+private fun SurahMomentCard(due: org.adhkaar.app.data.quran.SunnahSurahs.Due, modifier: Modifier, startsAt: String?, onClick: () -> Unit) {
+    val mulk = due.kind == org.adhkaar.app.data.quran.SunnahSurahs.Kind.MULK
+    val overline = when {
+        startsAt != null -> stringResource(R.string.moment_tonight_around, startsAt)
+        mulk -> stringResource(R.string.home_surah_mulk_when)
+        else -> stringResource(R.string.home_surah_kahf_when)
+    }
+    val pages = due.kind.pages.count()
+    val accent = Nur.gold
+    GlassSurface(modifier.fillMaxWidth(), RoundedCornerShape(Radius.card), onClick = onClick) {
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.14f), Color.Transparent))))
+        Row(Modifier.padding(Space.gutter), verticalAlignment = Alignment.CenterVertically) {
+            // Its badge is the surah's own name, as the mushaf writes it.
+            Box(
+                Modifier.size(40.dp).glass(RoundedCornerShape(40.dp * 0.36f), level = 2),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    org.adhkaar.app.data.quran.Quran.arabicNames[due.kind.surah - 1],
+                    style = Type.bodyM.copy(fontFamily = org.adhkaar.app.ui.theme.UthmanicHafs, fontSize = 14.sp, lineHeight = 18.sp, color = accent),
+                    maxLines = 1,
+                )
+            }
+            Spacer(Modifier.width(Space.l))
+            Column(Modifier.weight(1f)) {
+                Text(overline, style = Type.overline.copy(color = accent))
+                Spacer(Modifier.height(2.dp))
+                Text(stringResource(if (mulk) R.string.home_surah_mulk else R.string.home_surah_kahf), style = Type.titleM)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    pluralStringResource(R.plurals.home_surah_pages, pages, pages) + " · " +
+                        stringResource(if (mulk) R.string.home_surah_mulk_line else R.string.home_surah_kahf_line),
+                    style = Type.caption, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
             }
             Spacer(Modifier.width(Space.s))
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Nur.textTertiary)

@@ -78,7 +78,15 @@ data class Tab(val label: String, val icon: ImageVector)
  * bounce. The springs are integrated every frame, so the drop follows a slot that is still widening.
  */
 @Composable
-fun GlassTabBar(tabs: List<Tab>, selected: Int, hazeState: HazeState, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
+fun GlassTabBar(
+    tabs: List<Tab>,
+    selected: Int,
+    hazeState: HazeState,
+    modifier: Modifier = Modifier,
+    /** Where the pages are, in tabs (1.4 = 40% of the way from the second to the third): the drop follows it. */
+    position: (() -> Float)? = null,
+    onSelect: (Int) -> Unit,
+) {
     val shape = RoundedCornerShape(50)
     val view = LocalView.current
     val accent = LocalAura.current.accent
@@ -89,13 +97,24 @@ fun GlassTabBar(tabs: List<Tab>, selected: Int, hazeState: HazeState, modifier: 
     // Runs frame by frame only while the drop is moving, always chasing the active slot's latest
     // edges (the slot is still widening as the drop travels); at rest it waits for the next change.
     // When a drop sent by the finger comes to rest, a faint landing is felt, once per move.
+    // Where the drop is headed: the active slot, or (following the pages) the point between two
+    // slots that the pages have reached, so a swipe carries the drop with the finger.
+    fun goal(): Pair<Float, Float>? {
+        val at = position?.invoke() ?: return bounds.getOrNull(currentSelected.intValue)
+        val from = at.toInt().coerceIn(0, tabs.size - 1)
+        val to = (from + 1).coerceAtMost(tabs.size - 1)
+        val f = (at - from).coerceIn(0f, 1f)
+        val a = bounds.getOrNull(from) ?: return null
+        val b = bounds.getOrNull(to) ?: return a
+        return (a.first + (b.first - a.first) * f) to (a.second + (b.second - a.second) * f)
+    }
     LaunchedEffect(Unit) {
-        snapshotFlow { bounds.getOrNull(currentSelected.intValue) }.collect { first ->
+        snapshotFlow { goal() }.collect { first ->
             var target = first ?: return@collect
             var last = 0L
             while (target.second > target.first && !drop.settledAt(target)) {
                 withFrameNanos { now ->
-                    target = bounds.getOrNull(currentSelected.intValue) ?: target
+                    target = goal() ?: target
                     drop.step(target, if (last == 0L) 1f / 60f else (now - last) / 1e9f)
                     last = now
                 }

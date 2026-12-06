@@ -10,6 +10,11 @@
     <string name="quran_ring_counting">This page counts as read when the ring fills. Time with an ayah open doesn\'t count.</string>
     <string name="quran_ring_looking">You opened this page to look something up, so it isn\'t counting yet. Read two pages through in a row and they count by themselves.</string>
     <string name="quran_count_from_here">Count from this page</string>
+    <!-- Under the ring as the mushaf opens, for a few seconds, with the other choice beside it. -->
+    <string name="quran_hint_counting">Counting as reading</string>
+    <string name="quran_hint_looking">Just looking</string>
+    <string name="quran_hint_to_looking">Just looking</string>
+    <string name="quran_hint_to_counting">Count it</string>
 
     <!-- The Qur'an tab. -->
     <string name="quran_search">Search</string>
@@ -35,6 +40,8 @@
     <!-- %1$s = surah, %2$d = surah number, %3$d = ayah. -->
     <string name="quran_search_ayah">%1$s, ayah %3$d (%2$d:%3$d)</string>
     <string name="quran_recent">Recent</string>
+    <!-- Heads the goal part of the page card, before the goal's name. -->
+    <string name="quran_todays_goal">Today\'s goal</string>
     <!-- Today's share on the page card. %1$d = read, %2$d = share. -->
     <plurals name="quran_today_of">
         <item quantity="one">%1$d of %2$d page today</item>
@@ -55,4 +62,23 @@
     <string name="reading_history_done">Completed · %1$s</string>
     <!-- %1$d = pages read, %2$d = pages in all, %3$s = when it ended. -->
     <string name="reading_history_ended">%1$d of %2$d pages · ended %3$s</string>
+
+    <!-- The surah of the moment, on the home page, beside the adhkaar of the moment. -->
+    <string name="home_surah_mulk">Surah al-Mulk</string>
+    <string name="home_surah_kahf">Surah al-Kahf</string>
+    <string name="home_surah_mulk_when">Before you sleep</string>
+    <string name="home_surah_kahf_when">Friday</string>
+    <string name="home_surah_mulk_line">a sunnah each night</string>
+    <string name="home_surah_kahf_line">a light between two Fridays</string>
+    <!-- %1$d = pages in the surah. -->
+    <plurals name="home_surah_pages">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
+    </plurals>
+
+    <!-- Today's Qur'an on the home page. %1$s = the goal, e.g. "3 pages a day". -->
+    <string name="home_quran_overline">Qur\'an · %1$s</string>
+    <!-- %1$s = surah, %2$d = page. -->
+    <string name="home_quran_next">Go on from %1$s, page %2$d</string>
+    <string name="home_quran_more">Read on from %1$s, page %2$d</string>
 </resources>

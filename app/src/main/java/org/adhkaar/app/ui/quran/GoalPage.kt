@@ -104,7 +104,7 @@ fun GoalPage(onBack: () -> Unit) {
 
             // The goal.
             GlassCard(Modifier.fillMaxWidth().entrance(0), radius = 24.dp) {
-                Text(stringResource(R.string.reading_goal).uppercase(), style = Type.overline)
+                Text(stringResource(R.string.reading_goal), style = Type.overline)
                 Spacer(Modifier.height(6.dp))
                 Text(goalTitle(goal), style = Type.titleL)
                 Spacer(Modifier.height(4.dp))
@@ -145,7 +145,7 @@ fun GoalPage(onBack: () -> Unit) {
             GlassCard(Modifier.fillMaxWidth().entrance(1), radius = 24.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.quran_pass).uppercase(), style = Type.overline)
+                        Text(stringResource(R.string.quran_pass), style = Type.overline)
                         Spacer(Modifier.height(4.dp))
                         Text("${pass.size * 100 / Quran.PAGES}%", style = Type.displayM.copy(color = accent))
                         Text(stringResource(R.string.quran_pass_pages, pass.size, Quran.PAGES), style = Type.bodyM)

@@ -123,6 +123,20 @@
     <string name="insights_full_days_this_month">Full days this month</string>
     <string name="insights_section_calendar">Calendar</string>
     <string name="insights_section_rhythm">Your rhythm</string>
+    <string name="insights_section_adhkaar">Adhkaar</string>
+    <string name="insights_section_quran">Qur\'an</string>
+    <!-- Under the number of days in a row with Qur'an read. -->
+    <plurals name="insights_quran_streak">
+        <item quantity="one">Day reading streak</item>
+        <item quantity="other">Day reading streak</item>
+    </plurals>
+    <string name="insights_quran_pages_month">Pages this month</string>
+    <string name="insights_quran_30_days">The last 30 days</string>
+    <!-- %1$d = the longest run of reading days. -->
+    <plurals name="insights_quran_best">
+        <item quantity="one">Best run: %1$d day</item>
+        <item quantity="other">Best run: %1$d days</item>
+    </plurals>
     <string name="insights_section_collections">Collections this month</string>
     <string name="insights_morning">Morning</string>
     <string name="insights_evening">Evening</string>

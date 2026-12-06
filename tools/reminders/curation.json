@@ -1,5 +1,5 @@
 {
-  "about": "Reviewer decisions that the heuristics in build.py can't make. exclude: ids (q<surah>_<ayah>[_<last ayah>] or h<HadeethEnc id>) never to show as an everyday reminder, each with the reason in reasons. Re-run build.py after editing.",
+  "about": "Reviewer decisions that the heuristics in build.py can't make. exclude: ids (q<surah>_<ayah>[_<last ayah>] or h<HadeethEnc id>) never to show as an everyday reminder, each with the reason in reasons. Re-run build.py after editing. distinct: pairs of hadith that cite the same book number but are different hadith, checked by a reviewer, so the build stops listing them.",
   "exclude": [
     "q3_87",
     "q3_123",
@@ -18,7 +18,33 @@
     "q68_3",
     "q70_38",
     "q73_11",
-    "q83_12"
+    "q83_12",
+    "h3711",
+    "h4538",
+    "h4196",
+    "h4202",
+    "h10107",
+    "h4540",
+    "h3755",
+    "h8954",
+    "h8288",
+    "h10121",
+    "h6217",
+    "h66512",
+    "h65008",
+    "h3276",
+    "h66520",
+    "h11282",
+    "h4938",
+    "h66514",
+    "h66523",
+    "h10114",
+    "h3592",
+    "h66517",
+    "h4725",
+    "h66516",
+    "h7201",
+    "h10416"
   ],
   "reasons": {
     "q3_87": "\"such people\" points to the verses before",
@@ -38,6 +64,42 @@
     "q68_3": "addressed to the Prophet; reads as a promise to the reader",
     "q70_38": "\"of them\" points to the verses before",
     "q73_11": "addressed to the Prophet about particular deniers",
-    "q83_12": "\"it\" points to the verse before"
-  }
+    "q83_12": "\"it\" points to the verse before",
+    "h3711": "same hadith as the Friday item jumuah_best_day (Sahih Muslim 854)",
+    "h4538": "same hadith as the white-days item white_days_three_advices (al-Bukhari 1981; Muslim 721)",
+    "h4196": "same hadith as the Ramadan item ramadan_faith_and_hope (al-Bukhari 38; Muslim 760)",
+    "h4202": "same hadith as the last-ten item qadr_stand_in_prayer (Muslim 760)",
+    "h10107": "same hadith as the Ramadan item ramadan_gates_opened (Muslim 1079)",
+    "h4540": "same hadith as the last-ten item qadr_seek_in_odd_nights (al-Bukhari 2017)",
+    "h3755": "same hadith as the last-ten item last_ten_striving (Muslim 1175)",
+    "h8954": "same hadith as the Dhul Hijjah item dhul_hijjah_sacrifice_hair_nails (Muslim 1977)",
+    "h8288": "same hadith as the 'Arafah item arafah_freed_from_fire (Muslim 1348)",
+    "h10121": "same hadith (Ibn 'Abbas on fasting 'Ashura, Muslim 1130) as the 'Ashura item ashura_musa_saved",
+    "h6217": "same hadith as the Tasu'a item tasua_ninth (Muslim 1134)",
+    "h66512": "same hadith as h65000 (al-Bukhari 8; Muslim 16), another translation",
+    "h65008": "same hadith as h3418 (Muslim 93), another narration",
+    "h3276": "same hadith as h6468 (Muslim 35), which also has its al-Bukhari number from HadeethEnc",
+    "h66520": "same hadith as h4717 (al-Bukhari 13; Muslim 45), another translation",
+    "h11282": "same hadith as h4228 (al-Bukhari 1128; Muslim 718), with one more sentence",
+    "h4938": "same hadith as h5330 (Muslim 1828), whose number is HadeethEnc's own",
+    "h66514": "same hadith as h4792 (al-Bukhari 2697; Muslim 1718), another translation",
+    "h66523": "same hadith as h4559 (al-Bukhari 6120), another translation",
+    "h10114": "same hadith as h65448 (Muslim 814), whose number is HadeethEnc's own",
+    "h3592": "same hadith as h5020 (Muslim 2948), whose number is HadeethEnc's own",
+    "h66517": "same hadith as h4295 (al-Bukhari 7288; Muslim 1337), another translation",
+    "h4725": "same hadith as h4295 (al-Bukhari 7288; Muslim 1337), number only matched",
+    "h66516": "same hadith as h4309 (Muslim 55), another translation",
+    "h7201": "same hadith as h10639 (al-Bukhari 359; Muslim 516), whose numbers are HadeethEnc's own",
+    "h10416": "same hadith as h64673 (the ninety-nine names; al-Bukhari 2736; Muslim 2677)"
+  },
+  "distinct": [
+    [
+      "h3060",
+      "h8956"
+    ],
+    [
+      "h3132",
+      "h3124"
+    ]
+  ]
 }

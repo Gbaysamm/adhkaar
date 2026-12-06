@@ -225,7 +225,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Rings the alert for the adhkaar session the user scheduled and keeps that session active until they complete it or its time window ends. Runs only while a session is pending." />
+                android:value="Rings the alert for the adhkaar session or the daily Qur'an reading the user scheduled, and keeps it active until they complete it or its time window ends. Runs only while one is pending." />
         </service>
     </application>
 </manifest>

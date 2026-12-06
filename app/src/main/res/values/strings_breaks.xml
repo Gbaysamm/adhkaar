@@ -38,6 +38,14 @@
     <string name="break_unit_min">min</string>
     <string name="break_unit_hour">hour</string>
     <string name="break_confirm_title">Before you pause</string>
+    <!-- Closing a session the reminder opened (Full screen): asked first, and leaving takes a hold. -->
+    <string name="leave_confirm_title">Leave your adhkaar?</string>
+    <string name="leave_confirm_hold">Hold to leave</string>
+    <!-- The hidden skip: holding the counter on a repeated dhikr. %1$d = said so far, %2$d = its count. -->
+    <string name="skip_title">Skip the rest of this one?</string>
+    <string name="skip_text">You\'ve said it %1$d of %2$d times. Finishing the count is better, but if time is short you can move on, and today\'s adhkaar still count as done.</string>
+    <string name="skip_keep">Keep counting</string>
+    <string name="skip_confirm">Skip the rest</string>
     <plurals name="break_confirm_left">
         <item quantity="one">Just %1$d dhikr left. A few minutes, and today\'s adhkaar are done.</item>
         <item quantity="other">Just %1$d adhkaar left. A few minutes, and today\'s adhkaar are done.</item>

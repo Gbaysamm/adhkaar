@@ -159,6 +159,9 @@ class PageLayouts(context: Context, private val density: Density) {
         val ornaments = mutableListOf<Ornament>()
         val marks = mutableListOf<MarginMark>()
 
+        // Where the last surah frame's ink ends: it can spill past its own line when the page is
+        // short for its width (the Qur'an tab's card), and the Bismillah below must start after it.
+        var frameInkBottom = Float.NEGATIVE_INFINITY
         page.lines.forEach { line ->
             val baseline = y + step * BASELINE
             when (line) {
@@ -228,6 +231,7 @@ class PageLayouts(context: Context, private val density: Density) {
                     val frameBaseline = y + step / 2 - inkMiddle(Quran.HEADING_FRAME, frameSize)
                     val frameTop = frameBaseline - frame.firstBaseline
                     ornaments += Ornament(frame, 0f, frameTop, Ink.FRAME)
+                    frameInkBottom = frameBaseline + ink(Quran.HEADING_FRAME, frameSize).second
                     val nameSize = size * 1.1f
                     val word = heading(Quran.HEADING_SURAH, nameSize)
                     val name = heading(Quran.headingCodes[line.surah - 1], nameSize)
@@ -245,15 +249,19 @@ class PageLayouts(context: Context, private val density: Density) {
                     ornaments += Ornament(word, left + name.size.width + gap, nameBaseline - word.firstBaseline, Ink.TEXT)
                 }
                 Mushaf.Line.Basmala -> {
-                    // Centred by its ink, not the font's line box (which sits high, and lifted the tall
-                    // letters into the surah frame above), and never taller than most of its line.
+                    // The room it has: its own line, less whatever the frame above spills into it,
+                    // with a clear gap. Sized to fit that room (and no wider than 62% of the page),
+                    // and centred in it by its ink, not the font's line box, which sits high.
+                    val top = maxOf(y + step * 0.07f, frameInkBottom + step * 0.12f)
+                    val bottom = y + step * 0.95f
+                    val room = (bottom - top).coerceAtLeast(step * 0.4f)
                     val probe = heading(Quran.HEADING_BASMALA, 100f)
                     val (probeTop, probeBottom) = ink(Quran.HEADING_BASMALA, 100f)
                     val byWidth = 100f * width * 0.62f / probe.size.width
-                    val byHeight = 100f * step * 0.86f / (probeBottom - probeTop)
+                    val byHeight = 100f * room / (probeBottom - probeTop)
                     val bSize = minOf(byWidth, byHeight)
                     val b = heading(Quran.HEADING_BASMALA, bSize)
-                    val bBaseline = y + step / 2 - inkMiddle(Quran.HEADING_BASMALA, bSize)
+                    val bBaseline = (top + bottom) / 2 - inkMiddle(Quran.HEADING_BASMALA, bSize)
                     ornaments += Ornament(b, (width - b.size.width) / 2, bBaseline - b.firstBaseline, Ink.TEXT)
                 }
             }

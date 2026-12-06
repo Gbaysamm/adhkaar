@@ -18,7 +18,9 @@ class AdhkaarApp : Application() {
         // Re-arm on every process start: alarms and the enforcement service are lost after an
         // update, a force-stop or an OEM "cleanup", and the process only comes back when the app
         // is opened (or something else starts it).
-        AlarmScheduler.scheduleAll(this)
+        // Off the main thread: it reads the settings, prayer times and the Qur'an's store, and
+        // needn't hold up the first frame. The alarms it sets are hours away, not milliseconds.
+        Thread({ AlarmScheduler.scheduleAll(this) }, "rearm").apply { priority = Thread.MIN_PRIORITY }.start()
         SessionLauncher.resumePending(this)
     }
 }

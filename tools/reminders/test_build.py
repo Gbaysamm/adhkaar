@@ -1,9 +1,12 @@
 """Tests for the selection rules in build.py. Offline: they use made-up verses, not the sources."""
 import unittest
 
+import json
+
 from build import (
-    Collection, Verse, numbers_from_reference, rotation, select_verses, self_contained,
-    starts_a_sentence, usable_text, verse_reminder,
+    Collection, Verse, books_from_takhrij, drop_repeated_verses, fill_sourced, hadith_sharing_numbers,
+    numbers_from_reference, rotation, select_verses, self_contained, sourced_hadith, sourced_verse, special_ayahs,
+    special_json, starts_a_sentence, sunan_reference, usable_text, verse_reminder,
 )
 
 
@@ -78,6 +81,100 @@ class HadithNumbers(unittest.TestCase):
         number, share = book.find("عن عمر قال: «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»")
         self.assertEqual((1, 1.0), (number, share))
         self.assertFalse(book.contradicts("«إنما الأعمال بالنيات وإنما لكل امرئ ما نوى»", 1, 1))
+
+
+class Repeats(unittest.TestCase):
+    def test_a_refrain_is_shown_once(self):
+        refrain = "وَإِنَّ رَبَّكَ لَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ"
+        items = [
+            {"id": "q26_9", "kind": "verse", "arabic": refrain, "meaning": "Indeed, your Lord is the All-Mighty, the Most Merciful."},
+            {"id": "q26_68", "kind": "verse", "arabic": refrain, "meaning": "Your Lord is surely the All-Mighty, the Most Merciful."},
+            {"id": "q45_2", "kind": "verse", "arabic": "تَنزِيلُ", "meaning": "The revelation of this Book is from Allah."},
+            {"id": "q46_2", "kind": "verse", "arabic": "تَنْزِيلُ ٱلْكِتَابِ", "meaning": "The revelation of this Book is from Allah."},
+            {"id": "q97_3", "kind": "verse", "arabic": "لَيْلَةُ ٱلْقَدْرِ", "meaning": "The Night of Decree is better than a thousand months."},
+        ]
+        special = [{"id": "qadr", "kind": "verse", "arabic": "لَيْلَةُ ٱلْقَدْرِ", "meaning": "Another wording."}]
+        kept, dropped = drop_repeated_verses(items, special)
+        self.assertEqual(["q26_9", "q45_2"], [r["id"] for r in kept])
+        self.assertEqual(["q26_68", "q46_2", "q97_3"], dropped)
+
+    def test_hadith_citing_one_number_are_listed_until_reviewed(self):
+        everyday = [
+            {"id": "h1", "kind": "hadith", "reference": "Sahih al-Bukhari 8; Sahih Muslim 16 · HadeethEnc.com"},
+            {"id": "h2", "kind": "hadith", "reference": "Sahih Muslim 16 · HadeethEnc.com"},
+            {"id": "h3", "kind": "hadith", "reference": "Sahih Muslim 854 · HadeethEnc.com"},
+        ]
+        special = [
+            {"id": "friday", "kind": "hadith", "reference": "Sahih Muslim 854"},
+            {"id": "a", "kind": "fact", "reference": "Sahih Muslim 1162"},
+            {"id": "b", "kind": "hadith", "reference": "Sahih Muslim 1162"},
+        ]
+        self.assertEqual(
+            ["friday and h3 (Sahih Muslim 854)", "h1 and h2 (Sahih Muslim 16)"],
+            hadith_sharing_numbers(everyday, special, []),
+        )
+        self.assertEqual(["friday and h3 (Sahih Muslim 854)"], hadith_sharing_numbers(everyday, special, [["h2", "h1"]]))
+
+
+class SourcedSpecialDays(unittest.TestCase):
+    def test_sunan_attribution_is_read_or_refused(self):
+        self.assertEqual(["Sunan Abi Dawud", "Jami' at-Tirmidhi", "Musnad Ahmad"], books_from_takhrij("رواه أبو داود والترمذي وأحمد"))
+        self.assertEqual(["Jami' at-Tirmidhi", "an-Nasa'i's as-Sunan al-Kubra"], books_from_takhrij("رواه الترمذي والنسائي في الكبرى"))
+        self.assertIsNone(books_from_takhrij("رواه ابن خزيمة"))
+        self.assertIsNone(books_from_takhrij("حديث أبي ذر رواه الترمذي"))
+        self.assertEqual("Sunan Abi Dawud and Musnad Ahmad (hasan) · HadeethEnc.com",
+                         sunan_reference(["Sunan Abi Dawud", "Musnad Ahmad"], "hasan"))
+
+    def row(self, **fields):
+        return {"id": "7", "title": "", "hadith_text": "He said: fast.", "hadith_text_ar": "«صوموا»",
+                "grade_ar": "صحيح", "takhrij_ar": "رواه أبو داود", **fields}
+
+    def test_hadith_must_be_graded_sahih_or_hasan_and_short(self):
+        def make(**fields):
+            return sourced_hadith({"id": "h7"}, {"7": self.row(**fields)}, lambda r: {"muslim": 1})
+        item, problem = make()
+        self.assertIsNone(problem)
+        self.assertEqual("Sunan Abi Dawud (sahih) · HadeethEnc.com", item["reference"])
+        self.assertEqual("«صوموا»", item["arabic"])
+        self.assertEqual("Sahih Muslim 1 · HadeethEnc.com", make(takhrij_ar="رواه مسلم")[0]["reference"])
+        self.assertIsNone(make(grade_ar="حسن")[1])
+        self.assertIsNotNone(make(grade_ar="ضعيف")[1])
+        self.assertIsNotNone(make(grade_ar="إسناده صحيح")[1])
+        self.assertIsNotNone(make(hadith_text="x" * 401)[1])
+        self.assertIsNotNone(sourced_hadith({"id": "h7"}, {"7": self.row(takhrij_ar="رواه مسلم")}, lambda r: {"muslim": None})[1])
+
+    def test_verse_must_have_no_footnote(self):
+        by_ayah = {(62, 10): Verse(62, 10, "فَإِذَا", "When the prayer is over, disperse in the land."),
+                   (2, 183): Verse(2, 183, "يَا", "O you who believe, fasting[80] is prescribed upon you.")}
+        item, problem = sourced_verse({"id": "q62_10"}, by_ayah)
+        self.assertEqual(("Surah al-Jumu'ah 62:10 · QuranEnc.com", None), (item["reference"], problem))
+        self.assertIsNotNone(sourced_verse({"id": "q2_183"}, by_ayah)[1])
+        self.assertIsNotNone(sourced_verse({"id": "q62_11"}, by_ayah)[1])
+
+    def test_sourced_items_are_filled_in_and_keep_their_place(self):
+        special = [
+            {"id": "hand", "kind": "fact", "meaning": "Mine.", "reference": "R", "tags": ["friday"], "event": "JUMUAH"},
+            {"id": "h7", "tags": ["fasting"], "event": "RAMADAN", "source": "HadeethEnc"},
+            {"id": "h8", "tags": [], "event": "RAMADAN", "source": "Elsewhere"},
+        ]
+        filled, problems = fill_sourced(special, lambda e: ({"id": e["id"], "kind": "hadith", "meaning": "M", "reference": "X"}, None))
+        self.assertEqual(["hand", "h7"], [r["id"] for r in filled])
+        self.assertEqual({"id": "h7", "kind": "hadith", "meaning": "M", "reference": "X", "tags": ["fasting"],
+                          "event": "RAMADAN", "source": "HadeethEnc"}, filled[1])
+        self.assertEqual(1, len(problems))
+
+    def test_special_verses_leave_the_rotation_by_ayah(self):
+        special = [{"kind": "verse", "reference": "Surah al-Baqarah 2:185 (part)"},
+                   {"kind": "verse", "reference": "Surah al-Jumu'ah 62:9–10 · QuranEnc.com"},
+                   {"kind": "hadith", "reference": "Sahih Muslim 1:2"}]
+        self.assertEqual({(2, 185), (62, 9), (62, 10)}, special_ayahs(special))
+
+    def test_reminders_json_keeps_its_layout(self):
+        document = {"version": 1, "note": "n", "schema": {"id": "x"}, "reminders": []}
+        reminders = [{"id": "a", "tags": ["friday", "dua"], "event": "JUMUAH"}]
+        text = special_json(document, reminders, ["notice"])
+        self.assertIn('"tags": ["friday", "dua"],', text)
+        self.assertEqual(["version", "note", "notice", "schema", "reminders"], list(json.loads(text)))
 
 
 class Rotation(unittest.TestCase):

@@ -12,6 +12,9 @@ object QuranReminderTimes {
     /** al-Mulk's pages in the Madinah mushaf (1421 AH print), the one the reader shows. */
     val MULK_PAGES = 562..564
 
+    /** al-Kahf's pages, likewise. */
+    val KAHF_PAGES = 293..304
+
     /**
      * The minute of the day a random-time reminder fires on [date]: somewhere in the window from
      * [startMinute] to [endMinute], picked from the date so it doesn't move when the alarms are

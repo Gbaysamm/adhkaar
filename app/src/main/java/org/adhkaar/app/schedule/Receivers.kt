@@ -22,6 +22,8 @@ class SessionAlarmReceiver : BroadcastReceiver() {
             ACTION_WINDOW_END -> SessionType.fromKey(intent.getStringExtra(EXTRA_TYPE))
                 ?.let { org.adhkaar.app.session.MissedAdhkaar.onWindowEnd(context, it, intent.getIntExtra(EXTRA_ATTEMPT, 0)) }
             ACTION_SILENCE -> SessionLauncher.silence(context)
+            ACTION_NUDGE -> SessionType.fromKey(intent.getStringExtra(EXTRA_TYPE))
+                ?.let { org.adhkaar.app.session.HabitNudges.onNudge(context, it) }
             ACTION_CALENDAR -> CalendarReminders.onEveningCheck(context)
             ACTION_FRIDAY -> CalendarReminders.onFriday(context)
             ACTION_QURAN -> org.adhkaar.app.session.QuranReminders.onDaily(context, day(intent))
@@ -53,6 +55,7 @@ class SessionAlarmReceiver : BroadcastReceiver() {
         const val EXTRA_ATTEMPT = "attempt"
         const val ACTION_COLLECTION_END = "org.adhkaar.app.action.COLLECTION_END"
         const val ACTION_SILENCE = "org.adhkaar.app.action.SILENCE"
+        const val ACTION_NUDGE = "org.adhkaar.app.action.NUDGE"
         const val ACTION_CALENDAR = "org.adhkaar.app.action.CALENDAR"
         const val ACTION_FRIDAY = "org.adhkaar.app.action.FRIDAY"
         const val ACTION_COLLECTION = "org.adhkaar.app.action.COLLECTION"
