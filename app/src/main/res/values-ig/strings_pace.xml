@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <plurals name="rest_offer">
+        <item quantity="one">Mechaa nke ikpeazụ · ihe dịka nkeji %2$d</item>
+        <item quantity="other">Mechaa %1$d niile · ihe dịka nkeji %2$d</item>
+    </plurals>
+    <plurals name="rest_hint_morning">
+        <item quantity="one">Ị gụrụ %2$d taa, a gụkwara ụbọchị gị. %1$d fọdụrụ n\'adhkaar ụtụtụ zuru ezu.</item>
+        <item quantity="other">Ị gụrụ %2$d taa, a gụkwara ụbọchị gị. %1$d ọzọ fọdụrụ n\'adhkaar ụtụtụ zuru ezu, ndị kacha dị mkpụmkpụ na mbụ.</item>
+    </plurals>
+    <plurals name="rest_hint_evening">
+        <item quantity="one">Ị gụrụ %2$d taa, a gụkwara ụbọchị gị. %1$d fọdụrụ n\'adhkaar mgbede zuru ezu.</item>
+        <item quantity="other">Ị gụrụ %2$d taa, a gụkwara ụbọchị gị. %1$d ọzọ fọdụrụ n\'adhkaar mgbede zuru ezu, ndị kacha dị mkpụmkpụ na mbụ.</item>
+    </plurals>
+    <string name="rest_next_label">Nke na-esote</string>
+    <string name="rest_title">Ị chọrọ ịgụkwu ntakịrị?</string>
+    <string name="rest_done">Emechaala m maka taa</string>
+    <string name="rest_continue">Gaa n\'ihu</string>
+    <plurals name="rest_offer_next">
+        <item quantity="one">Gụọ 1 ọzọ · ihe dịka nkeji %2$d</item>
+        <item quantity="other">Gụọ %1$d ọzọ · ihe dịka nkeji %2$d</item>
+    </plurals>
+    <string name="rest_overline">Adhkaar ndị fọdụrụ</string>
+    <plurals name="pace_news_grew">
+        <item quantity="one">Dhikr ọhụrụ %1$d taa: %2$d n\'ime %3$d. Ị na-eto.</item>
+        <item quantity="other">Adhkaar ọhụrụ %1$d taa: %2$d n\'ime %3$d. Ị na-eto.</item>
+    </plurals>
+    <plurals name="pace_news_lighter">
+        <item quantity="one">Ọ dị mfe taa: dhikr %1$d. Ọ ga-eto ọzọ ka ị na-edebe ya.</item>
+        <item quantity="other">Ọ dị mfe taa: adhkaar %1$d. Ha ga-eto ọzọ ka ị na-edebe ha.</item>
+    </plurals>
+    <string name="pace_news_complete_morning">Taa: adhkaar ụtụtụ zuru ezu. Ị toola ruo ha niile.</string>
+    <string name="pace_news_complete_evening">Taa: adhkaar mgbede zuru ezu. Ị toola ruo ha niile.</string>
+    <plurals name="today_pace_count">
+        <item quantity="one">%1$d n\'ime adhkaar %2$d · na-eto</item>
+        <item quantity="other">%1$d n\'ime adhkaar %2$d · na-eto</item>
+    </plurals>
+    <string name="onboarding_pace_title">Kedu ka ị ga-achọ isi malite?</string>
+    <string name="onboarding_pace_body">Nke ọ bụla ị họọrọ, adhkaar ga-eso gị eto: ha na-abawanye ka ị na-edebe ha, ha na-adị mfe n\'ụbọchị siri ike. Ị nwere ike ịgbanwe nke a mgbe ọ bụla.</string>
+    <string name="pace_start_complete">Adhkaar zuru ezu</string>
+    <string name="pace_start_complete_text">Adhkaar ụtụtụ na mgbede niile, dị ka Sunnah si kuzie.</string>
+    <string name="pace_start_essentials">Ndị bụ isi na mbụ</string>
+    <string name="pace_start_essentials_text">Ayat al-Kursi, Qul atọ ahụ na adhkaar nchedo: ihe dịka nkeji %1$d. A ga-agbakwunye ndị ọzọ ka ị na-edebe ha.</string>
+    <string name="pace_start_between">N\'etiti ha</string>
+    <string name="pace_start_between_text">Ọkara kacha mkpa, ihe dịka nkeji %1$d, na-eto ruo adhkaar zuru ezu.</string>
+    <string name="settings_group_pace">Ijere gị</string>
+    <string name="settings_pace_always">Emela ka ha dị mfe ma ọlị</string>
+    <string name="settings_pace_always_hint">Adhkaar zuru ezu mgbe niile, ọbụna mgbe ụbọchị gafere.</string>
+    <string name="feel_question">Kedu ka ọ dị gị?</string>
+    <string name="after_set_done_morning">Emechaala adhkaar ụtụtụ gị</string>
+    <string name="after_set_done_evening">Emechaala adhkaar mgbede gị</string>
+    <plurals name="after_set_summary">
+        <item quantity="one">Dhikr %1$d n\'ime nkeji %2$d</item>
+        <item quantity="other">Adhkaar %1$d n\'ime nkeji %2$d</item>
+    </plurals>
+    <string name="feel_easy">Ọ dị mfe</string>
+    <string name="feel_right">Ọ dabara adaba</string>
+    <string name="feel_heavy">Ọ karịrị m</string>
+    <string name="feel_thanks">Daalụ. Azịza ụbọchị ole na ole na-akpụzi ijere gị.</string>
+    <string name="suggest_overline">Maka gị</string>
+    <string name="suggest_session_morning">ụtụtụ</string>
+    <string name="suggest_session_evening">mgbede</string>
+    <string name="suggest_move_title_later">Ncheta ka emechaa maka %1$s gị?</string>
+    <string name="suggest_move_title_earlier">Ncheta ka mbụ maka %1$s gị?</string>
+    <string name="suggest_move_text_later">Ị na-amalitekarị ihe dịka nkeji %1$d mgbe ọ kụchara.</string>
+    <string name="suggest_move_text_earlier">Ị na-agụkarị ihe dịka nkeji %1$d tupu ọ kụọ.</string>
+    <string name="suggest_move_yes">Kụọ na %1$s</string>
+    <string name="suggest_lighter_title">Ka %1$s gị dị mfe ruo oge ụfọdụ?</string>
+    <string name="suggest_lighter_text_paused">Ị kwụsịtụla ọtụtụ n\'ime nnọkọ gị na nso nso a. Nnọkọ mkpụmkpụ ị na-emecha ka mma.</string>
+    <string name="suggest_lighter_text_heavy">N\'izu a, ọ na-adịkarị gị ka ọ karịrị gị, ma ọ bụ a hapụrụ ya n\'ọkara. Nnọkọ mkpụmkpụ ị na-emecha ka mma.</string>
+    <string name="suggest_lighter_yes">Mee ka ọ dị mfe</string>
+    <string name="suggest_more_title">Ị dịla njikere maka ọzọ na %1$s gị?</string>
+    <string name="suggest_more_text">Izu a dị mfe. Nke ọ bụla na-eme ka ị bịaruo nso adhkaar zuru ezu.</string>
+    <string name="suggest_more_yes">Tinye ha</string>
+    <string name="suggest_no">Ọ bụghị ugbu a</string>
+    <string name="suggest_every_morning">Ụtụtụ ọ bụla</string>
+    <string name="suggest_every_evening">Mgbede ọ bụla</string>
+    <plurals name="suggest_unit">
+        <item quantity="one">dhikr</item>
+        <item quantity="other">adhkaar</item>
+    </plurals>
+    <string name="suggest_size_caption">Ihe dịka nkeji %1$d kama %2$d · %3$d n\'ime %4$d zuru ezu</string>
+    <string name="feel_hint">Azịza gị na-akpụzi otú adhkaar gị si eto.</string>
+    <string name="feel_next">Nke ọzọ</string>
+    <string name="feel_skip">Wụfee</string>
+</resources>

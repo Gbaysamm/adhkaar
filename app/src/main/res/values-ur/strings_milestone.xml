@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- The milestone moment: the whole screen when a streak or a stretch of the Qur'an is reached. -->
+    <string name="milestone_over">ایک سنگِ میل</string>
+    <string name="milestone_over_khatm">ختمِ قرآن</string>
+    <plurals name="milestone_streak">
+        <item quantity="one">دن مسلسل</item>
+        <item quantity="other">دن مسلسل</item>
+    </plurals>
+    <plurals name="milestone_pages">
+        <item quantity="one">قرآن کا صفحہ پڑھا</item>
+        <item quantity="other">قرآن کے صفحات پڑھے</item>
+    </plurals>
+    <string name="milestone_khatm">آپ نے پورا قرآن پڑھ لیا</string>
+    <string name="milestone_mean_7">ذکر کا پورا ایک ہفتہ۔ تھوڑا اور مسلسل، یہی چیز دیر تک قائم رہتی ہے۔</string>
+    <string name="milestone_mean_30">صبحوں اور شاموں کا ایک مہینہ۔ یہ اب آپ کی پہچان بنتا جا رہا ہے۔</string>
+    <string name="milestone_mean_40">چالیس دن: ایک ایسی مدت جو ہماری روایت میں خاص وزن رکھتی ہے۔</string>
+    <string name="milestone_mean_100">سو دن اس کی طرف لوٹتے ہوئے۔ اللہ آپ کو ثابت قدم رکھے۔</string>
+    <string name="milestone_mean_more">دن بہ دن، آپ لوٹتے رہتے ہیں۔ اللہ قبول فرمائے۔</string>
+    <string name="milestone_mean_year">پورا ایک سال، دن بہ دن۔ الحمدللہ۔</string>
+    <string name="milestone_mean_pages">صفحہ بہ صفحہ، یہ کتاب آپ کی بنتی جا رہی ہے۔</string>
+    <string name="milestone_mean_khatm">اللہ قبول فرمائے، اور قرآن کو آپ کے دل کی بہار بنا دے۔</string>
+    <string name="milestone_hadith">”اللہ کے نزدیک سب سے محبوب عمل وہ ہیں جو پابندی سے کیے جائیں، چاہے تھوڑے ہوں۔“</string>
+    <string name="milestone_hadith_ref">صحیح بخاری ۶۴۶۴؛ صحیح مسلم ۷۸۳</string>
+    <string name="milestone_hadith_quran">”تم میں سب سے بہتر وہ ہے جو قرآن سیکھے اور سکھائے۔“</string>
+    <string name="milestone_hadith_quran_ref">صحیح بخاری ۵۰۲۷</string>
+    <string name="milestone_done">الحمدللہ</string>
+    <string name="milestone_share_chooser">یہ سنگِ میل شیئر کریں</string>
+    <string name="milestone_share_text">Adhkaar کے ساتھ ایک سنگِ میل، الحمدللہ۔</string>
+</resources>

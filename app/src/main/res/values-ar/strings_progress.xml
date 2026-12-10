@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="progress_note_streak">
+        <item quantity="zero">%d يوم متتالٍ</item>
+        <item quantity="one">يوم متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%d أيام متتالية</item>
+        <item quantity="many">%d يومًا متتاليًا</item>
+        <item quantity="other">%d يوم متتالٍ</item>
+    </plurals>
+    <plurals name="progress_note_pages">
+        <item quantity="zero">قرأت %d صفحة من القرآن</item>
+        <item quantity="one">قرأت صفحة من القرآن</item>
+        <item quantity="two">قرأت صفحتين من القرآن</item>
+        <item quantity="few">قرأت %d صفحات من القرآن</item>
+        <item quantity="many">قرأت %d صفحة من القرآن</item>
+        <item quantity="other">قرأت %d صفحة من القرآن</item>
+    </plurals>
+    <string name="progress_note_goal_half_title">بلغت منتصف هدفك</string>
+    <string name="progress_note_goal_half_text">قرأت %1$d من %2$d صفحة. قليلًا كل يوم ويتمّ لك.</string>
+    <string name="progress_note_goal_done_title">أتممت هدفك في القرآن</string>
+    <plurals name="progress_note_goal_done_text">
+        <item quantity="zero">%d صفحة، الحمد لله. ضع هدفك التالي متى شئت.</item>
+        <item quantity="one">صفحة واحدة، الحمد لله. ضع هدفك التالي متى شئت.</item>
+        <item quantity="two">صفحتان، الحمد لله. ضع هدفك التالي متى شئت.</item>
+        <item quantity="few">%d صفحات، الحمد لله. ضع هدفك التالي متى شئت.</item>
+        <item quantity="many">%d صفحة، الحمد لله. ضع هدفك التالي متى شئت.</item>
+        <item quantity="other">%d صفحة، الحمد لله. ضع هدفك التالي متى شئت.</item>
+    </plurals>
+    <string name="settings_progress_notes">المحطات والأهداف</string>
+    <string name="settings_progress_notes_hint">تنبيه هادئ حين تبلغ محطة، أو حين تقطع نصف هدفك في القرآن أو تتمّه</string>
+</resources>

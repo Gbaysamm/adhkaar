@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Quiet notifications of progress (ProgressNotes): a milestone reached, a Qur'an goal half read or done. -->
+    <plurals name="progress_note_streak">
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
+    </plurals>
+    <plurals name="progress_note_pages">
+        <item quantity="one">%d page of the Qur\'an read</item>
+        <item quantity="other">%d pages of the Qur\'an read</item>
+    </plurals>
+    <string name="progress_note_goal_half_title">Halfway through your goal</string>
+    <!-- %1$d: pages read toward the goal; %2$d: pages the goal asks for. -->
+    <string name="progress_note_goal_half_text">%1$d of %2$d pages read. A little each day and it\'s yours.</string>
+    <string name="progress_note_goal_done_title">Your Qur\'an goal is done</string>
+    <plurals name="progress_note_goal_done_text">
+        <item quantity="one">%d page, alhamdulillah. Set the next goal when you\'re ready.</item>
+        <item quantity="other">%d pages, alhamdulillah. Set the next goal when you\'re ready.</item>
+    </plurals>
+
+    <!-- Settings. -->
+    <string name="settings_progress_notes">Milestones and goals</string>
+    <string name="settings_progress_notes_hint">A quiet note when you reach a milestone, or your Qur\'an goal is half read or done</string>
+</resources>

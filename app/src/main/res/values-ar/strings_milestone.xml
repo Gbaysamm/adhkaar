@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="milestone_over">إنجاز</string>
+    <string name="milestone_over_khatm">ختم القرآن</string>
+    <plurals name="milestone_streak">
+        <item quantity="zero">يوم متتالٍ</item>
+        <item quantity="one">يوم متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">أيام متتالية</item>
+        <item quantity="many">يومًا متتاليًا</item>
+        <item quantity="other">يوم متتالٍ</item>
+    </plurals>
+    <plurals name="milestone_pages">
+        <item quantity="zero">صفحة مقروءة من القرآن</item>
+        <item quantity="one">صفحة مقروءة من القرآن</item>
+        <item quantity="two">صفحتان مقروءتان من القرآن</item>
+        <item quantity="few">صفحات مقروءة من القرآن</item>
+        <item quantity="many">صفحةً مقروءة من القرآن</item>
+        <item quantity="other">صفحة مقروءة من القرآن</item>
+    </plurals>
+    <string name="milestone_khatm">ختمت القرآن كاملًا</string>
+    <string name="milestone_mean_7">أسبوع كامل من الذكر. القليل الدائم هو ما يبقى.</string>
+    <string name="milestone_mean_30">شهر من الصباحات والأمسيات. صار جزءًا منك.</string>
+    <string name="milestone_mean_40">أربعون يومًا: مدة لها شأن في تراثنا.</string>
+    <string name="milestone_mean_100">مئة يوم من العودة إليه. ثبّتك الله.</string>
+    <string name="milestone_mean_more">يومًا بعد يوم، تواصل العودة. تقبّل الله منك.</string>
+    <string name="milestone_mean_year">عام كامل، يومًا بعد يوم. الحمد لله.</string>
+    <string name="milestone_mean_pages">صفحةً بعد صفحة، يصبح الكتاب كتابك.</string>
+    <string name="milestone_mean_khatm">تقبّل الله منك، وجعل القرآن ربيع قلبك.</string>
+    <string name="milestone_hadith">«أحبّ الأعمال إلى الله أدومها وإن قلّ»</string>
+    <string name="milestone_hadith_ref">البخاري ٦٤٦٤؛ مسلم ٧٨٣</string>
+    <string name="milestone_hadith_quran">«خيركم من تعلّم القرآن وعلّمه»</string>
+    <string name="milestone_hadith_quran_ref">البخاري ٥٠٢٧</string>
+    <string name="milestone_done">الحمد لله</string>
+    <string name="milestone_share_chooser">شارك هذا الإنجاز</string>
+    <string name="milestone_share_text">إنجاز مع تطبيق أذكار، والحمد لله.</string>
+</resources>

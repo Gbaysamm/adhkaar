@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <plurals name="rest_offer">
+        <item quantity="zero">أتمّها كلها (%1$d) · نحو %2$d د</item>
+        <item quantity="one">أتمّ الذكر الأخير · نحو %2$d د</item>
+        <item quantity="two">أتمّ الذكرين الباقيين · نحو %2$d د</item>
+        <item quantity="few">أتمّ الأذكار الـ%1$d كلها · نحو %2$d د</item>
+        <item quantity="many">أتمّها كلها (%1$d) · نحو %2$d د</item>
+        <item quantity="other">أتمّها كلها (%1$d) · نحو %2$d د</item>
+    </plurals>
+    <plurals name="rest_hint_morning">
+        <item quantity="zero">قرأت اليوم %2$d، ويومك محسوب. بقي %1$d ذكر من أذكار الصباح الكاملة، الأقصر أولًا.</item>
+        <item quantity="one">قرأت اليوم %2$d، ويومك محسوب. بقي ذكر واحد من أذكار الصباح الكاملة.</item>
+        <item quantity="two">قرأت اليوم %2$d، ويومك محسوب. بقي ذكران من أذكار الصباح الكاملة، الأقصر أولًا.</item>
+        <item quantity="few">قرأت اليوم %2$d، ويومك محسوب. بقيت %1$d أذكار من أذكار الصباح الكاملة، الأقصر أولًا.</item>
+        <item quantity="many">قرأت اليوم %2$d، ويومك محسوب. بقي %1$d ذكرًا من أذكار الصباح الكاملة، الأقصر أولًا.</item>
+        <item quantity="other">قرأت اليوم %2$d، ويومك محسوب. بقي %1$d ذكر من أذكار الصباح الكاملة، الأقصر أولًا.</item>
+    </plurals>
+    <plurals name="rest_hint_evening">
+        <item quantity="zero">قرأت اليوم %2$d، ويومك محسوب. بقي %1$d ذكر من أذكار المساء الكاملة، الأقصر أولًا.</item>
+        <item quantity="one">قرأت اليوم %2$d، ويومك محسوب. بقي ذكر واحد من أذكار المساء الكاملة.</item>
+        <item quantity="two">قرأت اليوم %2$d، ويومك محسوب. بقي ذكران من أذكار المساء الكاملة، الأقصر أولًا.</item>
+        <item quantity="few">قرأت اليوم %2$d، ويومك محسوب. بقيت %1$d أذكار من أذكار المساء الكاملة، الأقصر أولًا.</item>
+        <item quantity="many">قرأت اليوم %2$d، ويومك محسوب. بقي %1$d ذكرًا من أذكار المساء الكاملة، الأقصر أولًا.</item>
+        <item quantity="other">قرأت اليوم %2$d، ويومك محسوب. بقي %1$d ذكر من أذكار المساء الكاملة، الأقصر أولًا.</item>
+    </plurals>
+    <string name="rest_next_label">التالي</string>
+    <string name="rest_title">أتودّ أن تقرأ المزيد قليلًا؟</string>
+    <string name="rest_done">اكتفيت لهذا اليوم</string>
+    <string name="rest_continue">متابعة</string>
+    <plurals name="rest_offer_next">
+        <item quantity="zero">اقرأ %1$d ذكر آخر · نحو %2$d د</item>
+        <item quantity="one">اقرأ ذكرًا آخر · نحو %2$d د</item>
+        <item quantity="two">اقرأ ذكرين آخرين · نحو %2$d د</item>
+        <item quantity="few">اقرأ %1$d أذكار أخرى · نحو %2$d د</item>
+        <item quantity="many">اقرأ %1$d ذكرًا آخر · نحو %2$d د</item>
+        <item quantity="other">اقرأ %1$d ذكر آخر · نحو %2$d د</item>
+    </plurals>
+    <string name="rest_overline">بقية الأذكار</string>
+    <plurals name="pace_news_grew">
+        <item quantity="zero">%1$d ذكر جديد اليوم: %2$d من %3$d. إنك تتقدّم.</item>
+        <item quantity="one">ذكر جديد اليوم: %2$d من %3$d. إنك تتقدّم.</item>
+        <item quantity="two">ذكران جديدان اليوم: %2$d من %3$d. إنك تتقدّم.</item>
+        <item quantity="few">%1$d أذكار جديدة اليوم: %2$d من %3$d. إنك تتقدّم.</item>
+        <item quantity="many">%1$d ذكرًا جديدًا اليوم: %2$d من %3$d. إنك تتقدّم.</item>
+        <item quantity="other">%1$d ذكر جديد اليوم: %2$d من %3$d. إنك تتقدّم.</item>
+    </plurals>
+    <plurals name="pace_news_lighter">
+        <item quantity="zero">أخفّ اليوم: %1$d ذكر. وتعود الزيادة كلما حافظت عليها.</item>
+        <item quantity="one">أخفّ اليوم: ذكر واحد. ويعود ما خُفّف كلما حافظت عليه.</item>
+        <item quantity="two">أخفّ اليوم: ذكران. ويعود ما خُفّف كلما حافظت عليهما.</item>
+        <item quantity="few">أخفّ اليوم: %1$d أذكار. ويعود ما خُفّف كلما حافظت عليها.</item>
+        <item quantity="many">أخفّ اليوم: %1$d ذكرًا. ويعود ما خُفّف كلما حافظت عليها.</item>
+        <item quantity="other">أخفّ اليوم: %1$d ذكر. ويعود ما خُفّف كلما حافظت عليها.</item>
+    </plurals>
+    <string name="pace_news_complete_morning">اليوم: أذكار الصباح كاملة. لقد بلغتها كلها.</string>
+    <string name="pace_news_complete_evening">اليوم: أذكار المساء كاملة. لقد بلغتها كلها.</string>
+    <plurals name="today_pace_count">
+        <item quantity="zero">الأذكار: %1$d من %2$d · في ازدياد</item>
+        <item quantity="one">الأذكار: %1$d من %2$d · في ازدياد</item>
+        <item quantity="two">الأذكار: %1$d من %2$d · في ازدياد</item>
+        <item quantity="few">الأذكار: %1$d من %2$d · في ازدياد</item>
+        <item quantity="many">الأذكار: %1$d من %2$d · في ازدياد</item>
+        <item quantity="other">الأذكار: %1$d من %2$d · في ازدياد</item>
+    </plurals>
+    <string name="onboarding_pace_title">كيف تحب أن تبدأ؟</string>
+    <string name="onboarding_pace_body">أيًّا كان اختيارك، تنمو الأذكار معك: تزيد كلما حافظت عليها، وتخفّ في الأيام الصعبة. ويمكنك تغيير ذلك متى شئت.</string>
+    <string name="pace_start_complete">الأذكار كاملة</string>
+    <string name="pace_start_complete_text">أذكار الصباح والمساء كلها، كما علّمتنا السنة.</string>
+    <string name="pace_start_essentials">الأساسيات أولًا</string>
+    <string name="pace_start_essentials_text">آية الكرسي والمعوذات الثلاث وأذكار التحصين: نحو %1$d د. وتُضاف أذكار أخرى كلما حافظت عليها.</string>
+    <string name="pace_start_between">بين هذا وذاك</string>
+    <string name="pace_start_between_text">النصف الأهم، نحو %1$d د، ويزداد حتى يبلغ الأذكار كاملة.</string>
+    <string name="settings_group_pace">إيقاعك</string>
+    <string name="settings_pace_always">لا تخفّفها أبدًا</string>
+    <string name="settings_pace_always_hint">الأذكار كاملة دائمًا، حتى بعد أيام فاتتك.</string>
+    <string name="feel_question">كيف وجدتها؟</string>
+    <string name="after_set_done_morning">أتممت أذكار الصباح</string>
+    <string name="after_set_done_evening">أتممت أذكار المساء</string>
+    <plurals name="after_set_summary">
+        <item quantity="zero">%1$d ذكر في %2$d د</item>
+        <item quantity="one">ذكر واحد في %2$d د</item>
+        <item quantity="two">ذكران في %2$d د</item>
+        <item quantity="few">%1$d أذكار في %2$d د</item>
+        <item quantity="many">%1$d ذكرًا في %2$d د</item>
+        <item quantity="other">%1$d ذكر في %2$d د</item>
+    </plurals>
+    <string name="feel_easy">سهلة</string>
+    <string name="feel_right">مناسبة تمامًا</string>
+    <string name="feel_heavy">كثيرة عليّ</string>
+    <string name="feel_thanks">شكرًا لك. إجابات أيام قليلة تشكّل إيقاعك.</string>
+    <string name="suggest_overline">لك</string>
+    <string name="suggest_session_morning">الصباح</string>
+    <string name="suggest_session_evening">المساء</string>
+    <string name="suggest_move_title_later">تذكير متأخر قليلًا لأذكار %1$s؟</string>
+    <string name="suggest_move_title_earlier">تذكير أبكر لأذكار %1$s؟</string>
+    <string name="suggest_move_text_later">تبدأ عادةً بعد رنينه بنحو %1$d د.</string>
+    <string name="suggest_move_text_earlier">تقرأ عادةً قبل رنينه بنحو %1$d د.</string>
+    <string name="suggest_move_yes">اجعله يرنّ في %1$s</string>
+    <string name="suggest_lighter_title">أذكار %1$s أخفّ لفترة؟</string>
+    <string name="suggest_lighter_text_paused">أوقفت معظم جلساتك الأخيرة مؤقتًا. ومجموعة أقصر تُتمّها خيرٌ لك.</string>
+    <string name="suggest_lighter_text_heavy">بدت أذكار هذا الأسبوع كثيرة في الغالب، أو تُركت في منتصفها. ومجموعة أقصر تُتمّها خيرٌ لك.</string>
+    <string name="suggest_lighter_yes">خفّفها</string>
+    <string name="suggest_more_title">أمستعد للمزيد في أذكار %1$s؟</string>
+    <string name="suggest_more_text">كان هذا الأسبوع سهلًا. كل ذكر يُضاف يقرّبك من الأذكار كاملة.</string>
+    <string name="suggest_more_yes">أضفها</string>
+    <string name="suggest_no">ليس الآن</string>
+    <string name="suggest_every_morning">كل صباح</string>
+    <string name="suggest_every_evening">كل مساء</string>
+    <plurals name="suggest_unit">
+        <item quantity="zero">ذكر</item>
+        <item quantity="one">ذكر</item>
+        <item quantity="two">ذكران</item>
+        <item quantity="few">أذكار</item>
+        <item quantity="many">ذكرًا</item>
+        <item quantity="other">ذكر</item>
+    </plurals>
+    <string name="suggest_size_caption">نحو %1$d د بدلًا من %2$d · %3$d من أصل %4$d كاملة</string>
+    <string name="feel_hint">إجاباتك تحدّد كيف تنمو أذكارك.</string>
+    <string name="feel_next">التالي</string>
+    <string name="feel_skip">تخطَّ</string>
+</resources>

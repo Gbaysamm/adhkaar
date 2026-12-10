@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- The milestone moment: the whole screen when a streak or a stretch of the Qur'an is reached. -->
+    <string name="milestone_over">Wani babban mataki</string>
+    <string name="milestone_over_khatm">Saukar Alƙur\'ani</string>
+    <plurals name="milestone_streak">
+        <item quantity="one">kwana a jere</item>
+        <item quantity="other">kwanaki a jere</item>
+    </plurals>
+    <plurals name="milestone_pages">
+        <item quantity="one">shafin Alƙur\'ani da aka karanta</item>
+        <item quantity="other">shafukan Alƙur\'ani da aka karanta</item>
+    </plurals>
+    <string name="milestone_khatm">Ka sauke Alƙur\'ani gaba ɗaya</string>
+    <string name="milestone_mean_7">Cikakken mako na ambaton Allah. Kaɗan amma a dawwame shi ne ke ɗorewa.</string>
+    <string name="milestone_mean_30">Wata guda na safiya da yamma. Yana zama ɗabi\'arka.</string>
+    <string name="milestone_mean_40">Kwanaki arba\'in: lokaci mai nauyi a al\'adar magabata.</string>
+    <string name="milestone_mean_100">Kwanaki ɗari na komawa gare Shi. Allah Ya tabbatar da kai.</string>
+    <string name="milestone_mean_more">Rana bayan rana, kana ci gaba da dawowa. Allah Ya karɓa.</string>
+    <string name="milestone_mean_year">Shekara guda cur, rana bayan rana. Alhamdulillah.</string>
+    <string name="milestone_mean_pages">Shafi bayan shafi, Littafin yana zama naka.</string>
+    <string name="milestone_mean_khatm">Allah Ya karɓa, Ya sa Alƙur\'ani ya zama bazarar zuciyarka.</string>
+    <string name="milestone_hadith">“Mafi soyuwar ayyuka ga Allah su ne waɗanda ake dawwama a kansu, ko da kaɗan ne.”</string>
+    <string name="milestone_hadith_ref">al-Bukhari 6464; Muslim 783</string>
+    <string name="milestone_hadith_quran">“Mafi alherinku shi ne wanda ya koyi Alƙur\'ani kuma ya koyar da shi.”</string>
+    <string name="milestone_hadith_quran_ref">al-Bukhari 5027</string>
+    <string name="milestone_done">Alhamdulillah</string>
+    <string name="milestone_share_chooser">Raba wannan mataki</string>
+    <string name="milestone_share_text">Wani babban mataki da Adhkaar, alhamdulillah.</string>
+</resources>

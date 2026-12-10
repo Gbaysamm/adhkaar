@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <string name="milestone_over">Ìpele pàtàkì kan</string>
+    <string name="milestone_over_khatm">Khatm al-Qur\'an</string>
+    <plurals name="milestone_streak">
+        <item quantity="one">ọjọ́ ní títẹ̀léra</item>
+        <item quantity="other">ọjọ́ ní títẹ̀léra</item>
+    </plurals>
+    <plurals name="milestone_pages">
+        <item quantity="one">ojú-ìwé Kùránì tí ẹ ti kà</item>
+        <item quantity="other">ojú-ìwé Kùránì tí ẹ ti kà</item>
+    </plurals>
+    <string name="milestone_khatm">Ẹ ti ka gbogbo Kùránì tán</string>
+    <string name="milestone_mean_7">Ọ̀sẹ̀ kan gbáko ti ìrántí. Díẹ̀díẹ̀ àti déédéé ni ó fi ń pẹ́.</string>
+    <string name="milestone_mean_30">Oṣù kan ti àárọ̀ àti ìrọ̀lẹ́. Ó ti ń di ara ìwà yín.</string>
+    <string name="milestone_mean_40">Ogójì ọjọ́: àkókò tó ní ìwúwo nínú àṣà ẹ̀sìn.</string>
+    <string name="milestone_mean_100">Ọgọ́rùn-ún ọjọ́ ti ìpadàsọ́dọ̀ Rẹ̀. Kí Allah mú yín dúró ṣinṣin.</string>
+    <string name="milestone_mean_more">Ọjọ́ dé ọjọ́, ẹ ń padà wá. Kí Allah gbà á.</string>
+    <string name="milestone_mean_year">Ọdún kan gbáko, ọjọ́ dé ọjọ́. Alhamdulillah.</string>
+    <string name="milestone_mean_pages">Ojú-ìwé dé ojú-ìwé, Tírà náà ń di tiyín.</string>
+    <string name="milestone_mean_khatm">Kí Allah gbà á, kí Ó sì ṣe Kùránì ní ìtura ọkàn yín.</string>
+    <string name="milestone_hadith">“Iṣẹ́ tí Allah fẹ́ràn jù ni èyí tí a ń ṣe déédéé, bí ó tilẹ̀ kéré.”</string>
+    <string name="milestone_hadith_ref">al-Bukhari 6464; Muslim 783</string>
+    <string name="milestone_hadith_quran">“Ẹni tó lóore jù nínú yín ni ẹni tó kọ́ Kùránì, tí ó sì kọ́ ọ ní ẹlòmíràn.”</string>
+    <string name="milestone_hadith_quran_ref">al-Bukhari 5027</string>
+    <string name="milestone_done">Alhamdulillah</string>
+    <string name="milestone_share_chooser">Pín ìpele pàtàkì yìí</string>
+    <string name="milestone_share_text">Ìpele pàtàkì kan pẹ̀lú Adhkaar, alhamdulillah.</string>
+</resources>

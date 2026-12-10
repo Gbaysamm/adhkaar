@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The milestone moment: the whole screen when a streak or a stretch of the Qur'an is reached. -->
+    <string name="milestone_over">A milestone</string>
+    <string name="milestone_over_khatm">Khatm al-Qur\'an</string>
+    <plurals name="milestone_streak">
+        <item quantity="one">day in a row</item>
+        <item quantity="other">days in a row</item>
+    </plurals>
+    <plurals name="milestone_pages">
+        <item quantity="one">page of the Qur\'an read</item>
+        <item quantity="other">pages of the Qur\'an read</item>
+    </plurals>
+    <string name="milestone_khatm">You\'ve read the whole Qur\'an</string>
+    <string name="milestone_mean_7">A full week of remembrance. Small and steady is how it lasts.</string>
+    <string name="milestone_mean_30">A month of mornings and evenings. It is becoming who you are.</string>
+    <string name="milestone_mean_40">Forty days: a span that carries weight in the tradition.</string>
+    <string name="milestone_mean_100">A hundred days of returning to Him. May Allah keep you firm.</string>
+    <string name="milestone_mean_more">Day after day, you keep coming back. May Allah accept it.</string>
+    <string name="milestone_mean_year">A whole year, day after day. Alhamdulillah.</string>
+    <string name="milestone_mean_pages">Page by page, the Book is becoming yours.</string>
+    <string name="milestone_mean_khatm">May Allah accept it, and make the Qur\'an the spring of your heart.</string>
+    <string name="milestone_hadith">“The most beloved deeds to Allah are those done consistently, even if they are small.”</string>
+    <string name="milestone_hadith_ref">al-Bukhari 6464; Muslim 783</string>
+    <string name="milestone_hadith_quran">“The best of you are those who learn the Qur\'an and teach it.”</string>
+    <string name="milestone_hadith_quran_ref">al-Bukhari 5027</string>
+    <string name="milestone_done">Alhamdulillah</string>
+    <string name="milestone_share_chooser">Share this milestone</string>
+    <string name="milestone_share_text">A milestone with Adhkaar, alhamdulillah.</string>
+</resources>

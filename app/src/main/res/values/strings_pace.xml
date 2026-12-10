@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Your pace (PaceStore): a session's set grows as it is kept, lighter when it slips. -->
+    <!-- After the set: the rest of the adhkaar, an offer. %1$d = how many, %2$d = about how many minutes. -->
+    <plurals name="rest_offer">
+        <item quantity="one">Finish the last one · about %2$d min</item>
+        <item quantity="other">Finish all %1$d · about %2$d min</item>
+    </plurals>
+    <!-- Step 2 of the after-set pop-up. %1$d = how many of the full set are left, %2$d = how many were read. -->
+    <plurals name="rest_hint_morning">
+        <item quantity="one">You read %2$d today, and your day counts. %1$d is left from the full morning adhkaar.</item>
+        <item quantity="other">You read %2$d today, and your day counts. %1$d more are left from the full morning adhkaar, quickest first.</item>
+    </plurals>
+    <plurals name="rest_hint_evening">
+        <item quantity="one">You read %2$d today, and your day counts. %1$d is left from the full evening adhkaar.</item>
+        <item quantity="other">You read %2$d today, and your day counts. %1$d more are left from the full evening adhkaar, quickest first.</item>
+    </plurals>
+    <string name="rest_next_label">Up next</string>
+    <string name="rest_title">Want to read a little more?</string>
+    <string name="rest_done">I\'m done for today</string>
+    <string name="rest_continue">Continue</string>
+    <!-- %1$d = how many (up to 3), %2$d = about how many minutes. -->
+    <plurals name="rest_offer_next">
+        <item quantity="one">Read 1 more · about %2$d min</item>
+        <item quantity="other">Read %1$d more · about %2$d min</item>
+    </plurals>
+    <string name="rest_overline">The rest of the adhkaar</string>
+    <!-- In the session reminder, on a day the set changed. %1$d = new adhkaar, %2$d = the set now, %3$d = the complete count. -->
+    <plurals name="pace_news_grew">
+        <item quantity="one">%1$d new dhikr today: %2$d of %3$d. You\'re growing.</item>
+        <item quantity="other">%1$d new adhkaar today: %2$d of %3$d. You\'re growing.</item>
+    </plurals>
+    <!-- %1$d = the lighter set. -->
+    <plurals name="pace_news_lighter">
+        <item quantity="one">Lighter today: %1$d dhikr. It grows back as you keep it.</item>
+        <item quantity="other">Lighter today: %1$d adhkaar. They grow back as you keep them.</item>
+    </plurals>
+    <string name="pace_news_complete_morning">Today: the complete morning adhkaar. You\'ve grown into all of them.</string>
+    <string name="pace_news_complete_evening">Today: the complete evening adhkaar. You\'ve grown into all of them.</string>
+    <!-- Home's session card at a lighter pace. %1$d = today's set, %2$d = the complete count. -->
+    <plurals name="today_pace_count">
+        <item quantity="one">%1$d of %2$d adhkaar · growing</item>
+        <item quantity="other">%1$d of %2$d adhkaar · growing</item>
+    </plurals>
+    <!-- How to begin (onboarding and Settings). -->
+    <string name="onboarding_pace_title">How would you like to begin?</string>
+    <string name="onboarding_pace_body">Whichever you choose, the adhkaar grow with you: more as you keep them, lighter on hard days. You can change this any time.</string>
+    <string name="pace_start_complete">The complete adhkaar</string>
+    <string name="pace_start_complete_text">All of the morning and evening adhkaar, as the Sunnah teaches.</string>
+    <string name="pace_start_essentials">The essentials first</string>
+    <!-- %1$d = about how many minutes. -->
+    <string name="pace_start_essentials_text">Ayat al-Kursi, the three Quls and the adhkaar of protection: about %1$d min. More are added as you keep them.</string>
+    <string name="pace_start_between">Somewhere in between</string>
+    <string name="pace_start_between_text">The most important half, about %1$d min, growing to the complete adhkaar.</string>
+    <string name="settings_group_pace">Your pace</string>
+    <string name="settings_pace_always">Never make them lighter</string>
+    <string name="settings_pace_always_hint">Always the complete adhkaar, even after days that slipped.</string>
+    <!-- After each session, before the completion: the person's own word on it. -->
+    <string name="feel_question">How did it feel?</string>
+    <string name="after_set_done_morning">Your morning set is done</string>
+    <string name="after_set_done_evening">Your evening set is done</string>
+    <!-- %1$d = adhkaar said, %2$d = minutes. -->
+    <plurals name="after_set_summary">
+        <item quantity="one">%1$d dhikr in %2$d min</item>
+        <item quantity="other">%1$d adhkaar in %2$d min</item>
+    </plurals>
+    <string name="feel_easy">Easy</string>
+    <string name="feel_right">Just right</string>
+    <string name="feel_heavy">Too much</string>
+    <string name="feel_thanks">Thank you. A few days of answers shape your pace.</string>
+    <!-- Suggestions on Today, from what the person does (SuggestionCard). -->
+    <string name="suggest_overline">For you</string>
+    <string name="suggest_session_morning">mornings</string>
+    <string name="suggest_session_evening">evenings</string>
+    <!-- %1$s = "mornings" or "evenings". -->
+    <string name="suggest_move_title_later">A later reminder for your %1$s?</string>
+    <string name="suggest_move_title_earlier">An earlier reminder for your %1$s?</string>
+    <!-- %1$d = minutes. -->
+    <string name="suggest_move_text_later">You usually begin about %1$d minutes after it rings.</string>
+    <string name="suggest_move_text_earlier">You usually read about %1$d minutes before it rings.</string>
+    <!-- %1$s = the new time. -->
+    <string name="suggest_move_yes">Ring at %1$s</string>
+    <string name="suggest_lighter_title">Lighter %1$s for a while?</string>
+    <string name="suggest_lighter_text_paused">You\'ve paused most of your recent sessions. A shorter set you finish is worth more.</string>
+    <string name="suggest_lighter_text_heavy">This week often felt like too much, or was left halfway. A shorter set you finish is worth more.</string>
+    <string name="suggest_lighter_yes">Make it lighter</string>
+    <string name="suggest_more_title">Ready for more in your %1$s?</string>
+    <string name="suggest_more_text">This week felt easy. Each one brings you closer to the complete set.</string>
+    <string name="suggest_more_yes">Add them</string>
+    <string name="suggest_no">Not now</string>
+    <string name="suggest_every_morning">Every morning</string>
+    <string name="suggest_every_evening">Every evening</string>
+    <!-- Beside the new number. -->
+    <plurals name="suggest_unit">
+        <item quantity="one">dhikr</item>
+        <item quantity="other">adhkaar</item>
+    </plurals>
+    <!-- Under "22 → 17 adhkaar": %1$d = minutes then, %2$d = minutes now, %3$d = the set, %4$d = the complete count. -->
+    <string name="suggest_size_caption">About %1$d min instead of %2$d · %3$d of the complete %4$d</string>
+    <string name="feel_hint">Your answers shape how your sets grow.</string>
+    <string name="feel_next">Next</string>
+    <string name="feel_skip">Skip</string>
+</resources>

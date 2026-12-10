@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="progress_note_streak">
+        <item quantity="one">Ụbọchị %d n\'usoro</item>
+        <item quantity="other">Ụbọchị %d n\'usoro</item>
+    </plurals>
+    <plurals name="progress_note_pages">
+        <item quantity="one">Peeji %d nke Kur\'an a gụrụ</item>
+        <item quantity="other">Peeji %d nke Kur\'an a gụrụ</item>
+    </plurals>
+    <string name="progress_note_goal_half_title">Ị ruola ọkara ebumnuche gị</string>
+    <string name="progress_note_goal_half_text">Ị gụọla peeji %1$d n\'ime %2$d. Ntakịrị kwa ụbọchị, ọ ga-ezu.</string>
+    <string name="progress_note_goal_done_title">Ebumnuche Kur\'an gị ezuola</string>
+    <plurals name="progress_note_goal_done_text">
+        <item quantity="one">Peeji %d, alhamdulillah. Tọọ ebumnuche ọzọ mgbe ị dị njikere.</item>
+        <item quantity="other">Peeji %d, alhamdulillah. Tọọ ebumnuche ọzọ mgbe ị dị njikere.</item>
+    </plurals>
+    <string name="settings_progress_notes">Ihe ịga n\'ihu na ebumnuche</string>
+    <string name="settings_progress_notes_hint">Ozi dị jụụ mgbe ị ruru ihe ịga n\'ihu, ma ọ bụ ebumnuche Kur\'an gị ruru ọkara ma ọ bụ zuo</string>
+</resources>

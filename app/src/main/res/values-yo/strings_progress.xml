@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="progress_note_streak">
+        <item quantity="one">Ọjọ́ %d ní títẹ̀léra</item>
+        <item quantity="other">Ọjọ́ %d ní títẹ̀léra</item>
+    </plurals>
+    <plurals name="progress_note_pages">
+        <item quantity="one">Ojú-ìwé %d Kùránì tí ẹ ti kà</item>
+        <item quantity="other">Ojú-ìwé %d Kùránì tí ẹ ti kà</item>
+    </plurals>
+    <string name="progress_note_goal_half_title">Ẹ ti dé ààbọ̀ àfojúsùn yín</string>
+    <string name="progress_note_goal_half_text">Ẹ ti ka ojú-ìwé %1$d nínú %2$d. Díẹ̀ lójoojúmọ́, yóò pé.</string>
+    <string name="progress_note_goal_done_title">Àfojúsùn Kùránì yín ti pé</string>
+    <plurals name="progress_note_goal_done_text">
+        <item quantity="one">Ojú-ìwé %d, alhamdulillah. Ẹ ṣètò àfojúsùn tó kàn nígbà tí ẹ bá ṣetán.</item>
+        <item quantity="other">Ojú-ìwé %d, alhamdulillah. Ẹ ṣètò àfojúsùn tó kàn nígbà tí ẹ bá ṣetán.</item>
+    </plurals>
+    <string name="settings_progress_notes">Àmì ìlọsíwájú àti àfojúsùn</string>
+    <string name="settings_progress_notes_hint">Ìfitónilétí jẹ́jẹ́ nígbà tí ẹ bá dé àmì kan, tàbí tí àfojúsùn Kùránì yín bá dé ààbọ̀ tàbí tí ó pé</string>
+</resources>

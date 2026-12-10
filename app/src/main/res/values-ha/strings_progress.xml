@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="progress_note_streak">
+        <item quantity="one">Kwana %d a jere</item>
+        <item quantity="other">Kwanaki %d a jere</item>
+    </plurals>
+    <plurals name="progress_note_pages">
+        <item quantity="one">Shafi %d na Alƙur\'ani da aka karanta</item>
+        <item quantity="other">Shafuka %d na Alƙur\'ani da aka karanta</item>
+    </plurals>
+    <string name="progress_note_goal_half_title">Ka kai rabin burinka</string>
+    <string name="progress_note_goal_half_text">An karanta shafuka %1$d cikin %2$d. Kaɗan kowace rana, zai cika.</string>
+    <string name="progress_note_goal_done_title">Burinka na Alƙur\'ani ya cika</string>
+    <plurals name="progress_note_goal_done_text">
+        <item quantity="one">Shafi %d, alhamdulillah. Saita buri na gaba idan ka shirya.</item>
+        <item quantity="other">Shafuka %d, alhamdulillah. Saita buri na gaba idan ka shirya.</item>
+    </plurals>
+    <string name="settings_progress_notes">Matakai da buruka</string>
+    <string name="settings_progress_notes_hint">Sanarwa a hankali idan ka kai wani mataki, ko burinka na Alƙur\'ani ya kai rabi ko ya cika</string>
+</resources>

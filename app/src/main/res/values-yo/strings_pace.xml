@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <plurals name="rest_offer">
+        <item quantity="one">Ẹ parí èyí tó kẹ́yìn · bí ìṣẹ́jú %2$d</item>
+        <item quantity="other">Ẹ parí gbogbo %1$d · bí ìṣẹ́jú %2$d</item>
+    </plurals>
+    <plurals name="rest_hint_morning">
+        <item quantity="one">Ẹ ka %2$d lónìí, a sì ti ka ọjọ́ yín. %1$d ló kù nínú adhkaar àárọ̀ pípé.</item>
+        <item quantity="other">Ẹ ka %2$d lónìí, a sì ti ka ọjọ́ yín. %1$d sí i ló kù nínú adhkaar àárọ̀ pípé, àwọn tó yá jù lákọ̀ọ́kọ́.</item>
+    </plurals>
+    <plurals name="rest_hint_evening">
+        <item quantity="one">Ẹ ka %2$d lónìí, a sì ti ka ọjọ́ yín. %1$d ló kù nínú adhkaar ìrọ̀lẹ́ pípé.</item>
+        <item quantity="other">Ẹ ka %2$d lónìí, a sì ti ka ọjọ́ yín. %1$d sí i ló kù nínú adhkaar ìrọ̀lẹ́ pípé, àwọn tó yá jù lákọ̀ọ́kọ́.</item>
+    </plurals>
+    <string name="rest_next_label">Èyí tó kàn</string>
+    <string name="rest_title">Ṣé ẹ fẹ́ ka díẹ̀ sí i?</string>
+    <string name="rest_done">Mo ti parí fún òní</string>
+    <string name="rest_continue">Tẹ̀síwájú</string>
+    <plurals name="rest_offer_next">
+        <item quantity="one">Ka 1 sí i · bí ìṣẹ́jú %2$d</item>
+        <item quantity="other">Ka %1$d sí i · bí ìṣẹ́jú %2$d</item>
+    </plurals>
+    <string name="rest_overline">Ìyókù adhkaar</string>
+    <plurals name="pace_news_grew">
+        <item quantity="one">Dhikr tuntun %1$d lónìí: %2$d nínú %3$d. Ẹ ń gbèrú.</item>
+        <item quantity="other">Adhkaar tuntun %1$d lónìí: %2$d nínú %3$d. Ẹ ń gbèrú.</item>
+    </plurals>
+    <plurals name="pace_news_lighter">
+        <item quantity="one">Ó fúyẹ́ lónìí: dhikr %1$d. Yóò tún pọ̀ sí i bí ẹ ti ń ṣe é.</item>
+        <item quantity="other">Ó fúyẹ́ lónìí: adhkaar %1$d. Wọn yóò tún pọ̀ sí i bí ẹ ti ń ṣe wọ́n.</item>
+    </plurals>
+    <string name="pace_news_complete_morning">Òní: adhkaar àárọ̀ pípé. Ẹ ti gbèrú dé gbogbo wọn.</string>
+    <string name="pace_news_complete_evening">Òní: adhkaar ìrọ̀lẹ́ pípé. Ẹ ti gbèrú dé gbogbo wọn.</string>
+    <!-- Home's session card at a lighter pace. %1$d = today's set, %2$d = the complete count. -->
+    <plurals name="today_pace_count">
+        <item quantity="one">%1$d nínú adhkaar %2$d · ó ń gbèrú</item>
+        <item quantity="other">%1$d nínú adhkaar %2$d · ó ń gbèrú</item>
+    </plurals>
+    <string name="onboarding_pace_title">Báwo ni ẹ ṣe fẹ́ bẹ̀rẹ̀?</string>
+    <string name="onboarding_pace_body">Èyíkéyìí tí ẹ bá yàn, adhkaar yóò máa gbèrú pẹ̀lú yín: wọn á pọ̀ sí i bí ẹ ti ń ṣe wọ́n, wọn á sì fúyẹ́ ní ọjọ́ líle. Ẹ lè yí èyí padà nígbàkígbà.</string>
+    <string name="pace_start_complete">Adhkaar pípé</string>
+    <string name="pace_start_complete_text">Gbogbo adhkaar àárọ̀ àti ìrọ̀lẹ́, gẹ́gẹ́ bí Sunnah ṣe kọ́ni.</string>
+    <string name="pace_start_essentials">Àwọn pàtàkì lákọ̀ọ́kọ́</string>
+    <string name="pace_start_essentials_text">Ayat al-Kursi, Qul mẹ́tẹ̀ẹ̀ta àti adhkaar ààbò: bí ìṣẹ́jú %1$d. A ó máa fi kún un bí ẹ ti ń ṣe wọ́n.</string>
+    <string name="pace_start_between">Ní àárín méjèèjì</string>
+    <string name="pace_start_between_text">Ìdajì tó ṣe pàtàkì jù, bí ìṣẹ́jú %1$d, tí yóò máa gbèrú dé adhkaar pípé.</string>
+    <string name="settings_group_pace">Ìwọ̀n yín</string>
+    <string name="settings_pace_always">Má ṣe dín wọn kù láé</string>
+    <string name="settings_pace_always_hint">Adhkaar pípé nígbà gbogbo, kódà lẹ́yìn ọjọ́ tí ẹ kò ṣe é.</string>
+    <string name="feel_question">Báwo ló ṣe rí lára yín?</string>
+    <string name="after_set_done_morning">Adhkaar àárọ̀ yín ti parí</string>
+    <string name="after_set_done_evening">Adhkaar ìrọ̀lẹ́ yín ti parí</string>
+    <plurals name="after_set_summary">
+        <item quantity="one">Dhikr %1$d ní ìṣẹ́jú %2$d</item>
+        <item quantity="other">Adhkaar %1$d ní ìṣẹ́jú %2$d</item>
+    </plurals>
+    <string name="feel_easy">Ó rọrùn</string>
+    <string name="feel_right">Ó ṣe déédéé</string>
+    <string name="feel_heavy">Ó pọ̀ jù</string>
+    <string name="feel_thanks">A dúpẹ́. Ìdáhùn ọjọ́ díẹ̀ ni yóò ṣe ìwọ̀n yín.</string>
+    <string name="suggest_overline">Fún yín</string>
+    <string name="suggest_session_morning">àárọ̀</string>
+    <string name="suggest_session_evening">ìrọ̀lẹ́</string>
+    <!-- %1$s = suggest_session_morning / suggest_session_evening. -->
+    <string name="suggest_move_title_later">Ṣé kí ìránlétí %1$s yín pẹ́ díẹ̀ sí i?</string>
+    <string name="suggest_move_title_earlier">Ṣé kí ìránlétí %1$s yín tètè dé?</string>
+    <string name="suggest_move_text_later">Ẹ sábà máa ń bẹ̀rẹ̀ ní bí ìṣẹ́jú %1$d lẹ́yìn tí ó bá dún.</string>
+    <string name="suggest_move_text_earlier">Ẹ sábà máa ń kà á ní bí ìṣẹ́jú %1$d kí ó tó dún.</string>
+    <string name="suggest_move_yes">Dún ní %1$s</string>
+    <string name="suggest_lighter_title">Ṣé kí %1$s yín fúyẹ́ fún ìgbà díẹ̀?</string>
+    <string name="suggest_lighter_text_paused">Ẹ ti dá ọ̀pọ̀ nínú ìjókòó yín láìpẹ́ yìí dúró. Ìwọ̀n kékeré tí ẹ parí níye lórí jù.</string>
+    <string name="suggest_lighter_text_heavy">Ọ̀sẹ̀ yìí sábà máa ń pọ̀ jù fún yín, tàbí kí ẹ fi í sílẹ̀ ní ìdajì. Ìwọ̀n kékeré tí ẹ parí níye lórí jù.</string>
+    <string name="suggest_lighter_yes">Jẹ́ kí ó fúyẹ́</string>
+    <string name="suggest_more_title">Ṣé ẹ ti ṣetán fún púpọ̀ sí i ní %1$s yín?</string>
+    <string name="suggest_more_text">Ọ̀sẹ̀ yìí rọrùn fún yín. Ọ̀kọ̀ọ̀kan ń sún yín mọ́ adhkaar pípé.</string>
+    <string name="suggest_more_yes">Fi wọ́n kún un</string>
+    <string name="suggest_no">Kì í ṣe báyìí</string>
+    <string name="suggest_every_morning">Àárọ̀ kọ̀ọ̀kan</string>
+    <string name="suggest_every_evening">Ìrọ̀lẹ́ kọ̀ọ̀kan</string>
+    <plurals name="suggest_unit">
+        <item quantity="one">dhikr</item>
+        <item quantity="other">adhkaar</item>
+    </plurals>
+    <!-- %1$d = minutes then, %2$d = minutes now, %3$d = the set, %4$d = the complete count. -->
+    <string name="suggest_size_caption">Bí ìṣẹ́jú %1$d dípò %2$d · %3$d nínú %4$d pípé</string>
+    <string name="feel_hint">Ìdáhùn yín ni yóò pinnu bí adhkaar yín ṣe ń gbèrú.</string>
+    <string name="feel_next">Èyí tó kàn</string>
+    <string name="feel_skip">Fò ó</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="progress_note_streak">
+        <item quantity="one">%d دن مسلسل</item>
+        <item quantity="other">%d دن مسلسل</item>
+    </plurals>
+    <plurals name="progress_note_pages">
+        <item quantity="one">قرآن کا %d صفحہ پڑھا</item>
+        <item quantity="other">قرآن کے %d صفحات پڑھے</item>
+    </plurals>
+    <string name="progress_note_goal_half_title">آپ کا آدھا ہدف مکمل</string>
+    <string name="progress_note_goal_half_text">%2$d میں سے %1$d صفحات پڑھ لیے۔ روز تھوڑا تھوڑا، اور یہ پورا ہو جائے گا۔</string>
+    <string name="progress_note_goal_done_title">آپ کا قرآن کا ہدف مکمل ہو گیا</string>
+    <plurals name="progress_note_goal_done_text">
+        <item quantity="one">%d صفحہ، الحمد للہ۔ جب چاہیں اگلا ہدف مقرر کریں۔</item>
+        <item quantity="other">%d صفحات، الحمد للہ۔ جب چاہیں اگلا ہدف مقرر کریں۔</item>
+    </plurals>
+    <string name="settings_progress_notes">سنگِ میل اور اہداف</string>
+    <string name="settings_progress_notes_hint">جب کوئی سنگِ میل آئے، یا قرآن کا ہدف آدھا یا مکمل ہو، تو ایک خاموش اطلاع</string>
+</resources>

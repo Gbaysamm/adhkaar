@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <string name="milestone_over">Ọganihu pụrụ iche</string>
+    <string name="milestone_over_khatm">Khatm al-Kur\'an</string>
+    <plurals name="milestone_streak">
+        <item quantity="one">ụbọchị n\'usoro</item>
+        <item quantity="other">ụbọchị n\'usoro</item>
+    </plurals>
+    <plurals name="milestone_pages">
+        <item quantity="one">peeji Kur\'an a gụrụ</item>
+        <item quantity="other">peeji Kur\'an a gụrụ</item>
+    </plurals>
+    <string name="milestone_khatm">Ị gụchaala Kur\'an niile</string>
+    <string name="milestone_mean_7">Otu izu zuru ezu nke ncheta. Obere ihe na-adịgide adịgide bụ ka o si adị ogologo.</string>
+    <string name="milestone_mean_30">Otu ọnwa nke ụtụtụ na mgbede. Ọ na-aghọ onye ị bụ.</string>
+    <string name="milestone_mean_40">Ụbọchị iri anọ: oge nwere ugwu n\'omenala Islam.</string>
+    <string name="milestone_mean_100">Ụbọchị narị nke ịlọghachikwute Ya. Ka Allah mee ka i guzosie ike.</string>
+    <string name="milestone_mean_more">Ụbọchị na ụbọchị, ị na-alọghachi. Ka Allah nabata ya.</string>
+    <string name="milestone_mean_year">Otu afọ zuru ezu, ụbọchị na ụbọchị. Alhamdulillah.</string>
+    <string name="milestone_mean_pages">Peeji na peeji, Akwụkwọ ahụ na-aghọ nke gị.</string>
+    <string name="milestone_mean_khatm">Ka Allah nabata ya, mee ka Kur\'an bụrụ ihe na-eme ka obi gị dị ndụ.</string>
+    <string name="milestone_hadith">“Omume Allah kacha hụ n\'anya bụ nke a na-eme mgbe niile, ọ bụrụgodị na ọ dị ntakịrị.”</string>
+    <string name="milestone_hadith_ref">al-Bukhari 6464; Muslim 783</string>
+    <string name="milestone_hadith_quran">“Onye kacha mma n\'ime unu bụ onye mụtara Kur\'an ma kuzie ya.”</string>
+    <string name="milestone_hadith_quran_ref">al-Bukhari 5027</string>
+    <string name="milestone_done">Alhamdulillah</string>
+    <string name="milestone_share_chooser">Kesaa ọganihu a</string>
+    <string name="milestone_share_text">Ọganihu pụrụ iche na Adhkaar, alhamdulillah.</string>
+</resources>

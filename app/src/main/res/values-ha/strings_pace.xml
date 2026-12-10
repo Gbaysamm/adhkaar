@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- After the set: the rest of the adhkaar, an offer. %1$d = how many, %2$d = about how many minutes. -->
+    <plurals name="rest_offer">
+        <item quantity="one">Kammala na ƙarshe · kusan minti %2$d</item>
+        <item quantity="other">Kammala duka %1$d · kusan minti %2$d</item>
+    </plurals>
+    <!-- Step 2 of the after-set pop-up. %1$d = how many of the full set are left, %2$d = how many were read. -->
+    <plurals name="rest_hint_morning">
+        <item quantity="one">Ka karanta %2$d yau, kuma ranarka ta ƙidayu. Saura %1$d daga cikakkun azkar na safe.</item>
+        <item quantity="other">Ka karanta %2$d yau, kuma ranarka ta ƙidayu. Saura %1$d daga cikakkun azkar na safe, mafi sauri a gaba.</item>
+    </plurals>
+    <plurals name="rest_hint_evening">
+        <item quantity="one">Ka karanta %2$d yau, kuma ranarka ta ƙidayu. Saura %1$d daga cikakkun azkar na yamma.</item>
+        <item quantity="other">Ka karanta %2$d yau, kuma ranarka ta ƙidayu. Saura %1$d daga cikakkun azkar na yamma, mafi sauri a gaba.</item>
+    </plurals>
+    <string name="rest_next_label">Na gaba</string>
+    <string name="rest_title">Kana so ka ƙara karantawa kaɗan?</string>
+    <string name="rest_done">Na gama na yau</string>
+    <string name="rest_continue">Ci gaba</string>
+    <!-- %1$d = how many (up to 3), %2$d = about how many minutes. -->
+    <plurals name="rest_offer_next">
+        <item quantity="one">Ƙara karanta 1 · kusan minti %2$d</item>
+        <item quantity="other">Ƙara karanta %1$d · kusan minti %2$d</item>
+    </plurals>
+    <string name="rest_overline">Sauran azkar</string>
+    <!-- In the session reminder, on a day the set changed. %1$d = new adhkaar, %2$d = the set now, %3$d = the complete count. -->
+    <plurals name="pace_news_grew">
+        <item quantity="one">Sabon zikiri %1$d yau: %2$d cikin %3$d. Kana ƙaruwa.</item>
+        <item quantity="other">Sababbin azkar %1$d yau: %2$d cikin %3$d. Kana ƙaruwa.</item>
+    </plurals>
+    <!-- %1$d = the lighter set. -->
+    <plurals name="pace_news_lighter">
+        <item quantity="one">Da sauƙi yau: zikiri %1$d. Zai sake ƙaruwa yayin da kake kiyayewa.</item>
+        <item quantity="other">Da sauƙi yau: azkar %1$d. Za su sake ƙaruwa yayin da kake kiyaye su.</item>
+    </plurals>
+    <string name="pace_news_complete_morning">Yau: cikakkun azkar na safe. Ka kai ga dukansu.</string>
+    <string name="pace_news_complete_evening">Yau: cikakkun azkar na yamma. Ka kai ga dukansu.</string>
+    <!-- Home's session card at a lighter pace. %1$d = today's set, %2$d = the complete count. -->
+    <plurals name="today_pace_count">
+        <item quantity="one">Azkar %1$d cikin %2$d · suna ƙaruwa</item>
+        <item quantity="other">Azkar %1$d cikin %2$d · suna ƙaruwa</item>
+    </plurals>
+    <!-- How to begin (onboarding and Settings). -->
+    <string name="onboarding_pace_title">Yaya kake so ka fara?</string>
+    <string name="onboarding_pace_body">Duk wanda ka zaɓa, azkar za su yi girma tare da kai: suna ƙaruwa yayin da kake kiyaye su, suna sauƙi a ranaku masu wuya. Za ka iya canza wannan a kowane lokaci.</string>
+    <string name="pace_start_complete">Cikakkun azkar</string>
+    <string name="pace_start_complete_text">Dukkan azkar na safe da na yamma, kamar yadda Sunnah ta koyar.</string>
+    <string name="pace_start_essentials">Muhimmai da farko</string>
+    <!-- %1$d = about how many minutes. -->
+    <string name="pace_start_essentials_text">Ayatul Kursiyyu, Kulhuwallahu da Ƙul A\'uzai biyu, da azkar na kariya: kusan minti %1$d. Ana ƙara wasu yayin da kake kiyaye su.</string>
+    <string name="pace_start_between">Tsaka-tsaki</string>
+    <string name="pace_start_between_text">Rabin da ya fi muhimmanci, kusan minti %1$d, yana ƙaruwa har zuwa cikakkun azkar.</string>
+    <string name="settings_group_pace">Saurinka</string>
+    <string name="settings_pace_always">Kada a taɓa rage su</string>
+    <string name="settings_pace_always_hint">Koyaushe cikakkun azkar, ko bayan kwanakin da aka yi sakaci.</string>
+    <!-- After each session, before the completion: the person's own word on it. -->
+    <string name="feel_question">Yaya ka ji?</string>
+    <string name="after_set_done_morning">An gama azkar ɗinka na safe</string>
+    <string name="after_set_done_evening">An gama azkar ɗinka na yamma</string>
+    <!-- %1$d = adhkaar said, %2$d = minutes. -->
+    <plurals name="after_set_summary">
+        <item quantity="one">Zikiri %1$d cikin minti %2$d</item>
+        <item quantity="other">Azkar %1$d cikin minti %2$d</item>
+    </plurals>
+    <string name="feel_easy">Da sauƙi</string>
+    <string name="feel_right">Daidai</string>
+    <string name="feel_heavy">Ya yi yawa</string>
+    <string name="feel_thanks">Mun gode. Amsoshin kwanaki kaɗan za su tsara saurinka.</string>
+    <!-- Suggestions on Today, from what the person does (SuggestionCard). -->
+    <string name="suggest_overline">Domin ka</string>
+    <string name="suggest_session_morning">safiya</string>
+    <string name="suggest_session_evening">yamma</string>
+    <!-- %1$s = "mornings" or "evenings". -->
+    <string name="suggest_move_title_later">A jinkirta tunatarwarka ta %1$s?</string>
+    <string name="suggest_move_title_earlier">A gabatar da tunatarwarka ta %1$s?</string>
+    <!-- %1$d = minutes. -->
+    <string name="suggest_move_text_later">Yawanci kana farawa kusan minti %1$d bayan ta yi ƙara.</string>
+    <string name="suggest_move_text_earlier">Yawanci kana karantawa kusan minti %1$d kafin ta yi ƙara.</string>
+    <!-- %1$s = the new time. -->
+    <string name="suggest_move_yes">Ta yi ƙara da %1$s</string>
+    <string name="suggest_lighter_title">A sauƙaƙa na %1$s na ɗan lokaci?</string>
+    <string name="suggest_lighter_text_paused">Ka dakatar da yawancin zamanka na baya-bayan nan. Gajeren rukuni da kake kammalawa ya fi daraja.</string>
+    <string name="suggest_lighter_text_heavy">A wannan makon sau da yawa ya yi maka yawa, ko an bar shi a rabi. Gajeren rukuni da kake kammalawa ya fi daraja.</string>
+    <string name="suggest_lighter_yes">Sauƙaƙa shi</string>
+    <string name="suggest_more_title">Ka shirya ƙarin azkar na %1$s?</string>
+    <string name="suggest_more_text">Wannan makon ya yi sauƙi. Kowanne yana kusantar da kai ga cikakken rukuni.</string>
+    <string name="suggest_more_yes">Ƙara su</string>
+    <string name="suggest_no">Ba yanzu ba</string>
+    <string name="suggest_every_morning">Kowace safiya</string>
+    <string name="suggest_every_evening">Kowace yamma</string>
+    <!-- Beside the new number. -->
+    <plurals name="suggest_unit">
+        <item quantity="one">zikiri</item>
+        <item quantity="other">azkar</item>
+    </plurals>
+    <!-- Under "22 → 17 adhkaar": %1$d = minutes then, %2$d = minutes now, %3$d = the set, %4$d = the complete count. -->
+    <string name="suggest_size_caption">Kusan minti %1$d maimakon %2$d · %3$d cikin cikakkun %4$d</string>
+    <string name="feel_hint">Amsoshinka suna tsara yadda rukunanka ke ƙaruwa.</string>
+    <string name="feel_next">Na gaba</string>
+    <string name="feel_skip">Tsallake</string>
+</resources>

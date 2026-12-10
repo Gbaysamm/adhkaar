@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- Your pace (PaceStore): a session's set grows as it is kept, lighter when it slips. -->
+    <!-- After the set: the rest of the adhkaar, an offer. %1$d = how many, %2$d = about how many minutes. -->
+    <plurals name="rest_offer">
+        <item quantity="one">آخری ذکر بھی پڑھ لیں · تقریباً %2$d منٹ</item>
+        <item quantity="other">تمام %1$d پڑھ لیں · تقریباً %2$d منٹ</item>
+    </plurals>
+    <!-- Step 2 of the after-set pop-up. %1$d = how many of the full set are left, %2$d = how many were read. -->
+    <plurals name="rest_hint_morning">
+        <item quantity="one">آج آپ نے %2$d پڑھے، اور آپ کا دن شمار ہو گیا۔ صبح کے مکمل اذکار میں سے %1$d باقی ہے۔</item>
+        <item quantity="other">آج آپ نے %2$d پڑھے، اور آپ کا دن شمار ہو گیا۔ صبح کے مکمل اذکار میں سے %1$d مزید باقی ہیں، سب سے مختصر پہلے۔</item>
+    </plurals>
+    <plurals name="rest_hint_evening">
+        <item quantity="one">آج آپ نے %2$d پڑھے، اور آپ کا دن شمار ہو گیا۔ شام کے مکمل اذکار میں سے %1$d باقی ہے۔</item>
+        <item quantity="other">آج آپ نے %2$d پڑھے، اور آپ کا دن شمار ہو گیا۔ شام کے مکمل اذکار میں سے %1$d مزید باقی ہیں، سب سے مختصر پہلے۔</item>
+    </plurals>
+    <string name="rest_next_label">اگلا</string>
+    <string name="rest_title">تھوڑا اور پڑھنا چاہیں گے؟</string>
+    <string name="rest_done">آج کے لیے بس</string>
+    <string name="rest_continue">جاری رکھیں</string>
+    <!-- %1$d = how many (up to 3), %2$d = about how many minutes. -->
+    <plurals name="rest_offer_next">
+        <item quantity="one">1 اور پڑھیں · تقریباً %2$d منٹ</item>
+        <item quantity="other">%1$d اور پڑھیں · تقریباً %2$d منٹ</item>
+    </plurals>
+    <string name="rest_overline">باقی اذکار</string>
+    <!-- In the session reminder, on a day the set changed. %1$d = new adhkaar, %2$d = the set now, %3$d = the complete count. -->
+    <plurals name="pace_news_grew">
+        <item quantity="one">آج %1$d نیا ذکر: %3$d میں سے %2$d۔ آپ آگے بڑھ رہے ہیں۔</item>
+        <item quantity="other">آج %1$d نئے اذکار: %3$d میں سے %2$d۔ آپ آگے بڑھ رہے ہیں۔</item>
+    </plurals>
+    <!-- %1$d = the lighter set. -->
+    <plurals name="pace_news_lighter">
+        <item quantity="one">آج ہلکا: %1$d ذکر۔ پابندی کے ساتھ یہ پھر بڑھ جائے گا۔</item>
+        <item quantity="other">آج ہلکا: %1$d اذکار۔ پابندی کے ساتھ یہ پھر بڑھ جائیں گے۔</item>
+    </plurals>
+    <string name="pace_news_complete_morning">آج: صبح کے مکمل اذکار۔ آپ ان سب تک پہنچ گئے ہیں۔</string>
+    <string name="pace_news_complete_evening">آج: شام کے مکمل اذکار۔ آپ ان سب تک پہنچ گئے ہیں۔</string>
+    <!-- Home's session card at a lighter pace. %1$d = today's set, %2$d = the complete count. -->
+    <plurals name="today_pace_count">
+        <item quantity="one">%2$d میں سے %1$d اذکار · بڑھ رہے ہیں</item>
+        <item quantity="other">%2$d میں سے %1$d اذکار · بڑھ رہے ہیں</item>
+    </plurals>
+    <!-- How to begin (onboarding and Settings). -->
+    <string name="onboarding_pace_title">آپ کیسے شروع کرنا چاہیں گے؟</string>
+    <string name="onboarding_pace_body">آپ جو بھی چنیں، اذکار آپ کے ساتھ بڑھتے ہیں: پابندی کے ساتھ زیادہ، مشکل دنوں میں ہلکے۔ آپ اسے کبھی بھی بدل سکتے ہیں۔</string>
+    <string name="pace_start_complete">مکمل اذکار</string>
+    <string name="pace_start_complete_text">صبح و شام کے تمام اذکار، جیسا کہ سنت سکھاتی ہے۔</string>
+    <string name="pace_start_essentials">پہلے بنیادی اذکار</string>
+    <!-- %1$d = about how many minutes. -->
+    <string name="pace_start_essentials_text">آیت الکرسی، تینوں قل اور حفاظت کے اذکار: تقریباً %1$d منٹ۔ پابندی کے ساتھ مزید شامل ہوتے جائیں گے۔</string>
+    <string name="pace_start_between">درمیان کا راستہ</string>
+    <string name="pace_start_between_text">سب سے اہم نصف، تقریباً %1$d منٹ، جو بڑھتے بڑھتے مکمل اذکار تک پہنچتا ہے۔</string>
+    <string name="settings_group_pace">آپ کی رفتار</string>
+    <string name="settings_pace_always">انہیں کبھی ہلکا نہ کریں</string>
+    <string name="settings_pace_always_hint">ہمیشہ مکمل اذکار، چھوٹے ہوئے دنوں کے بعد بھی۔</string>
+    <!-- After each session, before the completion: the person's own word on it. -->
+    <string name="feel_question">کیسا محسوس ہوا؟</string>
+    <string name="after_set_done_morning">آپ کے صبح کے اذکار مکمل ہو گئے</string>
+    <string name="after_set_done_evening">آپ کے شام کے اذکار مکمل ہو گئے</string>
+    <!-- %1$d = adhkaar said, %2$d = minutes. -->
+    <plurals name="after_set_summary">
+        <item quantity="one">%2$d منٹ میں %1$d ذکر</item>
+        <item quantity="other">%2$d منٹ میں %1$d اذکار</item>
+    </plurals>
+    <string name="feel_easy">آسان</string>
+    <string name="feel_right">بالکل ٹھیک</string>
+    <string name="feel_heavy">بہت زیادہ</string>
+    <string name="feel_thanks">شکریہ۔ چند دنوں کے جوابات آپ کی رفتار طے کرتے ہیں۔</string>
+    <!-- Suggestions on Today, from what the person does (SuggestionCard). -->
+    <string name="suggest_overline">آپ کے لیے</string>
+    <string name="suggest_session_morning">صبح</string>
+    <string name="suggest_session_evening">شام</string>
+    <!-- %1$s = "mornings" or "evenings". -->
+    <string name="suggest_move_title_later">%1$s کی یاد دہانی ذرا دیر سے؟</string>
+    <string name="suggest_move_title_earlier">%1$s کی یاد دہانی ذرا پہلے؟</string>
+    <!-- %1$d = minutes. -->
+    <string name="suggest_move_text_later">آپ عموماً الارم بجنے کے تقریباً %1$d منٹ بعد شروع کرتے ہیں۔</string>
+    <string name="suggest_move_text_earlier">آپ عموماً الارم بجنے سے تقریباً %1$d منٹ پہلے پڑھ لیتے ہیں۔</string>
+    <!-- %1$s = the new time. -->
+    <string name="suggest_move_yes">%1$s پر بجائیں</string>
+    <string name="suggest_lighter_title">کچھ عرصہ ہلکی %1$s؟</string>
+    <string name="suggest_lighter_text_paused">آپ نے حالیہ زیادہ تر نشستیں روک دیں۔ ایک مختصر مجموعہ جو آپ مکمل کریں، زیادہ قیمتی ہے۔</string>
+    <string name="suggest_lighter_text_heavy">اس ہفتے اکثر یہ بہت زیادہ لگا، یا ادھورا رہ گیا۔ ایک مختصر مجموعہ جو آپ مکمل کریں، زیادہ قیمتی ہے۔</string>
+    <string name="suggest_lighter_yes">ہلکا کر دیں</string>
+    <string name="suggest_more_title">اپنی %1$s میں مزید کے لیے تیار ہیں؟</string>
+    <string name="suggest_more_text">اس ہفتے یہ آسان لگا۔ ہر نیا ذکر آپ کو مکمل اذکار کے قریب لے جاتا ہے۔</string>
+    <string name="suggest_more_yes">شامل کریں</string>
+    <string name="suggest_no">ابھی نہیں</string>
+    <string name="suggest_every_morning">ہر صبح</string>
+    <string name="suggest_every_evening">ہر شام</string>
+    <!-- Beside the new number. -->
+    <plurals name="suggest_unit">
+        <item quantity="one">ذکر</item>
+        <item quantity="other">اذکار</item>
+    </plurals>
+    <!-- Under "22 → 17 adhkaar": %1$d = minutes then, %2$d = minutes now, %3$d = the set, %4$d = the complete count. -->
+    <string name="suggest_size_caption">%2$d کے بجائے تقریباً %1$d منٹ · مکمل %4$d میں سے %3$d</string>
+    <string name="feel_hint">آپ کے جوابات طے کرتے ہیں کہ آپ کے اذکار کیسے بڑھیں۔</string>
+    <string name="feel_next">اگلا</string>
+    <string name="feel_skip">چھوڑیں</string>
+</resources>
