@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="essentials_title">أذكارك الأساسية</string>
+    <string name="essentials_text">تبقى هذه في كل صباح ومساء، حتى في أقصر أيامك. ويعود الباقي كلما نما إيقاعك.</string>
+    <string name="essentials_recommended">المُوصى بها</string>
+    <string name="essentials_recommended_use">استخدم المُوصى بها</string>
+    <string name="essentials_none">اختر ذكرًا واحدًا على الأقل</string>
+    <plurals name="essentials_summary">
+        <item quantity="zero">%1$d ذكر أساسي · نحو %2$d د</item>
+        <item quantity="one">ذكر أساسي واحد · نحو %2$d د</item>
+        <item quantity="two">ذكران أساسيان · نحو %2$d د</item>
+        <item quantity="few">%1$d أذكار أساسية · نحو %2$d د</item>
+        <item quantity="many">%1$d ذكرًا أساسيًا · نحو %2$d د</item>
+        <item quantity="other">%1$d ذكر أساسي · نحو %2$d د</item>
+    </plurals>
+    <string name="essentials_save">حفظ</string>
+    <string name="settings_essentials">أذكارك الأساسية</string>
+    <string name="settings_essentials_recommended">المُوصى بها (%d): أذكار التحصين</string>
+    <plurals name="settings_essentials_chosen">
+        <item quantity="zero">%d ذكر من اختيارك</item>
+        <item quantity="one">ذكر واحد من اختيارك</item>
+        <item quantity="two">ذكران من اختيارك</item>
+        <item quantity="few">%d أذكار من اختيارك</item>
+        <item quantity="many">%d ذكرًا من اختيارك</item>
+        <item quantity="other">%d ذكر من اختيارك</item>
+    </plurals>
+    <string name="settings_volume_count">العدّ بأزرار الصوت</string>
+    <string name="settings_volume_count_hint">في الجلسة، يعدّ كلٌّ من زرَّي الصوت واحدة. ونقرة واضحة كل ٣٣، لتعدّ دون أن تنظر.</string>
+    <string name="tip_share_card">شارك أي ذكر في بطاقة أنيقة</string>
+    <string name="tip_hold_skip">لتخطّي هذا الذكر، اضغط مطولًا على الدائرة</string>
+    <string name="tip_ayah_tap">المس آية لترى معناها أو تشاركها</string>
+</resources>

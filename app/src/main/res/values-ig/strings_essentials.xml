@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <string name="essentials_title">Ndị bụ isi gị</string>
+    <string name="essentials_text">Ndị a na-anọ n\'ụtụtụ na mgbede ọ bụla, ọbụna n\'ụbọchị gị kacha mkpụmkpụ. Ndị fọdụrụ ga-alọghachi ka ijere gị na-eto.</string>
+    <string name="essentials_recommended">A tụrụ aro ya</string>
+    <string name="essentials_recommended_use">Jiri nke a tụrụ aro</string>
+    <string name="essentials_none">Họrọ opekata mpe otu</string>
+    <plurals name="essentials_summary">
+        <item quantity="one">Dhikr %1$d bụ isi · ihe dịka nkeji %2$d</item>
+        <item quantity="other">Adhkaar %1$d bụ isi · ihe dịka nkeji %2$d</item>
+    </plurals>
+    <string name="essentials_save">Chekwaa</string>
+    <string name="settings_essentials">Ndị bụ isi gị</string>
+    <string name="settings_essentials_recommended">%d a tụrụ aro: adhkaar nchedo</string>
+    <plurals name="settings_essentials_chosen">
+        <item quantity="one">Ị họọrọ %d</item>
+        <item quantity="other">Ị họọrọ %d</item>
+    </plurals>
+    <string name="settings_volume_count">Jiri bọtịnụ olu gụọ ọnụ</string>
+    <string name="settings_volume_count_hint">N\'ime nnọkọ, bọtịnụ olu nke ọ bụla na-agụ otu. Ọ na-ama jijiji siri ike mgbe 33 ọ bụla, ka i nwee ike ịgụ ọnụ n\'eleghị anya.</string>
+    <string name="tip_share_card">Kesaa dhikr ọ bụla dị ka kaadị mara mma</string>
+    <string name="tip_hold_skip">Iji wụfee nke a, jide okirikiri</string>
+    <string name="tip_ayah_tap">Pịa ayah ka ịhụ ihe ọ pụtara ma ọ bụ kesaa ya</string>
+</resources>

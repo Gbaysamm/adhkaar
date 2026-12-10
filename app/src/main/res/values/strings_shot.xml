@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shown a moment after a screenshot of a dhikr or a Qur'an page. -->
+    <string name="shot_title">Screenshot taken</string>
+    <!-- %s: shot_subject_dhikr or shot_subject_ayah. -->
+    <string name="shot_body">Share %s as a card instead</string>
+    <string name="shot_subject_dhikr">it</string>
+    <string name="shot_subject_ayah">an ayah</string>
+    <string name="shot_share">Share</string>
+    <!-- After Share on a Qur'an page: the next ayah tapped opens straight to its card. -->
+    <string name="shot_pick">Tap an ayah to share it</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Your essentials: the adhkaar every set keeps, whatever the pace. -->
+    <string name="essentials_title">Your essentials</string>
+    <string name="essentials_text">These stay in every morning and evening, even on your shortest day. The rest come back as your pace grows.</string>
+    <string name="essentials_recommended">Recommended</string>
+    <string name="essentials_recommended_use">Use recommended</string>
+    <string name="essentials_none">Choose at least one</string>
+    <!-- %1$d: how many chosen. %2$d: about how many minutes in the morning. -->
+    <plurals name="essentials_summary">
+        <item quantity="one">%1$d essential · about %2$d min</item>
+        <item quantity="other">%1$d essentials · about %2$d min</item>
+    </plurals>
+    <string name="essentials_save">Save</string>
+    <!-- Settings row. -->
+    <string name="settings_essentials">Your essentials</string>
+    <string name="settings_essentials_recommended">The recommended %d: the protection adhkaar</string>
+    <plurals name="settings_essentials_chosen">
+        <item quantity="one">%d chosen by you</item>
+        <item quantity="other">%d chosen by you</item>
+    </plurals>
+    <!-- Eyes-free counting (Settings, reading). -->
+    <string name="settings_volume_count">Count with volume keys</string>
+    <string name="settings_volume_count_hint">In a session, either volume key counts one. A firm click every 33, so you can count without looking.</string>
+    <!-- One-time tips, each shown once. -->
+    <string name="tip_share_card">Share any dhikr as a clean card</string>
+    <string name="tip_hold_skip">To skip this one, hold the circle</string>
+    <string name="tip_ayah_tap">Tap an ayah to see its meaning or share it</string>
+</resources>

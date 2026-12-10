@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <string name="shot_title">A ti ya àwòrán ojú-ìbojú</string>
+    <!-- %s = shot_subject_dhikr / shot_subject_ayah. -->
+    <string name="shot_body">Ẹ pín %s gẹ́gẹ́ bí káàdì dípò bẹ́ẹ̀</string>
+    <string name="shot_subject_dhikr">dhikr yìí</string>
+    <string name="shot_subject_ayah">ayah kan</string>
+    <string name="shot_share">Pín</string>
+    <string name="shot_pick">Ẹ tẹ ayah kan láti pín in</string>
+</resources>

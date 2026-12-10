@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <string name="shot_title">E sere foto ihuenyo</string>
+    <string name="shot_body">Kama nke ahụ, kesaa %s dị ka kaadị</string>
+    <string name="shot_subject_dhikr">ya</string>
+    <string name="shot_subject_ayah">otu ayah</string>
+    <string name="shot_share">Kesaa</string>
+    <string name="shot_pick">Pịa ayah ka ị kesaa ya</string>
+</resources>

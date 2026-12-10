@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="shot_title">التُقطت لقطة شاشة</string>
+    <string name="shot_body">شارك %s كبطاقة بدلًا من ذلك</string>
+    <string name="shot_subject_dhikr">هذا الذكر</string>
+    <string name="shot_subject_ayah">آية</string>
+    <string name="shot_share">مشاركة</string>
+    <string name="shot_pick">المس آية لمشاركتها</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- Your essentials: the adhkaar every set keeps, whatever the pace. -->
+    <string name="essentials_title">آپ کے بنیادی اذکار</string>
+    <string name="essentials_text">یہ ہر صبح اور شام شامل رہتے ہیں، آپ کے سب سے مختصر دن بھی۔ باقی اذکار آپ کی رفتار بڑھنے کے ساتھ واپس آتے ہیں۔</string>
+    <string name="essentials_recommended">تجویز کردہ</string>
+    <string name="essentials_recommended_use">تجویز کردہ استعمال کریں</string>
+    <string name="essentials_none">کم از کم ایک منتخب کریں</string>
+    <!-- %1$d: how many chosen. %2$d: about how many minutes in the morning. -->
+    <plurals name="essentials_summary">
+        <item quantity="one">%1$d بنیادی ذکر · تقریباً %2$d منٹ</item>
+        <item quantity="other">%1$d بنیادی اذکار · تقریباً %2$d منٹ</item>
+    </plurals>
+    <string name="essentials_save">محفوظ کریں</string>
+    <!-- Settings row. -->
+    <string name="settings_essentials">آپ کے بنیادی اذکار</string>
+    <string name="settings_essentials_recommended">تجویز کردہ %d: حفاظت کے اذکار</string>
+    <plurals name="settings_essentials_chosen">
+        <item quantity="one">%d آپ کا منتخب کردہ</item>
+        <item quantity="other">%d آپ کے منتخب کردہ</item>
+    </plurals>
+    <!-- Eyes-free counting (Settings, reading). -->
+    <string name="settings_volume_count">والیوم بٹنوں سے گنیں</string>
+    <string name="settings_volume_count_hint">نشست کے دوران کوئی بھی والیوم بٹن ایک گنتی کرتا ہے۔ ہر 33 پر ایک واضح جھٹکا، تاکہ آپ دیکھے بغیر گن سکیں۔</string>
+    <!-- One-time tips, each shown once. -->
+    <string name="tip_share_card">کوئی بھی ذکر صاف ستھرے کارڈ کی صورت میں شیئر کریں</string>
+    <string name="tip_hold_skip">اسے چھوڑنے کے لیے دائرے کو دبائے رکھیں</string>
+    <string name="tip_ayah_tap">کسی آیت پر ٹیپ کریں تاکہ اس کا مطلب دیکھیں یا اسے شیئر کریں</string>
+</resources>

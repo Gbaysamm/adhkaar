@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- Shown a moment after a screenshot of a dhikr or a Qur'an page. -->
+    <string name="shot_title">An ɗauki hoton allo</string>
+    <!-- %s: shot_subject_dhikr or shot_subject_ayah. -->
+    <string name="shot_body">Maimakon haka, raba %s a matsayin kati</string>
+    <string name="shot_subject_dhikr">shi</string>
+    <string name="shot_subject_ayah">aya</string>
+    <string name="shot_share">Raba</string>
+    <!-- After Share on a Qur'an page: the next ayah tapped opens straight to its card. -->
+    <string name="shot_pick">Taɓa aya don raba ta</string>
+</resources>

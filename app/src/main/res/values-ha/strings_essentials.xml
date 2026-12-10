@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- Your essentials: the adhkaar every set keeps, whatever the pace. -->
+    <string name="essentials_title">Muhimman azkar ɗinka</string>
+    <string name="essentials_text">Waɗannan suna nan a kowace safiya da yamma, ko a ranar da ta fi gajarta. Sauran za su dawo yayin da saurinka ke ƙaruwa.</string>
+    <string name="essentials_recommended">Shawararmu</string>
+    <string name="essentials_recommended_use">Yi amfani da shawararmu</string>
+    <string name="essentials_none">Zaɓi aƙalla guda ɗaya</string>
+    <!-- %1$d: how many chosen. %2$d: about how many minutes in the morning. -->
+    <plurals name="essentials_summary">
+        <item quantity="one">Muhimmi %1$d · kusan minti %2$d</item>
+        <item quantity="other">Muhimmai %1$d · kusan minti %2$d</item>
+    </plurals>
+    <string name="essentials_save">Ajiye</string>
+    <!-- Settings row. -->
+    <string name="settings_essentials">Muhimman azkar ɗinka</string>
+    <string name="settings_essentials_recommended">Guda %d da muka ba da shawara: azkar na kariya</string>
+    <plurals name="settings_essentials_chosen">
+        <item quantity="one">Ka zaɓi %d</item>
+        <item quantity="other">Ka zaɓi %d</item>
+    </plurals>
+    <!-- Eyes-free counting (Settings, reading). -->
+    <string name="settings_volume_count">Ƙirga da maɓallan ƙara</string>
+    <string name="settings_volume_count_hint">A cikin zama, kowane maɓallin ƙara yana ƙirga ɗaya. Za ka ji girgiza mai ƙarfi a kowane 33, don ka ƙirga ba tare da kallo ba.</string>
+    <!-- One-time tips, each shown once. -->
+    <string name="tip_share_card">Raba kowane zikiri a matsayin kati mai tsabta</string>
+    <string name="tip_hold_skip">Don tsallake wannan, danna da\'irar ka riƙe</string>
+    <string name="tip_ayah_tap">Taɓa aya don ganin ma\'anarta ko raba ta</string>
+</resources>

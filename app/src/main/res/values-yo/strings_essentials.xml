@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <string name="essentials_title">Àwọn pàtàkì yín</string>
+    <string name="essentials_text">Àwọn wọ̀nyí yóò máa wà ní àárọ̀ àti ìrọ̀lẹ́ kọ̀ọ̀kan, kódà ní ọjọ́ tí ó kúrú jù. Àwọn ìyókù yóò padà wá bí ẹ ti ń gbèrú sí i.</string>
+    <string name="essentials_recommended">A dábàá rẹ̀</string>
+    <string name="essentials_recommended_use">Lo èyí tí a dábàá</string>
+    <string name="essentials_none">Ẹ yan ọ̀kan ó kéré tán</string>
+    <plurals name="essentials_summary">
+        <item quantity="one">Pàtàkì %1$d · bí ìṣẹ́jú %2$d</item>
+        <item quantity="other">Pàtàkì %1$d · bí ìṣẹ́jú %2$d</item>
+    </plurals>
+    <string name="essentials_save">Fi pamọ́</string>
+    <string name="settings_essentials">Àwọn pàtàkì yín</string>
+    <string name="settings_essentials_recommended">%d tí a dábàá: adhkaar ààbò</string>
+    <plurals name="settings_essentials_chosen">
+        <item quantity="one">%d tí ẹ yàn fúnra yín</item>
+        <item quantity="other">%d tí ẹ yàn fúnra yín</item>
+    </plurals>
+    <string name="settings_volume_count">Ka iye pẹ̀lú bọ́tìnnì ohùn</string>
+    <string name="settings_volume_count_hint">Nínú ìjókòó, bọ́tìnnì ohùn èyíkéyìí ń ka ọ̀kan. Ìgbọ̀nrìrì líle ní ìgbà 33 kọ̀ọ̀kan, kí ẹ lè ka láì wò ó.</string>
+    <string name="tip_share_card">Ẹ pín dhikr èyíkéyìí gẹ́gẹ́ bí káàdì tó mọ́ tónítóní</string>
+    <string name="tip_hold_skip">Láti fo èyí, ẹ tẹ àyíká náà mọ́lẹ̀</string>
+    <string name="tip_ayah_tap">Ẹ tẹ ayah kan láti rí ìtumọ̀ rẹ̀ tàbí láti pín in</string>
+</resources>

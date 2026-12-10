@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- Shown a moment after a screenshot of a dhikr or a Qur'an page. -->
+    <string name="shot_title">اسکرین شاٹ لے لیا گیا</string>
+    <!-- %s: shot_subject_dhikr or shot_subject_ayah. -->
+    <string name="shot_body">اس کے بجائے %s کارڈ کی صورت میں شیئر کریں</string>
+    <string name="shot_subject_dhikr">اسے</string>
+    <string name="shot_subject_ayah">کوئی آیت</string>
+    <string name="shot_share">شیئر کریں</string>
+    <!-- After Share on a Qur'an page: the next ayah tapped opens straight to its card. -->
+    <string name="shot_pick">شیئر کرنے کے لیے کسی آیت پر ٹیپ کریں</string>
+</resources>
