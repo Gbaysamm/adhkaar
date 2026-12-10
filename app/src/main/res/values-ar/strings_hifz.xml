@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="hifz_title">الحفظ</string>
+    <string name="hifz_subtitle">احفظ سورة، وحافظ عليها.</string>
+    <string name="hifz_close">إغلاق</string>
+    <string name="hifz_empty_title">ابدأ بسورة قصيرة</string>
+    <string name="hifz_empty_text">آيةً آيةً. حين تحفظها تعود إليك للمراجعة، وتتباعد مواعيدها كلما ثبتت عندك.</string>
+    <string name="hifz_due">للمراجعة اليوم</string>
+    <string name="hifz_due_today">مستحقة اليوم</string>
+    <plurals name="hifz_due_late">
+        <item quantity="zero">متأخرة %s يوم</item>
+        <item quantity="one">متأخرة %s يوم</item>
+        <item quantity="two">متأخرة يومين</item>
+        <item quantity="few">متأخرة %s أيام</item>
+        <item quantity="many">متأخرة %s يومًا</item>
+        <item quantity="other">متأخرة %s يوم</item>
+    </plurals>
+    <string name="hifz_review">مراجعة</string>
+    <string name="hifz_learning">قيد الحفظ</string>
+    <string name="hifz_learned_of">%1$s من %2$s آية</string>
+    <string name="hifz_continue">تابع</string>
+    <string name="hifz_archive">المحفوظ</string>
+    <string name="hifz_add">أضف سورة</string>
+    <string name="hifz_reminder">تذكير المراجعة</string>
+    <string name="hifz_reminder_hint">تنبيه هادئ في المساء حين تنتظرك مراجعة</string>
+    <plurals name="hifz_ayahs">
+        <item quantity="zero">%s آية</item>
+        <item quantity="one">%s آية</item>
+        <item quantity="two">آيتان</item>
+        <item quantity="few">%s آيات</item>
+        <item quantity="many">%s آيةً</item>
+        <item quantity="other">%s آية</item>
+    </plurals>
+    <string name="hifz_learn_it">احفظها</string>
+    <string name="hifz_know_it">أحفظها مسبقًا</string>
+    <plurals name="hifz_total_surahs">
+        <item quantity="zero">سورة محفوظة</item>
+        <item quantity="one">سورة محفوظة</item>
+        <item quantity="two">سورتان محفوظتان</item>
+        <item quantity="few">سور محفوظة</item>
+        <item quantity="many">سورةً محفوظة</item>
+        <item quantity="other">سورة محفوظة</item>
+    </plurals>
+    <plurals name="hifz_total_ayahs">
+        <item quantity="zero">آية</item>
+        <item quantity="one">آية</item>
+        <item quantity="two">آيتان</item>
+        <item quantity="few">آيات</item>
+        <item quantity="many">آيةً</item>
+        <item quantity="other">آية</item>
+    </plurals>
+    <plurals name="hifz_back_in">
+        <item quantity="zero">تعود بعد %s يوم</item>
+        <item quantity="one">تعود غدًا</item>
+        <item quantity="two">تعود بعد يومين</item>
+        <item quantity="few">تعود بعد %s أيام</item>
+        <item quantity="many">تعود بعد %s يومًا</item>
+        <item quantity="other">تعود بعد %s يوم</item>
+    </plurals>
+    <string name="hifz_fact_memorised">حُفظت</string>
+    <string name="hifz_fact_reviews">المراجعات</string>
+    <string name="hifz_fact_next">المراجعة التالية</string>
+    <string name="hifz_review_now">راجع الآن</string>
+    <string name="hifz_read_mushaf">اقرأها في المصحف</string>
+    <string name="hifz_remove">إزالة من الحفظ</string>
+    <string name="hifz_remove_confirm">المس مرة أخرى للإزالة</string>
+    <string name="hifz_pick_title">اختر سورة</string>
+    <string name="hifz_how_title">كيف يعمل</string>
+    <string name="hifz_how_1">احفظ آيةً آيةً: اقرأها، ثم اقرأها من حفظك وكلماتها تختفي، نصفها، ثم كلها إلا الحروف الأولى، ثم لا شيء.</string>
+    <string name="hifz_how_2">حين تحفظ السورة كاملة تعود للمراجعة: غدًا، ثم بعد 3 أيام، فأسبوع، فأسبوعين، فشهر، وهكذا.</string>
+    <string name="hifz_how_3">كل سورة تحفظها تبقى في محفوظاتك، مع مدى ثباتها عندك وموعد عودتها.</string>
+
+    <plurals name="hifz_entry_due">
+        <item quantity="zero">%s سورة للمراجعة اليوم</item>
+        <item quantity="one">%s سورة للمراجعة اليوم</item>
+        <item quantity="two">سورتان للمراجعة اليوم</item>
+        <item quantity="few">%s سور للمراجعة اليوم</item>
+        <item quantity="many">%s سورةً للمراجعة اليوم</item>
+        <item quantity="other">%s سورة للمراجعة اليوم</item>
+    </plurals>
+    <string name="hifz_entry_learning">%1$s: %2$s من %3$s آية</string>
+    <plurals name="hifz_entry_held">
+        <item quantity="zero">%s سورة محفوظة</item>
+        <item quantity="one">%s سورة محفوظة</item>
+        <item quantity="two">سورتان محفوظتان</item>
+        <item quantity="few">%s سور محفوظة</item>
+        <item quantity="many">%s سورةً محفوظة</item>
+        <item quantity="other">%s سورة محفوظة</item>
+    </plurals>
+    <string name="hifz_entry_start">احفظ سورة، وحافظ عليها</string>
+
+    <string name="hifz_ayah_of">الآية %1$s من %2$s</string>
+    <string name="hifz_memorised">حُفظت</string>
+    <string name="hifz_step_read">اقرأها</string>
+    <string name="hifz_step_read_text">اقرأها ببطء، بصوت مسموع، مرات قليلة، وتأمّل معناها.</string>
+    <string name="hifz_step_half">نصف الكلمات</string>
+    <string name="hifz_step_half_text">اقرأها من حفظك واملأ الفراغات. المس فراغًا لترى كلمته لحظة.</string>
+    <string name="hifz_step_hints">الحروف الأولى</string>
+    <string name="hifz_step_hints_text">لم يبقَ إلا الحرف الأول من كل كلمة. اقرأها من حفظك.</string>
+    <string name="hifz_step_blank">من الحفظ</string>
+    <string name="hifz_step_blank_text">اقرأ الآية كاملة من حفظك، بصوت مسموع عبر الميكروفون أو في نفسك. انقر فراغًا لتلقي نظرة.</string>
+    <string name="hifz_go_half">أخفِ نصف الكلمات</string>
+    <string name="hifz_go_hints">أبقِ الحروف الأولى</string>
+    <string name="hifz_go_blank">أخفِها كلها</string>
+    <string name="hifz_not_yet">ليس بعد</string>
+    <string name="hifz_had_it">حفظتها</string>
+    <string name="hifz_join_title">والآن معًا</string>
+    <string name="hifz_join_text">اقرأ هذه من حفظك، واحدة تلو الأخرى، لتترابط.</string>
+    <string name="hifz_next_ayah">الآية التالية</string>
+    <string name="hifz_done">تم</string>
+    <string name="hifz_memorised_title">حفظتَ %1$s</string>
+    <string name="hifz_memorised_text">تعود غدًا للمراجعة، ثم تتباعد مواعيدها كلما ثبتت عندك.</string>
+
+    <string name="hifz_review_line">مراجعة · %1$s آية</string>
+    <string name="hifz_review_text">اقرأ من حفظك بالحروف الأولى فقط. المس آية لتتحقق منها.</string>
+    <string name="hifz_how">كيف كان الأمر؟</string>
+    <string name="hifz_recall_forgot">نسيتها</string>
+    <string name="hifz_recall_slips">بعض الأخطاء</string>
+    <string name="hifz_recall_strong">أتقنتها</string>
+    <string name="hifz_next_tomorrow">تعود غدًا</string>
+    <plurals name="hifz_next_in">
+        <item quantity="zero">المراجعة التالية بعد %s يوم</item>
+        <item quantity="one">المراجعة التالية بعد %s يوم</item>
+        <item quantity="two">المراجعة التالية بعد يومين</item>
+        <item quantity="few">المراجعة التالية بعد %s أيام</item>
+        <item quantity="many">المراجعة التالية بعد %s يومًا</item>
+        <item quantity="other">المراجعة التالية بعد %s يوم</item>
+    </plurals>
+
+    <plurals name="hifz_note_title">
+        <item quantity="zero">%d سورة للمراجعة</item>
+        <item quantity="one">سورة للمراجعة</item>
+        <item quantity="two">سورتان للمراجعة</item>
+        <item quantity="few">%d سور للمراجعة</item>
+        <item quantity="many">%d سورةً للمراجعة</item>
+        <item quantity="other">%d سورة للمراجعة</item>
+    </plurals>
+    <string name="hifz_note_text">%1$s. دقائق قليلة تحفظها لك.</string>
+    <string name="hifz_listen_idle">تضيء الكلمات كلما قلتها</string>
+    <string name="hifz_listen_start">اقرأ بصوت مسموع</string>
+    <string name="hifz_listen_stop">إيقاف الاستماع</string>
+    <string name="hifz_listen_active">يستمع… %1$s من %2$s كلمة</string>
+    <string name="hifz_listen_result">سُمعت %1$s من %2$s كلمة</string>
+    <string name="hifz_listen_all">سُمعت كل الكلمات. راجع الحركات على النص.</string>
+    <string name="hifz_listen_no_arabic">لا يستطيع هذا الهاتف الاستماع بالعربية بعد. أضف العربية إلى التعرف على الكلام، أو اقرأ في نفسك.</string>
+    <string name="hifz_listen_no_mic">يلزم الميكروفون للاستماع.</string>
+    <string name="hifz_listen_offline">الاستماع يحتاج إلى اتصال على هذا الهاتف.</string>
+    <string name="hifz_listen_failed">تعذر الاستماع الآن. حاول مرة أخرى.</string>
+    <!-- Goals: a set of surahs to memorise, with or without a day to finish by. -->
+    <string name="hifz_target_last_ten">آخر عشر سور</string>
+    <string name="hifz_target_last_ten_span">من الفيل إلى الناس</string>
+    <string name="hifz_target_amma">جزء عمّ</string>
+    <string name="hifz_target_amma_span">من النبأ إلى الناس</string>
+    <string name="hifz_target_tabarak">جزء تبارك</string>
+    <string name="hifz_target_tabarak_span">من الملك إلى المرسلات</string>
+    <string name="hifz_goal_set">حدّد هدفًا</string>
+    <string name="hifz_goal_set_hint">آخر عشر سور أو جزء عمّ أو جزء تبارك، في موعد تختاره</string>
+    <string name="hifz_goal_label">هدف الحفظ</string>
+    <string name="hifz_goal_edit">غيّر الهدف</string>
+    <string name="hifz_goal_ayahs">%1$s من %2$s آية</string>
+    <string name="hifz_goal_surahs">%1$s من %2$s سورة</string>
+    <plurals name="hifz_goal_pace">
+        <item quantity="zero">نحو %1$s آية يوميًا لتُتمّ بحلول %2$s</item>
+        <item quantity="one">نحو آية واحدة يوميًا لتُتمّ بحلول %2$s</item>
+        <item quantity="two">نحو آيتين يوميًا لتُتمّ بحلول %2$s</item>
+        <item quantity="few">نحو %1$s آيات يوميًا لتُتمّ بحلول %2$s</item>
+        <item quantity="many">نحو %1$s آيةً يوميًا لتُتمّ بحلول %2$s</item>
+        <item quantity="other">نحو %1$s آية يوميًا لتُتمّ بحلول %2$s</item>
+    </plurals>
+    <string name="hifz_goal_past">مضى الموعد الذي حددته، %1$s. واصل على مهلك.</string>
+    <string name="hifz_goal_own_pace">على مهلك، دون موعد للإتمام</string>
+    <string name="hifz_goal_next">التالي</string>
+    <string name="hifz_goal_by">الإتمام بحلول</string>
+    <string name="hifz_goal_no_date">بلا موعد</string>
+    <plurals name="hifz_goal_months">
+        <item quantity="zero">%s شهر</item>
+        <item quantity="one">شهر واحد</item>
+        <item quantity="two">شهران</item>
+        <item quantity="few">%s أشهر</item>
+        <item quantity="many">%s شهرًا</item>
+        <item quantity="other">%s شهر</item>
+    </plurals>
+    <string name="hifz_goal_save">احفظ الهدف</string>
+    <string name="hifz_goal_end">أنهِ هذا الهدف</string>
+    <string name="hifz_goal_new">حدّد الهدف التالي</string>
+
+    <!-- The report when a goal is reached. -->
+    <string name="hifz_report_label">تحقق الهدف</string>
+    <string name="hifz_report_title">أتممت حفظ %1$s</string>
+    <string name="hifz_report_dates">%1$s – %2$s</string>
+    <plurals name="hifz_report_days">
+        <item quantity="zero">يوم</item>
+        <item quantity="one">يوم</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">أيام</item>
+        <item quantity="many">يومًا</item>
+        <item quantity="other">يوم</item>
+    </plurals>
+    <plurals name="hifz_report_surahs">
+        <item quantity="zero">سورة</item>
+        <item quantity="one">سورة</item>
+        <item quantity="two">سورتان</item>
+        <item quantity="few">سور</item>
+        <item quantity="many">سورةً</item>
+        <item quantity="other">سورة</item>
+    </plurals>
+    <plurals name="hifz_report_reviews">
+        <item quantity="zero">مراجعة</item>
+        <item quantity="one">مراجعة</item>
+        <item quantity="two">مراجعتان</item>
+        <item quantity="few">مراجعات</item>
+        <item quantity="many">مراجعةً</item>
+        <item quantity="other">مراجعة</item>
+    </plurals>
+    <string name="hifz_report_percent">%1$s%%</string>
+    <string name="hifz_report_held">مراجعات ثابتة</string>
+    <string name="hifz_report_salah">في الصلاة</string>
+    <plurals name="hifz_days">
+        <item quantity="zero">%s يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%s أيام</item>
+        <item quantity="many">%s يومًا</item>
+        <item quantity="other">%s يوم</item>
+    </plurals>
+    <string name="hifz_reached">أهداف تحققت</string>
+    <!-- Nominative phrasing ("مدته يومان") so the %s days plural reads right. -->
+    <string name="hifz_reached_line">%1$s · مدته %2$s</string>
+    <string name="hifz_fact_learned_in">مدة الحفظ</string>
+    <string name="hifz_fact_salah">قُرئت في الصلاة</string>
+    <string name="hifz_memorised_took">مدة الحفظ %1$s · %2$s</string>
+
+    <!-- In the prayers: memorised surahs to recite in today's salah. -->
+    <string name="hifz_prayer_title">في صلواتك اليوم</string>
+    <string name="hifz_prayer_text">اقرأ هذه بعد الفاتحة اليوم. القراءة من الحفظ في الصلاة هي ما يثبّت السورة.</string>
+    <string name="hifz_prayer_recited">قرأتها</string>
+    <string name="hifz_prayer_done">قُرئت اليوم</string>
+    <string name="hifz_prayer_counts">مستحقة: قراءتها تُحسب مراجعة لها</string>
+    <plurals name="hifz_prayer_times">
+        <item quantity="zero">قُرئت في الصلاة %s مرة</item>
+        <item quantity="one">قُرئت في الصلاة مرة واحدة</item>
+        <item quantity="two">قُرئت في الصلاة مرتين</item>
+        <item quantity="few">قُرئت في الصلاة %s مرات</item>
+        <item quantity="many">قُرئت في الصلاة %s مرةً</item>
+        <item quantity="other">قُرئت في الصلاة %s مرة</item>
+    </plurals>
+    <string name="hifz_prayer_first">لم تُقرأ في الصلاة بعد</string>
+    <!-- al-Bukhari 5033, in its original wording. -->
+    <string name="hifz_prayer_hadith">«تعاهدوا القرآن، فوالذي نفسي بيده لهو أشد تفصيًا من الإبل في عقلها» البخاري ٥٠٣٣</string>
+    <string name="hifz_after_review_prayer">اقرأها في صلاة قريبًا لتبقى حاضرة.</string>
+    <string name="hifz_due_in_salah">قرأتها في الصلاة اليوم</string>
+    <string name="hifz_reciter_listen">استمع إلى الحصري</string>
+    <string name="hifz_reciter_stop">إيقاف</string>
+    <string name="hifz_reciter_loading">جارٍ جلب التلاوة…</string>
+    <string name="hifz_reciter_offline">تحتاج التلاوة إلى اتصال في المرة الأولى.</string>
+    <string name="hifz_len_checking">جارٍ فحص المدود…</string>
+    <string name="hifz_len_fine">المدود كما يمدّها القرّاء</string>
+    <string name="hifz_len_long">مُدّ ما لا يُمدّ: %1$s</string>
+    <string name="hifz_len_short">قُصِر ما يُمدّ: %1$s</string>
+    <string name="hifz_len_noisy">الضجيج حولك كثير، لا يمكن فحص المدود</string>
+    <string name="hifz_len_offline">فحص المدود يحتاج إلى اتصال في المرة الأولى.</string>
+    <string name="hifz_len_note">المدود فقط. راجع الحركات والحروف على النص بنفسك.</string>
+</resources>

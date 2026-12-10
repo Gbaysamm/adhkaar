@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="hifz_title">Hadda</string>
+    <string name="hifz_subtitle">Haddace sura, ka riƙe ta.</string>
+    <string name="hifz_close">Rufe</string>
+    <string name="hifz_empty_title">Fara da gajeriyar sura</string>
+    <string name="hifz_empty_text">Aya ɗaya bayan ɗaya. Idan ta zauna maka, za ta dawo don bita, tana ƙara nisa duk lokacin da ka riƙe ta.</string>
+    <string name="hifz_due">Bitar yau</string>
+    <string name="hifz_due_today">Ta yau</string>
+    <plurals name="hifz_due_late">
+        <item quantity="one">Ta makara da kwana %s</item>
+        <item quantity="other">Ta makara da kwanaki %s</item>
+    </plurals>
+    <string name="hifz_review">Bita</string>
+    <string name="hifz_learning">Ana koyo</string>
+    <string name="hifz_learned_of">%1$s cikin ayoyi %2$s</string>
+    <string name="hifz_continue">Ci gaba</string>
+    <string name="hifz_archive">Waɗanda aka haddace</string>
+    <string name="hifz_add">Ƙara sura</string>
+    <string name="hifz_reminder">Tunatarwar bita</string>
+    <string name="hifz_reminder_hint">Saƙo mai natsuwa da yamma idan bita na jiranka</string>
+    <plurals name="hifz_ayahs">
+        <item quantity="one">Aya %s</item>
+        <item quantity="other">Ayoyi %s</item>
+    </plurals>
+    <string name="hifz_learn_it">Koye ta</string>
+    <string name="hifz_know_it">Na riga na haddace ta</string>
+    <plurals name="hifz_total_surahs">
+        <item quantity="one">sura da aka haddace</item>
+        <item quantity="other">surori da aka haddace</item>
+    </plurals>
+    <plurals name="hifz_total_ayahs">
+        <item quantity="one">aya</item>
+        <item quantity="other">ayoyi</item>
+    </plurals>
+    <plurals name="hifz_back_in">
+        <item quantity="one">Za ta dawo gobe</item>
+        <item quantity="other">Za ta dawo nan da kwanaki %s</item>
+    </plurals>
+    <string name="hifz_fact_memorised">An haddace</string>
+    <string name="hifz_fact_reviews">Bita</string>
+    <string name="hifz_fact_next">Bita ta gaba</string>
+    <string name="hifz_review_now">Yi bita yanzu</string>
+    <string name="hifz_read_mushaf">Karanta ta a Mushafi</string>
+    <string name="hifz_remove">Cire daga hadda</string>
+    <string name="hifz_remove_confirm">Sake taɓawa don cirewa</string>
+    <string name="hifz_pick_title">Zaɓi sura</string>
+    <string name="hifz_how_title">Yadda yake aiki</string>
+    <string name="hifz_how_1">Koyi aya ɗaya bayan ɗaya: ka karanta ta, sannan ka karanta ta da ka yayin da kalmominta ke ɓacewa, rabi, sannan duka sai harafin farko, sannan babu komai.</string>
+    <string name="hifz_how_2">Idan sura gaba ɗaya ta zauna maka, za ta dawo don bita: gobe, sannan bayan kwana 3, mako guda, makonni biyu, wata guda, da sauransu.</string>
+    <string name="hifz_how_3">Duk surar da ka riƙe tana nan a ma\'ajiyarka, tare da yadda ka riƙe ta da ƙarfi da lokacin da za ta dawo.</string>
+
+    <plurals name="hifz_entry_due">
+        <item quantity="one">Sura %s don bita yau</item>
+        <item quantity="other">Surori %s don bita yau</item>
+    </plurals>
+    <string name="hifz_entry_learning">%1$s: %2$s cikin ayoyi %3$s</string>
+    <plurals name="hifz_entry_held">
+        <item quantity="one">An haddace sura %s</item>
+        <item quantity="other">An haddace surori %s</item>
+    </plurals>
+    <string name="hifz_entry_start">Haddace sura, ka riƙe ta</string>
+
+    <string name="hifz_ayah_of">Aya %1$s cikin %2$s</string>
+    <string name="hifz_memorised">An haddace</string>
+    <string name="hifz_step_read">Karanta ta</string>
+    <string name="hifz_step_read_text">Karanta ta a hankali, da murya, sau da dama, ka fahimci ma\'anarta.</string>
+    <string name="hifz_step_half">Rabin kalmomi</string>
+    <string name="hifz_step_half_text">Karanta ta da ka, kana cike giɓin. Taɓa giɓi don ganin kalmarsa na ɗan lokaci.</string>
+    <string name="hifz_step_hints">Haruffan farko</string>
+    <string name="hifz_step_hints_text">Harafin farko na kowace kalma ne kawai ya rage. Karanta ta da ka.</string>
+    <string name="hifz_step_blank">Da ka</string>
+    <string name="hifz_step_blank_text">Karanta aya gaba ɗaya da ka, da babbar murya ta makirufo ko a zuciya. Taɓa gurbi don leƙawa.</string>
+    <string name="hifz_go_half">Ɓoye rabin kalmomi</string>
+    <string name="hifz_go_hints">Bar haruffan farko</string>
+    <string name="hifz_go_blank">Ɓoye su duka</string>
+    <string name="hifz_not_yet">Ba tukuna</string>
+    <string name="hifz_had_it">Na riƙe ta</string>
+    <string name="hifz_join_title">Yanzu a haɗe</string>
+    <string name="hifz_join_text">Karanta waɗannan da ka, ɗaya bayan ɗaya, don su haɗu wuri ɗaya.</string>
+    <string name="hifz_next_ayah">Aya ta gaba</string>
+    <string name="hifz_done">An gama</string>
+    <string name="hifz_memorised_title">%1$s ta zama taka</string>
+    <string name="hifz_memorised_text">Za ta dawo gobe don bita, sannan tana ƙara nisa duk lokacin da ka riƙe ta.</string>
+
+    <string name="hifz_review_line">Bita · ayoyi %1$s</string>
+    <string name="hifz_review_text">Karanta da ka da haruffan farko kawai. Taɓa aya don duba ta.</string>
+    <string name="hifz_how">Yaya ta kasance?</string>
+    <string name="hifz_recall_forgot">Na manta</string>
+    <string name="hifz_recall_slips">Ɗan kuskure</string>
+    <string name="hifz_recall_strong">Na riƙe ta sosai</string>
+    <string name="hifz_next_tomorrow">Za ta dawo gobe</string>
+    <plurals name="hifz_next_in">
+        <item quantity="one">Bita ta gaba nan da kwana %s</item>
+        <item quantity="other">Bita ta gaba nan da kwanaki %s</item>
+    </plurals>
+
+    <plurals name="hifz_note_title">
+        <item quantity="one">Sura ɗaya don bita</item>
+        <item quantity="other">Surori %d don bita</item>
+    </plurals>
+    <string name="hifz_note_text">%1$s. \'Yan mintuna kaɗan za su sa ta zauna maka.</string>
+    <string name="hifz_listen_idle">Kalmomi za su haskaka yayin da kake faɗin su</string>
+    <string name="hifz_listen_start">Karanta da babbar murya</string>
+    <string name="hifz_listen_stop">Daina saurare</string>
+    <string name="hifz_listen_active">Ana saurare… kalmomi %1$s cikin %2$s</string>
+    <string name="hifz_listen_result">An ji kalmomi %1$s cikin %2$s</string>
+    <string name="hifz_listen_all">An ji kowace kalma. Yanzu duba wasulla da rubutun.</string>
+    <string name="hifz_listen_no_arabic">Wannan wayar ba ta iya sauraren Larabci tukuna. Ƙara Larabci a gane magana, ko ka karanta a zuciya.</string>
+    <string name="hifz_listen_no_mic">Ana buƙatar makirufo don saurare.</string>
+    <string name="hifz_listen_offline">Saurare yana buƙatar intanet a wannan wayar.</string>
+    <string name="hifz_listen_failed">Ba a iya saurare yanzu ba. Sake gwadawa.</string>
+    <!-- Goals: a set of surahs to memorise, with or without a day to finish by. -->
+    <string name="hifz_target_last_ten">Surori goma na ƙarshe</string>
+    <string name="hifz_target_last_ten_span">Al-Fil zuwa An-Nas</string>
+    <string name="hifz_target_amma">Juz \'Amma</string>
+    <string name="hifz_target_amma_span">An-Naba zuwa An-Nas</string>
+    <string name="hifz_target_tabarak">Juz Tabarak</string>
+    <string name="hifz_target_tabarak_span">Al-Mulk zuwa Al-Mursalat</string>
+    <string name="hifz_goal_set">Sanya buri</string>
+    <string name="hifz_goal_set_hint">Surori goma na ƙarshe, Juz \'Amma ko Juz Tabarak, zuwa ranar da ka zaɓa</string>
+    <string name="hifz_goal_label">Burin haddacewa</string>
+    <string name="hifz_goal_edit">Canza buri</string>
+    <string name="hifz_goal_ayahs">%1$s cikin ayoyi %2$s</string>
+    <string name="hifz_goal_surahs">%1$s cikin surori %2$s</string>
+    <plurals name="hifz_goal_pace">
+        <item quantity="one">Kusan aya %1$s a rana don gamawa kafin %2$s</item>
+        <item quantity="other">Kusan ayoyi %1$s a rana don gamawa kafin %2$s</item>
+    </plurals>
+    <string name="hifz_goal_past">Ranar da ka sanya, %1$s, ta wuce. Ci gaba a hankalinka.</string>
+    <string name="hifz_goal_own_pace">A hankalinka, ba tare da ranar gamawa ba</string>
+    <string name="hifz_goal_next">Na gaba</string>
+    <string name="hifz_goal_by">Gama kafin</string>
+    <string name="hifz_goal_no_date">Babu rana</string>
+    <plurals name="hifz_goal_months">
+        <item quantity="one">Wata %s</item>
+        <item quantity="other">Watanni %s</item>
+    </plurals>
+    <string name="hifz_goal_save">Ajiye buri</string>
+    <string name="hifz_goal_end">Kawo ƙarshen wannan buri</string>
+    <string name="hifz_goal_new">Sanya buri na gaba</string>
+
+    <!-- The report when a goal is reached. -->
+    <string name="hifz_report_label">An cimma buri</string>
+    <string name="hifz_report_title">An haddace %1$s</string>
+    <string name="hifz_report_dates">%1$s – %2$s</string>
+    <plurals name="hifz_report_days">
+        <item quantity="one">kwana</item>
+        <item quantity="other">kwanaki</item>
+    </plurals>
+    <plurals name="hifz_report_surahs">
+        <item quantity="one">sura</item>
+        <item quantity="other">surori</item>
+    </plurals>
+    <plurals name="hifz_report_reviews">
+        <item quantity="one">bita</item>
+        <item quantity="other">bita</item>
+    </plurals>
+    <string name="hifz_report_percent">%1$s%%</string>
+    <string name="hifz_report_held">bitar da ta riƙe</string>
+    <string name="hifz_report_salah">a sallah</string>
+    <plurals name="hifz_days">
+        <item quantity="one">kwana %s</item>
+        <item quantity="other">kwanaki %s</item>
+    </plurals>
+    <string name="hifz_reached">Burin da aka cimma</string>
+    <string name="hifz_reached_line">%1$s · cikin %2$s</string>
+    <string name="hifz_fact_learned_in">An koya cikin</string>
+    <string name="hifz_fact_salah">An karanta a sallah</string>
+    <string name="hifz_memorised_took">An koya cikin %1$s · %2$s</string>
+
+    <!-- In the prayers: memorised surahs to recite in today's salah. -->
+    <string name="hifz_prayer_title">A sallolinka na yau</string>
+    <string name="hifz_prayer_text">Karanta waɗannan bayan Fatiha yau. Karatu da ka a sallah shi ne ke riƙe sura.</string>
+    <string name="hifz_prayer_recited">An karanta</string>
+    <string name="hifz_prayer_done">An karanta yau</string>
+    <string name="hifz_prayer_counts">Ta yau: karanta ta ya zama bitarta</string>
+    <plurals name="hifz_prayer_times">
+        <item quantity="one">An karanta a sallah sau %s</item>
+        <item quantity="other">An karanta a sallah sau %s</item>
+    </plurals>
+    <string name="hifz_prayer_first">Ba a karanta ta a sallah ba tukuna</string>
+    <!-- The meaning of al-Bukhari 5033. -->
+    <string name="hifz_prayer_hadith">“Ku riƙa kula da Alƙur\'ani, domin ya fi raƙuma saurin kuɓucewa daga igiyoyinsu.” Bukhari 5033</string>
+    <string name="hifz_after_review_prayer">Karanta ta a sallah nan ba da jimawa ba, don ta zauna maka.</string>
+    <string name="hifz_due_in_salah">Na karanta ta a sallah yau</string>
+    <string name="hifz_reciter_listen">Saurari al-Husary</string>
+    <string name="hifz_reciter_stop">Tsaya</string>
+    <string name="hifz_reciter_loading">Ana kawo karatun…</string>
+    <string name="hifz_reciter_offline">Karatun yana buƙatar intanet a karon farko.</string>
+    <string name="hifz_len_checking">Ana duba madda…</string>
+    <string name="hifz_len_fine">Madda kamar yadda makaranta ke ja</string>
+    <string name="hifz_len_long">An ja inda ba a ja: %1$s</string>
+    <string name="hifz_len_short">An taƙaita inda ake ja: %1$s</string>
+    <string name="hifz_len_noisy">Hayaniya ta yi yawa, ba za a iya duba madda ba</string>
+    <string name="hifz_len_offline">Duba madda yana buƙatar intanet a karon farko.</string>
+    <string name="hifz_len_note">Madda kawai. Ka duba wasulla da haruffa da rubutun da kanka.</string>
+</resources>

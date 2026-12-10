@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Memorisation (hifz) of surahs: learning an ayah at a time, then reviews further apart. Numbers arrive already formatted (%s). -->
+    <string name="hifz_title">Memorisation</string>
+    <string name="hifz_subtitle">Learn a surah, and keep it.</string>
+    <string name="hifz_close">Close</string>
+    <string name="hifz_empty_title">Begin with a short surah</string>
+    <string name="hifz_empty_text">An ayah at a time. Once it\'s yours, it comes back for review, further apart each time you hold it.</string>
+    <string name="hifz_due">To review today</string>
+    <string name="hifz_due_today">Due today</string>
+    <plurals name="hifz_due_late">
+        <item quantity="one">%s day late</item>
+        <item quantity="other">%s days late</item>
+    </plurals>
+    <string name="hifz_review">Review</string>
+    <string name="hifz_learning">Learning</string>
+    <!-- "3 of 11 ayahs". -->
+    <string name="hifz_learned_of">%1$s of %2$s ayahs</string>
+    <string name="hifz_continue">Continue</string>
+    <string name="hifz_archive">Memorised</string>
+    <string name="hifz_add">Add a surah</string>
+    <string name="hifz_reminder">Review reminder</string>
+    <string name="hifz_reminder_hint">A quiet note in the evening when a review is waiting</string>
+    <plurals name="hifz_ayahs">
+        <item quantity="one">%s ayah</item>
+        <item quantity="other">%s ayahs</item>
+    </plurals>
+    <string name="hifz_learn_it">Learn it</string>
+    <string name="hifz_know_it">I know it already</string>
+    <!-- Beside a big number: "5 / surahs memorised", "62 / ayahs". -->
+    <plurals name="hifz_total_surahs">
+        <item quantity="one">surah memorised</item>
+        <item quantity="other">surahs memorised</item>
+    </plurals>
+    <plurals name="hifz_total_ayahs">
+        <item quantity="one">ayah</item>
+        <item quantity="other">ayahs</item>
+    </plurals>
+    <plurals name="hifz_back_in">
+        <item quantity="one">Back tomorrow</item>
+        <item quantity="other">Back in %s days</item>
+    </plurals>
+    <string name="hifz_fact_memorised">Memorised</string>
+    <string name="hifz_fact_reviews">Reviews</string>
+    <string name="hifz_fact_next">Next review</string>
+    <string name="hifz_review_now">Review now</string>
+    <string name="hifz_read_mushaf">Read it in the mushaf</string>
+    <string name="hifz_remove">Remove from memorisation</string>
+    <string name="hifz_remove_confirm">Tap again to remove</string>
+    <string name="hifz_pick_title">Choose a surah</string>
+    <string name="hifz_how_title">How it works</string>
+    <string name="hifz_how_1">Learn an ayah at a time: read it, then recite it as its words fade, half, then all but the first letters, then none.</string>
+    <string name="hifz_how_2">Once the whole surah is yours, it comes back for review: tomorrow, then in 3 days, a week, two weeks, a month, and on.</string>
+    <string name="hifz_how_3">Every surah you hold stays in your archive, with how firmly you hold it and when it comes back.</string>
+
+    <!-- The card on the Qur'an tab. -->
+    <plurals name="hifz_entry_due">
+        <item quantity="one">%s surah to review today</item>
+        <item quantity="other">%s surahs to review today</item>
+    </plurals>
+    <!-- "Al-Mulk: 12 of 30 ayahs". -->
+    <string name="hifz_entry_learning">%1$s: %2$s of %3$s ayahs</string>
+    <plurals name="hifz_entry_held">
+        <item quantity="one">%s surah memorised</item>
+        <item quantity="other">%s surahs memorised</item>
+    </plurals>
+    <string name="hifz_entry_start">Learn a surah, and keep it</string>
+
+    <!-- Learning. -->
+    <!-- "Ayah 3 of 11". -->
+    <string name="hifz_ayah_of">Ayah %1$s of %2$s</string>
+    <string name="hifz_memorised">Memorised</string>
+    <string name="hifz_step_read">Read it</string>
+    <string name="hifz_step_read_text">Read it slowly, aloud, a few times, and take in its meaning.</string>
+    <string name="hifz_step_half">Half the words</string>
+    <string name="hifz_step_half_text">Recite it, filling the gaps. Tap a gap to see its word for a moment.</string>
+    <string name="hifz_step_hints">First letters</string>
+    <string name="hifz_step_hints_text">Only the first letter of each word is left. Recite it.</string>
+    <string name="hifz_step_blank">From memory</string>
+    <string name="hifz_step_blank_text">Recite the whole ayah, aloud with the microphone or to yourself. Tap a blank to peek.</string>
+    <string name="hifz_go_half">Hide half the words</string>
+    <string name="hifz_go_hints">Leave first letters</string>
+    <string name="hifz_go_blank">Hide them all</string>
+    <string name="hifz_not_yet">Not yet</string>
+    <string name="hifz_had_it">I had it</string>
+    <string name="hifz_join_title">Now together</string>
+    <string name="hifz_join_text">Recite these from memory, one after another, so they hold together.</string>
+    <string name="hifz_next_ayah">Next ayah</string>
+    <string name="hifz_done">Done</string>
+    <!-- %1$s = the surah's name. -->
+    <string name="hifz_memorised_title">%1$s is yours</string>
+    <string name="hifz_memorised_text">It comes back tomorrow for review, then further apart each time you hold it.</string>
+
+    <!-- Reviewing. -->
+    <!-- "Review · 11 ayahs". -->
+    <string name="hifz_review_line">Review · %1$s ayahs</string>
+    <string name="hifz_review_text">Recite from memory with only the first letters. Tap an ayah to check it.</string>
+    <string name="hifz_how">How did it go?</string>
+    <string name="hifz_recall_forgot">Forgot</string>
+    <string name="hifz_recall_slips">Some slips</string>
+    <string name="hifz_recall_strong">Held it</string>
+    <string name="hifz_next_tomorrow">It comes back tomorrow</string>
+    <plurals name="hifz_next_in">
+        <item quantity="one">Next review in %s day</item>
+        <item quantity="other">Next review in %s days</item>
+    </plurals>
+
+    <!-- Listening to a recitation (the phone's speech recognition). %1$s heard of %2$s words. -->
+    <string name="hifz_listen_idle">The words light up as you say them</string>
+    <string name="hifz_listen_start">Recite aloud</string>
+    <string name="hifz_listen_stop">Stop listening</string>
+    <string name="hifz_listen_active">Listening… %1$s of %2$s words</string>
+    <string name="hifz_listen_result">%1$s of %2$s words heard</string>
+    <string name="hifz_listen_all">Every word heard. Now check the vowels against the text.</string>
+    <string name="hifz_listen_no_arabic">This phone can\'t listen in Arabic yet. Add Arabic to its speech recognition, or recite to yourself.</string>
+    <string name="hifz_listen_no_mic">The microphone is needed to listen.</string>
+    <string name="hifz_listen_offline">Listening needs a connection on this phone.</string>
+    <string name="hifz_listen_failed">Couldn\'t listen just now. Try again.</string>
+
+    <!-- Evening note. %1$s: the surahs, by name. -->
+    <plurals name="hifz_note_title">
+        <item quantity="one">A surah to review</item>
+        <item quantity="other">%d surahs to review</item>
+    </plurals>
+    <string name="hifz_note_text">%1$s. A few minutes keeps it yours.</string>
+    <!-- Goals: a set of surahs to memorise, with or without a day to finish by. -->
+    <string name="hifz_target_last_ten">The last ten surahs</string>
+    <string name="hifz_target_last_ten_span">Al-Fil to An-Nas</string>
+    <string name="hifz_target_amma">Juz \'Amma</string>
+    <string name="hifz_target_amma_span">An-Naba to An-Nas</string>
+    <string name="hifz_target_tabarak">Juz Tabarak</string>
+    <string name="hifz_target_tabarak_span">Al-Mulk to Al-Mursalat</string>
+    <string name="hifz_goal_set">Set a goal</string>
+    <string name="hifz_goal_set_hint">The last ten surahs, Juz \'Amma or Juz Tabarak, by a day you choose</string>
+    <string name="hifz_goal_label">Your memorisation goal</string>
+    <string name="hifz_goal_edit">Change the goal</string>
+    <!-- "120 of 564 ayahs", "4 of 37 surahs". -->
+    <string name="hifz_goal_ayahs">%1$s of %2$s ayahs</string>
+    <string name="hifz_goal_surahs">%1$s of %2$s surahs</string>
+    <!-- %1$s ayahs a day, %2$s a date. -->
+    <plurals name="hifz_goal_pace">
+        <item quantity="one">About %1$s ayah a day to finish by %2$s</item>
+        <item quantity="other">About %1$s ayahs a day to finish by %2$s</item>
+    </plurals>
+    <string name="hifz_goal_past">The day you set, %1$s, has passed. Keep going at your pace.</string>
+    <string name="hifz_goal_own_pace">At your own pace, with no day to finish by</string>
+    <string name="hifz_goal_next">Next</string>
+    <string name="hifz_goal_by">Finish by</string>
+    <string name="hifz_goal_no_date">No date</string>
+    <plurals name="hifz_goal_months">
+        <item quantity="one">%s month</item>
+        <item quantity="other">%s months</item>
+    </plurals>
+    <string name="hifz_goal_save">Save the goal</string>
+    <string name="hifz_goal_end">End this goal</string>
+    <string name="hifz_goal_new">Set the next goal</string>
+
+    <!-- The report when a goal is reached. -->
+    <string name="hifz_report_label">Goal reached</string>
+    <!-- %1$s = the goal, e.g. "Juz 'Amma, memorised". -->
+    <string name="hifz_report_title">%1$s, memorised</string>
+    <!-- From one date to another. -->
+    <string name="hifz_report_dates">%1$s – %2$s</string>
+    <!-- Beside a big number. -->
+    <plurals name="hifz_report_days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="hifz_report_surahs">
+        <item quantity="one">surah</item>
+        <item quantity="other">surahs</item>
+    </plurals>
+    <plurals name="hifz_report_reviews">
+        <item quantity="one">review</item>
+        <item quantity="other">reviews</item>
+    </plurals>
+    <string name="hifz_report_percent">%1$s%%</string>
+    <string name="hifz_report_held">reviews held</string>
+    <string name="hifz_report_salah">in salah</string>
+    <plurals name="hifz_days">
+        <item quantity="one">%s day</item>
+        <item quantity="other">%s days</item>
+    </plurals>
+    <string name="hifz_reached">Goals reached</string>
+    <!-- "3 Jun 2027 · in 145 days". -->
+    <string name="hifz_reached_line">%1$s · in %2$s</string>
+    <string name="hifz_fact_learned_in">Learned in</string>
+    <string name="hifz_fact_salah">Recited in salah</string>
+    <!-- "Learned in 12 days · 30 ayahs". -->
+    <string name="hifz_memorised_took">Learned in %1$s · %2$s</string>
+
+    <!-- In the prayers: memorised surahs to recite in today's salah. -->
+    <string name="hifz_prayer_title">In your prayers today</string>
+    <string name="hifz_prayer_text">Recite these after al-Fatihah today. Reciting from memory in salah is how a surah is kept.</string>
+    <string name="hifz_prayer_recited">Recited</string>
+    <string name="hifz_prayer_done">Recited today</string>
+    <string name="hifz_prayer_counts">Due: reciting it counts as its review</string>
+    <plurals name="hifz_prayer_times">
+        <item quantity="one">Recited in salah %s time</item>
+        <item quantity="other">Recited in salah %s times</item>
+    </plurals>
+    <string name="hifz_prayer_first">Not yet recited in salah</string>
+    <!-- The meaning of al-Bukhari 5033. -->
+    <string name="hifz_prayer_hadith">“Keep refreshing the Qur\'an, for it slips away faster than camels from their ropes.” al-Bukhari 5033</string>
+    <string name="hifz_after_review_prayer">Recite it in a prayer soon, to keep it close.</string>
+    <string name="hifz_due_in_salah">Recited it in salah today</string>
+    <!-- Listening to al-Husary, and the length (madd) check. %1$s: words in Arabic. -->
+    <string name="hifz_reciter_listen">Listen to al-Husary</string>
+    <string name="hifz_reciter_stop">Stop</string>
+    <string name="hifz_reciter_loading">Fetching the recitation…</string>
+    <string name="hifz_reciter_offline">The recitation needs a connection the first time.</string>
+    <string name="hifz_len_checking">Checking the lengths…</string>
+    <string name="hifz_len_fine">Lengths kept as the reciters keep them</string>
+    <string name="hifz_len_long">Stretched where it shouldn\'t be: %1$s</string>
+    <string name="hifz_len_short">Cut short: %1$s</string>
+    <string name="hifz_len_noisy">Too much noise around to check the lengths</string>
+    <string name="hifz_len_offline">Checking the lengths needs a connection the first time.</string>
+    <string name="hifz_len_note">Lengths only. Check the vowels and letters against the text yourself.</string>
+</resources>

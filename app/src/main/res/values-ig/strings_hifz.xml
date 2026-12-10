@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="hifz_title">Ibu n\'isi</string>
+    <string name="hifz_subtitle">Mụta surah, ma jide ya.</string>
+    <string name="hifz_close">Mechie</string>
+    <string name="hifz_empty_title">Malite na surah dị mkpụmkpụ</string>
+    <string name="hifz_empty_text">Otu ayah n\'otu oge. Ozugbo ọ bụrụ nke gị, ọ na-alọghachi maka ntụleghachi, na-adịwanye anya oge ọ bụla i jidere ya.</string>
+    <string name="hifz_due">Ntụleghachi taa</string>
+    <string name="hifz_due_today">Ruru taa</string>
+    <plurals name="hifz_due_late">
+        <item quantity="one">Ụbọchị %s gafere</item>
+        <item quantity="other">Ụbọchị %s gafere</item>
+    </plurals>
+    <string name="hifz_review">Ntụleghachi</string>
+    <string name="hifz_learning">Na-amụ</string>
+    <string name="hifz_learned_of">%1$s n\'ime ayah %2$s</string>
+    <string name="hifz_continue">Gaa n\'ihu</string>
+    <string name="hifz_archive">Ndị i buru n\'isi</string>
+    <string name="hifz_add">Tinye surah</string>
+    <string name="hifz_reminder">Ncheta ntụleghachi</string>
+    <string name="hifz_reminder_hint">Ozi dị jụụ na mgbede mgbe ntụleghachi na-eche gị</string>
+    <plurals name="hifz_ayahs">
+        <item quantity="one">Ayah %s</item>
+        <item quantity="other">Ayah %s</item>
+    </plurals>
+    <string name="hifz_learn_it">Mụta ya</string>
+    <string name="hifz_know_it">Ama m ya na mbụ</string>
+    <plurals name="hifz_total_surahs">
+        <item quantity="one">surah i buru n\'isi</item>
+        <item quantity="other">surah i buru n\'isi</item>
+    </plurals>
+    <plurals name="hifz_total_ayahs">
+        <item quantity="one">ayah</item>
+        <item quantity="other">ayah</item>
+    </plurals>
+    <plurals name="hifz_back_in">
+        <item quantity="one">Ọ ga-alọghachi echi</item>
+        <item quantity="other">Ọ ga-alọghachi n\'ime ụbọchị %s</item>
+    </plurals>
+    <string name="hifz_fact_memorised">I buru ya n\'isi</string>
+    <string name="hifz_fact_reviews">Ntụleghachi</string>
+    <string name="hifz_fact_next">Ntụleghachi na-esote</string>
+    <string name="hifz_review_now">Tụleghachi ugbu a</string>
+    <string name="hifz_read_mushaf">Gụọ ya na mushaf</string>
+    <string name="hifz_remove">Wepụ ya na ibu n\'isi</string>
+    <string name="hifz_remove_confirm">Pịa ọzọ ka ewepụ ya</string>
+    <string name="hifz_pick_title">Họrọ surah</string>
+    <string name="hifz_how_title">Otú o si arụ ọrụ</string>
+    <string name="hifz_how_1">Mụta otu ayah n\'otu oge: gụọ ya, wee gụọ ya n\'isi ka okwu ya na-apụ n\'anya, ọkara, wee ha niile ma e wezụga mkpụrụedemede mbụ, wee ọ dịghị nke fọdụrụ.</string>
+    <string name="hifz_how_2">Ozugbo surah ahụ dum bụrụ nke gị, ọ na-alọghachi maka ntụleghachi: echi, wee n\'ime ụbọchị 3, otu izu, izu abụọ, otu ọnwa, wee gaa n\'ihu.</string>
+    <string name="hifz_how_3">Surah ọ bụla i jidere na-anọ n\'ebe nchekwa gị, ya na otú i siri jide ya ike na mgbe ọ ga-alọghachi.</string>
+
+    <plurals name="hifz_entry_due">
+        <item quantity="one">Surah %s ị ga-atụleghachi taa</item>
+        <item quantity="other">Surah %s ị ga-atụleghachi taa</item>
+    </plurals>
+    <string name="hifz_entry_learning">%1$s: %2$s n\'ime ayah %3$s</string>
+    <plurals name="hifz_entry_held">
+        <item quantity="one">Surah %s i buru n\'isi</item>
+        <item quantity="other">Surah %s i buru n\'isi</item>
+    </plurals>
+    <string name="hifz_entry_start">Mụta surah, ma jide ya</string>
+
+    <string name="hifz_ayah_of">Ayah %1$s n\'ime %2$s</string>
+    <string name="hifz_memorised">I buru ya n\'isi</string>
+    <string name="hifz_step_read">Gụọ ya</string>
+    <string name="hifz_step_read_text">Gụọ ya nwayọọ, n\'olu dara ụda, ugboro ole na ole, ma ghọta ihe ọ pụtara.</string>
+    <string name="hifz_step_half">Ọkara okwu</string>
+    <string name="hifz_step_half_text">Gụọ ya n\'isi, na-emeju oghere ndị ahụ. Pịa oghere ka ị hụ okwu ya nwa oge.</string>
+    <string name="hifz_step_hints">Mkpụrụedemede mbụ</string>
+    <string name="hifz_step_hints_text">Naanị mkpụrụedemede mbụ nke okwu ọ bụla fọdụrụ. Gụọ ya n\'isi.</string>
+    <string name="hifz_step_blank">N\'isi</string>
+    <string name="hifz_step_blank_text">Gụọ ayah ahụ dum n\'isi, n\'oke olu site na igwe okwu ma ọ bụ n\'obi. Pịa oghere ka i lepụ anya.</string>
+    <string name="hifz_go_half">Zoo ọkara okwu</string>
+    <string name="hifz_go_hints">Hapụ mkpụrụedemede mbụ</string>
+    <string name="hifz_go_blank">Zoo ha niile</string>
+    <string name="hifz_not_yet">Ọ dịbeghị</string>
+    <string name="hifz_had_it">Ejidere m ya</string>
+    <string name="hifz_join_title">Ugbu a, ọnụ</string>
+    <string name="hifz_join_text">Gụọ ndị a n\'isi, otu sochiri ibe ya, ka ha jikọọ ọnụ.</string>
+    <string name="hifz_next_ayah">Ayah na-esote</string>
+    <string name="hifz_done">Emechaala</string>
+    <string name="hifz_memorised_title">%1$s bụ nke gị</string>
+    <string name="hifz_memorised_text">Ọ ga-alọghachi echi maka ntụleghachi, wee na-adịwanye anya oge ọ bụla i jidere ya.</string>
+
+    <string name="hifz_review_line">Ntụleghachi · ayah %1$s</string>
+    <string name="hifz_review_text">Gụọ n\'isi naanị na mkpụrụedemede mbụ. Pịa ayah ka ị lelee ya.</string>
+    <string name="hifz_how">Kedu ka ọ gara?</string>
+    <string name="hifz_recall_forgot">Echefuru m</string>
+    <string name="hifz_recall_slips">Mmejọ ole na ole</string>
+    <string name="hifz_recall_strong">Ejidesiri m ya ike</string>
+    <string name="hifz_next_tomorrow">Ọ ga-alọghachi echi</string>
+    <plurals name="hifz_next_in">
+        <item quantity="one">Ntụleghachi na-esote n\'ime ụbọchị %s</item>
+        <item quantity="other">Ntụleghachi na-esote n\'ime ụbọchị %s</item>
+    </plurals>
+
+    <plurals name="hifz_note_title">
+        <item quantity="one">Otu surah ị ga-atụleghachi</item>
+        <item quantity="other">Surah %d ị ga-atụleghachi</item>
+    </plurals>
+    <string name="hifz_note_text">%1$s. Nkeji ole na ole na-eme ka ọ bụrụ nke gị.</string>
+    <string name="hifz_listen_idle">Okwu ga-enwu ka ị na-ekwu ha</string>
+    <string name="hifz_listen_start">Gụpụta n\'oke olu</string>
+    <string name="hifz_listen_stop">Kwụsị ige ntị</string>
+    <string name="hifz_listen_active">Ọ na-ege ntị… okwu %1$s n\'ime %2$s</string>
+    <string name="hifz_listen_result">A nụrụ okwu %1$s n\'ime %2$s</string>
+    <string name="hifz_listen_all">A nụrụ okwu ọ bụla. Ugbu a lelee ụdaume ya na ederede.</string>
+    <string name="hifz_listen_no_arabic">Ekwentị a enweghị ike ige Arabic ntị ugbu a. Tinye Arabic na nghọta okwu ya, ma ọ bụ gụọ n\'obi.</string>
+    <string name="hifz_listen_no_mic">Achọrọ igwe okwu iji gee ntị.</string>
+    <string name="hifz_listen_offline">Ige ntị chọrọ ịntanetị na ekwentị a.</string>
+    <string name="hifz_listen_failed">Enweghị ike ige ntị ugbu a. Nwaa ọzọ.</string>
+    <!-- Goals: a set of surahs to memorise, with or without a day to finish by. -->
+    <string name="hifz_target_last_ten">Surah iri ikpeazụ</string>
+    <string name="hifz_target_last_ten_span">Al-Fil ruo An-Nas</string>
+    <string name="hifz_target_amma">Juz \'Amma</string>
+    <string name="hifz_target_amma_span">An-Naba ruo An-Nas</string>
+    <string name="hifz_target_tabarak">Juz Tabarak</string>
+    <string name="hifz_target_tabarak_span">Al-Mulk ruo Al-Mursalat</string>
+    <string name="hifz_goal_set">Debe ebumnuche</string>
+    <string name="hifz_goal_set_hint">Surah iri ikpeazụ, Juz \'Amma ma ọ bụ Juz Tabarak, n\'ụbọchị ị họọrọ</string>
+    <string name="hifz_goal_label">Ebumnuche iburu n\'isi</string>
+    <string name="hifz_goal_edit">Gbanwee ebumnuche</string>
+    <string name="hifz_goal_ayahs">%1$s n\'ime ayah %2$s</string>
+    <string name="hifz_goal_surahs">%1$s n\'ime surah %2$s</string>
+    <plurals name="hifz_goal_pace">
+        <item quantity="one">Ihe dị ka ayah %1$s kwa ụbọchị iji mechaa tupu %2$s</item>
+        <item quantity="other">Ihe dị ka ayah %1$s kwa ụbọchị iji mechaa tupu %2$s</item>
+    </plurals>
+    <string name="hifz_goal_past">Ụbọchị i debere, %1$s, agafeela. Gaa n\'ihu n\'ọsọ gị.</string>
+    <string name="hifz_goal_own_pace">N\'ọsọ gị, na-enweghị ụbọchị njedebe</string>
+    <string name="hifz_goal_next">Na-esote</string>
+    <string name="hifz_goal_by">Mechaa tupu</string>
+    <string name="hifz_goal_no_date">Enweghị ụbọchị</string>
+    <plurals name="hifz_goal_months">
+        <item quantity="one">Ọnwa %s</item>
+        <item quantity="other">Ọnwa %s</item>
+    </plurals>
+    <string name="hifz_goal_save">Chekwaa ebumnuche</string>
+    <string name="hifz_goal_end">Kwụsị ebumnuche a</string>
+    <string name="hifz_goal_new">Debe ebumnuche na-esote</string>
+
+    <!-- The report when a goal is reached. -->
+    <string name="hifz_report_label">Emezuru ebumnuche</string>
+    <string name="hifz_report_title">I buru %1$s n\'isi</string>
+    <string name="hifz_report_dates">%1$s – %2$s</string>
+    <plurals name="hifz_report_days">
+        <item quantity="one">ụbọchị</item>
+        <item quantity="other">ụbọchị</item>
+    </plurals>
+    <plurals name="hifz_report_surahs">
+        <item quantity="one">surah</item>
+        <item quantity="other">surah</item>
+    </plurals>
+    <plurals name="hifz_report_reviews">
+        <item quantity="one">ntụleghachi</item>
+        <item quantity="other">ntụleghachi</item>
+    </plurals>
+    <string name="hifz_report_percent">%1$s%%</string>
+    <string name="hifz_report_held">ntụleghachi kwụsiri ike</string>
+    <string name="hifz_report_salah">na salah</string>
+    <plurals name="hifz_days">
+        <item quantity="one">ụbọchị %s</item>
+        <item quantity="other">ụbọchị %s</item>
+    </plurals>
+    <string name="hifz_reached">Ebumnuche emezuru</string>
+    <string name="hifz_reached_line">%1$s · n\'ime %2$s</string>
+    <string name="hifz_fact_learned_in">Mụtara n\'ime</string>
+    <string name="hifz_fact_salah">Agụrụ na salah</string>
+    <string name="hifz_memorised_took">Mụtara n\'ime %1$s · %2$s</string>
+
+    <!-- In the prayers: memorised surahs to recite in today's salah. -->
+    <string name="hifz_prayer_title">Na salah gị taa</string>
+    <string name="hifz_prayer_text">Gụọ ndị a mgbe al-Fatihah gasịrị taa. Ịgụ ya n\'isi na salah bụ otú e si jide surah.</string>
+    <string name="hifz_prayer_recited">Agụrụ m ya</string>
+    <string name="hifz_prayer_done">Agụrụ ya taa</string>
+    <string name="hifz_prayer_counts">Ruru: ịgụ ya bụ ntụleghachi ya</string>
+    <plurals name="hifz_prayer_times">
+        <item quantity="one">Agụrụ ya na salah ugboro %s</item>
+        <item quantity="other">Agụrụ ya na salah ugboro %s</item>
+    </plurals>
+    <string name="hifz_prayer_first">Agụbeghị ya na salah</string>
+    <!-- The meaning of al-Bukhari 5033. -->
+    <string name="hifz_prayer_hadith">“Na-emegharịnụ Qur\'an mgbe niile, n\'ihi na ọ na-agbapụ ngwa ngwa karịa kamel n\'ụdọ ha.” al-Bukhari 5033</string>
+    <string name="hifz_after_review_prayer">Gụọ ya na salah n\'oge na-adịghị anya, ka ọ nọrọ gị nso.</string>
+    <string name="hifz_due_in_salah">Agụọla m ya na salah taa</string>
+    <string name="hifz_reciter_listen">Gee al-Husary ntị</string>
+    <string name="hifz_reciter_stop">Kwụsị</string>
+    <string name="hifz_reciter_loading">A na-ebute ọgụgụ ahụ…</string>
+    <string name="hifz_reciter_offline">Ọgụgụ ahụ chọrọ ịntanetị na nke mbụ.</string>
+    <string name="hifz_len_checking">A na-elele ogologo ụda…</string>
+    <string name="hifz_len_fine">Ogologo ụda dị ka ndị ọgụgụ si agụ ya</string>
+    <string name="hifz_len_long">Agbatịrị ebe ekwesịghị: %1$s</string>
+    <string name="hifz_len_short">Emechara ya mkpụmkpụ: %1$s</string>
+    <string name="hifz_len_noisy">Mkpọtụ dị ukwuu, enweghị ike ilele ogologo ụda</string>
+    <string name="hifz_len_offline">Ilele ogologo ụda chọrọ ịntanetị na nke mbụ.</string>
+    <string name="hifz_len_note">Ogologo ụda naanị. Lelee ụdaume na mkpụrụedemede ya na ederede n\'onwe gị.</string>
+</resources>

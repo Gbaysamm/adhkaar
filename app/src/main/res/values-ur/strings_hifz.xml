@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="hifz_title">حفظ</string>
+    <string name="hifz_subtitle">کوئی سورت حفظ کریں، اور اسے یاد رکھیں۔</string>
+    <string name="hifz_close">بند کریں</string>
+    <string name="hifz_empty_title">کسی چھوٹی سورت سے شروع کریں</string>
+    <string name="hifz_empty_text">ایک وقت میں ایک آیت۔ جب وہ آپ کو یاد ہو جائے تو دہرائی کے لیے واپس آتی ہے، اور ہر بار یاد رہنے پر وقفہ بڑھتا جاتا ہے۔</string>
+    <string name="hifz_due">آج کی دہرائی</string>
+    <string name="hifz_due_today">آج باقی</string>
+    <plurals name="hifz_due_late">
+        <item quantity="one">%s دن کی تاخیر</item>
+        <item quantity="other">%s دن کی تاخیر</item>
+    </plurals>
+    <string name="hifz_review">دہرائی</string>
+    <string name="hifz_learning">حفظ جاری</string>
+    <string name="hifz_learned_of">%2$s میں سے %1$s آیات</string>
+    <string name="hifz_continue">جاری رکھیں</string>
+    <string name="hifz_archive">حفظ شدہ</string>
+    <string name="hifz_add">سورت شامل کریں</string>
+    <string name="hifz_reminder">دہرائی کی یاد دہانی</string>
+    <string name="hifz_reminder_hint">شام کو ایک خاموش اطلاع، جب کوئی دہرائی منتظر ہو</string>
+    <plurals name="hifz_ayahs">
+        <item quantity="one">%s آیت</item>
+        <item quantity="other">%s آیات</item>
+    </plurals>
+    <string name="hifz_learn_it">حفظ کریں</string>
+    <string name="hifz_know_it">مجھے پہلے سے یاد ہے</string>
+    <plurals name="hifz_total_surahs">
+        <item quantity="one">سورت حفظ</item>
+        <item quantity="other">سورتیں حفظ</item>
+    </plurals>
+    <plurals name="hifz_total_ayahs">
+        <item quantity="one">آیت</item>
+        <item quantity="other">آیات</item>
+    </plurals>
+    <plurals name="hifz_back_in">
+        <item quantity="one">کل واپس</item>
+        <item quantity="other">%s دن میں واپس</item>
+    </plurals>
+    <string name="hifz_fact_memorised">حفظ ہوئی</string>
+    <string name="hifz_fact_reviews">دہرائیاں</string>
+    <string name="hifz_fact_next">اگلی دہرائی</string>
+    <string name="hifz_review_now">ابھی دہرائیں</string>
+    <string name="hifz_read_mushaf">مصحف میں پڑھیں</string>
+    <string name="hifz_remove">حفظ سے ہٹائیں</string>
+    <string name="hifz_remove_confirm">ہٹانے کے لیے دوبارہ ٹیپ کریں</string>
+    <string name="hifz_pick_title">سورت منتخب کریں</string>
+    <string name="hifz_how_title">یہ کیسے کام کرتا ہے</string>
+    <string name="hifz_how_1">ایک وقت میں ایک آیت حفظ کریں: اسے پڑھیں، پھر جیسے جیسے اس کے الفاظ مٹتے جائیں اسے زبانی پڑھیں، پہلے آدھے، پھر پہلے حروف کے سوا سب، پھر کچھ بھی نہیں۔</string>
+    <string name="hifz_how_2">جب پوری سورت یاد ہو جائے تو دہرائی کے لیے واپس آتی ہے: کل، پھر 3 دن بعد، ایک ہفتے، دو ہفتے، ایک مہینے بعد، اور اسی طرح آگے۔</string>
+    <string name="hifz_how_3">آپ کی حفظ کی ہوئی ہر سورت آپ کے ذخیرے میں رہتی ہے، اس کے ساتھ کہ وہ کتنی پختہ یاد ہے اور کب واپس آئے گی۔</string>
+
+    <plurals name="hifz_entry_due">
+        <item quantity="one">آج دہرانے کے لیے %s سورت</item>
+        <item quantity="other">آج دہرانے کے لیے %s سورتیں</item>
+    </plurals>
+    <string name="hifz_entry_learning">%1$s: %3$s میں سے %2$s آیات</string>
+    <plurals name="hifz_entry_held">
+        <item quantity="one">%s سورت حفظ</item>
+        <item quantity="other">%s سورتیں حفظ</item>
+    </plurals>
+    <string name="hifz_entry_start">کوئی سورت حفظ کریں، اور اسے یاد رکھیں</string>
+
+    <string name="hifz_ayah_of">%2$s میں سے آیت %1$s</string>
+    <string name="hifz_memorised">حفظ ہو گئی</string>
+    <string name="hifz_step_read">پڑھیں</string>
+    <string name="hifz_step_read_text">اسے آہستہ، بلند آواز سے، چند بار پڑھیں، اور اس کے معنی دل میں اتاریں۔</string>
+    <string name="hifz_step_half">آدھے الفاظ</string>
+    <string name="hifz_step_half_text">خالی جگہیں بھرتے ہوئے زبانی پڑھیں۔ کسی خالی جگہ کو ٹیپ کریں تو اس کا لفظ ایک لمحے کے لیے نظر آئے گا۔</string>
+    <string name="hifz_step_hints">پہلے حروف</string>
+    <string name="hifz_step_hints_text">ہر لفظ کا صرف پہلا حرف باقی ہے۔ زبانی پڑھیں۔</string>
+    <string name="hifz_step_blank">زبانی</string>
+    <string name="hifz_step_blank_text">پوری آیت زبانی پڑھیں، مائیکروفون پر بلند آواز سے یا دل میں۔ جھانکنے کے لیے خالی جگہ پر ٹیپ کریں۔</string>
+    <string name="hifz_go_half">آدھے الفاظ چھپائیں</string>
+    <string name="hifz_go_hints">صرف پہلے حروف رہنے دیں</string>
+    <string name="hifz_go_blank">سب چھپائیں</string>
+    <string name="hifz_not_yet">ابھی نہیں</string>
+    <string name="hifz_had_it">یاد تھی</string>
+    <string name="hifz_join_title">اب ایک ساتھ</string>
+    <string name="hifz_join_text">انہیں زبانی، ایک کے بعد ایک پڑھیں، تاکہ یہ آپس میں جڑ جائیں۔</string>
+    <string name="hifz_next_ayah">اگلی آیت</string>
+    <string name="hifz_done">ہو گیا</string>
+    <string name="hifz_memorised_title">%1$s آپ کو یاد ہو گئی</string>
+    <string name="hifz_memorised_text">یہ کل دہرائی کے لیے واپس آئے گی، پھر ہر بار یاد رہنے پر وقفہ بڑھتا جائے گا۔</string>
+
+    <string name="hifz_review_line">دہرائی · %1$s آیات</string>
+    <string name="hifz_review_text">صرف پہلے حروف کے ساتھ زبانی پڑھیں۔ جانچنے کے لیے کسی آیت کو ٹیپ کریں۔</string>
+    <string name="hifz_how">کیسی رہی؟</string>
+    <string name="hifz_recall_forgot">یاد نہیں رہی</string>
+    <string name="hifz_recall_slips">کچھ غلطیاں</string>
+    <string name="hifz_recall_strong">پختہ یاد تھی</string>
+    <string name="hifz_next_tomorrow">یہ کل واپس آئے گی</string>
+    <plurals name="hifz_next_in">
+        <item quantity="one">اگلی دہرائی %s دن میں</item>
+        <item quantity="other">اگلی دہرائی %s دن میں</item>
+    </plurals>
+
+    <plurals name="hifz_note_title">
+        <item quantity="one">دہرانے کے لیے ایک سورت</item>
+        <item quantity="other">دہرانے کے لیے %d سورتیں</item>
+    </plurals>
+    <string name="hifz_note_text">%1$s۔ چند منٹ اسے آپ کے ساتھ رکھتے ہیں۔</string>
+    <string name="hifz_listen_idle">الفاظ پڑھتے ہی روشن ہو جائیں گے</string>
+    <string name="hifz_listen_start">بلند آواز سے پڑھیں</string>
+    <string name="hifz_listen_stop">سننا بند کریں</string>
+    <string name="hifz_listen_active">سن رہا ہے… %2$s میں سے %1$s الفاظ</string>
+    <string name="hifz_listen_result">%2$s میں سے %1$s الفاظ سنے گئے</string>
+    <string name="hifz_listen_all">ہر لفظ سنا گیا۔ اب اعراب متن سے ملا لیں۔</string>
+    <string name="hifz_listen_no_arabic">یہ فون ابھی عربی میں نہیں سن سکتا۔ اس کی اسپیچ ریکگنیشن میں عربی شامل کریں، یا دل میں پڑھیں۔</string>
+    <string name="hifz_listen_no_mic">سننے کے لیے مائیکروفون درکار ہے۔</string>
+    <string name="hifz_listen_offline">اس فون پر سننے کے لیے انٹرنیٹ درکار ہے۔</string>
+    <string name="hifz_listen_failed">ابھی سن نہیں سکا۔ دوبارہ کوشش کریں۔</string>
+    <!-- Goals: a set of surahs to memorise, with or without a day to finish by. -->
+    <string name="hifz_target_last_ten">آخری دس سورتیں</string>
+    <string name="hifz_target_last_ten_span">الفیل سے الناس تک</string>
+    <string name="hifz_target_amma">پارہ عمّ</string>
+    <string name="hifz_target_amma_span">النبأ سے الناس تک</string>
+    <string name="hifz_target_tabarak">پارہ تبارک</string>
+    <string name="hifz_target_tabarak_span">الملک سے المرسلات تک</string>
+    <string name="hifz_goal_set">ہدف مقرر کریں</string>
+    <string name="hifz_goal_set_hint">آخری دس سورتیں، پارہ عمّ یا پارہ تبارک، آپ کی چنی ہوئی تاریخ تک</string>
+    <string name="hifz_goal_label">حفظ کا ہدف</string>
+    <string name="hifz_goal_edit">ہدف بدلیں</string>
+    <string name="hifz_goal_ayahs">%2$s میں سے %1$s آیات</string>
+    <string name="hifz_goal_surahs">%2$s میں سے %1$s سورتیں</string>
+    <plurals name="hifz_goal_pace">
+        <item quantity="one">%2$s تک مکمل کرنے کے لیے روزانہ تقریباً %1$s آیت</item>
+        <item quantity="other">%2$s تک مکمل کرنے کے لیے روزانہ تقریباً %1$s آیات</item>
+    </plurals>
+    <string name="hifz_goal_past">آپ کی مقرر کردہ تاریخ، %1$s، گزر گئی۔ اپنی رفتار سے جاری رکھیں۔</string>
+    <string name="hifz_goal_own_pace">اپنی رفتار سے، بغیر کسی آخری تاریخ کے</string>
+    <string name="hifz_goal_next">آگے</string>
+    <string name="hifz_goal_by">مکمل کرنے کی تاریخ</string>
+    <string name="hifz_goal_no_date">کوئی تاریخ نہیں</string>
+    <plurals name="hifz_goal_months">
+        <item quantity="one">%s مہینہ</item>
+        <item quantity="other">%s مہینے</item>
+    </plurals>
+    <string name="hifz_goal_save">ہدف محفوظ کریں</string>
+    <string name="hifz_goal_end">یہ ہدف ختم کریں</string>
+    <string name="hifz_goal_new">اگلا ہدف مقرر کریں</string>
+
+    <!-- The report when a goal is reached. -->
+    <string name="hifz_report_label">ہدف مکمل</string>
+    <string name="hifz_report_title">%1$s، حفظ مکمل</string>
+    <string name="hifz_report_dates">%1$s – %2$s</string>
+    <plurals name="hifz_report_days">
+        <item quantity="one">دن</item>
+        <item quantity="other">دن</item>
+    </plurals>
+    <plurals name="hifz_report_surahs">
+        <item quantity="one">سورت</item>
+        <item quantity="other">سورتیں</item>
+    </plurals>
+    <plurals name="hifz_report_reviews">
+        <item quantity="one">دہرائی</item>
+        <item quantity="other">دہرائیاں</item>
+    </plurals>
+    <string name="hifz_report_percent">%1$s%%</string>
+    <string name="hifz_report_held">دہرائیاں پختہ رہیں</string>
+    <string name="hifz_report_salah">نماز میں</string>
+    <plurals name="hifz_days">
+        <item quantity="one">%s دن</item>
+        <item quantity="other">%s دن</item>
+    </plurals>
+    <string name="hifz_reached">مکمل ہدف</string>
+    <string name="hifz_reached_line">%1$s · %2$s میں</string>
+    <string name="hifz_fact_learned_in">حفظ کی مدت</string>
+    <string name="hifz_fact_salah">نماز میں پڑھی گئی</string>
+    <string name="hifz_memorised_took">%1$s میں حفظ · %2$s</string>
+
+    <!-- In the prayers: memorised surahs to recite in today's salah. -->
+    <string name="hifz_prayer_title">آج آپ کی نمازوں میں</string>
+    <string name="hifz_prayer_text">آج انہیں الفاتحہ کے بعد پڑھیں۔ نماز میں زبانی پڑھنے سے ہی سورت یاد رہتی ہے۔</string>
+    <string name="hifz_prayer_recited">پڑھ لی</string>
+    <string name="hifz_prayer_done">آج پڑھ لی</string>
+    <string name="hifz_prayer_counts">باقی: اسے پڑھنا ہی اس کی دہرائی شمار ہوگا</string>
+    <plurals name="hifz_prayer_times">
+        <item quantity="one">نماز میں %s بار پڑھی گئی</item>
+        <item quantity="other">نماز میں %s بار پڑھی گئی</item>
+    </plurals>
+    <string name="hifz_prayer_first">ابھی نماز میں نہیں پڑھی گئی</string>
+    <!-- The meaning of al-Bukhari 5033. -->
+    <string name="hifz_prayer_hadith">“قرآن کی نگہداشت کرتے رہو، کیونکہ یہ رسیوں سے اونٹوں سے بھی زیادہ تیزی سے نکل جاتا ہے۔” بخاری 5033</string>
+    <string name="hifz_after_review_prayer">جلد اسے کسی نماز میں پڑھیں، تاکہ یہ تازہ رہے۔</string>
+    <string name="hifz_due_in_salah">آج نماز میں پڑھ لی</string>
+    <string name="hifz_reciter_listen">الحصری کو سنیں</string>
+    <string name="hifz_reciter_stop">روکیں</string>
+    <string name="hifz_reciter_loading">تلاوت لائی جا رہی ہے…</string>
+    <string name="hifz_reciter_offline">تلاوت کے لیے پہلی بار انٹرنیٹ درکار ہے۔</string>
+    <string name="hifz_len_checking">مد جانچے جا رہے ہیں…</string>
+    <string name="hifz_len_fine">مد ویسے ہی جیسے قاری کھینچتے ہیں</string>
+    <string name="hifz_len_long">جہاں مد نہیں وہاں کھینچا: %1$s</string>
+    <string name="hifz_len_short">مد چھوٹا کیا: %1$s</string>
+    <string name="hifz_len_noisy">آس پاس شور زیادہ ہے، مد جانچے نہیں جا سکتے</string>
+    <string name="hifz_len_offline">مد جانچنے کے لیے پہلی بار انٹرنیٹ درکار ہے۔</string>
+    <string name="hifz_len_note">صرف مد۔ اعراب اور حروف متن سے خود ملا لیں۔</string>
+</resources>

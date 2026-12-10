@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="hifz_title">Híhá sórí</string>
+    <string name="hifz_subtitle">Ẹ há surah kan sórí, kí ẹ sì pa á mọ́.</string>
+    <string name="hifz_close">Pa á dé</string>
+    <string name="hifz_empty_title">Ẹ bẹ̀rẹ̀ pẹ̀lú surah kúkúrú kan</string>
+    <string name="hifz_empty_text">Ayah kan lẹ́ẹ̀kan. Nígbà tí ó bá ti di tiyín, yóò padà wá fún àtúnyẹ̀wò, àlàfo rẹ̀ yóò sì máa gùn sí i ní gbogbo ìgbà tí ẹ bá rántí rẹ̀.</string>
+    <string name="hifz_due">Àtúnyẹ̀wò òní</string>
+    <string name="hifz_due_today">Ti òní</string>
+    <plurals name="hifz_due_late">
+        <item quantity="one">Ó ti pẹ́ ní ọjọ́ %s</item>
+        <item quantity="other">Ó ti pẹ́ ní ọjọ́ %s</item>
+    </plurals>
+    <string name="hifz_review">Àtúnyẹ̀wò</string>
+    <string name="hifz_learning">À ń kọ́ ọ</string>
+    <string name="hifz_learned_of">%1$s nínú ayah %2$s</string>
+    <string name="hifz_continue">Tẹ̀síwájú</string>
+    <string name="hifz_archive">Èyí tí ẹ ti há sórí</string>
+    <string name="hifz_add">Ẹ fi surah kan kún un</string>
+    <string name="hifz_reminder">Ìránlétí àtúnyẹ̀wò</string>
+    <string name="hifz_reminder_hint">Àkíyèsí jẹ́jẹ́ ní ìrọ̀lẹ́ nígbà tí àtúnyẹ̀wò bá ń dúró dè yín</string>
+    <plurals name="hifz_ayahs">
+        <item quantity="one">Ayah %s</item>
+        <item quantity="other">Ayah %s</item>
+    </plurals>
+    <string name="hifz_learn_it">Ẹ kọ́ ọ</string>
+    <string name="hifz_know_it">Mo ti mọ̀ ọ́ tẹ́lẹ̀</string>
+    <plurals name="hifz_total_surahs">
+        <item quantity="one">surah tí ẹ há sórí</item>
+        <item quantity="other">surah tí ẹ há sórí</item>
+    </plurals>
+    <plurals name="hifz_total_ayahs">
+        <item quantity="one">ayah</item>
+        <item quantity="other">ayah</item>
+    </plurals>
+    <plurals name="hifz_back_in">
+        <item quantity="one">Yóò padà lọ́la</item>
+        <item quantity="other">Yóò padà lẹ́yìn ọjọ́ %s</item>
+    </plurals>
+    <string name="hifz_fact_memorised">Ẹ há a sórí</string>
+    <string name="hifz_fact_reviews">Àtúnyẹ̀wò</string>
+    <string name="hifz_fact_next">Àtúnyẹ̀wò tó kàn</string>
+    <string name="hifz_review_now">Ẹ tún un wò báyìí</string>
+    <string name="hifz_read_mushaf">Ẹ kà á nínú mushaf</string>
+    <string name="hifz_remove">Yọ ọ́ kúrò nínú híhá sórí</string>
+    <string name="hifz_remove_confirm">Ẹ tún tẹ̀ ẹ́ láti yọ ọ́</string>
+    <string name="hifz_pick_title">Ẹ yan surah kan</string>
+    <string name="hifz_how_title">Bí ó ṣe ń ṣiṣẹ́</string>
+    <string name="hifz_how_1">Ẹ kọ́ ayah kan lẹ́ẹ̀kan: ẹ kà á, lẹ́yìn náà ẹ ké e lórí bí àwọn ọ̀rọ̀ rẹ̀ ṣe ń pòórá, ìdajì, lẹ́yìn náà gbogbo rẹ̀ àyàfi lẹ́tà àkọ́kọ́, lẹ́yìn náà kò sí ọ̀kankan.</string>
+    <string name="hifz_how_2">Nígbà tí gbogbo surah náà bá ti di tiyín, yóò padà wá fún àtúnyẹ̀wò: lọ́la, lẹ́yìn náà lẹ́yìn ọjọ́ 3, ọ̀sẹ̀ kan, ọ̀sẹ̀ méjì, oṣù kan, bẹ́ẹ̀ bẹ́ẹ̀ lọ.</string>
+    <string name="hifz_how_3">Gbogbo surah tí ẹ há sórí yóò wà nínú àkójọ yín, pẹ̀lú bí ó ṣe dúró ṣinṣin tó lọ́kàn yín àti ìgbà tí yóò padà wá.</string>
+
+    <plurals name="hifz_entry_due">
+        <item quantity="one">Surah %s fún àtúnyẹ̀wò lónìí</item>
+        <item quantity="other">Surah %s fún àtúnyẹ̀wò lónìí</item>
+    </plurals>
+    <string name="hifz_entry_learning">%1$s: %2$s nínú ayah %3$s</string>
+    <plurals name="hifz_entry_held">
+        <item quantity="one">Surah %s tí ẹ há sórí</item>
+        <item quantity="other">Surah %s tí ẹ há sórí</item>
+    </plurals>
+    <string name="hifz_entry_start">Ẹ há surah kan sórí, kí ẹ sì pa á mọ́</string>
+
+    <string name="hifz_ayah_of">Ayah %1$s nínú %2$s</string>
+    <string name="hifz_memorised">Ẹ ti há a sórí</string>
+    <string name="hifz_step_read">Ẹ kà á</string>
+    <string name="hifz_step_read_text">Ẹ kà á díẹ̀díẹ̀, sókè, ní ìgbà mélòó kan, kí ẹ sì gba ìtumọ̀ rẹ̀ sọ́kàn.</string>
+    <string name="hifz_step_half">Ìdajì àwọn ọ̀rọ̀</string>
+    <string name="hifz_step_half_text">Ẹ ké e lórí, kí ẹ máa kún àwọn àlàfo. Ẹ tẹ àlàfo kan láti rí ọ̀rọ̀ rẹ̀ fún ìṣẹ́jú kan.</string>
+    <string name="hifz_step_hints">Lẹ́tà àkọ́kọ́</string>
+    <string name="hifz_step_hints_text">Lẹ́tà àkọ́kọ́ ọ̀rọ̀ kọ̀ọ̀kan nìkan ló kù. Ẹ ké e lórí.</string>
+    <string name="hifz_step_blank">Lórí</string>
+    <string name="hifz_step_blank_text">Ẹ ké gbogbo ayah náà lórí, sókè sínú máíkí tàbí nínú ọkàn. Ẹ tẹ àlàfo kan láti yọjú wò.</string>
+    <string name="hifz_go_half">Fi ìdajì àwọn ọ̀rọ̀ pamọ́</string>
+    <string name="hifz_go_hints">Fi lẹ́tà àkọ́kọ́ sílẹ̀</string>
+    <string name="hifz_go_blank">Fi gbogbo wọn pamọ́</string>
+    <string name="hifz_not_yet">Kò tíì dé</string>
+    <string name="hifz_had_it">Mo rántí rẹ̀</string>
+    <string name="hifz_join_title">Ní báyìí, papọ̀</string>
+    <string name="hifz_join_text">Ẹ ké àwọn wọ̀nyí lórí, ọ̀kan tẹ̀lé òmíràn, kí wọ́n lè so pọ̀.</string>
+    <string name="hifz_next_ayah">Ayah tó kàn</string>
+    <string name="hifz_done">Ó parí</string>
+    <string name="hifz_memorised_title">%1$s ti di tiyín</string>
+    <string name="hifz_memorised_text">Yóò padà wá lọ́la fún àtúnyẹ̀wò, lẹ́yìn náà àlàfo rẹ̀ yóò máa gùn sí i ní gbogbo ìgbà tí ẹ bá rántí rẹ̀.</string>
+
+    <string name="hifz_review_line">Àtúnyẹ̀wò · ayah %1$s</string>
+    <string name="hifz_review_text">Ẹ ké e lórí pẹ̀lú lẹ́tà àkọ́kọ́ nìkan. Ẹ tẹ ayah kan láti yẹ̀ ẹ́ wò.</string>
+    <string name="hifz_how">Báwo ló ṣe lọ?</string>
+    <string name="hifz_recall_forgot">Mo gbàgbé</string>
+    <string name="hifz_recall_slips">Àṣìṣe díẹ̀</string>
+    <string name="hifz_recall_strong">Mo rántí rẹ̀ dáadáa</string>
+    <string name="hifz_next_tomorrow">Yóò padà wá lọ́la</string>
+    <plurals name="hifz_next_in">
+        <item quantity="one">Àtúnyẹ̀wò tó kàn lẹ́yìn ọjọ́ %s</item>
+        <item quantity="other">Àtúnyẹ̀wò tó kàn lẹ́yìn ọjọ́ %s</item>
+    </plurals>
+
+    <plurals name="hifz_note_title">
+        <item quantity="one">Surah kan fún àtúnyẹ̀wò</item>
+        <item quantity="other">Surah %d fún àtúnyẹ̀wò</item>
+    </plurals>
+    <string name="hifz_note_text">%1$s. Ìṣẹ́jú díẹ̀ yóò mú kí ó máa jẹ́ tiyín.</string>
+    <string name="hifz_listen_idle">Àwọn ọ̀rọ̀ yóò tàn bí ẹ ṣe ń sọ wọ́n</string>
+    <string name="hifz_listen_start">Ké e sókè</string>
+    <string name="hifz_listen_stop">Dá gbígbọ́ dúró</string>
+    <string name="hifz_listen_active">Ó ń gbọ́… ọ̀rọ̀ %1$s nínú %2$s</string>
+    <string name="hifz_listen_result">A gbọ́ ọ̀rọ̀ %1$s nínú %2$s</string>
+    <string name="hifz_listen_all">A gbọ́ gbogbo ọ̀rọ̀. Ẹ wá ṣàyẹ̀wò àwọn àmì fáwẹ̀lì pẹ̀lú àkọsílẹ̀.</string>
+    <string name="hifz_listen_no_arabic">Fóònù yìí kò lè gbọ́ Lárúbáwá síbẹ̀. Ẹ fi Lárúbáwá kún ìdámọ̀ ohùn rẹ̀, tàbí kí ẹ ké e nínú ọkàn.</string>
+    <string name="hifz_listen_no_mic">A nílò máíkí láti gbọ́.</string>
+    <string name="hifz_listen_offline">Gbígbọ́ nílò íntánẹ́ẹ̀tì lórí fóònù yìí.</string>
+    <string name="hifz_listen_failed">Kò lè gbọ́ báyìí. Ẹ tún gbìyànjú.</string>
+    <!-- Goals: a set of surahs to memorise, with or without a day to finish by. -->
+    <string name="hifz_target_last_ten">Surah mẹ́wàá tó kẹ́yìn</string>
+    <string name="hifz_target_last_ten_span">Al-Fil sí An-Nas</string>
+    <string name="hifz_target_amma">Juz \'Amma</string>
+    <string name="hifz_target_amma_span">An-Naba sí An-Nas</string>
+    <string name="hifz_target_tabarak">Juz Tabarak</string>
+    <string name="hifz_target_tabarak_span">Al-Mulk sí Al-Mursalat</string>
+    <string name="hifz_goal_set">Ẹ ṣètò àfojúsùn</string>
+    <string name="hifz_goal_set_hint">Surah mẹ́wàá tó kẹ́yìn, Juz \'Amma tàbí Juz Tabarak, ní ọjọ́ tí ẹ bá yàn</string>
+    <string name="hifz_goal_label">Àfojúsùn àkọ́sórí</string>
+    <string name="hifz_goal_edit">Ẹ yí àfojúsùn padà</string>
+    <string name="hifz_goal_ayahs">%1$s nínú ayah %2$s</string>
+    <string name="hifz_goal_surahs">%1$s nínú surah %2$s</string>
+    <plurals name="hifz_goal_pace">
+        <item quantity="one">Nǹkan bí ayah %1$s lójúmọ́ láti parí ní %2$s</item>
+        <item quantity="other">Nǹkan bí ayah %1$s lójúmọ́ láti parí ní %2$s</item>
+    </plurals>
+    <string name="hifz_goal_past">Ọjọ́ tí ẹ yàn, %1$s, ti kọjá. Ẹ máa bá a lọ bí ó ṣe rọ̀ yín.</string>
+    <string name="hifz_goal_own_pace">Bí ó ṣe rọ̀ yín, láìsí ọjọ́ ìparí</string>
+    <string name="hifz_goal_next">Èyí tó kàn</string>
+    <string name="hifz_goal_by">Parí ní</string>
+    <string name="hifz_goal_no_date">Kò sí ọjọ́</string>
+    <plurals name="hifz_goal_months">
+        <item quantity="one">Oṣù %s</item>
+        <item quantity="other">Oṣù %s</item>
+    </plurals>
+    <string name="hifz_goal_save">Ẹ fi àfojúsùn pamọ́</string>
+    <string name="hifz_goal_end">Ẹ parí àfojúsùn yìí</string>
+    <string name="hifz_goal_new">Ẹ ṣètò àfojúsùn tó kàn</string>
+
+    <!-- The report when a goal is reached. -->
+    <string name="hifz_report_label">Àfojúsùn ti ṣẹ</string>
+    <string name="hifz_report_title">Ẹ ti há %1$s sórí</string>
+    <string name="hifz_report_dates">%1$s – %2$s</string>
+    <plurals name="hifz_report_days">
+        <item quantity="one">ọjọ́</item>
+        <item quantity="other">ọjọ́</item>
+    </plurals>
+    <plurals name="hifz_report_surahs">
+        <item quantity="one">surah</item>
+        <item quantity="other">surah</item>
+    </plurals>
+    <plurals name="hifz_report_reviews">
+        <item quantity="one">àtúnyẹ̀wò</item>
+        <item quantity="other">àtúnyẹ̀wò</item>
+    </plurals>
+    <string name="hifz_report_percent">%1$s%%</string>
+    <string name="hifz_report_held">àtúnyẹ̀wò tó dúró</string>
+    <string name="hifz_report_salah">nínú ìrun</string>
+    <plurals name="hifz_days">
+        <item quantity="one">ọjọ́ %s</item>
+        <item quantity="other">ọjọ́ %s</item>
+    </plurals>
+    <string name="hifz_reached">Àfojúsùn tó ti ṣẹ</string>
+    <string name="hifz_reached_line">%1$s · láàrin %2$s</string>
+    <string name="hifz_fact_learned_in">Ẹ kọ́ ọ láàrin</string>
+    <string name="hifz_fact_salah">Ẹ kà á nínú ìrun</string>
+    <string name="hifz_memorised_took">Ẹ kọ́ ọ láàrin %1$s · %2$s</string>
+
+    <!-- In the prayers: memorised surahs to recite in today's salah. -->
+    <string name="hifz_prayer_title">Nínú ìrun yín lónìí</string>
+    <string name="hifz_prayer_text">Ẹ ka ìwọ̀nyí lẹ́yìn al-Fatihah lónìí. Kíkà láti orí nínú ìrun ni a fi ń pa surah mọ́.</string>
+    <string name="hifz_prayer_recited">Mo ti kà á</string>
+    <string name="hifz_prayer_done">A ti kà á lónìí</string>
+    <string name="hifz_prayer_counts">Ó tó àkókò: kíkà rẹ̀ ni àtúnyẹ̀wò rẹ̀</string>
+    <plurals name="hifz_prayer_times">
+        <item quantity="one">A ti kà á nínú ìrun nígbà %s</item>
+        <item quantity="other">A ti kà á nínú ìrun nígbà %s</item>
+    </plurals>
+    <string name="hifz_prayer_first">A kò tíì kà á nínú ìrun</string>
+    <!-- The meaning of al-Bukhari 5033. -->
+    <string name="hifz_prayer_hadith">“Ẹ máa tún Qur\'an kà léraléra, nítorí ó ń yọ lọ yára ju ràkúnmí lọ kúrò nínú okùn wọn.” al-Bukhari 5033</string>
+    <string name="hifz_after_review_prayer">Ẹ kà á nínú ìrun láìpẹ́, kí ó lè wà lọ́kàn yín.</string>
+    <string name="hifz_due_in_salah">Mo ti ké e nínú ìrun lónìí</string>
+    <string name="hifz_reciter_listen">Gbọ́ al-Husary</string>
+    <string name="hifz_reciter_stop">Dúró</string>
+    <string name="hifz_reciter_loading">À ń mú kíkà náà wá…</string>
+    <string name="hifz_reciter_offline">Kíkà náà nílò íntánẹ́ẹ̀tì nígbà àkọ́kọ́.</string>
+    <string name="hifz_len_checking">À ń ṣàyẹ̀wò àwọn ìfàgùn…</string>
+    <string name="hifz_len_fine">Àwọn ìfàgùn bí àwọn akéwú ṣe ń fà á</string>
+    <string name="hifz_len_long">A fà á níbi tí kò yẹ: %1$s</string>
+    <string name="hifz_len_short">A gé e kúrú: %1$s</string>
+    <string name="hifz_len_noisy">Ariwo pọ̀ jù láti ṣàyẹ̀wò àwọn ìfàgùn</string>
+    <string name="hifz_len_offline">Ṣíṣàyẹ̀wò ìfàgùn nílò íntánẹ́ẹ̀tì nígbà àkọ́kọ́.</string>
+    <string name="hifz_len_note">Ìfàgùn nìkan. Ẹ ṣàyẹ̀wò fáwẹ̀lì àti lẹ́tà pẹ̀lú àkọsílẹ̀ fúnra yín.</string>
+</resources>
