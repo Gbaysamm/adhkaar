@@ -72,4 +72,8 @@
     <string name="sky_graces_how">Keep %1$d days in a row to earn one. A missed day then uses it, and your streak carries on.</string>
     <string name="sky_hadith">“The most beloved of deeds to Allah are those done consistently, even if they are small.”</string>
     <string name="sky_hadith_source">Sahih al-Bukhari 6464, Sahih Muslim 783</string>
+    <!-- Your sky in Ramadan. %1$s: the day of Ramadan, as a number. -->
+    <string name="sky_ramadan_day">Ramadan · day %1$s</string>
+    <string name="sky_hadith_ramadan">“Whoever fasts Ramadan with faith, hoping for reward, is forgiven his past sins.”</string>
+    <string name="sky_hadith_ramadan_source">Sahih al-Bukhari 38</string>
 </resources>

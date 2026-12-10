@@ -28,4 +28,31 @@
     <string name="streak_line_best">Nke a bụ usoro gị kacha ogologo ruo ugbu a. Jiri nwayọọ debe ya, otu ụbọchị n\'otu oge.</string>
     <string name="streak_line_done">Agụọla taa. Ka Allah nabata ya n\'aka gị.</string>
     <string name="streak_close">Mechie</string>
+    <plurals name="sky_days_kept">
+        <item quantity="one">ụbọchị e debere</item>
+        <item quantity="other">ụbọchị e debere</item>
+    </plurals>
+    <string name="sky_moon">Ọnwa: ụbọchị %1$d n\'ime 30 nwere Kur\'an</string>
+    <string name="sky_today">Taa</string>
+    <string name="sky_today_done">%1$d n\'ime %2$d emechaala</string>
+    <string name="sky_stat_moon">Ụbọchị nwere Kur\'an</string>
+    <string name="sky_stat_moon_sub">Ọnwa Hijri a</string>
+    <string name="sky_stat_grace">Ụbọchị amara</string>
+    <string name="sky_stat_grace_sub">1 maka ụbọchị %1$d ọ bụla e debere</string>
+    <string name="sky_next">Nke na-esote: ụbọchị %1$d</string>
+    <plurals name="sky_to_go">
+        <item quantity="one">Ụbọchị %1$d fọdụrụ</item>
+        <item quantity="other">Ụbọchị %1$d fọdụrụ</item>
+    </plurals>
+    <plurals name="sky_graces">
+        <item quantity="one">Ụbọchị amara %1$d echekwara</item>
+        <item quantity="other">Ụbọchị amara %1$d echekwara</item>
+    </plurals>
+    <string name="sky_graces_none">Enwebeghị ụbọchị amara echekwara</string>
+    <string name="sky_graces_how">Debe ụbọchị %1$d n\'usoro ka i nweta otu. Ọ bụrụ na ụbọchị agafee gị, ọ ga-eji ya, usoro gị ga-agakwa n\'ihu.</string>
+    <string name="sky_hadith">“Omume Allah kacha hụ n\'anya bụ nke a na-eme mgbe niile, ọ bụrụgodị na ọ dị ntakịrị.”</string>
+    <string name="sky_hadith_source">Sahih al-Bukhari 6464, Sahih Muslim 783</string>
+    <string name="sky_ramadan_day">Ramadan · ụbọchị %1$s</string>
+    <string name="sky_hadith_ramadan">“Onye bụrụ ọnụ Ramadan n\'okwukwe, na-atụ anya ụgwọ ọrụ, a gbagharala ya mmehie ya gara aga.”</string>
+    <string name="sky_hadith_ramadan_source">Sahih al-Bukhari 38</string>
 </resources>

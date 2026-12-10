@@ -44,6 +44,7 @@ fun DayEvent.eveBody(context: Context): String = context.getString(
         EventKind.ARAFAH -> R.string.event_arafah_eve_body
         EventKind.TASUA -> R.string.event_tasua_eve_body
         EventKind.ASHURA -> R.string.event_ashura_eve_body
+        EventKind.DHUL_HIJJAH_TEN -> R.string.event_dhul_hijjah_ten_eve_body
         else -> kind.bodyRes()
     },
 )

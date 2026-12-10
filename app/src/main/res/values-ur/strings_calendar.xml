@@ -29,4 +29,38 @@
     <string name="streak_line_best">یہ اب تک آپ کا سب سے لمبا تسلسل ہے۔ نرمی سے، دن بہ دن اسے قائم رکھیں۔</string>
     <string name="streak_line_done">آج کا دن شمار ہو گیا۔ اللہ آپ سے قبول فرمائے۔</string>
     <string name="streak_close">بند کریں</string>
+    <!-- "Your sky": the streak sheet. -->
+    <plurals name="sky_days_kept">
+        <item quantity="one">دن قائم رکھا</item>
+        <item quantity="other">دن قائم رکھے</item>
+    </plurals>
+    <!-- %1$d = days of this Hijri month with Qur'an read, of 30. -->
+    <string name="sky_moon">چاند: 30 میں سے %1$d دن قرآن کے ساتھ</string>
+    <string name="sky_today">آج</string>
+    <!-- %1$d of %2$d parts of today done. -->
+    <string name="sky_today_done">%2$d میں سے %1$d مکمل</string>
+    <!-- The two numbers under the sky. -->
+    <string name="sky_stat_moon">قرآن والے دن</string>
+    <string name="sky_stat_moon_sub">اس ہجری مہینے</string>
+    <string name="sky_stat_grace">رعایتی دن</string>
+    <!-- %1$d = 7. -->
+    <string name="sky_stat_grace_sub">ہر %1$d دن پر 1</string>
+    <!-- %1$d = the next milestone, in days. -->
+    <string name="sky_next">اگلا ہدف: %1$d دن</string>
+    <plurals name="sky_to_go">
+        <item quantity="one">%1$d دن باقی</item>
+        <item quantity="other">%1$d دن باقی</item>
+    </plurals>
+    <plurals name="sky_graces">
+        <item quantity="one">%1$d رعایتی دن محفوظ</item>
+        <item quantity="other">%1$d رعایتی دن محفوظ</item>
+    </plurals>
+    <string name="sky_graces_none">ابھی کوئی رعایتی دن محفوظ نہیں</string>
+    <!-- %1$d = 7. -->
+    <string name="sky_graces_how">ایک رعایتی دن پانے کے لیے مسلسل %1$d دن قائم رکھیں۔ پھر کوئی دن چھوٹ جائے تو وہ اس کی جگہ لے لیتا ہے، اور آپ کا تسلسل جاری رہتا ہے۔</string>
+    <string name="sky_hadith">”اللہ کے نزدیک سب سے محبوب عمل وہ ہے جو ہمیشہ کیا جائے، چاہے تھوڑا ہی ہو۔“</string>
+    <string name="sky_hadith_source">صحیح بخاری ۶۴۶۴، صحیح مسلم ۷۸۳</string>
+    <string name="sky_ramadan_day">رمضان · دن %1$s</string>
+    <string name="sky_hadith_ramadan">”جس نے ایمان اور ثواب کی امید کے ساتھ رمضان کے روزے رکھے، اس کے پچھلے گناہ معاف کر دیے گئے۔“</string>
+    <string name="sky_hadith_ramadan_source">صحیح بخاری ۳۸</string>
 </resources>

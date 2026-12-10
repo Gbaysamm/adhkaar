@@ -58,6 +58,9 @@ class IslamicCalendarTest {
         assertEquals(EventKind.WHITE_DAYS, IslamicCalendar.eveReminder(wednesday, HijriDay(13, 4, 1448))?.kind)
         assertNull(IslamicCalendar.eveReminder(wednesday, HijriDay(14, 4, 1448)))
         assertNull(IslamicCalendar.eveReminder(wednesday, HijriDay(5, 4, 1448)))
+        // The ten days of Dhul Hijjah: the evening before the first, not the ones after.
+        assertEquals(EventKind.DHUL_HIJJAH_TEN, IslamicCalendar.eveReminder(wednesday, HijriDay(1, 12, 1448))?.kind)
+        assertNull(IslamicCalendar.eveReminder(wednesday, HijriDay(2, 12, 1448)))
     }
 
     @Test

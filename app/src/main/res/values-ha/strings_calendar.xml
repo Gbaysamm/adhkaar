@@ -29,4 +29,39 @@
     <string name="streak_line_best">Wannan shi ne mafi tsawon jerinku zuwa yanzu. Ku kiyaye shi a hankali, rana bayan rana.</string>
     <string name="streak_line_done">An ƙidaya yau. Allah Ya karɓa.</string>
     <string name="streak_close">Rufe</string>
+
+    <!-- "Your sky": the streak sheet. -->
+    <plurals name="sky_days_kept">
+        <item quantity="one">kwanan da aka kiyaye</item>
+        <item quantity="other">kwanakin da aka kiyaye</item>
+    </plurals>
+    <!-- %1$d = days of this Hijri month with Qur'an read, of 30. -->
+    <string name="sky_moon">Wata: kwanaki %1$d cikin 30 da Alƙur\'ani</string>
+    <string name="sky_today">Yau</string>
+    <!-- %1$d of %2$d parts of today done. -->
+    <string name="sky_today_done">An gama %1$d cikin %2$d</string>
+    <!-- The two numbers under the sky. -->
+    <string name="sky_stat_moon">Kwanaki da Alƙur\'ani</string>
+    <string name="sky_stat_moon_sub">A wannan watan Hijira</string>
+    <string name="sky_stat_grace">Kwanakin sassauci</string>
+    <!-- %1$d = 7. -->
+    <string name="sky_stat_grace_sub">1 ga kowane kwanaki %1$d da aka kiyaye</string>
+    <!-- %1$d = the next milestone, in days. -->
+    <string name="sky_next">Na gaba: kwanaki %1$d</string>
+    <plurals name="sky_to_go">
+        <item quantity="one">Saura kwana %1$d</item>
+        <item quantity="other">Saura kwanaki %1$d</item>
+    </plurals>
+    <plurals name="sky_graces">
+        <item quantity="one">Kana da ranar sassauci %1$d</item>
+        <item quantity="other">Kana da kwanakin sassauci %1$d</item>
+    </plurals>
+    <string name="sky_graces_none">Babu ranar sassauci tukuna</string>
+    <!-- %1$d = 7. -->
+    <string name="sky_graces_how">Ka kiyaye kwanaki %1$d a jere don samun guda ɗaya. Idan ka rasa wata rana, za ta yi amfani da ita, kuma jerin kwanakinka zai ci gaba.</string>
+    <string name="sky_hadith">“Mafi soyuwar ayyuka ga Allah su ne waɗanda ake dawwama a kansu, ko da kaɗan ne.”</string>
+    <string name="sky_hadith_source">Sahih al-Bukhari 6464, Sahih Muslim 783</string>
+    <string name="sky_ramadan_day">Ramadan · rana ta %1$s</string>
+    <string name="sky_hadith_ramadan">“Wanda ya azumci Ramadan da imani yana neman lada, an gafarta masa zunubansa na baya.”</string>
+    <string name="sky_hadith_ramadan_source">Sahih al-Bukhari 38</string>
 </resources>

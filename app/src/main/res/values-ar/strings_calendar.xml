@@ -33,4 +33,44 @@
     <string name="streak_line_best">هذه أطول مواظبة لك حتى الآن. حافظ عليها برفق، يومًا بيوم.</string>
     <string name="streak_line_done">اليوم محسوب. تقبّل الله منك.</string>
     <string name="streak_close">إغلاق</string>
+
+    <plurals name="sky_days_kept">
+        <item quantity="zero">يوم محفوظ</item>
+        <item quantity="one">يوم محفوظ</item>
+        <item quantity="two">يومان محفوظان</item>
+        <item quantity="few">أيام محفوظة</item>
+        <item quantity="many">يومًا محفوظًا</item>
+        <item quantity="other">يوم محفوظ</item>
+    </plurals>
+    <string name="sky_moon">القمر: %1$d من ٣٠ يومًا مع القرآن</string>
+    <string name="sky_today">اليوم</string>
+    <string name="sky_today_done">تمّ %1$d من %2$d</string>
+    <string name="sky_stat_moon">أيام مع القرآن</string>
+    <string name="sky_stat_moon_sub">هذا الشهر الهجري</string>
+    <string name="sky_stat_grace">أيام السماح</string>
+    <string name="sky_stat_grace_sub">يوم عن كل %1$d من الأيام المحفوظة</string>
+    <string name="sky_next">الهدف التالي: %1$d</string>
+    <plurals name="sky_to_go">
+        <item quantity="zero">بقي %1$d يوم</item>
+        <item quantity="one">بقي يوم واحد</item>
+        <item quantity="two">بقي يومان</item>
+        <item quantity="few">بقيت %1$d أيام</item>
+        <item quantity="many">بقي %1$d يومًا</item>
+        <item quantity="other">بقي %1$d يوم</item>
+    </plurals>
+    <plurals name="sky_graces">
+        <item quantity="zero">أيام السماح المدّخرة: %1$d</item>
+        <item quantity="one">يوم سماح واحد مدّخر</item>
+        <item quantity="two">يوما سماح مدّخران</item>
+        <item quantity="few">%1$d أيام سماح مدّخرة</item>
+        <item quantity="many">أيام السماح المدّخرة: %1$d</item>
+        <item quantity="other">أيام السماح المدّخرة: %1$d</item>
+    </plurals>
+    <string name="sky_graces_none">لا يوم سماح مدّخر بعد</string>
+    <string name="sky_graces_how">كل %1$d من الأيام المتتالية تكسبك يومًا. فإن فاتك يوم استُعمل، وتستمر مواظبتك.</string>
+    <string name="sky_hadith">«أحبّ الأعمال إلى الله أدومها وإن قلّ»</string>
+    <string name="sky_hadith_source">صحيح البخاري ٦٤٦٤، صحيح مسلم ٧٨٣</string>
+    <string name="sky_ramadan_day">رمضان · اليوم %1$s</string>
+    <string name="sky_hadith_ramadan">«من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه»</string>
+    <string name="sky_hadith_ramadan_source">صحيح البخاري ٣٨</string>
 </resources>

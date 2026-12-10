@@ -55,6 +55,8 @@ object IslamicCalendar {
     fun eveReminder(tomorrow: LocalDate, h: HijriDay): DayEvent? =
         eventsFor(tomorrow, h).firstOrNull {
             it.kind in setOf(EventKind.ARAFAH, EventKind.TASUA, EventKind.ASHURA, EventKind.EID_AL_FITR, EventKind.EID_AL_ADHA) ||
-                (it.kind == EventKind.WHITE_DAYS && h.day == 13)
+                (it.kind == EventKind.WHITE_DAYS && h.day == 13) ||
+                // The ten begin: those who will sacrifice leave their hair and nails from tonight.
+                (it.kind == EventKind.DHUL_HIJJAH_TEN && h.day == 1)
         }
 }

@@ -28,4 +28,33 @@
     <string name="streak_line_best">Èyí ni ìtẹ̀léra yín tó gùn jù lọ báyìí. Ẹ máa tọ́jú rẹ̀ díẹ̀díẹ̀, lójoojúmọ́.</string>
     <string name="streak_line_done">A ti ka òní. Kí Allāhu gbà á lọ́wọ́ yín.</string>
     <string name="streak_close">Pa á dé</string>
+    <!-- "Your sky": the streak sheet. -->
+    <plurals name="sky_days_kept">
+        <item quantity="one">ọjọ́ tí ẹ ṣe é</item>
+        <item quantity="other">ọjọ́ tí ẹ ṣe é</item>
+    </plurals>
+    <!-- %1$d = days of this Hijri month with Qur'an read, of 30. -->
+    <string name="sky_moon">Òṣùpá: ọjọ́ %1$d nínú 30 pẹ̀lú Kùránì</string>
+    <string name="sky_today">Òní</string>
+    <string name="sky_today_done">%1$d nínú %2$d ti parí</string>
+    <string name="sky_stat_moon">Ọjọ́ pẹ̀lú Kùránì</string>
+    <string name="sky_stat_moon_sub">Oṣù Hijri yìí</string>
+    <string name="sky_stat_grace">Ọjọ́ àánú</string>
+    <string name="sky_stat_grace_sub">1 fún ọjọ́ %1$d kọ̀ọ̀kan tí ẹ ṣe é</string>
+    <string name="sky_next">Èyí tó kàn: ọjọ́ %1$d</string>
+    <plurals name="sky_to_go">
+        <item quantity="one">Ọjọ́ %1$d ló kù</item>
+        <item quantity="other">Ọjọ́ %1$d ló kù</item>
+    </plurals>
+    <plurals name="sky_graces">
+        <item quantity="one">Ọjọ́ àánú %1$d wà lọ́wọ́ yín</item>
+        <item quantity="other">Ọjọ́ àánú %1$d wà lọ́wọ́ yín</item>
+    </plurals>
+    <string name="sky_graces_none">Kò tíì sí ọjọ́ àánú lọ́wọ́ yín</string>
+    <string name="sky_graces_how">Ẹ ṣe é fún ọjọ́ %1$d ní títẹ̀léra láti rí ọ̀kan. Bí ọjọ́ kan bá kọjá, yóò lò ó, ìtẹ̀léra yín yóò sì máa bá a lọ.</string>
+    <string name="sky_hadith">“Iṣẹ́ tí Allah fẹ́ràn jù ni èyí tí a ń ṣe déédéé, bí ó tilẹ̀ kéré.”</string>
+    <string name="sky_hadith_source">Sahih al-Bukhari 6464, Sahih Muslim 783</string>
+    <string name="sky_ramadan_day">Ramadan · ọjọ́ %1$s</string>
+    <string name="sky_hadith_ramadan">“Ẹni tí ó bá gba ààwẹ̀ Ramadan pẹ̀lú ìgbàgbọ́ àti ìrètí ẹ̀san, Allah yóò forí àwọn ẹ̀ṣẹ̀ rẹ̀ tó ti kọjá jìn ín.”</string>
+    <string name="sky_hadith_ramadan_source">Sahih al-Bukhari 38</string>
 </resources>
