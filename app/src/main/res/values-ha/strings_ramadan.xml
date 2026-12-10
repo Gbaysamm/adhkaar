@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- Ramadan mode on Home: every Ramadan, from the eve to its last night. -->
+    <string name="ramadan_mubarak">Barka da Ramadan</string>
+    <string name="ramadan_title">Ramadan</string>
+    <string name="ramadan_until_suhoor">Har ƙarshen sahur</string>
+    <string name="ramadan_until_iftar">Har buɗa baki</string>
+    <!-- %d: the day of the fast, 1 to 30. -->
+    <string name="ramadan_day">Ramadan · rana ta %d</string>
+    <!-- %d: the night of the last ten, 21 to 29. -->
+    <string name="ramadan_night">Dare na %d</string>
+    <string name="ramadan_night_odd">Dare na %d · daren mara</string>
+    <string name="ramadan_eve">Ramadan zai kama a daren nan</string>
+    <!-- %s: a countdown, e.g. "1h 12m". -->
+    <string name="ramadan_suhoor_in">Sahur zai ƙare nan da %s</string>
+    <string name="ramadan_iftar_in">Buɗa baki nan da %s</string>
+    <string name="ramadan_iftar_now">Lokacin buɗa baki. Allah Ya karɓi azuminka</string>
+    <string name="ramadan_seek_qadr">Nemi Lailatul Ƙadari a daren nan</string>
+    <string name="ramadan_night_rest">Tarawihi, kuma ka huta sosai don sahur</string>
+    <string name="ramadan_suhoor_ends">Ƙarshen sahur</string>
+    <string name="ramadan_iftar">Buɗa baki</string>
+    <string name="ramadan_times_yours">Lokutan sallarka ne. Ƙara wuri a Saituna don samun ainihin lokuta.</string>
+    <string name="ramadan_dua_iftar">Addu\'ar buɗa baki</string>
+    <string name="ramadan_dua_qadr">Addu\'ar Lailatul Ƙadari</string>
+    <!-- Notifications. %s: the time Fajr begins. -->
+    <string name="ramadan_note_suhoor_title">Sahur zai ƙare da %s</string>
+    <string name="ramadan_note_suhoor_body">Ku ci sahur, domin a cikin sahur akwai albarka. (al-Bukhari 1923)</string>
+    <string name="ramadan_note_iftar_title">Addu\'ar buɗa baki</string>
+    <!-- Settings. -->
+    <string name="settings_ramadan_reminders">Tunatarwar Ramadan</string>
+    <string name="settings_ramadan_reminders_hint">Kafin ƙarshen sahur, addu\'ar buɗa baki, da darare goma na ƙarshe</string>
+    <string name="ramadan_note_night_first_title">Darare goma na ƙarshe sun fara</string>
+    <string name="ramadan_note_night_first_body">Annabi ﷺ yana ƙoƙari a darare goma na ƙarshe fiye da kowane lokaci. (Muslim 1175)</string>
+    <string name="ramadan_note_night_odd_title">Dare na %1$d: watakila Lailatul Ƙadari ne</string>
+    <string name="ramadan_note_night_odd_body">Ku neme ta a darare na wutiri (21, 23, 25, 27, 29) na goman ƙarshe. (al-Bukhari 2017)</string>
+    <string name="ramadan_note_night_even_title">Dare na %1$d na Ramadan</string>
+    <string name="ramadan_note_night_even_body">Wanda ya tsaya sallah a Lailatul Ƙadari da imani yana neman lada, an gafarta masa zunubansa na baya. (al-Bukhari 1901)</string>
+</resources>

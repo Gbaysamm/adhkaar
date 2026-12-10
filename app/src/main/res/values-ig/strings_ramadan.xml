@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <string name="ramadan_mubarak">Ramadan mubarak</string>
+    <string name="ramadan_title">Ramadan</string>
+    <string name="ramadan_until_suhoor">Ruo mgbe suhoor gwụrụ</string>
+    <string name="ramadan_until_iftar">Ruo iftar</string>
+    <string name="ramadan_day">Ramadan · ụbọchị %d</string>
+    <string name="ramadan_night">Abalị %d</string>
+    <string name="ramadan_night_odd">Abalị %d · abalị witr</string>
+    <string name="ramadan_eve">Ramadan na-amalite n\'abalị a</string>
+    <string name="ramadan_suhoor_in">Suhoor ga-agwụ n\'ime %s</string>
+    <string name="ramadan_iftar_in">Iftar n\'ime %s</string>
+    <string name="ramadan_iftar_now">Iftar. Ka Allah nabata ibu ọnụ gị</string>
+    <string name="ramadan_seek_qadr">Chọọ Laylat al-Qadr n\'abalị a</string>
+    <string name="ramadan_night_rest">Tarawih, ma zuo ike nke ọma maka suhoor</string>
+    <string name="ramadan_suhoor_ends">Suhoor na-agwụ</string>
+    <string name="ramadan_iftar">Iftar</string>
+    <string name="ramadan_times_yours">Oge salah nke gị. Tinye ebe ị nọ na Ntọala maka oge ziri ezi.</string>
+    <string name="ramadan_dua_iftar">Dua maka imebi ibu ọnụ</string>
+    <string name="ramadan_dua_qadr">Dua maka Laylat al-Qadr</string>
+    <string name="ramadan_note_suhoor_title">Suhoor na-agwụ na %s</string>
+    <string name="ramadan_note_suhoor_body">Rienụ suhoor, n\'ihi na ngọzi dị na suhoor. (al-Bukhari 1923)</string>
+    <string name="ramadan_note_iftar_title">Dua maka imebi ibu ọnụ</string>
+    <string name="settings_ramadan_reminders">Ncheta Ramadan</string>
+    <string name="settings_ramadan_reminders_hint">Tupu suhoor agwụ, dua maka imebi ibu ọnụ, na abalị iri ikpeazụ</string>
+    <string name="ramadan_note_night_first_title">Abalị iri ikpeazụ amalitela</string>
+    <string name="ramadan_note_night_first_body">Onye Amụma ﷺ na-agbasi mbọ ike n\'abalị iri ikpeazụ karịa oge ọ bụla ọzọ. (Muslim 1175)</string>
+    <string name="ramadan_note_night_odd_title">Abalị %1$d: ọ nwere ike ịbụ Laylat al-Qadr</string>
+    <string name="ramadan_note_night_odd_body">Chọọ ya n\'abalị witr (21, 23, 25, 27, 29) n\'ime iri ikpeazụ. (al-Bukhari 2017)</string>
+    <string name="ramadan_note_night_even_title">Abalị %1$d nke Ramadan</string>
+    <string name="ramadan_note_night_even_body">Onye guzoro n\'ekpere na Laylat al-Qadr n\'okwukwe, na-atụ anya ụgwọ ọrụ, a ga-agbaghara ya mmehie ya gara aga. (al-Bukhari 1901)</string>
+</resources>

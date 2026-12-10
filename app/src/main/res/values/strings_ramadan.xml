@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ramadan mode on Home: every Ramadan, from the eve to its last night. -->
+    <string name="ramadan_mubarak">Ramadan mubarak</string>
+    <string name="ramadan_title">Ramadan</string>
+    <string name="ramadan_until_suhoor">Until suhoor ends</string>
+    <string name="ramadan_until_iftar">Until iftar</string>
+    <!-- %d: the day of the fast, 1 to 30. -->
+    <string name="ramadan_day">Ramadan · day %d</string>
+    <!-- %d: the night of the last ten, 21 to 29. -->
+    <string name="ramadan_night">Night %d</string>
+    <string name="ramadan_night_odd">Night %d · an odd night</string>
+    <string name="ramadan_eve">Ramadan begins tonight</string>
+    <!-- %s: a countdown, e.g. "1h 12m". -->
+    <string name="ramadan_suhoor_in">Suhoor ends in %s</string>
+    <string name="ramadan_iftar_in">Iftar in %s</string>
+    <string name="ramadan_iftar_now">Iftar. May Allah accept your fast</string>
+    <string name="ramadan_seek_qadr">Seek Laylat al-Qadr tonight</string>
+    <string name="ramadan_night_rest">Tarawih, and rest well for suhoor</string>
+    <string name="ramadan_suhoor_ends">Suhoor ends</string>
+    <string name="ramadan_iftar">Iftar</string>
+    <string name="ramadan_times_yours">Your own prayer times. Add a location in Settings for exact ones.</string>
+    <string name="ramadan_dua_iftar">The dua for breaking the fast</string>
+    <string name="ramadan_dua_qadr">The dua for Laylat al-Qadr</string>
+
+    <!-- Notifications. %s: the time Fajr begins. -->
+    <string name="ramadan_note_suhoor_title">Suhoor ends at %s</string>
+    <string name="ramadan_note_suhoor_body">Eat suhoor, for in suhoor there is blessing. (al-Bukhari 1923)</string>
+    <string name="ramadan_note_iftar_title">The dua for breaking the fast</string>
+    <!-- After Isha on the last ten nights of Ramadan. %1$d: the night (21–30). The dua for Laylat al-Qadr follows each body. ﷺ = salla Allahu alayhi wa sallam, keep as is. -->
+    <string name="ramadan_note_night_first_title">The last ten nights begin</string>
+    <string name="ramadan_note_night_first_body">The Prophet ﷺ strove in the last ten nights as at no other time. (Muslim 1175)</string>
+    <string name="ramadan_note_night_odd_title">Night %1$d: it may be Laylat al-Qadr</string>
+    <string name="ramadan_note_night_odd_body">Seek it in the odd nights of the last ten. (al-Bukhari 2017)</string>
+    <string name="ramadan_note_night_even_title">Night %1$d of Ramadan</string>
+    <string name="ramadan_note_night_even_body">Whoever stands in prayer on Laylat al-Qadr with faith, hoping for reward, is forgiven his past sins. (al-Bukhari 1901)</string>
+
+    <!-- Settings. -->
+    <string name="settings_ramadan_reminders">Ramadan reminders</string>
+    <string name="settings_ramadan_reminders_hint">Before suhoor ends, the dua for breaking the fast, and the last ten nights</string>
+</resources>

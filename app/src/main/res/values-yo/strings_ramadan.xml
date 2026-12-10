@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <string name="ramadan_mubarak">Ramadan mubarak</string>
+    <string name="ramadan_title">Ramadan</string>
+    <string name="ramadan_until_suhoor">Títí sààrì yóò fi parí</string>
+    <string name="ramadan_until_iftar">Títí di ìsínu</string>
+    <string name="ramadan_day">Ramadan · ọjọ́ %d</string>
+    <string name="ramadan_night">Òru %d</string>
+    <string name="ramadan_night_odd">Òru %d · òru wítìrì</string>
+    <string name="ramadan_eve">Ramadan yóò bẹ̀rẹ̀ lálẹ́ òní</string>
+    <!-- %s = countdown such as "1h 20m". -->
+    <string name="ramadan_suhoor_in">Sààrì: ó kù %s</string>
+    <string name="ramadan_iftar_in">Ìsínu: ó kù %s</string>
+    <string name="ramadan_iftar_now">Ìsínu ti tó. Kí Allah gba ààwẹ̀ yín</string>
+    <string name="ramadan_seek_qadr">Ẹ wá Laylatul-Qadr lálẹ́ òní</string>
+    <string name="ramadan_night_rest">Tarawih, kí ẹ sì sinmi dáadáa fún sààrì</string>
+    <string name="ramadan_suhoor_ends">Ìparí sààrì</string>
+    <string name="ramadan_iftar">Ìsínu</string>
+    <string name="ramadan_times_yours">Àkókò ìrun tiyín. Ẹ fi ibi tí ẹ wà kún un nínú Ètò fún àkókò tó péye.</string>
+    <string name="ramadan_dua_iftar">Àdúà ìsínu</string>
+    <string name="ramadan_dua_qadr">Àdúà Laylatul-Qadr</string>
+    <string name="ramadan_note_suhoor_title">Sààrì yóò parí ní %s</string>
+    <string name="ramadan_note_suhoor_body">Ẹ jẹ sààrì, nítorí ìbùkún wà nínú sààrì. (al-Bukhari 1923)</string>
+    <string name="ramadan_note_iftar_title">Àdúà ìsínu</string>
+    <string name="settings_ramadan_reminders">Ìránlétí Ramadan</string>
+    <string name="settings_ramadan_reminders_hint">Kí sààrì tó parí, àdúà ìsínu, àti òru mẹ́wàá tó kẹ́yìn</string>
+    <string name="ramadan_note_night_first_title">Òru mẹ́wàá tó kẹ́yìn ti bẹ̀rẹ̀</string>
+    <string name="ramadan_note_night_first_body">Ànábì ﷺ máa ń sapá ní òru mẹ́wàá tó kẹ́yìn ju àkókò mìíràn lọ. (Muslim 1175)</string>
+    <string name="ramadan_note_night_odd_title">Òru %1$d: ó lè jẹ́ Laylatul-Qadr</string>
+    <string name="ramadan_note_night_odd_body">Ẹ wá a ní àwọn òru witr (21, 23, 25, 27, 29) nínú mẹ́wàá tó kẹ́yìn. (al-Bukhari 2017)</string>
+    <string name="ramadan_note_night_even_title">Òru %1$d Ramadan</string>
+    <string name="ramadan_note_night_even_body">Ẹni tí ó bá dìde kírun ní Laylatul-Qadr pẹ̀lú ìgbàgbọ́ àti ìrètí ẹ̀san, Allah yóò forí àwọn ẹ̀ṣẹ̀ rẹ̀ tó ti kọjá jìn ín. (al-Bukhari 1901)</string>
+</resources>

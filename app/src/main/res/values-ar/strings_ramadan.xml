@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="ramadan_mubarak">رمضان مبارك</string>
+    <string name="ramadan_title">رمضان</string>
+    <string name="ramadan_until_suhoor">حتى انتهاء السحور</string>
+    <string name="ramadan_until_iftar">حتى الإفطار</string>
+    <string name="ramadan_day">رمضان · اليوم %d</string>
+    <string name="ramadan_night">الليلة %d</string>
+    <string name="ramadan_night_odd">الليلة %d · ليلة وتر</string>
+    <string name="ramadan_eve">يبدأ رمضان الليلة</string>
+    <string name="ramadan_suhoor_in">ينتهي السحور بعد %s</string>
+    <string name="ramadan_iftar_in">الإفطار بعد %s</string>
+    <string name="ramadan_iftar_now">حان الإفطار. تقبّل الله صيامك</string>
+    <string name="ramadan_seek_qadr">تحرَّ ليلة القدر الليلة</string>
+    <string name="ramadan_night_rest">التراويح، ونم جيدًا لتقوم للسحور</string>
+    <string name="ramadan_suhoor_ends">انتهاء السحور</string>
+    <string name="ramadan_iftar">الإفطار</string>
+    <string name="ramadan_times_yours">هذه أوقات صلاتك أنت. أضف موقعًا في الإعدادات للحصول على أوقات دقيقة.</string>
+    <string name="ramadan_dua_iftar">دعاء الإفطار</string>
+    <string name="ramadan_dua_qadr">دعاء ليلة القدر</string>
+    <string name="ramadan_note_suhoor_title">ينتهي السحور في %s</string>
+    <string name="ramadan_note_suhoor_body">«تسحّروا فإن في السحور بركة» (البخاري ١٩٢٣)</string>
+    <string name="ramadan_note_iftar_title">دعاء الإفطار</string>
+    <string name="settings_ramadan_reminders">تذكيرات رمضان</string>
+    <string name="settings_ramadan_reminders_hint">قبل انتهاء السحور، ودعاء الإفطار، والعشر الأواخر</string>
+    <string name="ramadan_note_night_first_title">بدأت العشر الأواخر</string>
+    <string name="ramadan_note_night_first_body">كان النبي ﷺ يجتهد في العشر الأواخر ما لا يجتهد في غيرها. (مسلم ١١٧٥)</string>
+    <string name="ramadan_note_night_odd_title">الليلة %1$d: لعلها ليلة القدر</string>
+    <string name="ramadan_note_night_odd_body">«تحرّوا ليلة القدر في الوتر من العشر الأواخر من رمضان». (البخاري ٢٠١٧)</string>
+    <string name="ramadan_note_night_even_title">الليلة %1$d من رمضان</string>
+    <string name="ramadan_note_night_even_body">«من قام ليلة القدر إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه». (البخاري ١٩٠١)</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- Ramadan mode on Home: every Ramadan, from the eve to its last night. -->
+    <string name="ramadan_mubarak">رمضان مبارک</string>
+    <string name="ramadan_title">رمضان</string>
+    <string name="ramadan_until_suhoor">سحری ختم ہونے تک</string>
+    <string name="ramadan_until_iftar">افطار تک</string>
+    <!-- %d: the day of the fast, 1 to 30. -->
+    <string name="ramadan_day">رمضان · روزہ %d</string>
+    <!-- %d: the night of the last ten, 21 to 29. -->
+    <string name="ramadan_night">رات %d</string>
+    <string name="ramadan_night_odd">رات %d · طاق رات</string>
+    <string name="ramadan_eve">رمضان آج رات سے شروع</string>
+    <!-- %s: a countdown, e.g. "1h 12m". -->
+    <string name="ramadan_suhoor_in">سحری %s میں ختم</string>
+    <string name="ramadan_iftar_in">افطار %s میں</string>
+    <string name="ramadan_iftar_now">افطار کا وقت۔ اللہ آپ کا روزہ قبول فرمائے</string>
+    <string name="ramadan_seek_qadr">آج رات لیلۃ القدر تلاش کریں</string>
+    <string name="ramadan_night_rest">تراویح، اور سحری کے لیے اچھی طرح آرام کریں</string>
+    <string name="ramadan_suhoor_ends">سحری کا اختتام</string>
+    <string name="ramadan_iftar">افطار</string>
+    <string name="ramadan_times_yours">آپ کے اپنے نماز کے اوقات۔ درست اوقات کے لیے ترتیبات میں مقام شامل کریں۔</string>
+    <string name="ramadan_dua_iftar">روزہ افطار کرنے کی دعا</string>
+    <string name="ramadan_dua_qadr">لیلۃ القدر کی دعا</string>
+    <!-- Notifications. %s: the time Fajr begins. -->
+    <string name="ramadan_note_suhoor_title">سحری %s پر ختم ہوگی</string>
+    <string name="ramadan_note_suhoor_body">سحری کھاؤ، کیونکہ سحری میں برکت ہے۔ (صحیح بخاری ۱۹۲۳)</string>
+    <string name="ramadan_note_iftar_title">روزہ افطار کرنے کی دعا</string>
+    <!-- Settings. -->
+    <string name="settings_ramadan_reminders">رمضان کی یاد دہانیاں</string>
+    <string name="settings_ramadan_reminders_hint">سحری ختم ہونے سے پہلے، افطار کی دعا، اور آخری عشرے کی راتیں</string>
+    <string name="ramadan_note_night_first_title">آخری عشرہ شروع ہو گیا</string>
+    <string name="ramadan_note_night_first_body">نبی ﷺ آخری دس راتوں میں جتنی محنت کرتے، کسی اور وقت نہ کرتے۔ (مسلم ۱۱۷۵)</string>
+    <string name="ramadan_note_night_odd_title">رات %1$d: شاید یہی لیلۃ القدر ہو</string>
+    <string name="ramadan_note_night_odd_body">اسے آخری عشرے کی طاق راتوں میں تلاش کرو۔ (بخاری ۲۰۱۷)</string>
+    <string name="ramadan_note_night_even_title">رمضان کی رات %1$d</string>
+    <string name="ramadan_note_night_even_body">جو لیلۃ القدر میں ایمان اور ثواب کی امید کے ساتھ قیام کرے، اس کے پچھلے گناہ معاف کر دیے جاتے ہیں۔ (بخاری ۱۹۰۱)</string>
+</resources>
