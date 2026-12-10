@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <string name="recap_note_title">Ọ̀sẹ̀ yín ti dé</string>
+    <plurals name="recap_note_days">
+        <item quantity="one">%d nínú ọjọ́ 7 ni ẹ ṣe é</item>
+        <item quantity="other">%d nínú ọjọ́ 7 ni ẹ ṣe é</item>
+    </plurals>
+    <plurals name="recap_note_pages">
+        <item quantity="one">Ojú-ìwé Kùránì %d</item>
+        <item quantity="other">Ojú-ìwé Kùránì %d</item>
+    </plurals>
+    <string name="recap_note_tail">Ẹ kú Jímọ̀.</string>
+    <string name="recap_open_cd">Ṣí ọ̀sẹ̀ yín</string>
+    <string name="recap_overline">Ọ̀sẹ̀ yín</string>
+    <string name="recap_close_cd">Pa á dé</string>
+    <string name="recap_cover_overline">Ẹ kú Jímọ̀</string>
+    <string name="recap_cover_title">Ọ̀sẹ̀ yín</string>
+    <string name="recap_cover_hint">Ẹ tẹ̀ ẹ́ láti tẹ̀síwájú · ẹ tẹ̀ ẹ́ mọ́lẹ̀ láti dá dúró</string>
+    <string name="recap_days_unit">nínú ọjọ́ 7 ni ẹ ṣe é</string>
+    <string name="recap_days_all">Gbogbo rẹ̀ pátá. MashaAllah.</string>
+    <plurals name="recap_adhkaar_unit">
+        <item quantity="one">dhikr tí ẹ kà</item>
+        <item quantity="other">adhkaar tí ẹ kà</item>
+    </plurals>
+    <plurals name="recap_minutes">
+        <item quantity="one">Bí ìṣẹ́jú %d nínú ìrántí Allah</item>
+        <item quantity="other">Bí ìṣẹ́jú %d nínú ìrántí Allah</item>
+    </plurals>
+    <string name="recap_mornings">Àárọ̀</string>
+    <string name="recap_evenings">Ìrọ̀lẹ́</string>
+    <plurals name="recap_quran_unit">
+        <item quantity="one">ojú-ìwé Kùránì</item>
+        <item quantity="other">ojú-ìwé Kùránì</item>
+    </plurals>
+    <string name="recap_quran_none">Kò sí ojú-ìwé ní ọ̀sẹ̀ yìí. Ojú-ìwé kan lónìí jẹ́ ìbẹ̀rẹ̀.</string>
+    <string name="recap_time_overline">Àkókò yín</string>
+    <string name="recap_time_title">Ẹ ní àkókò tiyín</string>
+    <string name="recap_time_text">Kíkà ní àkókò kan náà lójoojúmọ́ ló ń jẹ́ kí ó rọrùn. Ẹ máa bá a lọ.</string>
+    <string name="recap_held_overline">Èyí tó gba ìfarabalẹ̀ jù lọ</string>
+    <plurals name="recap_held_text">
+        <item quantity="one">Ẹ dúró lórí rẹ̀ tàbí ẹ fò ó ní ìgbà %d ní ọ̀sẹ̀ yìí. Ní ọ̀sẹ̀ tó ń bọ̀, ẹ kà á pẹ̀lú ìfarabalẹ̀, láìkánjú.</item>
+        <item quantity="other">Ẹ dúró lórí rẹ̀ tàbí ẹ fò ó ní ìgbà %d ní ọ̀sẹ̀ yìí. Ní ọ̀sẹ̀ tó ń bọ̀, ẹ kà á pẹ̀lú ìfarabalẹ̀, láìkánjú.</item>
+    </plurals>
+    <plurals name="recap_streak_unit">
+        <item quantity="one">ọjọ́ ní títẹ̀léra</item>
+        <item quantity="other">ọjọ́ ní títẹ̀léra</item>
+    </plurals>
+    <plurals name="recap_streak_next">
+        <item quantity="one">Ọjọ́ %1$d sí i dé %2$d</item>
+        <item quantity="other">Ọjọ́ %1$d sí i dé %2$d</item>
+    </plurals>
+    <string name="recap_streak_zero">Ìtẹ̀léra tuntun yóò bẹ̀rẹ̀ pẹ̀lú adhkaar yín tó kàn.</string>
+    <string name="recap_close_overline">Láti mú lọ sínú ọ̀sẹ̀ tuntun</string>
+    <string name="recap_share">Pín ọ̀sẹ̀ mi</string>
+    <string name="recap_done">Parí</string>
+    <string name="recap_share_overline">Ọ̀sẹ̀ ìrántí mi</string>
+    <!-- %s = week / month / year. -->
+    <string name="recap_share_days">ọjọ́ tí mo ṣe é ní %s yìí</string>
+    <plurals name="recap_share_adhkaar">
+        <item quantity="one">dhikr tí mo kà</item>
+        <item quantity="other">adhkaar tí mo kà</item>
+    </plurals>
+    <plurals name="recap_share_pages">
+        <item quantity="one">ojú-ìwé Kùránì</item>
+        <item quantity="other">ojú-ìwé Kùránì</item>
+    </plurals>
+    <plurals name="recap_share_streak">
+        <item quantity="one">ọjọ́ ní títẹ̀léra</item>
+        <item quantity="other">ọjọ́ ní títẹ̀léra</item>
+    </plurals>
+    <string name="recap_share_chooser">Pín ọ̀sẹ̀ yín</string>
+    <string name="recap_share_text">Mo ṣe é ní %1$d nínú ọjọ́ 7, mo sì ka adhkaar %2$d ní ọ̀sẹ̀ yìí.</string>
+    <string name="recap_share_page">Pín</string>
+    <string name="recap_days_overline">Ọjọ́ tí ẹ ṣe é</string>
+    <string name="recap_days_unit_title">ọjọ́ tí ẹ padà sí ìrántí Allah</string>
+    <string name="recap_adhkaar_overline">Adhkaar yín</string>
+    <plurals name="recap_mornings_n">
+        <item quantity="one">Àárọ̀ %d</item>
+        <item quantity="other">Àárọ̀ %d</item>
+    </plurals>
+    <plurals name="recap_evenings_n">
+        <item quantity="one">Ìrọ̀lẹ́ %d</item>
+        <item quantity="other">Ìrọ̀lẹ́ %d</item>
+    </plurals>
+    <string name="recap_quran_overline">Kùránì</string>
+    <string name="settings_recap_notes">Ìfitónilétí àkópọ̀</string>
+    <string name="settings_recap_notes_hint">Nígbà tí àkópọ̀ ọ̀sẹ̀, oṣù tàbí ọdún yín bá ṣetán fún àgbéyẹ̀wò</string>
+    <string name="recap_kahf_title">Al-Kahf ní Jímọ̀</string>
+    <string name="recap_kahf_read">Ẹ kà á</string>
+    <string name="recap_kahf_of">%1$d nínú Jímọ̀ %2$d</string>
+    <plurals name="recap_goal_daily">
+        <item quantity="one">Àfojúsùn: ojú-ìwé %d lójúmọ́</item>
+        <item quantity="other">Àfojúsùn: ojú-ìwé %d lójúmọ́</item>
+    </plurals>
+    <string name="recap_goal_overline">Àfojúsùn yín</string>
+    <string name="recap_goal_done">Àfojúsùn ti parí. MashaAllah</string>
+    <string name="recap_goal_progress">%1$d%% → %2$d%%</string>
+    <string name="recap_beyond_overline">Ju ìwọ̀n yín lọ</string>
+    <string name="recap_beyond_title">Àti púpọ̀ sí i</string>
+    <string name="recap_beyond_full">Ọjọ́ pípé</string>
+    <string name="recap_beyond_full_sub">Àárọ̀ àti ìrọ̀lẹ́, méjèèjì</string>
+    <string name="recap_beyond_moments">Adhkaar àkókò</string>
+    <string name="recap_beyond_moments_sub">Lẹ́yìn ìrun, nígbà jíjí, kí ẹ tó sùn</string>
+    <string name="recap_beyond_extras">Ẹ kà ju ìwọ̀n yín lọ</string>
+    <string name="recap_beyond_extras_sub">Nígbà tí ẹ tẹ̀síwájú lẹ́yìn tí ó ti parí</string>
+    <string name="recap_streak_overline">Ìtẹ̀léra yín</string>
+    <string name="recap_title_week">Ọ̀sẹ̀ yín</string>
+    <!-- %s = the Hijri month's name. -->
+    <string name="recap_title_month">%s yín</string>
+    <string name="recap_title_year">Ọdún yín</string>
+    <string name="recap_period_week">ọ̀sẹ̀</string>
+    <string name="recap_period_month">oṣù</string>
+    <string name="recap_period_year">ọdún</string>
+    <!-- %1$s = Hijri month, %2$d = Hijri year. -->
+    <string name="recap_cover_overline_month">%1$s %2$d AH</string>
+    <string name="recap_cover_overline_eid">Ẹ kú ọdún</string>
+    <string name="recap_cover_overline_year">Àgbéyẹ̀wò ọdún %d AH</string>
+    <string name="recap_of_n">nínú %d</string>
+    <!-- %1$d = how many, %2$s = week / month / year. -->
+    <plurals name="recap_more">
+        <item quantity="one">%1$d ju ti %2$s tó kọjá lọ</item>
+        <item quantity="other">%1$d ju ti %2$s tó kọjá lọ</item>
+    </plurals>
+    <plurals name="recap_fewer">
+        <item quantity="one">%1$d kéré sí ti %2$s tó kọjá. Tuntun bẹ̀rẹ̀ báyìí.</item>
+        <item quantity="other">%1$d kéré sí ti %2$s tó kọjá. Tuntun bẹ̀rẹ̀ báyìí.</item>
+    </plurals>
+    <string name="recap_same">Bákan náà pẹ̀lú ti %s tó kọjá. Ìdúróṣinṣin ni a fẹ́ràn.</string>
+    <string name="recap_first">%s pípé àkọ́kọ́ yín pẹ̀lú áàpù yìí.</string>
+    <plurals name="recap_quran_fewer">
+        <item quantity="one">%1$d kéré sí ti %2$s tó kọjá</item>
+        <item quantity="other">%1$d kéré sí ti %2$s tó kọjá</item>
+    </plurals>
+    <string name="recap_quran_same">Bákan náà pẹ̀lú ti %s tó kọjá</string>
+    <!-- %1$d = days the daily goal was met, %2$d = days in the stretch. -->
+    <string name="recap_goal_met">ó ṣẹ ní %1$d nínú %2$d</string>
+    <string name="recap_trend_overline">Bí àkókò ti ń lọ</string>
+    <string name="recap_trend_up">Ẹ túbọ̀ dúró ṣinṣin</string>
+    <string name="recap_trend_steady">Ẹ dúró ṣinṣin</string>
+    <string name="recap_trend_down">Ó dín kù díẹ̀, ìyẹn sì jẹ́ ara ẹ̀dá ènìyàn</string>
+    <!-- Short week label on a chart: Ọ = Ọ̀sẹ̀ (week). -->
+    <string name="recap_trend_week_label">Ọ%d</string>
+    <string name="recap_trend_from_week">Láti ọjọ́ %1$d dé %2$d lọ́sẹ̀</string>
+    <string name="recap_trend_from_percent">Láti %1$d%% dé %2$d%% àwọn ọjọ́</string>
+    <plurals name="recap_longest">
+        <item quantity="one">Ìtẹ̀léra tó gùn jù: ọjọ́ %d</item>
+        <item quantity="other">Ìtẹ̀léra tó gùn jù: ọjọ́ %d</item>
+    </plurals>
+    <string name="recap_note_month_title">Àgbéyẹ̀wò %s yín</string>
+    <string name="recap_note_ramadan_title">Àgbéyẹ̀wò Ramadan yín</string>
+    <string name="recap_note_days_of">%1$d nínú ọjọ́ %2$d ni ẹ ṣe é</string>
+    <string name="recap_note_month_tail">Oṣù tuntun ti bẹ̀rẹ̀.</string>
+    <string name="recap_note_eid_tail">Ẹ kú ọdún.</string>
+    <string name="recap_note_year_title">Àgbéyẹ̀wò ọdún %d AH yín</string>
+    <string name="recap_note_year_tail">Ọdún tuntun ti bẹ̀rẹ̀.</string>
+    <string name="recap_pill">Àkópọ̀</string>
+    <string name="recap_arrive_title_week">Àkópọ̀ ọ̀sẹ̀ yín ti dé</string>
+    <string name="recap_arrive_title_month">Àkópọ̀ %s yín ti dé</string>
+    <string name="recap_arrive_title_year">Àkópọ̀ ọdún yín ti dé</string>
+    <string name="recap_arrive_text">Ìṣẹ́jú kan láti wo ẹ̀yìn, àti láti rí bí ẹ ti gbèrú tó.</string>
+    <string name="recap_arrive_watch">Wò ó báyìí</string>
+    <string name="recap_arrive_later">Nígbà míì</string>
+    <string name="recap_tip">Àwọn àkópọ̀ yín wà níbí</string>
+    <string name="recap_choose_title">Àwọn àkópọ̀ yín</string>
+    <string name="recap_new">Tuntun</string>
+</resources>

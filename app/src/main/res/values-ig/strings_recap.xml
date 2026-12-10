@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <string name="recap_note_title">Izu gị abịala</string>
+    <plurals name="recap_note_days">
+        <item quantity="one">%d n\'ime ụbọchị 7 e debere</item>
+        <item quantity="other">%d n\'ime ụbọchị 7 e debere</item>
+    </plurals>
+    <plurals name="recap_note_pages">
+        <item quantity="one">Peeji Kur\'an %d</item>
+        <item quantity="other">Peeji Kur\'an %d</item>
+    </plurals>
+    <string name="recap_note_tail">Jumuʿah mubarak.</string>
+    <string name="recap_open_cd">Mepee izu gị</string>
+    <string name="recap_overline">Izu gị</string>
+    <string name="recap_close_cd">Mechie</string>
+    <string name="recap_cover_overline">Jumuʿah mubarak</string>
+    <string name="recap_cover_title">Izu gị</string>
+    <string name="recap_cover_hint">Pịa ka ị gaa n\'ihu · jide ka ị kwụsịtụ</string>
+    <string name="recap_days_unit">n\'ime ụbọchị 7 e debere</string>
+    <string name="recap_days_all">Ụbọchị niile. MashaAllah.</string>
+    <plurals name="recap_adhkaar_unit">
+        <item quantity="one">dhikr a gụrụ</item>
+        <item quantity="other">adhkaar a gụrụ</item>
+    </plurals>
+    <plurals name="recap_minutes">
+        <item quantity="one">Ihe dịka nkeji %d na ncheta Allah</item>
+        <item quantity="other">Ihe dịka nkeji %d na ncheta Allah</item>
+    </plurals>
+    <string name="recap_mornings">Ụtụtụ</string>
+    <string name="recap_evenings">Mgbede</string>
+    <plurals name="recap_quran_unit">
+        <item quantity="one">peeji Kur\'an</item>
+        <item quantity="other">peeji Kur\'an</item>
+    </plurals>
+    <string name="recap_quran_none">Enweghị peeji n\'izu a. Otu peeji taa bụ mmalite.</string>
+    <string name="recap_time_overline">Oge gị</string>
+    <string name="recap_time_title">I nwere oge gị</string>
+    <string name="recap_time_text">Ịgụ n\'otu oge ahụ kwa ụbọchị bụ ihe na-eme ka ọ dị mfe. Debe ya.</string>
+    <string name="recap_held_overline">Nke kacha chọọ ihe n\'aka gị</string>
+    <plurals name="recap_held_text">
+        <item quantity="one">Ị kwụsịtụrụ na ya ma ọ bụ gafee ya ugboro %d n\'izu a. N\'izu na-abịa, jiri nwayọọ gụọ ya, na-enweghị ọsọ ọsọ.</item>
+        <item quantity="other">Ị kwụsịtụrụ na ya ma ọ bụ gafee ya ugboro %d n\'izu a. N\'izu na-abịa, jiri nwayọọ gụọ ya, na-enweghị ọsọ ọsọ.</item>
+    </plurals>
+    <plurals name="recap_streak_unit">
+        <item quantity="one">ụbọchị n\'usoro</item>
+        <item quantity="other">ụbọchị n\'usoro</item>
+    </plurals>
+    <plurals name="recap_streak_next">
+        <item quantity="one">Ụbọchị %1$d ọzọ ka ị ruo %2$d</item>
+        <item quantity="other">Ụbọchị %1$d ọzọ ka ị ruo %2$d</item>
+    </plurals>
+    <string name="recap_streak_zero">Usoro ọhụrụ na-amalite na nnọkọ gị na-esote.</string>
+    <string name="recap_close_overline">Ihe ị ga-eburu banye n\'izu</string>
+    <string name="recap_share">Kesaa izu m</string>
+    <string name="recap_done">Emechaala</string>
+    <string name="recap_share_overline">Izu ncheta m</string>
+    <string name="recap_share_days">ụbọchị e debere na %s a</string>
+    <plurals name="recap_share_adhkaar">
+        <item quantity="one">dhikr a gụrụ</item>
+        <item quantity="other">adhkaar a gụrụ</item>
+    </plurals>
+    <plurals name="recap_share_pages">
+        <item quantity="one">peeji Kur\'an</item>
+        <item quantity="other">peeji Kur\'an</item>
+    </plurals>
+    <plurals name="recap_share_streak">
+        <item quantity="one">ụbọchị n\'usoro</item>
+        <item quantity="other">ụbọchị n\'usoro</item>
+    </plurals>
+    <string name="recap_share_chooser">Kesaa izu gị</string>
+    <string name="recap_share_text">%1$d n\'ime ụbọchị 7 e debere, adhkaar %2$d a gụrụ n\'izu a.</string>
+    <string name="recap_share_page">Kesaa</string>
+    <string name="recap_days_overline">Ụbọchị e debere</string>
+    <string name="recap_days_unit_title">ụbọchị i lọghachiri na ncheta Allah</string>
+    <string name="recap_adhkaar_overline">Adhkaar gị</string>
+    <plurals name="recap_mornings_n">
+        <item quantity="one">Ụtụtụ %d</item>
+        <item quantity="other">Ụtụtụ %d</item>
+    </plurals>
+    <plurals name="recap_evenings_n">
+        <item quantity="one">Mgbede %d</item>
+        <item quantity="other">Mgbede %d</item>
+    </plurals>
+    <string name="recap_quran_overline">Kur\'an</string>
+    <string name="settings_recap_notes">Ọkwa nchịkọta</string>
+    <string name="settings_recap_notes_hint">Mgbe izu, ọnwa ma ọ bụ afọ gị dị njikere ka i lee anya azụ</string>
+    <string name="recap_kahf_title">Al-Kahf na Jumuʿah</string>
+    <string name="recap_kahf_read">Agụrụ</string>
+    <string name="recap_kahf_of">%1$d n\'ime Jumuʿah %2$d</string>
+    <plurals name="recap_goal_daily">
+        <item quantity="one">Ebumnuche: peeji %d kwa ụbọchị</item>
+        <item quantity="other">Ebumnuche: peeji %d kwa ụbọchị</item>
+    </plurals>
+    <string name="recap_goal_overline">Ebumnuche gị</string>
+    <string name="recap_goal_done">Emechaala ebumnuche. MashaAllah</string>
+    <string name="recap_goal_progress">%1$d%% → %2$d%%</string>
+    <string name="recap_beyond_overline">Karịa nnọkọ gị</string>
+    <string name="recap_beyond_title">Na ndị ọzọ kwa</string>
+    <string name="recap_beyond_full">Ụbọchị zuru ezu</string>
+    <string name="recap_beyond_full_sub">Ụtụtụ na mgbede, ha abụọ</string>
+    <string name="recap_beyond_moments">Adhkaar nke oge pụrụ iche</string>
+    <string name="recap_beyond_moments_sub">Mgbe salah gasịrị, n\'iteta, tupu ụra</string>
+    <string name="recap_beyond_extras">Ị gụkwuru karịa nnọkọ gị</string>
+    <string name="recap_beyond_extras_sub">Mgbe ị gara n\'ihu mgbe i mechara</string>
+    <string name="recap_streak_overline">Usoro gị</string>
+    <string name="recap_title_week">Izu gị</string>
+    <string name="recap_title_month">%s gị</string>
+    <string name="recap_title_year">Afọ gị</string>
+    <string name="recap_period_week">izu</string>
+    <string name="recap_period_month">ọnwa</string>
+    <string name="recap_period_year">afọ</string>
+    <string name="recap_cover_overline_month">%1$s %2$d AH</string>
+    <string name="recap_cover_overline_eid">Eid mubarak</string>
+    <string name="recap_cover_overline_year">Ile %d AH anya azụ</string>
+    <string name="recap_of_n">n\'ime %d</string>
+    <plurals name="recap_more">
+        <item quantity="one">%1$d karịa %2$s gara aga</item>
+        <item quantity="other">%1$d karịa %2$s gara aga</item>
+    </plurals>
+    <plurals name="recap_fewer">
+        <item quantity="one">%1$d erughị %2$s gara aga. Nke ọhụrụ na-amalite ugbu a.</item>
+        <item quantity="other">%1$d erughị %2$s gara aga. Nke ọhụrụ na-amalite ugbu a.</item>
+    </plurals>
+    <string name="recap_same">Otu ihe ahụ dị ka %s gara aga. Ịdị n\'otu ọnọdụ bụ ihe a hụrụ n\'anya.</string>
+    <string name="recap_first">%s mbụ gị zuru ezu na ngwa a.</string>
+    <plurals name="recap_quran_fewer">
+        <item quantity="one">%1$d erughị %2$s gara aga</item>
+        <item quantity="other">%1$d erughị %2$s gara aga</item>
+    </plurals>
+    <string name="recap_quran_same">Otu ihe ahụ dị ka %s gara aga</string>
+    <string name="recap_goal_met">rụzuru %1$d n\'ime %2$d</string>
+    <string name="recap_trend_overline">Ka oge na-aga</string>
+    <string name="recap_trend_up">Ị kwụsiri ike karịa</string>
+    <string name="recap_trend_steady">Ị kwụsiri ike</string>
+    <string name="recap_trend_down">Ọ dalatara ntakịrị, nke ahụ bụ ihe mmadụ</string>
+    <string name="recap_trend_week_label">I%d</string>
+    <string name="recap_trend_from_week">Site na ụbọchị %1$d ruo %2$d kwa izu</string>
+    <string name="recap_trend_from_percent">Site na %1$d%% ruo %2$d%% nke ụbọchị</string>
+    <plurals name="recap_longest">
+        <item quantity="one">Usoro kacha ogologo: ụbọchị %d</item>
+        <item quantity="other">Usoro kacha ogologo: ụbọchị %d</item>
+    </plurals>
+    <string name="recap_note_month_title">Ile %s gị anya azụ</string>
+    <string name="recap_note_ramadan_title">Ile Ramadan gị anya azụ</string>
+    <string name="recap_note_days_of">%1$d n\'ime ụbọchị %2$d e debere</string>
+    <string name="recap_note_month_tail">Ọnwa ọhụrụ amalitela.</string>
+    <string name="recap_note_eid_tail">Eid mubarak.</string>
+    <string name="recap_note_year_title">Ile afọ %d AH gị anya azụ</string>
+    <string name="recap_note_year_tail">Afọ ọhụrụ amalitela.</string>
+    <string name="recap_pill">Nchịkọta</string>
+    <string name="recap_arrive_title_week">Izu gị abịala</string>
+    <string name="recap_arrive_title_month">%s gị abịala</string>
+    <string name="recap_arrive_title_year">Afọ gị abịala</string>
+    <string name="recap_arrive_text">Otu nkeji iji lee anya azụ, na ịhụ otú i si too.</string>
+    <string name="recap_arrive_watch">Lee ya ugbu a</string>
+    <string name="recap_arrive_later">Emesịa</string>
+    <string name="recap_tip">Nchịkọta gị dị ebe a</string>
+    <string name="recap_choose_title">Nchịkọta gị</string>
+    <string name="recap_new">Ọhụrụ</string>
+</resources>

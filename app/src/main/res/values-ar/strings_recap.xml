@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="recap_note_title">حصاد أسبوعك جاهز</string>
+    <plurals name="recap_note_days">
+        <item quantity="zero">حافظت على %d من ٧ أيام</item>
+        <item quantity="one">حافظت على %d من ٧ أيام</item>
+        <item quantity="two">حافظت على %d من ٧ أيام</item>
+        <item quantity="few">حافظت على %d من ٧ أيام</item>
+        <item quantity="many">حافظت على %d من ٧ أيام</item>
+        <item quantity="other">حافظت على %d من ٧ أيام</item>
+    </plurals>
+    <plurals name="recap_note_pages">
+        <item quantity="zero">%d صفحة من القرآن</item>
+        <item quantity="one">صفحة واحدة من القرآن</item>
+        <item quantity="two">صفحتان من القرآن</item>
+        <item quantity="few">%d صفحات من القرآن</item>
+        <item quantity="many">%d صفحة من القرآن</item>
+        <item quantity="other">%d صفحة من القرآن</item>
+    </plurals>
+    <string name="recap_note_tail">جمعة مباركة.</string>
+    <string name="recap_open_cd">افتح حصاد أسبوعك</string>
+    <string name="recap_overline">أسبوعك</string>
+    <string name="recap_close_cd">إغلاق</string>
+    <string name="recap_cover_overline">جمعة مباركة</string>
+    <string name="recap_cover_title">أسبوعك</string>
+    <string name="recap_cover_hint">المس للمتابعة · اضغط مطولًا للإيقاف المؤقت</string>
+    <string name="recap_days_unit">من ٧ أيام حافظت عليها</string>
+    <string name="recap_days_all">كل أيامه. ما شاء الله.</string>
+    <plurals name="recap_adhkaar_unit">
+        <item quantity="zero">ذكر قرأته</item>
+        <item quantity="one">ذكر قرأته</item>
+        <item quantity="two">ذكران قرأتهما</item>
+        <item quantity="few">أذكار قرأتها</item>
+        <item quantity="many">ذكرًا قرأته</item>
+        <item quantity="other">ذكر قرأته</item>
+    </plurals>
+    <plurals name="recap_minutes">
+        <item quantity="zero">نحو %d دقيقة في ذكر الله</item>
+        <item quantity="one">نحو دقيقة في ذكر الله</item>
+        <item quantity="two">نحو دقيقتين في ذكر الله</item>
+        <item quantity="few">نحو %d دقائق في ذكر الله</item>
+        <item quantity="many">نحو %d دقيقةً في ذكر الله</item>
+        <item quantity="other">نحو %d دقيقة في ذكر الله</item>
+    </plurals>
+    <string name="recap_mornings">الصباح</string>
+    <string name="recap_evenings">المساء</string>
+    <plurals name="recap_quran_unit">
+        <item quantity="zero">صفحة من القرآن</item>
+        <item quantity="one">صفحة من القرآن</item>
+        <item quantity="two">صفحتان من القرآن</item>
+        <item quantity="few">صفحات من القرآن</item>
+        <item quantity="many">صفحةً من القرآن</item>
+        <item quantity="other">صفحة من القرآن</item>
+    </plurals>
+    <string name="recap_quran_none">لا صفحات هذا الأسبوع. وصفحة واحدة اليوم بداية.</string>
+    <string name="recap_time_overline">وقتك</string>
+    <string name="recap_time_title">لك وقت ثابت</string>
+    <string name="recap_time_text">القراءة في الوقت نفسه كل يوم هي ما يجعلها سهلة. حافظ عليه.</string>
+    <string name="recap_held_overline">الذكر الذي تطلّب منك أكثر</string>
+    <plurals name="recap_held_text">
+        <item quantity="zero">توقفت عنده أو تجاوزته %d مرة هذا الأسبوع. في الأسبوع القادم، اقرأه بتأنٍّ ودون عجلة.</item>
+        <item quantity="one">توقفت عنده أو تجاوزته مرة هذا الأسبوع. في الأسبوع القادم، اقرأه بتأنٍّ ودون عجلة.</item>
+        <item quantity="two">توقفت عنده أو تجاوزته مرتين هذا الأسبوع. في الأسبوع القادم، اقرأه بتأنٍّ ودون عجلة.</item>
+        <item quantity="few">توقفت عنده أو تجاوزته %d مرات هذا الأسبوع. في الأسبوع القادم، اقرأه بتأنٍّ ودون عجلة.</item>
+        <item quantity="many">توقفت عنده أو تجاوزته %d مرة هذا الأسبوع. في الأسبوع القادم، اقرأه بتأنٍّ ودون عجلة.</item>
+        <item quantity="other">توقفت عنده أو تجاوزته %d مرة هذا الأسبوع. في الأسبوع القادم، اقرأه بتأنٍّ ودون عجلة.</item>
+    </plurals>
+    <plurals name="recap_streak_unit">
+        <item quantity="zero">يوم متتالٍ</item>
+        <item quantity="one">يوم متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">أيام متتالية</item>
+        <item quantity="many">يومًا متتاليًا</item>
+        <item quantity="other">يوم متتالٍ</item>
+    </plurals>
+    <plurals name="recap_streak_next">
+        <item quantity="zero">بقي %1$d يوم لتبلغ %2$d</item>
+        <item quantity="one">بقي يوم واحد لتبلغ %2$d</item>
+        <item quantity="two">بقي يومان لتبلغ %2$d</item>
+        <item quantity="few">بقيت %1$d أيام لتبلغ %2$d</item>
+        <item quantity="many">بقي %1$d يومًا لتبلغ %2$d</item>
+        <item quantity="other">بقي %1$d يوم لتبلغ %2$d</item>
+    </plurals>
+    <string name="recap_streak_zero">تبدأ مواظبة جديدة مع أذكارك القادمة.</string>
+    <string name="recap_close_overline">لتحمله معك في أسبوعك</string>
+    <string name="recap_share">شارك أسبوعي</string>
+    <string name="recap_done">تمّ</string>
+    <string name="recap_share_overline">أسبوعي مع الذكر</string>
+    <string name="recap_share_days">أيام حافظت عليها هذا %s</string>
+    <plurals name="recap_share_adhkaar">
+        <item quantity="zero">ذكر قرأته</item>
+        <item quantity="one">ذكر قرأته</item>
+        <item quantity="two">ذكران قرأتهما</item>
+        <item quantity="few">أذكار قرأتها</item>
+        <item quantity="many">ذكرًا قرأته</item>
+        <item quantity="other">ذكر قرأته</item>
+    </plurals>
+    <plurals name="recap_share_pages">
+        <item quantity="zero">صفحة من القرآن</item>
+        <item quantity="one">صفحة من القرآن</item>
+        <item quantity="two">صفحتان من القرآن</item>
+        <item quantity="few">صفحات من القرآن</item>
+        <item quantity="many">صفحةً من القرآن</item>
+        <item quantity="other">صفحة من القرآن</item>
+    </plurals>
+    <plurals name="recap_share_streak">
+        <item quantity="zero">يوم متتالٍ</item>
+        <item quantity="one">يوم متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">أيام متتالية</item>
+        <item quantity="many">يومًا متتاليًا</item>
+        <item quantity="other">يوم متتالٍ</item>
+    </plurals>
+    <string name="recap_share_chooser">شارك أسبوعك</string>
+    <string name="recap_share_text">حافظت على %1$d من ٧ أيام، وقرأت %2$d من الأذكار هذا الأسبوع.</string>
+    <string name="recap_share_page">مشاركة</string>
+    <string name="recap_days_overline">الأيام المحفوظة</string>
+    <string name="recap_days_unit_title">أيام عدت فيها إلى ذكر الله</string>
+    <string name="recap_adhkaar_overline">أذكارك</string>
+    <plurals name="recap_mornings_n">
+        <item quantity="zero">%d صباح</item>
+        <item quantity="one">صباح واحد</item>
+        <item quantity="two">صباحان</item>
+        <item quantity="few">%d صباحات</item>
+        <item quantity="many">%d صباحًا</item>
+        <item quantity="other">%d صباح</item>
+    </plurals>
+    <plurals name="recap_evenings_n">
+        <item quantity="zero">%d مساء</item>
+        <item quantity="one">مساء واحد</item>
+        <item quantity="two">مساءان</item>
+        <item quantity="few">%d أمسيات</item>
+        <item quantity="many">%d مساءً</item>
+        <item quantity="other">%d مساء</item>
+    </plurals>
+    <string name="recap_quran_overline">القرآن</string>
+    <string name="settings_recap_notes">تنبيهات الحصاد</string>
+    <string name="settings_recap_notes_hint">حين يصبح حصاد أسبوعك أو شهرك أو عامك جاهزًا لتنظر فيه</string>
+    <string name="recap_kahf_title">الكهف يوم الجمعة</string>
+    <string name="recap_kahf_read">قُرئت</string>
+    <string name="recap_kahf_of">الجُمَع: %1$d من %2$d</string>
+    <plurals name="recap_goal_daily">
+        <item quantity="zero">الهدف: %d صفحة في اليوم</item>
+        <item quantity="one">الهدف: صفحة واحدة في اليوم</item>
+        <item quantity="two">الهدف: صفحتان في اليوم</item>
+        <item quantity="few">الهدف: %d صفحات في اليوم</item>
+        <item quantity="many">الهدف: %d صفحة في اليوم</item>
+        <item quantity="other">الهدف: %d صفحة في اليوم</item>
+    </plurals>
+    <string name="recap_goal_overline">هدفك</string>
+    <string name="recap_goal_done">اكتمل الهدف. ما شاء الله</string>
+    <string name="recap_goal_progress">%1$d%% ← %2$d%%</string>
+    <string name="recap_beyond_overline">أبعد من أذكارك</string>
+    <string name="recap_beyond_title">وأكثر من ذلك</string>
+    <string name="recap_beyond_full">أيام مكتملة</string>
+    <string name="recap_beyond_full_sub">الصباح والمساء معًا</string>
+    <string name="recap_beyond_moments">أذكار الأحوال</string>
+    <string name="recap_beyond_moments_sub">بعد الصلاة، وعند الاستيقاظ، وقبل النوم</string>
+    <string name="recap_beyond_extras">قرأت أكثر من أذكارك</string>
+    <string name="recap_beyond_extras_sub">حين واصلت بعد أن أتممتها</string>
+    <string name="recap_streak_overline">مواظبتك</string>
+    <string name="recap_title_week">أسبوعك</string>
+    <string name="recap_title_month">حصاد %s</string>
+    <string name="recap_title_year">عامك</string>
+    <string name="recap_period_week">الأسبوع</string>
+    <string name="recap_period_month">الشهر</string>
+    <string name="recap_period_year">العام</string>
+    <string name="recap_cover_overline_month">%1$s %2$d هـ</string>
+    <string name="recap_cover_overline_eid">عيد مبارك</string>
+    <string name="recap_cover_overline_year">نظرة على عام %d هـ</string>
+    <string name="recap_of_n">من %d</string>
+    <plurals name="recap_more">
+        <item quantity="zero">أكثر بـ%1$d من %2$s الماضي</item>
+        <item quantity="one">أكثر بـ%1$d من %2$s الماضي</item>
+        <item quantity="two">أكثر بـ%1$d من %2$s الماضي</item>
+        <item quantity="few">أكثر بـ%1$d من %2$s الماضي</item>
+        <item quantity="many">أكثر بـ%1$d من %2$s الماضي</item>
+        <item quantity="other">أكثر بـ%1$d من %2$s الماضي</item>
+    </plurals>
+    <plurals name="recap_fewer">
+        <item quantity="zero">أقل بـ%1$d من %2$s الماضي. وبداية جديدة تبدأ الآن.</item>
+        <item quantity="one">أقل بـ%1$d من %2$s الماضي. وبداية جديدة تبدأ الآن.</item>
+        <item quantity="two">أقل بـ%1$d من %2$s الماضي. وبداية جديدة تبدأ الآن.</item>
+        <item quantity="few">أقل بـ%1$d من %2$s الماضي. وبداية جديدة تبدأ الآن.</item>
+        <item quantity="many">أقل بـ%1$d من %2$s الماضي. وبداية جديدة تبدأ الآن.</item>
+        <item quantity="other">أقل بـ%1$d من %2$s الماضي. وبداية جديدة تبدأ الآن.</item>
+    </plurals>
+    <string name="recap_same">مثل %s الماضي. وأحبّ الأعمال أدومها.</string>
+    <string name="recap_first">أتممت %s كاملًا لأول مرة مع التطبيق.</string>
+    <plurals name="recap_quran_fewer">
+        <item quantity="zero">أقل بـ%1$d من %2$s الماضي</item>
+        <item quantity="one">أقل بـ%1$d من %2$s الماضي</item>
+        <item quantity="two">أقل بـ%1$d من %2$s الماضي</item>
+        <item quantity="few">أقل بـ%1$d من %2$s الماضي</item>
+        <item quantity="many">أقل بـ%1$d من %2$s الماضي</item>
+        <item quantity="other">أقل بـ%1$d من %2$s الماضي</item>
+    </plurals>
+    <string name="recap_quran_same">مثل %s الماضي</string>
+    <string name="recap_goal_met">حقّقت %1$d من %2$d</string>
+    <string name="recap_trend_overline">مع الوقت</string>
+    <string name="recap_trend_up">صرت أكثر ثباتًا</string>
+    <string name="recap_trend_steady">حافظت على ثباتك</string>
+    <string name="recap_trend_down">تراجعتَ قليلًا، وهذا من طبع الإنسان</string>
+    <string name="recap_trend_week_label">أ%d</string>
+    <string name="recap_trend_from_week">أيام الأسبوع: من %1$d إلى %2$d</string>
+    <string name="recap_trend_from_percent">من %1$d%% إلى %2$d%% من الأيام</string>
+    <plurals name="recap_longest">
+        <item quantity="zero">أطول مواظبة: %d يوم</item>
+        <item quantity="one">أطول مواظبة: يوم واحد</item>
+        <item quantity="two">أطول مواظبة: يومان</item>
+        <item quantity="few">أطول مواظبة: %d أيام</item>
+        <item quantity="many">أطول مواظبة: %d يومًا</item>
+        <item quantity="other">أطول مواظبة: %d يوم</item>
+    </plurals>
+    <string name="recap_note_month_title">نظرة على %s</string>
+    <string name="recap_note_ramadan_title">نظرة على رمضانك</string>
+    <string name="recap_note_days_of">الأيام المحفوظة: %1$d من %2$d</string>
+    <string name="recap_note_month_tail">يبدأ شهر جديد.</string>
+    <string name="recap_note_eid_tail">عيد مبارك.</string>
+    <string name="recap_note_year_title">نظرة على عامك %d هـ</string>
+    <string name="recap_note_year_tail">يبدأ عام جديد.</string>
+    <string name="recap_pill">الحصاد</string>
+    <string name="recap_arrive_title_week">حصاد أسبوعك جاهز</string>
+    <string name="recap_arrive_title_month">حصاد %s جاهز</string>
+    <string name="recap_arrive_title_year">حصاد عامك جاهز</string>
+    <string name="recap_arrive_text">دقيقة لتنظر إلى ما مضى، وترى كيف نَمَوت.</string>
+    <string name="recap_arrive_watch">شاهد الآن</string>
+    <string name="recap_arrive_later">لاحقًا</string>
+    <string name="recap_tip">تجد حصادك هنا</string>
+    <string name="recap_choose_title">حصادك</string>
+    <string name="recap_new">جديد</string>
+</resources>

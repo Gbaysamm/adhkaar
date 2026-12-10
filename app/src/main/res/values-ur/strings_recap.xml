@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- The week told back (Recap): Friday after Jumu'ah, the week from last Friday to Thursday. -->
+    <string name="recap_note_title">آپ کا ہفتہ حاضر ہے</string>
+    <plurals name="recap_note_days">
+        <item quantity="one">7 میں سے %d دن قائم رکھا</item>
+        <item quantity="other">7 میں سے %d دن قائم رکھے</item>
+    </plurals>
+    <plurals name="recap_note_pages">
+        <item quantity="one">قرآن کا %d صفحہ</item>
+        <item quantity="other">قرآن کے %d صفحات</item>
+    </plurals>
+    <string name="recap_note_tail">جمعہ مبارک۔</string>
+    <!-- Home: the week, to open (and open again until next Friday). -->
+    <string name="recap_open_cd">اپنا ہفتہ کھولیں</string>
+    <!-- The stories. -->
+    <string name="recap_overline">آپ کا ہفتہ</string>
+    <string name="recap_close_cd">بند کریں</string>
+    <string name="recap_cover_overline">جمعہ مبارک</string>
+    <string name="recap_cover_title">آپ کا ہفتہ</string>
+    <string name="recap_cover_hint">آگے بڑھنے کے لیے ٹیپ کریں · روکنے کے لیے دبائے رکھیں</string>
+    <string name="recap_days_unit">7 میں سے دن قائم رکھے</string>
+    <string name="recap_days_all">ہر ایک دن۔ ماشاءاللہ۔</string>
+    <plurals name="recap_adhkaar_unit">
+        <item quantity="one">ذکر پڑھا</item>
+        <item quantity="other">اذکار پڑھے</item>
+    </plurals>
+    <plurals name="recap_minutes">
+        <item quantity="one">تقریباً %d منٹ اللہ کے ذکر میں</item>
+        <item quantity="other">تقریباً %d منٹ اللہ کے ذکر میں</item>
+    </plurals>
+    <string name="recap_mornings">صبحیں</string>
+    <string name="recap_evenings">شامیں</string>
+    <plurals name="recap_quran_unit">
+        <item quantity="one">قرآن کا صفحہ</item>
+        <item quantity="other">قرآن کے صفحات</item>
+    </plurals>
+    <string name="recap_quran_none">اس ہفتے کوئی صفحہ نہیں۔ آج ایک صفحہ، ایک آغاز ہے۔</string>
+    <string name="recap_time_overline">آپ کا وقت</string>
+    <string name="recap_time_title">آپ کا ایک وقت ہے</string>
+    <string name="recap_time_text">روز ایک ہی وقت پر پڑھنا ہی اسے آسان بناتا ہے۔ اسے قائم رکھیں۔</string>
+    <string name="recap_held_overline">جس نے سب سے زیادہ توجہ مانگی</string>
+    <plurals name="recap_held_text">
+        <item quantity="one">اس ہفتے آپ اس پر %d بار رکے یا اسے چھوڑ کر آگے بڑھے۔ اگلے ہفتے اسے آہستہ، اطمینان سے پڑھیں۔</item>
+        <item quantity="other">اس ہفتے آپ اس پر %d بار رکے یا اسے چھوڑ کر آگے بڑھے۔ اگلے ہفتے اسے آہستہ، اطمینان سے پڑھیں۔</item>
+    </plurals>
+    <plurals name="recap_streak_unit">
+        <item quantity="one">دن مسلسل</item>
+        <item quantity="other">دن مسلسل</item>
+    </plurals>
+    <plurals name="recap_streak_next">
+        <item quantity="one">%2$d تک %1$d دن اور</item>
+        <item quantity="other">%2$d تک %1$d دن اور</item>
+    </plurals>
+    <string name="recap_streak_zero">نیا تسلسل آپ کے اگلے اذکار سے شروع ہوگا۔</string>
+    <string name="recap_close_overline">ہفتے میں ساتھ لے جانے کو</string>
+    <string name="recap_share">میرا ہفتہ شیئر کریں</string>
+    <string name="recap_done">ہو گیا</string>
+    <string name="recap_share_overline">ذکر کا میرا ہفتہ</string>
+    <!-- %s = week / month / year. -->
+    <string name="recap_share_days">اس %s قائم رکھے گئے دن</string>
+    <plurals name="recap_share_adhkaar">
+        <item quantity="one">ذکر پڑھا</item>
+        <item quantity="other">اذکار پڑھے</item>
+    </plurals>
+    <plurals name="recap_share_pages">
+        <item quantity="one">قرآن کا صفحہ</item>
+        <item quantity="other">قرآن کے صفحات</item>
+    </plurals>
+    <plurals name="recap_share_streak">
+        <item quantity="one">دن کا تسلسل</item>
+        <item quantity="other">دن کا تسلسل</item>
+    </plurals>
+    <string name="recap_share_chooser">اپنا ہفتہ شیئر کریں</string>
+    <!-- Text sent with the picture. %1$d = days kept, %2$d = adhkaar read. -->
+    <string name="recap_share_text">اس ہفتے 7 میں سے %1$d دن قائم رکھے، %2$d اذکار پڑھے۔</string>
+    <!-- The redesigned pages. -->
+    <string name="recap_share_page">شیئر کریں</string>
+    <string name="recap_days_overline">قائم رکھے گئے دن</string>
+    <string name="recap_days_unit_title">دن جب آپ اللہ کے ذکر کی طرف لوٹے</string>
+    <string name="recap_adhkaar_overline">آپ کے اذکار</string>
+    <plurals name="recap_mornings_n">
+        <item quantity="one">%d صبح</item>
+        <item quantity="other">%d صبحیں</item>
+    </plurals>
+    <plurals name="recap_evenings_n">
+        <item quantity="one">%d شام</item>
+        <item quantity="other">%d شامیں</item>
+    </plurals>
+    <string name="recap_quran_overline">قرآن</string>
+    <string name="settings_recap_notes">جائزے کی اطلاعات</string>
+    <string name="settings_recap_notes_hint">جب آپ کا ہفتہ، مہینہ یا سال پلٹ کر دیکھنے کے لیے تیار ہو</string>
+    <!-- On the recap's Qur'an page, when al-Kahf was read on a Friday. -->
+    <string name="recap_kahf_title">جمعہ کو سورۃ الکہف</string>
+    <string name="recap_kahf_read">پڑھی</string>
+    <!-- %1$d Fridays it was read of %2$d (a year). -->
+    <string name="recap_kahf_of">%2$d میں سے %1$d جمعے</string>
+    <plurals name="recap_goal_daily">
+        <item quantity="one">ہدف: روزانہ %d صفحہ</item>
+        <item quantity="other">ہدف: روزانہ %d صفحات</item>
+    </plurals>
+    <!-- %d = days the daily goal was met. -->
+    <string name="recap_goal_overline">آپ کا ہدف</string>
+    <string name="recap_goal_done">ہدف مکمل۔ ماشاءاللہ</string>
+    <!-- How far along the goal was before the week and after it. -->
+    <string name="recap_goal_progress">%1$d%% → %2$d%%</string>
+    <string name="recap_beyond_overline">مقررہ اذکار سے آگے</string>
+    <string name="recap_beyond_title">اور اس کے علاوہ بھی</string>
+    <string name="recap_beyond_full">مکمل دن</string>
+    <string name="recap_beyond_full_sub">صبح اور شام، دونوں</string>
+    <string name="recap_beyond_moments">موقع کے اذکار</string>
+    <string name="recap_beyond_moments_sub">نماز کے بعد، جاگتے وقت، سونے سے پہلے</string>
+    <string name="recap_beyond_extras">مقررہ سے زیادہ پڑھا</string>
+    <string name="recap_beyond_extras_sub">جب مکمل ہونے کے بعد بھی آپ پڑھتے رہے</string>
+    <string name="recap_streak_overline">آپ کا تسلسل</string>
+    <!-- Weeks, Hijri months and Hijri years. -->
+    <string name="recap_title_week">آپ کا ہفتہ</string>
+    <!-- %s = the Hijri month's name. -->
+    <string name="recap_title_month">آپ کا %s</string>
+    <string name="recap_title_year">آپ کا سال</string>
+    <string name="recap_period_week">ہفتے</string>
+    <string name="recap_period_month">مہینے</string>
+    <string name="recap_period_year">سال</string>
+    <!-- %1$s = Hijri month, %2$d = Hijri year. -->
+    <string name="recap_cover_overline_month">%1$s %2$dھ</string>
+    <string name="recap_cover_overline_eid">عید مبارک</string>
+    <string name="recap_cover_overline_year">%dھ، ایک نظر پیچھے</string>
+    <string name="recap_of_n">%d میں سے</string>
+    <!-- %1$d = how many, %2$s = week / month / year. -->
+    <plurals name="recap_more">
+        <item quantity="one">پچھلے %2$s سے %1$d زیادہ</item>
+        <item quantity="other">پچھلے %2$s سے %1$d زیادہ</item>
+    </plurals>
+    <plurals name="recap_fewer">
+        <item quantity="one">پچھلے %2$s سے %1$d کم۔ نیا آغاز ابھی سے۔</item>
+        <item quantity="other">پچھلے %2$s سے %1$d کم۔ نیا آغاز ابھی سے۔</item>
+    </plurals>
+    <string name="recap_same">پچھلے %s جتنا۔ ثابت قدمی اللہ کو محبوب ہے۔</string>
+    <string name="recap_first">ایپ کے ساتھ یہ آپ کے پہلے مکمل %s کا جائزہ ہے۔</string>
+    <plurals name="recap_quran_fewer">
+        <item quantity="one">پچھلے %2$s سے %1$d کم</item>
+        <item quantity="other">پچھلے %2$s سے %1$d کم</item>
+    </plurals>
+    <string name="recap_quran_same">پچھلے %s جتنا</string>
+    <!-- %1$d = days the daily goal was met, %2$d = days in the stretch. -->
+    <string name="recap_goal_met">%2$d میں سے %1$d دن پورا</string>
+    <string name="recap_trend_overline">وقت کے ساتھ</string>
+    <string name="recap_trend_up">آپ زیادہ ثابت قدم ہوئے</string>
+    <string name="recap_trend_steady">آپ ثابت قدم رہے</string>
+    <string name="recap_trend_down">کچھ کمی آئی، اور یہ انسانی بات ہے</string>
+    <string name="recap_trend_week_label">ہ%d</string>
+    <string name="recap_trend_from_week">ہفتے میں %1$d سے %2$d دن تک</string>
+    <string name="recap_trend_from_percent">%1$d%% سے %2$d%% دنوں تک</string>
+    <plurals name="recap_longest">
+        <item quantity="one">سب سے لمبا تسلسل: %d دن</item>
+        <item quantity="other">سب سے لمبا تسلسل: %d دن</item>
+    </plurals>
+    <!-- The notes for a month and a year. -->
+    <string name="recap_note_month_title">آپ کا %s، ایک نظر پیچھے</string>
+    <string name="recap_note_ramadan_title">آپ کا رمضان، ایک نظر پیچھے</string>
+    <string name="recap_note_days_of">%2$d میں سے %1$d دن قائم رکھے</string>
+    <string name="recap_note_month_tail">نیا مہینہ شروع ہوتا ہے۔</string>
+    <string name="recap_note_eid_tail">عید مبارک۔</string>
+    <string name="recap_note_year_title">آپ کا سال %dھ، ایک نظر پیچھے</string>
+    <string name="recap_note_year_tail">نیا سال شروع ہوتا ہے۔</string>
+    <!-- In the app: the pill by the streak, its arrival, and the choice when there is more than one. -->
+    <string name="recap_pill">جائزہ</string>
+    <string name="recap_arrive_title_week">آپ کا ہفتہ حاضر ہے</string>
+    <string name="recap_arrive_title_month">آپ کا %s حاضر ہے</string>
+    <string name="recap_arrive_title_year">آپ کا سال حاضر ہے</string>
+    <string name="recap_arrive_text">پلٹ کر دیکھنے کے لیے ایک منٹ، اور یہ دیکھنے کے لیے کہ آپ کتنا آگے بڑھے۔</string>
+    <string name="recap_arrive_watch">ابھی دیکھیں</string>
+    <string name="recap_arrive_later">بعد میں</string>
+    <string name="recap_tip">آپ کے جائزے یہاں ہیں</string>
+    <string name="recap_choose_title">آپ کے جائزے</string>
+    <string name="recap_new">نیا</string>
+</resources>

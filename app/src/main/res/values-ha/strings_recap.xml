@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- The week told back (Recap): Friday after Jumu'ah, the week from last Friday to Thursday. -->
+    <string name="recap_note_title">Makonka ya iso</string>
+    <plurals name="recap_note_days">
+        <item quantity="one">An kiyaye kwana %d cikin 7</item>
+        <item quantity="other">An kiyaye kwanaki %d cikin 7</item>
+    </plurals>
+    <plurals name="recap_note_pages">
+        <item quantity="one">Shafi %d na Alƙur\'ani</item>
+        <item quantity="other">Shafuka %d na Alƙur\'ani</item>
+    </plurals>
+    <string name="recap_note_tail">Barka da Juma\'a.</string>
+    <!-- Home: the week, to open (and open again until next Friday). -->
+    <string name="recap_open_cd">Buɗe makonka</string>
+    <!-- The stories. -->
+    <string name="recap_overline">Makonka</string>
+    <string name="recap_close_cd">Rufe</string>
+    <string name="recap_cover_overline">Barka da Juma\'a</string>
+    <string name="recap_cover_title">Makonka</string>
+    <string name="recap_cover_hint">Taɓa don ci gaba · riƙe don dakatarwa</string>
+    <string name="recap_days_unit">cikin kwanaki 7 da aka kiyaye</string>
+    <string name="recap_days_all">Kowace rana daga cikinsu. MashaAllah.</string>
+    <plurals name="recap_adhkaar_unit">
+        <item quantity="one">zikirin da aka karanta</item>
+        <item quantity="other">azkar da aka karanta</item>
+    </plurals>
+    <plurals name="recap_minutes">
+        <item quantity="one">Kusan minti %d cikin ambaton Allah</item>
+        <item quantity="other">Kusan mintuna %d cikin ambaton Allah</item>
+    </plurals>
+    <string name="recap_mornings">Safiya</string>
+    <string name="recap_evenings">Yamma</string>
+    <plurals name="recap_quran_unit">
+        <item quantity="one">shafin Alƙur\'ani</item>
+        <item quantity="other">shafukan Alƙur\'ani</item>
+    </plurals>
+    <string name="recap_quran_none">Babu shafi a wannan makon. Shafi ɗaya yau farawa ne.</string>
+    <string name="recap_time_overline">Lokacinka</string>
+    <string name="recap_time_title">Kana da lokacinka</string>
+    <string name="recap_time_text">Karantawa a lokaci ɗaya kowace rana shi ne ke sauƙaƙa shi. Ka kiyaye shi.</string>
+    <string name="recap_held_overline">Wanda ya fi buƙatar ƙoƙari</string>
+    <plurals name="recap_held_text">
+        <item quantity="one">Ka tsaya a kansa ko ka tsallake shi sau %d a wannan makon. Mako mai zuwa, ka karanta shi a hankali, ba tare da gaggawa ba.</item>
+        <item quantity="other">Ka tsaya a kansa ko ka tsallake shi sau %d a wannan makon. Mako mai zuwa, ka karanta shi a hankali, ba tare da gaggawa ba.</item>
+    </plurals>
+    <plurals name="recap_streak_unit">
+        <item quantity="one">kwana a jere</item>
+        <item quantity="other">kwanaki a jere</item>
+    </plurals>
+    <plurals name="recap_streak_next">
+        <item quantity="one">Saura kwana %1$d zuwa %2$d</item>
+        <item quantity="other">Saura kwanaki %1$d zuwa %2$d</item>
+    </plurals>
+    <string name="recap_streak_zero">Sabon jerin kwanaki zai fara da rukuninka na gaba.</string>
+    <string name="recap_close_overline">Abin da za ka ɗauka zuwa makon</string>
+    <string name="recap_share">Raba makona</string>
+    <string name="recap_done">An gama</string>
+    <string name="recap_share_overline">Makona na ambaton Allah</string>
+    <!-- %s = week / month / year. -->
+    <string name="recap_share_days">kwanakin da aka kiyaye a wannan %s</string>
+    <plurals name="recap_share_adhkaar">
+        <item quantity="one">zikirin da aka karanta</item>
+        <item quantity="other">azkar da aka karanta</item>
+    </plurals>
+    <plurals name="recap_share_pages">
+        <item quantity="one">shafin Alƙur\'ani</item>
+        <item quantity="other">shafukan Alƙur\'ani</item>
+    </plurals>
+    <plurals name="recap_share_streak">
+        <item quantity="one">kwana a jere</item>
+        <item quantity="other">kwanaki a jere</item>
+    </plurals>
+    <string name="recap_share_chooser">Raba makonka</string>
+    <!-- Text sent with the picture. %1$d = days kept, %2$d = adhkaar read. -->
+    <string name="recap_share_text">An kiyaye kwanaki %1$d cikin 7, an karanta azkar %2$d a wannan makon.</string>
+    <!-- The redesigned pages. -->
+    <string name="recap_share_page">Raba</string>
+    <string name="recap_days_overline">Kwanakin da aka kiyaye</string>
+    <string name="recap_days_unit_title">kwanakin da ka dawo ga ambaton Allah</string>
+    <string name="recap_adhkaar_overline">Azkar ɗinka</string>
+    <plurals name="recap_mornings_n">
+        <item quantity="one">Safiya %d</item>
+        <item quantity="other">Safiya %d</item>
+    </plurals>
+    <plurals name="recap_evenings_n">
+        <item quantity="one">Yamma %d</item>
+        <item quantity="other">Yammaci %d</item>
+    </plurals>
+    <string name="recap_quran_overline">Alƙur\'ani</string>
+    <string name="settings_recap_notes">Sanarwar waiwaye</string>
+    <string name="settings_recap_notes_hint">Lokacin da makonka, watanka ko shekararka ta shirya don waiwaye</string>
+    <!-- On the recap's Qur'an page, when al-Kahf was read on a Friday. -->
+    <string name="recap_kahf_title">Suratul Kahfi a ranar Juma\'a</string>
+    <string name="recap_kahf_read">An karanta</string>
+    <!-- %1$d Fridays it was read of %2$d (a year). -->
+    <string name="recap_kahf_of">Juma\'a %1$d cikin %2$d</string>
+    <plurals name="recap_goal_daily">
+        <item quantity="one">Buri: shafi %d a rana</item>
+        <item quantity="other">Buri: shafuka %d a rana</item>
+    </plurals>
+    <string name="recap_goal_overline">Burinka</string>
+    <string name="recap_goal_done">An cika buri. MashaAllah</string>
+    <!-- How far along the goal was before the week and after it. -->
+    <string name="recap_goal_progress">%1$d%% → %2$d%%</string>
+    <string name="recap_beyond_overline">Bayan rukunin</string>
+    <string name="recap_beyond_title">Da ma ƙari</string>
+    <string name="recap_beyond_full">Cikakkun kwanaki</string>
+    <string name="recap_beyond_full_sub">Safe da yamma, duka biyu</string>
+    <string name="recap_beyond_moments">Azkar na lokuta</string>
+    <string name="recap_beyond_moments_sub">Bayan sallah, wajen farkawa, kafin barci</string>
+    <string name="recap_beyond_extras">Karatu fiye da rukuninka</string>
+    <string name="recap_beyond_extras_sub">Lokacin da ka ci gaba bayan ka gama</string>
+    <string name="recap_streak_overline">Jerin kwanakinka</string>
+    <!-- Weeks, Hijri months and Hijri years. -->
+    <string name="recap_title_week">Makonka</string>
+    <!-- %s = the Hijri month's name. -->
+    <string name="recap_title_month">%s ɗinka</string>
+    <string name="recap_title_year">Shekararka</string>
+    <string name="recap_period_week">mako</string>
+    <string name="recap_period_month">wata</string>
+    <string name="recap_period_year">shekara</string>
+    <!-- %1$s = Hijri month, %2$d = Hijri year. -->
+    <string name="recap_cover_overline_month">%1$s %2$d AH</string>
+    <string name="recap_cover_overline_eid">Barka da Sallah</string>
+    <string name="recap_cover_overline_year">Waiwayen %d AH</string>
+    <string name="recap_of_n">cikin %d</string>
+    <!-- %1$d = how many, %2$s = week / month / year. -->
+    <plurals name="recap_more">
+        <item quantity="one">%1$d fiye da %2$s na baya</item>
+        <item quantity="other">%1$d fiye da %2$s na baya</item>
+    </plurals>
+    <plurals name="recap_fewer">
+        <item quantity="one">%1$d ƙasa da %2$s na baya. Sabo yana farawa yanzu.</item>
+        <item quantity="other">%1$d ƙasa da %2$s na baya. Sabo yana farawa yanzu.</item>
+    </plurals>
+    <string name="recap_same">Daidai da %s na baya. Dawwama abin so ne.</string>
+    <string name="recap_first">Cikakken %s ɗinka na farko da manhajar.</string>
+    <plurals name="recap_quran_fewer">
+        <item quantity="one">%1$d ƙasa da %2$s na baya</item>
+        <item quantity="other">%1$d ƙasa da %2$s na baya</item>
+    </plurals>
+    <string name="recap_quran_same">Daidai da %s na baya</string>
+    <!-- %1$d = days the daily goal was met, %2$d = days in the stretch. -->
+    <string name="recap_goal_met">an cika %1$d cikin %2$d</string>
+    <string name="recap_trend_overline">A tsawon lokaci</string>
+    <string name="recap_trend_up">Ka ƙara dagewa</string>
+    <string name="recap_trend_steady">Ka tsaya daram</string>
+    <string name="recap_trend_down">Ya ɗan ragu, kuma hakan ɗabi\'ar ɗan Adam ce</string>
+    <string name="recap_trend_week_label">M%d</string>
+    <string name="recap_trend_from_week">Daga kwanaki %1$d zuwa %2$d a mako</string>
+    <string name="recap_trend_from_percent">Daga %1$d%% zuwa %2$d%% na kwanaki</string>
+    <plurals name="recap_longest">
+        <item quantity="one">Mafi tsawon jere: kwana %d</item>
+        <item quantity="other">Mafi tsawon jere: kwanaki %d</item>
+    </plurals>
+    <!-- The notes for a month and a year. -->
+    <string name="recap_note_month_title">Waiwayen %s ɗinka</string>
+    <string name="recap_note_ramadan_title">Waiwayen Ramadan ɗinka</string>
+    <string name="recap_note_days_of">An kiyaye kwanaki %1$d cikin %2$d</string>
+    <string name="recap_note_month_tail">Sabon wata ya kama.</string>
+    <string name="recap_note_eid_tail">Barka da Sallah.</string>
+    <string name="recap_note_year_title">Waiwayen shekararka ta %d AH</string>
+    <string name="recap_note_year_tail">Sabuwar shekara ta kama.</string>
+    <!-- In the app: the pill by the streak, its arrival, and the choice when there is more than one. -->
+    <string name="recap_pill">Waiwaye</string>
+    <string name="recap_arrive_title_week">Makonka ya iso</string>
+    <string name="recap_arrive_title_month">%s ɗinka ya iso</string>
+    <string name="recap_arrive_title_year">Shekararka ta iso</string>
+    <string name="recap_arrive_text">Minti ɗaya don waiwaye, da ganin yadda ka bunƙasa.</string>
+    <string name="recap_arrive_watch">Kalla yanzu</string>
+    <string name="recap_arrive_later">Anjima</string>
+    <string name="recap_tip">Waiwayenka suna nan</string>
+    <string name="recap_choose_title">Waiwayenka</string>
+    <string name="recap_new">Sabo</string>
+</resources>

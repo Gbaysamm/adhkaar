@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The week told back (Recap): Friday after Jumu\'ah, the week from last Friday to Thursday. -->
+    <string name="recap_note_title">Your week is here</string>
+    <plurals name="recap_note_days">
+        <item quantity="one">%d of 7 days kept</item>
+        <item quantity="other">%d of 7 days kept</item>
+    </plurals>
+    <plurals name="recap_note_pages">
+        <item quantity="one">%d page of Qur\'an</item>
+        <item quantity="other">%d pages of Qur\'an</item>
+    </plurals>
+    <string name="recap_note_tail">Jumu\'ah mubarak.</string>
+
+    <!-- Home: the week, to open (and open again until next Friday). -->
+    <string name="recap_open_cd">Open your week</string>
+
+    <!-- The stories. -->
+    <string name="recap_overline">Your week</string>
+    <string name="recap_close_cd">Close</string>
+    <string name="recap_cover_overline">Jumu\'ah mubarak</string>
+    <string name="recap_cover_title">Your week</string>
+    <string name="recap_cover_hint">Tap to go on · hold to pause</string>
+
+    <string name="recap_days_unit">of 7 days kept</string>
+    <string name="recap_days_all">Every day of it. MashaAllah.</string>
+
+    <plurals name="recap_adhkaar_unit">
+        <item quantity="one">dhikr read</item>
+        <item quantity="other">adhkaar read</item>
+    </plurals>
+    <plurals name="recap_minutes">
+        <item quantity="one">About %d minute in the remembrance of Allah</item>
+        <item quantity="other">About %d minutes in the remembrance of Allah</item>
+    </plurals>
+    <string name="recap_mornings">Mornings</string>
+    <string name="recap_evenings">Evenings</string>
+
+    <plurals name="recap_quran_unit">
+        <item quantity="one">page of the Qur\'an</item>
+        <item quantity="other">pages of the Qur\'an</item>
+    </plurals>
+    <string name="recap_quran_none">No pages this week. One page today is a beginning.</string>
+
+    <string name="recap_time_overline">Your time</string>
+    <string name="recap_time_title">You have a time</string>
+    <string name="recap_time_text">Reading at the same time each day is what makes it easy. Keep it.</string>
+
+    <string name="recap_held_overline">The one that asked the most</string>
+    <plurals name="recap_held_text">
+        <item quantity="one">You paused on it or passed it %d time this week. Next week, give it a slow, unhurried read.</item>
+        <item quantity="other">You paused on it or passed it %d times this week. Next week, give it a slow, unhurried read.</item>
+    </plurals>
+
+    <plurals name="recap_streak_unit">
+        <item quantity="one">day in a row</item>
+        <item quantity="other">days in a row</item>
+    </plurals>
+    <plurals name="recap_streak_next">
+        <item quantity="one">%1$d more day to %2$d</item>
+        <item quantity="other">%1$d more days to %2$d</item>
+    </plurals>
+    <string name="recap_streak_zero">A new streak begins with your next set.</string>
+
+    <string name="recap_close_overline">To carry into the week</string>
+    <string name="recap_share">Share my week</string>
+    <string name="recap_done">Done</string>
+    <string name="recap_share_overline">My week of remembrance</string>
+    <!-- %s = week / month / year. -->
+    <string name="recap_share_days">days kept this %s</string>
+    <plurals name="recap_share_adhkaar">
+        <item quantity="one">dhikr read</item>
+        <item quantity="other">adhkaar read</item>
+    </plurals>
+    <plurals name="recap_share_pages">
+        <item quantity="one">page of Qur\'an</item>
+        <item quantity="other">pages of Qur\'an</item>
+    </plurals>
+    <plurals name="recap_share_streak">
+        <item quantity="one">day streak</item>
+        <item quantity="other">day streak</item>
+    </plurals>
+    <string name="recap_share_chooser">Share your week</string>
+    <!-- Text sent with the picture. %1$d = days kept, %2$d = adhkaar read. -->
+    <string name="recap_share_text">%1$d of 7 days kept, %2$d adhkaar read this week.</string>
+
+    <!-- The redesigned pages. -->
+    <string name="recap_share_page">Share</string>
+    <string name="recap_days_overline">Days kept</string>
+    <string name="recap_days_unit_title">days you came back to Allah\'s remembrance</string>
+    <string name="recap_adhkaar_overline">Your adhkaar</string>
+    <plurals name="recap_mornings_n">
+        <item quantity="one">%d morning</item>
+        <item quantity="other">%d mornings</item>
+    </plurals>
+    <plurals name="recap_evenings_n">
+        <item quantity="one">%d evening</item>
+        <item quantity="other">%d evenings</item>
+    </plurals>
+    <string name="recap_quran_overline">The Qur\'an</string>
+    <string name="settings_recap_notes">Recap notes</string>
+    <string name="settings_recap_notes_hint">When your week, month or year is ready to look back on</string>
+    <!-- On the recap's Qur'an page, when al-Kahf was read on a Friday. -->
+    <string name="recap_kahf_title">Al-Kahf on Friday</string>
+    <string name="recap_kahf_read">Read</string>
+    <!-- %1$d Fridays it was read of %2$d (a year). -->
+    <string name="recap_kahf_of">%1$d of %2$d Fridays</string>
+    <plurals name="recap_goal_daily">
+        <item quantity="one">Goal: %d page a day</item>
+        <item quantity="other">Goal: %d pages a day</item>
+    </plurals>
+    <!-- %d = days the daily goal was met. -->
+    <string name="recap_goal_overline">Your goal</string>
+    <string name="recap_goal_done">Goal complete. MashaAllah</string>
+    <!-- How far along the goal was before the week and after it. -->
+    <string name="recap_goal_progress">%1$d%% → %2$d%%</string>
+    <string name="recap_beyond_overline">Beyond the set</string>
+    <string name="recap_beyond_title">And more besides</string>
+    <string name="recap_beyond_full">Full days</string>
+    <string name="recap_beyond_full_sub">Morning and evening, both</string>
+    <string name="recap_beyond_moments">Adhkaar of the moment</string>
+    <string name="recap_beyond_moments_sub">After salah, on waking, before sleep</string>
+    <string name="recap_beyond_extras">Read past your set</string>
+    <string name="recap_beyond_extras_sub">When you kept going after it was done</string>
+    <string name="recap_streak_overline">Your streak</string>
+
+    <!-- Weeks, Hijri months and Hijri years. -->
+    <string name="recap_title_week">Your week</string>
+    <!-- %s = the Hijri month\'s name. -->
+    <string name="recap_title_month">Your %s</string>
+    <string name="recap_title_year">Your year</string>
+    <string name="recap_period_week">week</string>
+    <string name="recap_period_month">month</string>
+    <string name="recap_period_year">year</string>
+    <!-- %1$s = Hijri month, %2$d = Hijri year. -->
+    <string name="recap_cover_overline_month">%1$s %2$d AH</string>
+    <string name="recap_cover_overline_eid">Eid mubarak</string>
+    <string name="recap_cover_overline_year">%d AH, looked back on</string>
+    <string name="recap_of_n">of %d</string>
+    <!-- %1$d = how many, %2$s = week / month / year. -->
+    <plurals name="recap_more">
+        <item quantity="one">%1$d more than last %2$s</item>
+        <item quantity="other">%1$d more than last %2$s</item>
+    </plurals>
+    <plurals name="recap_fewer">
+        <item quantity="one">%1$d fewer than last %2$s. A new one starts now.</item>
+        <item quantity="other">%1$d fewer than last %2$s. A new one starts now.</item>
+    </plurals>
+    <string name="recap_same">The same as last %s. Steady is beloved.</string>
+    <string name="recap_first">Your first full %s with the app.</string>
+    <plurals name="recap_quran_fewer">
+        <item quantity="one">%1$d fewer than last %2$s</item>
+        <item quantity="other">%1$d fewer than last %2$s</item>
+    </plurals>
+    <string name="recap_quran_same">The same as last %s</string>
+    <!-- %1$d = days the daily goal was met, %2$d = days in the stretch. -->
+    <string name="recap_goal_met">met %1$d of %2$d</string>
+    <string name="recap_trend_overline">Over time</string>
+    <string name="recap_trend_up">You grew steadier</string>
+    <string name="recap_trend_steady">You held steady</string>
+    <string name="recap_trend_down">It dipped, and that is human</string>
+    <string name="recap_trend_week_label">W%d</string>
+    <string name="recap_trend_from_week">From %1$d to %2$d days a week</string>
+    <string name="recap_trend_from_percent">From %1$d%% to %2$d%% of days</string>
+    <plurals name="recap_longest">
+        <item quantity="one">Longest run: %d day</item>
+        <item quantity="other">Longest run: %d days</item>
+    </plurals>
+
+    <!-- The notes for a month and a year. -->
+    <string name="recap_note_month_title">Your %s, looked back on</string>
+    <string name="recap_note_ramadan_title">Your Ramadan, looked back on</string>
+    <string name="recap_note_days_of">%1$d of %2$d days kept</string>
+    <string name="recap_note_month_tail">A new month begins.</string>
+    <string name="recap_note_eid_tail">Eid mubarak.</string>
+    <string name="recap_note_year_title">Your year %d AH, looked back on</string>
+    <string name="recap_note_year_tail">A new year begins.</string>
+
+    <!-- In the app: the pill by the streak, its arrival, and the choice when there is more than one. -->
+    <string name="recap_pill">Recap</string>
+    <string name="recap_arrive_title_week">Your week is here</string>
+    <string name="recap_arrive_title_month">Your %s is here</string>
+    <string name="recap_arrive_title_year">Your year is here</string>
+    <string name="recap_arrive_text">A minute to look back, and to see how you have grown.</string>
+    <string name="recap_arrive_watch">Watch now</string>
+    <string name="recap_arrive_later">Later</string>
+    <string name="recap_tip">Your recaps live here</string>
+    <string name="recap_choose_title">Your recaps</string>
+    <string name="recap_new">New</string>
+</resources>
