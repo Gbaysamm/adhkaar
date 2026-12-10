@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <string name="quran_looking">Ẹ ń wá nǹkan · ẹ máa kà á lọ, a ó sì kà á</string>
+    <string name="quran_counted_auto">A ti kà á sí kíkà yín</string>
+    <string name="quran_counted_undo">Dá a padà</string>
+    <string name="quran_ring_counting">A ó ka ojú-ìwé yìí sí èyí tí ẹ ti kà nígbà tí òrùka bá kún. Àkókò tí ayah kan wà ní ṣíṣí kò níí kà.</string>
+    <string name="quran_ring_looking">Ẹ ṣí ojú-ìwé yìí láti wá nǹkan, nítorí náà a kò tíì kà á. Ẹ ka ojú-ìwé méjì tán ní títẹ̀léra, a ó sì kà wọ́n fúnra wọn.</string>
+    <string name="quran_count_from_here">Ka láti ojú-ìwé yìí</string>
+    <string name="quran_hint_counting">A ń kà á sí kíkà</string>
+    <string name="quran_hint_looking">Wíwò lásán</string>
+    <string name="quran_hint_to_looking">Wíwò lásán</string>
+    <string name="quran_hint_to_counting">Kà á sí kíkà</string>
+    <string name="quran_search">Wá</string>
+    <string name="quran_search_hint">Surah, 2:255, ojú-ìwé, tàbí ọ̀rọ̀</string>
+    <string name="quran_search_prompt">Wá nínú Kùránì</string>
+    <string name="quran_search_close">Pa ìwákiri dé</string>
+    <string name="quran_search_clear">Pa rẹ́</string>
+    <string name="quran_search_try">Gbìyànjú</string>
+    <string name="quran_search_tips">Ẹ wá pẹ̀lú orúkọ tàbí nọ́ńbà surah, ayah bí 2:255, ojú-ìwé tàbí juz, tàbí ọ̀rọ̀ ní Lárúbáwá tàbí Gẹ̀ẹ́sì.</string>
+    <string name="quran_search_none">Kò sí nǹkan fún “%1$s”</string>
+    <string name="quran_search_surahs">Àwọn surah</string>
+    <string name="quran_search_go">Lọ sí</string>
+    <plurals name="quran_search_ayahs">
+        <item quantity="one">Ayah %1$d</item>
+        <item quantity="other">Ayah %1$d</item>
+    </plurals>
+    <string name="quran_search_capped">A ń fi %1$d àkọ́kọ́ hàn. Ẹ fi ọ̀rọ̀ kan kún un láti dín in kù.</string>
+    <string name="quran_search_where">%1$s %2$d:%3$d · ojú-ìwé %4$d</string>
+    <!-- %1$s = surah, %2$d = surah number, %3$d = ayah. -->
+    <string name="quran_search_ayah">%1$s, ayah %3$d (%2$d:%3$d)</string>
+    <string name="quran_recent">Àìpẹ́ yìí</string>
+    <string name="quran_todays_goal">Àfojúsùn òní</string>
+    <plurals name="quran_today_of">
+        <item quantity="one">%1$d nínú ojú-ìwé %2$d lónìí</item>
+        <item quantity="other">%1$d nínú ojú-ìwé %2$d lónìí</item>
+    </plurals>
+    <string name="quran_goal_complete">Àfojúsùn ti parí, alhamdulillah</string>
+    <string name="quran_goal_overdue">Àkókò àfojúsùn ti kọjá</string>
+    <string name="reading_title">Kíkà yín</string>
+    <string name="reading_subtitle">Àfojúsùn yín, bí ẹ ti jìnnà tó, àti ìgbà tí a ó rán yín létí.</string>
+    <string name="reading_goal">Àfojúsùn</string>
+    <string name="reading_change_goal">Yí àfojúsùn padà</string>
+    <string name="reading_new_goal">Ṣètò àfojúsùn tuntun</string>
+    <string name="reading_reminders">Ìránlétí</string>
+    <string name="reading_history">Àfojúsùn àtẹ̀yìnwá</string>
+    <string name="home_surah_mulk">Surah al-Mulk</string>
+    <string name="home_surah_kahf">Surah al-Kahf</string>
+    <string name="home_surah_mulk_when">Kí ẹ tó sùn</string>
+    <string name="home_surah_kahf_when">Jímọ̀</string>
+    <string name="home_surah_mulk_line">sunnah ní òru kọ̀ọ̀kan</string>
+    <string name="home_surah_kahf_line">ìmọ́lẹ̀ láàrín Jímọ̀ méjì</string>
+    <plurals name="home_surah_pages">
+        <item quantity="one">Ojú-ìwé %1$d</item>
+        <item quantity="other">Ojú-ìwé %1$d</item>
+    </plurals>
+    <!-- %1$s = the goal, e.g. "3 pages a day". -->
+    <string name="home_quran_overline">Kùránì · %1$s</string>
+    <!-- %1$s = surah, %2$d = page. -->
+    <string name="home_quran_next">Ẹ tẹ̀síwájú láti %1$s, ojú-ìwé %2$d</string>
+    <string name="home_quran_more">Ẹ máa kà á lọ láti %1$s, ojú-ìwé %2$d</string>
+    <plurals name="reading_history_finished">
+        <item quantity="one">àfojúsùn tó pé</item>
+        <item quantity="other">àfojúsùn tó pé</item>
+    </plurals>
+    <plurals name="reading_history_pages">
+        <item quantity="one">ojú-ìwé tí ẹ kà fún wọn</item>
+        <item quantity="other">ojú-ìwé tí ẹ kà fún wọn</item>
+    </plurals>
+    <string name="reading_history_all">Wo gbogbo %1$s</string>
+    <string name="reading_history_fewer">Wo díẹ̀</string>
+</resources>

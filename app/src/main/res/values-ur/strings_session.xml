@@ -190,4 +190,11 @@
     <string name="collection_daily">روزمرہ کی دعائیں</string>
     <string name="collection_daily_subtitle">دن کے لمحات کے لیے</string>
     <string name="library_morning_subtitle_until">فجر کے بعد، %1$s تک</string>
+    <string name="session_volume_count">والیوم بٹنوں سے گنیں</string>
+    <!-- What a shared card carries. -->
+    <string name="share_text_both">عربی اور انگریزی</string>
+    <string name="share_text_arabic">عربی</string>
+    <string name="share_text_english">انگریزی</string>
+    <!-- On a shared ayah card, under its name. -->
+    <string name="share_quran">قرآنِ کریم</string>
 </resources>

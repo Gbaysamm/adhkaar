@@ -173,17 +173,7 @@ fun GoalPage(onBack: () -> Unit) {
             // The goals before this one.
             if (history.isNotEmpty()) {
                 SectionTitle(stringResource(R.string.reading_history))
-                GlassCard(Modifier.fillMaxWidth().entrance(3), radius = 24.dp, padding = PaddingValues(horizontal = Space.gutter, vertical = Space.m)) {
-                    history.take(8).forEachIndexed { i, record ->
-                        if (i > 0) Spacer(Modifier.height(Space.m))
-                        Text(goalTitle(record.goal), style = Type.label)
-                        Text(
-                            if (record.complete) stringResource(R.string.reading_history_done, record.closed.format(dates))
-                            else stringResource(R.string.reading_history_ended, record.done, record.goal.total, record.closed.format(dates)),
-                            style = Type.caption.copy(color = if (record.complete) accent else Nur.textTertiary),
-                        )
-                    }
-                }
+                GoalHistory(history, Modifier.entrance(3))
             }
         }
     }

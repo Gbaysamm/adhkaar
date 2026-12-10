@@ -40,4 +40,13 @@
     <string name="break_confirm_stay">Tsaya ka gama</string>
     <string name="session_end_test">Gwaji · Kammala gwaji</string>
     <string name="break_confirm_hold">Danna ka riƙe don dakata na %1$s</string>
+
+    <!-- Closing a session the reminder opened (Full screen): asked first, and leaving takes a hold. -->
+    <string name="leave_confirm_title">Za ka bar azkar ɗinka?</string>
+    <string name="leave_confirm_hold">Danna ka riƙe don fita</string>
+    <!-- The hidden skip: holding the counter on a repeated dhikr. %1$d = said so far, %2$d = its count. -->
+    <string name="skip_title">Za ka tsallake sauran wannan?</string>
+    <string name="skip_text">Ka faɗe shi sau %1$d cikin %2$d. Cika ƙirgar ya fi kyau, amma idan lokaci ya yi ƙaranci za ka iya wucewa, kuma azkar na yau za su ƙidayu a matsayin an gama.</string>
+    <string name="skip_keep">Ci gaba da ƙirgawa</string>
+    <string name="skip_confirm">Tsallake sauran</string>
 </resources>

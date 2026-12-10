@@ -143,4 +143,16 @@
     <string name="widget_tomorrow">Ọ̀la</string>
     <!-- After the countdown: "6:52 left". -->
     <string name="today_now_prayer">Nísinsìnyí</string>
+    <string name="insights_section_adhkaar">Adhkaar</string>
+    <string name="insights_section_quran">Kùránì</string>
+    <plurals name="insights_quran_streak">
+        <item quantity="one">Ọjọ́ kíkà ní títẹ̀léra</item>
+        <item quantity="other">Ọjọ́ kíkà ní títẹ̀léra</item>
+    </plurals>
+    <string name="insights_quran_pages_month">Ojú-ìwé oṣù yìí</string>
+    <string name="insights_quran_30_days">Ọjọ́ 30 tó kọjá</string>
+    <plurals name="insights_quran_best">
+        <item quantity="one">Ìtẹ̀léra tó gùn jù: ọjọ́ %1$d</item>
+        <item quantity="other">Ìtẹ̀léra tó gùn jù: ọjọ́ %1$d</item>
+    </plurals>
 </resources>

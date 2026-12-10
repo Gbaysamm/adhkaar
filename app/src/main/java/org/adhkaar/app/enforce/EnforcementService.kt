@@ -256,7 +256,7 @@ class EnforcementService : Service() {
         val targets = if (collection != null) {
             org.adhkaar.app.data.CollectionsRepository.get(this, collection)?.items.orEmpty().map { it.id to it.count }
         } else {
-            (AdhkaarRepository.forSession(this, type) + UserDuaStore.get(this).forSession(type)).map { it.id to it.count }
+            org.adhkaar.app.data.PaceStore.get(this).sessionItems(type).map { it.id to it.count }
         }
         val progress = SessionState.get(this).progress()
         overlay.show(type, AlertPolicy.remaining(targets, progress), started = progress.values.any { it > 0 }, title = Notifications.title(this, type))

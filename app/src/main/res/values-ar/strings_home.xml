@@ -206,4 +206,25 @@
     <string name="widget_tomorrow">غدًا</string>
     <!-- After the countdown: "6:52 left". -->
     <string name="today_now_prayer">الآن</string>
+
+    <string name="insights_section_adhkaar">الأذكار</string>
+    <string name="insights_section_quran">القرآن</string>
+    <plurals name="insights_quran_streak">
+        <item quantity="zero">يوم متتالٍ من القراءة</item>
+        <item quantity="one">يوم متتالٍ من القراءة</item>
+        <item quantity="two">يومان متتاليان من القراءة</item>
+        <item quantity="few">أيام متتالية من القراءة</item>
+        <item quantity="many">يومًا متتاليًا من القراءة</item>
+        <item quantity="other">يوم متتالٍ من القراءة</item>
+    </plurals>
+    <string name="insights_quran_pages_month">صفحات هذا الشهر</string>
+    <string name="insights_quran_30_days">آخر ٣٠ يومًا</string>
+    <plurals name="insights_quran_best">
+        <item quantity="zero">أطول مواظبة: %1$d يوم</item>
+        <item quantity="one">أطول مواظبة: يوم واحد</item>
+        <item quantity="two">أطول مواظبة: يومان</item>
+        <item quantity="few">أطول مواظبة: %1$d أيام</item>
+        <item quantity="many">أطول مواظبة: %1$d يومًا</item>
+        <item quantity="other">أطول مواظبة: %1$d يوم</item>
+    </plurals>
 </resources>

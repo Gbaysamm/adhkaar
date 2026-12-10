@@ -38,4 +38,10 @@
     <string name="break_confirm_stay">Nọrọ ma mechaa</string>
     <string name="session_end_test">Nnwale · Kwụsị nnwale</string>
     <string name="break_confirm_hold">Pịa ma jide iji kwụsịtụ maka %1$s</string>
+    <string name="leave_confirm_title">Ị ga-ahapụ adhkaar gị?</string>
+    <string name="leave_confirm_hold">Jide ka ị pụọ</string>
+    <string name="skip_title">Wụfee ndị fọdụrụ n\'ime nke a?</string>
+    <string name="skip_text">Ị kwuola ya ugboro %1$d n\'ime %2$d. Imecha ọnụ ọgụgụ ka mma, mana ọ bụrụ na oge adịghị, ị nwere ike ịga n\'ihu, a ka na-agụkwa adhkaar taa dị ka nke emechara.</string>
+    <string name="skip_keep">Gaa n\'ihu ịgụ ọnụ</string>
+    <string name="skip_confirm">Wụfee ndị fọdụrụ</string>
 </resources>

@@ -91,6 +91,8 @@ data class AppSettings(
     val arabicScale: Float = 1f,
     /** Move to the next dhikr automatically when a count is finished. */
     val autoAdvance: Boolean = true,
+    /** In a session, the volume keys count one (eyes-free); off by default so they still set the volume. */
+    val volumeKeysCount: Boolean = false,
     val haptics: Boolean = true,
     /** Minutes before a session to send a gentle heads-up; 0 = off. */
     val preReminderMinutes: Int = 0,
@@ -102,6 +104,12 @@ data class AppSettings(
     val calendarReminders: Boolean = true,
     /** Minutes after midnight for the Friday (al-Kahf) reminder. */
     val fridayReminderMinute: Int = 10 * 60,
+    /** In Ramadan: a note before suhoor ends, and the dua for breaking the fast at Maghrib. */
+    val ramadanReminders: Boolean = true,
+    /** A note when a recap is ready (the week, a Hijri month, the year). The recaps stay in the app either way. */
+    val recapNotes: Boolean = true,
+    /** A quiet note when a milestone is reached or a Qur'an goal is half read or done. */
+    val progressNotes: Boolean = true,
     /** Nudge for the after-salah adhkaar a little after each of the five congregations (see Congregation). */
     val afterSalahReminder: Boolean = true,
     /** Minutes after midnight for the before-sleep reminder; -1 = off. */
@@ -177,12 +185,16 @@ class SettingsStore private constructor(context: Context) {
         oemAutostartDone = prefs.getBoolean("oem_autostart_done", false),
         arabicScale = prefs.getFloat("arabic_scale", 1f),
         autoAdvance = prefs.getBoolean("auto_advance", true),
+        volumeKeysCount = prefs.getBoolean("volume_count", false),
         haptics = prefs.getBoolean("haptics", true),
         preReminderMinutes = prefs.getInt("pre_reminder", 0),
         followMoonSighting = prefs.getBoolean("follow_moon_sighting", true),
         hijriOffset = prefs.getInt("hijri_offset", 0),
         calendarReminders = prefs.getBoolean("calendar_reminders", true),
         fridayReminderMinute = prefs.getInt("friday_minute", 10 * 60),
+        ramadanReminders = prefs.getBoolean("ramadan_reminders", true),
+        recapNotes = prefs.getBoolean("recap_notes", true),
+        progressNotes = prefs.getBoolean("progress_notes", true),
         afterSalahReminder = !prefs.getBoolean(REMINDERS_ON, false) || prefs.getBoolean("after_salah_reminder", true),
         bedtimeMinute = prefs.getInt("bedtime_minute", -1).let { if (it < 0 && !prefs.getBoolean(REMINDERS_ON, false)) DEFAULT_BEDTIME else it },
         collectionModes = ENFORCEABLE.associateWith { enumOr(prefs.getString("collection_mode_$it", null), Strictness.GENTLE) },
@@ -243,12 +255,16 @@ class SettingsStore private constructor(context: Context) {
             putBoolean("oem_autostart_done", s.oemAutostartDone)
             putFloat("arabic_scale", s.arabicScale)
             putBoolean("auto_advance", s.autoAdvance)
+            putBoolean("volume_count", s.volumeKeysCount)
             putBoolean("haptics", s.haptics)
             putInt("pre_reminder", s.preReminderMinutes)
             putBoolean("follow_moon_sighting", s.followMoonSighting)
             putInt("hijri_offset", s.hijriOffset)
             putBoolean("calendar_reminders", s.calendarReminders)
             putInt("friday_minute", s.fridayReminderMinute)
+            putBoolean("ramadan_reminders", s.ramadanReminders)
+            putBoolean("recap_notes", s.recapNotes)
+            putBoolean("progress_notes", s.progressNotes)
             putBoolean("after_salah_reminder", s.afterSalahReminder)
             putInt("bedtime_minute", s.bedtimeMinute)
             s.collectionModes.forEach { (id, mode) -> putString("collection_mode_$id", mode.name) }

@@ -14,4 +14,7 @@
     <string name="moment_title_waking">Azkar na farkawa</string>
     <string name="hero_best_until">Mafi kyau kafin %1$s</string>
     <string name="hero_best_read_times">Mafi kyau a karanta daga %1$s zuwa %2$s.</string>
+
+    <!-- Under "Opens at …" while the session isn't open yet. %1$s = when its best time ends. -->
+    <string name="hero_best_read_until">Mafi kyau a karanta kafin %1$s</string>
 </resources>

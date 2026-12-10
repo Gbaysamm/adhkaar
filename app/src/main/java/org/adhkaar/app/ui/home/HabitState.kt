@@ -19,10 +19,36 @@ fun rememberHabit(today: LocalDate = LocalDate.now()): Habit.Status {
     val quran = remember { QuranStore.get(context) }
     val settings by SettingsStore.get(context).flow.collectAsState()
     val history by state.historyFlow.collectAsState()
+    val partial by state.partialFlow.collectAsState()
     val log by quran.log.collectAsState()
     val goal by quran.goal.collectAsState()
-    return remember(settings, history, log, goal, today) {
+    return remember(settings, history, partial, log, goal, today) {
         val chosen = goal.takeIf { quran.goalChosen }
-        Habit.status(state.firstSeen(), today) { Habit.kept(it, today, settings, history, log, chosen) }
+        val closed = org.adhkaar.app.data.SessionType.entries.associateWith { Habit.closedNow(settings, it) }
+        val keptOn = { d: LocalDate -> Habit.kept(d, today, settings, history, log, chosen, partial) { closed.getValue(it) } }
+        // As in Habit.of: the first day counts only if it was kept.
+        val first = state.firstSeen()
+        val since = if (keptOn(first) || !first.isBefore(today)) first else first.plusDays(1)
+        Habit.withMends(context, today, { Habit.full(it, settings, history) }) { mended -> Habit.status(since, today, mended, keptOn) }
+    }.first
+}
+
+/** A broken streak open to mending, if any (see [Habit.mend]); follows the same stores as [rememberHabit]. */
+@Composable
+fun rememberMend(today: LocalDate = LocalDate.now()): Habit.Mend? {
+    val context = LocalContext.current
+    val state = remember { SessionState.get(context) }
+    val quran = remember { QuranStore.get(context) }
+    val settings by SettingsStore.get(context).flow.collectAsState()
+    val history by state.historyFlow.collectAsState()
+    val partial by state.partialFlow.collectAsState()
+    val log by quran.log.collectAsState()
+    return remember(settings, history, partial, log, today) {
+        val chosen = quran.goal.value.takeIf { quran.goalChosen }
+        val closed = org.adhkaar.app.data.SessionType.entries.associateWith { Habit.closedNow(settings, it) }
+        val keptOn = { d: LocalDate -> Habit.kept(d, today, settings, history, log, chosen, partial) { closed.getValue(it) } }
+        val first = state.firstSeen()
+        val since = if (keptOn(first) || !first.isBefore(today)) first else first.plusDays(1)
+        Habit.withMends(context, today, { Habit.full(it, settings, history) }) { mended -> Habit.status(since, today, mended, keptOn) }.second
     }
 }

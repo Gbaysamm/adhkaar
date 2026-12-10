@@ -1,5 +1,7 @@
 package org.adhkaar.app.ui.library
 
+import org.adhkaar.app.ui.components.digits
+import org.adhkaar.app.ui.components.appLocale
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -455,7 +457,7 @@ private fun DhikrRow(
                 Modifier.size(36.dp).glass(CircleShape, level = 2),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("$index", style = Type.label.copy(fontFeatureSettings = "tnum"), color = Nur.textSecondary)
+                Text(digits(index), style = Type.label.copy(fontFeatureSettings = "tnum"), color = Nur.textSecondary)
             }
             Spacer(Modifier.width(Space.m))
             Column(Modifier.weight(1f)) {
@@ -496,8 +498,10 @@ private fun DhikrRow(
                     dhikr.transliteration, style = Type.bodyM.copy(fontStyle = FontStyle.Italic), color = Nur.textTertiary,
                     textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(Space.s))
-                Text(withHonorifics(dhikr.translation), style = Type.bodyM, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                if (dhikr.translation.isNotBlank()) {
+                    Spacer(Modifier.height(Space.s))
+                    Text(withHonorifics(dhikr.translation), style = Type.bodyM, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                }
                 Spacer(Modifier.height(Space.l))
                 var sharing by remember { mutableStateOf(false) }
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {

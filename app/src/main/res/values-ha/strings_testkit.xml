@@ -27,4 +27,9 @@
     <string name="kit_toast">Zai zo cikin daƙiƙa 10. Buɗe wata manhaja ko kulle allo.</string>
     <string name="kit_missed">Azkar da suka wuce</string>
     <string name="kit_missed_expect">Cikin daƙiƙa 10: katin da ke zuwa idan lokacin azkar ya ƙare ba a karanta ba, a kan abin da ke buɗe.</string>
+
+    <string name="kit_quran">Tunatarwar Alƙur\'ani</string>
+    <string name="kit_quran_expect">Nan da daƙiƙa 10: tunatarwar Alƙur\'ani ta yau, ko da an karanta shafukan yau. Taɓa ta zai buɗe mai karatu a shafi na gaba.</string>
+    <string name="kit_mulk">Suratul Mulk da dare</string>
+    <string name="kit_mulk_expect">Nan da daƙiƙa 10: tunatarwar dare mai shiru ta Suratul Mulk. Taɓa ta zai buɗe mai karatu a Suratul Mulk.</string>
 </resources>

@@ -76,6 +76,7 @@ class SessionState private constructor(context: Context) {
     private val pendingState = MutableStateFlow(readPending())
     private val completedState = MutableStateFlow(readCompleted())
     private val historyState = MutableStateFlow(prefs.getStringSet(KEY_HISTORY, emptySet())!!.toSet())
+    private val partialState = MutableStateFlow(prefs.getStringSet(KEY_PARTIAL, emptySet())!!.toSet())
     private val favoritesState = MutableStateFlow(prefs.getStringSet(KEY_FAVORITES, emptySet())!!.toSet())
 
     /** Ids of favourite adhkaar. */
@@ -113,6 +114,20 @@ class SessionState private constructor(context: Context) {
 
     /** See [Streaks]. */
     val historyFlow: StateFlow<Set<String>> = historyState.asStateFlow()
+
+    /**
+     * Mornings and evenings read in part ("date|type"): at least one dhikr said in full. Once
+     * its time has ended such a session keeps the day, so twenty begun and ten said still counts.
+     */
+    val partialFlow: StateFlow<Set<String>> = partialState.asStateFlow()
+
+    fun markPartial(type: SessionType, date: LocalDate) {
+        val key = Streaks.key(date, type)
+        if (key in partialState.value) return
+        val partial = (partialState.value + key).sorted().takeLast(800).toSet()
+        prefs.edit().putStringSet(KEY_PARTIAL, partial).apply()
+        partialState.value = partial
+    }
 
     val pendingFlow: StateFlow<PendingSession?> = pendingState.asStateFlow()
 
@@ -289,6 +304,7 @@ class SessionState private constructor(context: Context) {
         private const val KEY_PROGRESS_FOR = "progress_for"
         private const val KEY_PAGE = "page"
         private const val KEY_HISTORY = "history"
+        private const val KEY_PARTIAL = "partial"
         private const val KEY_FAVORITES = "favorites"
         private const val KEY_TIMES = "completion_times"
         private const val KEY_COLLECTION_LOG = "collection_log"

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <string name="goal_title">Ebumnuche ọgụgụ</string>
+    <string name="goal_read">Gụọ</string>
+    <string name="goal_unit_pages">Peeji</string>
+    <string name="goal_unit_juz">Juz</string>
+    <string name="goal_unit_portions">Akụkụ</string>
+    <string name="goal_unit_quran">Kur\'an</string>
+    <plurals name="goal_what_pages">
+        <item quantity="one">peeji %1$d</item>
+        <item quantity="other">peeji %1$d</item>
+    </plurals>
+    <plurals name="goal_what_juz">
+        <item quantity="one">juz %1$d</item>
+        <item quantity="other">juz %1$d</item>
+    </plurals>
+    <string name="goal_what_quran_once">Kur\'an niile</string>
+    <string name="goal_what_quran">Kur\'an niile ugboro %1$d</string>
+    <string name="goal_what_portions_none">ihe ị họọrọ</string>
+    <plurals name="goal_what_portions">
+        <item quantity="one">akụkụ %1$d</item>
+        <item quantity="other">akụkụ %1$d</item>
+    </plurals>
+    <string name="goal_when_daily">kwa ụbọchị</string>
+    <string name="goal_when_week">n\'izu a</string>
+    <string name="goal_when_month">n\'ọnwa a</string>
+    <string name="goal_when_before_ramadan">tupu Ramadan</string>
+    <string name="goal_when_ramadan">na Ramadan</string>
+    <string name="goal_when_date">tupu %1$s</string>
+    <string name="goal_when_pick_date">tupu otu ụbọchị…</string>
+    <string name="goal_portions_choose">Họrọ</string>
+    <string name="goal_portions_hint">Surah, juz ma ọ bụ hizb, a gụchara</string>
+    <plurals name="goal_pace">
+        <item quantity="one">Ihe dịka peeji %1$d kwa ụbọchị, ruo %2$s</item>
+        <item quantity="other">Ihe dịka peeji %1$d kwa ụbọchị, ruo %2$s</item>
+    </plurals>
+    <string name="goal_pace_daily">Kwa ụbọchị, na-enweghị ụbọchị njedebe</string>
+    <string name="goal_pace_pick">Họrọ ihe ị ga-agụ ka ịhụ ijere</string>
+    <string name="goal_starts_on">Ọ na-amalite na Ramadan, na %1$s</string>
+    <string name="goal_replaces">Ọ na-anọchi %1$s</string>
+    <string name="goal_start">Malite ebumnuche a</string>
+    <string name="goal_end">Kwụsị ebumnuche ugbu a</string>
+    <string name="goal_choose_date">Gụcha ya tupu</string>
+    <string name="goal_set_date">Họrọ ụbọchị</string>
+    <plurals name="goal_name_daily">
+        <item quantity="one">Peeji %1$d kwa ụbọchị</item>
+        <item quantity="other">Peeji %1$d kwa ụbọchị</item>
+    </plurals>
+    <plurals name="goal_name_juz_daily">
+        <item quantity="one">Juz %1$d kwa ụbọchị</item>
+        <item quantity="other">Juz %1$d kwa ụbọchị</item>
+    </plurals>
+    <string name="goal_named">%1$s · %2$s</string>
+    <plurals name="goal_today_left">
+        <item quantity="one">Peeji %1$d ọzọ taa</item>
+        <item quantity="other">Peeji %1$d ọzọ taa</item>
+    </plurals>
+    <string name="goal_today_done">Emechaala ọgụgụ taa</string>
+    <plurals name="goal_starts_in">
+        <item quantity="one">Ọ na-amalite echi</item>
+        <item quantity="other">Ọ na-amalite n\'ime ụbọchị %1$d</item>
+    </plurals>
+    <string name="goal_complete">Emechaala, alhamdulillah. Tọọ ebumnuche ọhụrụ</string>
+    <string name="goal_overdue">Oge agafeela. Tọọ ebumnuche ọhụrụ</string>
+    <string name="goal_progress">%1$d n\'ime peeji %2$d</string>
+    <plurals name="goal_read_today">
+        <item quantity="one">Peeji %1$d a gụrụ taa</item>
+        <item quantity="other">Peeji %1$d a gụrụ taa</item>
+    </plurals>
+    <string name="goal_none_today">A gụbeghị ihe ọ bụla taa</string>
+    <plurals name="goal_days_left">
+        <item quantity="one">ụbọchị ikpeazụ</item>
+        <item quantity="other">ụbọchị %1$d fọdụrụ</item>
+    </plurals>
+    <string name="goal_open_page">Mepee mushaf</string>
+    <string name="portion_title">Ihe a ga-agụ</string>
+    <string name="portion_surahs">Surah</string>
+    <string name="portion_juz">Juz</string>
+    <string name="portion_hizb">Hizb</string>
+    <string name="portion_none">Ahọrọbeghị ihe ọ bụla</string>
+    <plurals name="portion_count">
+        <item quantity="one">A họọrọ %1$d · peeji %2$d</item>
+        <item quantity="other">A họọrọ %1$d · peeji %2$d</item>
+    </plurals>
+    <plurals name="portion_meta">
+        <item quantity="one">Site na %1$s · peeji %2$d</item>
+        <item quantity="other">Site na %1$s · peeji %2$d</item>
+    </plurals>
+    <string name="portion_hizb_n">Hizb %1$d</string>
+</resources>

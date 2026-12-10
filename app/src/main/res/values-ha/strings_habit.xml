@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- Before the adhkaar time ends, with a streak going. %1$d = days in the streak. -->
+    <plurals name="nudge_streak_title">
+        <item quantity="one">Kiyaye jerin kwanakinka na kwana %1$d</item>
+        <item quantity="other">Kiyaye jerin kwanakinka na kwanaki %1$d</item>
+    </plurals>
+    <!-- %1$s = when the time ends, e.g. 7:50 PM. -->
+    <string name="nudge_streak_text_morning">Azkar ɗinka na safe a buɗe suke har zuwa %1$s. Mintuna kaɗan sun isa.</string>
+    <string name="nudge_streak_text_evening">Azkar ɗinka na yamma a buɗe suke har zuwa %1$s. Mintuna kaɗan sun isa.</string>
+    <string name="nudge_open_morning">Azkar ɗinka na safe har yanzu a buɗe suke</string>
+    <string name="nudge_open_evening">Azkar ɗinka na yamma har yanzu a buɗe suke</string>
+    <!-- %1$s = when the time ends. -->
+    <string name="nudge_open_text">Har zuwa %1$s. Mintuna kaɗan sun isa.</string>
+    <!-- The morning reminder's words after a day slipped. -->
+    <string name="nudge_comeback_one">Jiya ta wuce ba a yi ba. Sake farawa yau: mintuna kaɗan sun isa.</string>
+    <string name="nudge_comeback_more">Kwanaki kaɗan sun wuce. Ka dawo a hankali: fara da azkar na safiyar yau.</string>
+    <!-- %1$d = adhkaar in this morning's (lighter) set, %2$d = about how many minutes. -->
+    <string name="nudge_comeback_short">Kwanaki kaɗan sun wuce. Ka dawo a hankali: azkar %1$d a safiyar yau, kusan minti %2$d.</string>
+    <!-- A grace day is holding the streak. %1$d = days in the streak. -->
+    <plurals name="lapse_grace_title">
+        <item quantity="one">Jerin kwanakinka na kwana %1$d yana kan ranar sassauci</item>
+        <item quantity="other">Jerin kwanakinka na kwanaki %1$d yana kan ranar sassauci</item>
+    </plurals>
+    <string name="lapse_grace_text">Ba a yi komai ba tsawon kwanaki biyu, don haka ranar sassauci tana riƙe da jerin kwanakinka. Ka kiyaye yau, zai ci gaba.</string>
+    <!-- The streak just ended. %1$d = how long it was. -->
+    <plurals name="lapse_ended_title">
+        <item quantity="one">Jerin kwanakinka na kwana %1$d ya ƙare</item>
+        <item quantity="other">Jerin kwanakinka na kwanaki %1$d ya ƙare</item>
+    </plurals>
+    <!-- When a mend was already used in the last 30 days: no promise of one. -->
+    <string name="lapse_ended_text_no_mend">Kwanaki biyu na shiru sun kawo ƙarshensa. Sabo yana farawa da azkar na yau.</string>
+    <string name="lapse_ended_text">Kwanaki biyu na shiru sun kawo ƙarshensa, amma ana iya gyara shi: karanta azkar na safe da na yamma yau da gobe.</string>
+    <string name="lapse_two_title">Kwanaki biyu babu azkar ɗinka</string>
+    <string name="lapse_two_text">Yana zamewa a hankali, rana bayan rana. Faɗi zikiri ɗaya yau, ranar ta kiyayu.</string>
+    <string name="lapse_two_text_goal">Azkar ɗinka da Alƙur\'aninka sun jira kwanaki biyu. Zikiri ɗaya ko shafi ɗaya yau zai kiyaye ranar.</string>
+    <string name="lapse_three_title">Yanzu kwanaki uku</string>
+    <string name="lapse_three_text">Kwanaki uku babu azkar ɗinka. Kada barin su ya zama ɗabi\'a: faɗi zikiri ɗaya yau.</string>
+    <string name="lapse_three_text_goal">Kwanaki uku babu azkar ɗinka ko Alƙur\'aninka. Kada barin su ya zama ɗabi\'a: zikiri ɗaya ko shafi ɗaya yau.</string>
+    <!-- %1$d = days with nothing done. -->
+    <plurals name="lapse_days_title">
+        <item quantity="one">Kwana %1$d babu azkar ɗinka</item>
+        <item quantity="other">Kwanaki %1$d babu azkar ɗinka</item>
+    </plurals>
+    <string name="lapse_few_text_shield">Azkar na safe garkuwa ne ga rana, kuma kwanaki %1$d ke nan babu su. Ka dawo da su a safiyar yau.</string>
+    <string name="lapse_few_text_back">Ka ɗan yi sakaci. Mintuna kaɗan yau, kuma ka dawo kan hanya.</string>
+    <string name="lapse_week_title">Mako guda ba ka nan</string>
+    <string name="lapse_two_weeks_title">Makonni biyu ba ka nan</string>
+    <string name="lapse_week_text_hadith">“Mafi soyuwar ayyuka ga Allah su ne waɗanda ake dawwama a kansu, ko da kaɗan ne.” Sake farawa da kaɗan: zama ɗaya yau.</string>
+    <string name="lapse_week_text_sky">Sararin samaniyarka ya yi duhu tsawon dare %1$d. Kunna tauraro yau da zama ɗaya.</string>
+    <string name="lapse_long_text">Ba a makara ba. Allah Ya ce: “Ku ambace Ni, In ambace ku.” (Suratul Baƙara 2:152)</string>
+    <string name="lapse_month_text">Duk lokacin da ka dawo, ƙofa a buɗe take. Fara da Ayatul Kursiyyu a safiyar yau; hakan ya isa.</string>
+    <!-- The adhkaar are kept but the Qur'an goal is left. %1$d = days without reading. -->
+    <string name="lapse_quran_two_title">Burinka na Alƙur\'ani yana jiranka</string>
+    <string name="lapse_quran_two_text">Kwanaki biyu babu karatu. Ka kiyaye azkar ɗinka; ƙara shafi ɗaya kacal yau.</string>
+    <plurals name="lapse_quran_title">
+        <item quantity="one">Kwana %1$d babu burinka na Alƙur\'ani</item>
+        <item quantity="other">Kwanaki %1$d babu burinka na Alƙur\'ani</item>
+    </plurals>
+    <string name="lapse_quran_text_few">An kiyaye azkar ɗinka, madalla. Alƙur\'aninka ya jira kwanaki %1$d: karanta shafi ɗaya yau.</string>
+    <string name="lapse_quran_text_week">“Ku karanta Alƙur\'ani, domin zai zo Ranar Alƙiyama yana mai ceto ga ma\'abotansa.” (Muslim 804) Shafi ɗaya yau.</string>
+    <!-- Mending a broken streak (Habit.mend): two days in full bring it back. %1$d = the streak lost. -->
+    <plurals name="mend_title">
+        <item quantity="one">Gyara jerin kwanakinka na kwana %1$d</item>
+        <item quantity="other">Gyara jerin kwanakinka na kwanaki %1$d</item>
+    </plurals>
+    <string name="mend_text_start">Karanta azkar na safe da na yamma yau da gobe, kuma jerin kwanakinka zai dawo.</string>
+    <string name="mend_text_today_done">An kiyaye yau gaba ɗaya. Yi haka gobe, jerin kwanakinka zai dawo.</string>
+    <string name="mend_text_yesterday_done">An kiyaye jiya gaba ɗaya. Kiyaye yau gaba ɗaya, jerin kwanakinka zai dawo.</string>
+    <!-- On Today, after days that slipped. -->
+    <string name="comeback_title_one">Sake farawa yau</string>
+    <string name="comeback_text_one">Jiya ta wuce ba a yi ba. Azkar na yau za su sake fara jerin kwanakinka.</string>
+    <string name="comeback_title_more">Ka dawo a hankali</string>
+    <!-- After three or more days away. -->
+    <string name="comeback_title_welcome">Barka da dawowa</string>
+    <string name="comeback_text_welcome">Babu ramawa. Fara da zama ɗaya yau.</string>
+    <string name="comeback_text_welcome_lighter">Babu ramawa. Azkar ɗinka sun yi sauƙi a yanzu, kuma za su ƙaru yayin da kake kiyaye su.</string>
+    <string name="comeback_hadith">“Ku ɗauki abin da za ku iya dawwama a kai; Allah ba Ya gajiya sai kun gaji.”</string>
+    <string name="comeback_hadith_ref">al-Bukhari 43</string>
+    <!-- %1$d = days missed in a row. -->
+    <plurals name="comeback_text_more">
+        <item quantity="one">Kwana %1$d ke nan. Fara da zama ɗaya yau; sauran za su biyo baya.</item>
+        <item quantity="other">Kwanaki %1$d ke nan. Fara da zama ɗaya yau; sauran za su biyo baya.</item>
+    </plurals>
+    <!-- On Today before Ramadan (and in its first days) while no goal is set for it. %1$d = days to go. -->
+    <plurals name="ramadan_in">
+        <item quantity="one">Ramadan nan da kwana %1$d</item>
+        <item quantity="other">Ramadan nan da kwanaki %1$d</item>
+    </plurals>
+    <string name="ramadan_begun">Ramadan ya kama</string>
+    <string name="ramadan_goal_title">Saita burinka na Alƙur\'ani a Ramadan</string>
+    <string name="ramadan_goal_text">Juz\'i ɗaya a rana yana sauke Alƙur\'ani gaba ɗaya a cikin watan. Zaɓi abin da za ka iya dawwama a kai.</string>
+</resources>

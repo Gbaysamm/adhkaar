@@ -164,4 +164,16 @@
     <string name="widget_tomorrow">Echi</string>
     <!-- After the countdown: "6:52 left". -->
     <string name="today_now_prayer">Ugbu a</string>
+    <string name="insights_section_adhkaar">Adhkaar</string>
+    <string name="insights_section_quran">Kur\'an</string>
+    <plurals name="insights_quran_streak">
+        <item quantity="one">Ụbọchị ọgụgụ n\'usoro</item>
+        <item quantity="other">Ụbọchị ọgụgụ n\'usoro</item>
+    </plurals>
+    <string name="insights_quran_pages_month">Peeji n\'ọnwa a</string>
+    <string name="insights_quran_30_days">Ụbọchị 30 gara aga</string>
+    <plurals name="insights_quran_best">
+        <item quantity="one">Usoro kacha ogologo: ụbọchị %1$d</item>
+        <item quantity="other">Usoro kacha ogologo: ụbọchị %1$d</item>
+    </plurals>
 </resources>

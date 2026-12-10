@@ -16,6 +16,7 @@ object AlarmScheduler {
     private const val TEST_REQUEST = 901
     private const val CALENDAR_REQUEST = 903
     private const val FRIDAY_REQUEST = 904
+    private const val RAMADAN_REQUEST = 905
     private const val AFTER_SALAH_REQUEST = 905
     private const val BEDTIME_REQUEST = 906
     private const val RERING_REQUEST = 907
@@ -50,6 +51,7 @@ object AlarmScheduler {
         scheduleSalahReminders(context)
         scheduleQuran(context)
         org.adhkaar.app.session.HabitNudges.schedule(context)
+        org.adhkaar.app.data.Recap.schedule(context)
     }
 
     /**
@@ -193,11 +195,24 @@ object AlarmScheduler {
         val settings = SettingsStore.get(context).current
         val check = broadcast(context, CALENDAR_REQUEST, SessionAlarmReceiver.ACTION_CALENDAR)
         val friday = broadcast(context, FRIDAY_REQUEST, SessionAlarmReceiver.ACTION_FRIDAY)
+        val ramadan = ramadanIntent(context, null)
         if (!settings.calendarReminders) {
             am.cancel(check)
             am.cancel(friday)
+            am.cancel(ramadan)
             return
         }
+        // Ramadan: the next suhoor or iftar note (the 20:00 check reschedules it every day, so the
+        // first one is set on the eve).
+        val note = if (!settings.ramadanReminders) null else org.adhkaar.app.data.Ramadan.nextNote(
+            java.time.LocalDateTime.now(),
+            isFast = { org.adhkaar.app.data.MoonSighting.hijriFor(context, it, settings).month == 9 },
+            timesOn = { org.adhkaar.app.data.Ramadan.times(settings, it).let { (f, m, _) -> f to m } },
+            nightAfter = { org.adhkaar.app.data.Ramadan.nightAfter(org.adhkaar.app.data.MoonSighting.hijriFor(context, it.plusDays(1), settings)) },
+            ishaOn = { org.adhkaar.app.data.Ramadan.isha(settings, it) },
+        )
+        if (note == null) am.cancel(ramadan)
+        else setWakeup(context, note.second.atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli(), ramadanIntent(context, note.first))
         val now = ZonedDateTime.now()
         fun nextAt(minuteOfDay: Int, matches: (ZonedDateTime) -> Boolean): Long {
             var t = now.withHour(minuteOfDay / 60).withMinute(minuteOfDay % 60).withSecond(0).withNano(0)
@@ -207,6 +222,16 @@ object AlarmScheduler {
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextAt(CALENDAR_CHECK_MINUTE) { true }, check)
         setWakeup(context, nextAt(settings.fridayReminderMinute) { it.dayOfWeek == java.time.DayOfWeek.FRIDAY }, friday)
     }
+
+    /** One alarm for the Ramadan notes; it holds only the next, with which it is in the extras. */
+    private fun ramadanIntent(context: Context, note: org.adhkaar.app.data.Ramadan.Note?): PendingIntent =
+        PendingIntent.getBroadcast(
+            context, RAMADAN_REQUEST,
+            Intent(context, SessionAlarmReceiver::class.java)
+                .setAction(SessionAlarmReceiver.ACTION_RAMADAN)
+                .apply { if (note != null) putExtra(SessionAlarmReceiver.EXTRA_NOTE, note.name) },
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
 
     private fun broadcast(context: Context, requestCode: Int, action: String): PendingIntent =
         PendingIntent.getBroadcast(

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <plurals name="quran_notif_daily_title">
+        <item quantity="one">Àkókò Kùránì òní: ojú-ìwé %1$d</item>
+        <item quantity="other">Àkókò Kùránì òní: ojú-ìwé %1$d</item>
+    </plurals>
+    <string name="quran_notif_daily_text">Ẹ tẹ̀ ẹ́ láti kà láti ojú-ìwé %1$d. A ó ka ojú-ìwé kọ̀ọ̀kan bí ẹ ti ń kà á.</string>
+    <plurals name="quran_notif_behind_text">
+        <item quantity="one">Ẹ ti kù sẹ́yìn ní ojú-ìwé %1$d. Bí ẹ bá ń ka %2$d lójúmọ́ láti òní, ẹ ó ṣì parí lásìkò.</item>
+        <item quantity="other">Ẹ ti kù sẹ́yìn ní ojú-ìwé %1$d. Bí ẹ bá ń ka %2$d lójúmọ́ láti òní, ẹ ó ṣì parí lásìkò.</item>
+    </plurals>
+    <string name="quran_notif_mulk_title">Surah al-Mulk kí ẹ tó sùn</string>
+    <string name="quran_notif_mulk_text">Ànọ́bì ﷺ kì í sùn títí yóò fi ka Surah al-Mulk (at-Tirmidhi 2892). Ẹ tẹ̀ ẹ́ láti kà á.</string>
+    <string name="quran_held_title">Kùránì òní</string>
+    <string name="quran_held_text">Kíkà yín ń dúró dè yín · ojú-ìwé díẹ̀, ẹ ó sì parí</string>
+    <string name="quran_held_cover">Ojú-ìwé Kùránì</string>
+    <string name="quran_pause">Dá dúró</string>
+    <string name="quran_pause_title">Dá kíkà dúró</string>
+    <string name="quran_pause_hint">Kíkà náà yóò padà nígbà tí ìdádúró bá parí.</string>
+    <string name="quran_pause_none">Ìránlétí náà yóò parí láìpẹ́. Ẹ ka díẹ̀ sí i, yóò sì fi yín sílẹ̀.</string>
+    <!-- %1$d = minutes. -->
+    <string name="quran_pause_for">Fún ìṣẹ́jú %1$d</string>
+    <string name="settings_quran_reminder">Kùránì ojoojúmọ́</string>
+    <string name="settings_quran_hint">Ìránlétí fún kíkà òní</string>
+    <string name="settings_quran_between">Ní àkókò àìròtẹ́lẹ̀, %1$s – %2$s</string>
+    <string name="collection_mode_hint_quran">Jẹ́jẹ́ jẹ́ ìfitónilétí. Ojú-ìbojú kíkún yóò mú ojú-ìwé náà wá, ẹ sì lè pa á dé. Títìpa yóò mú un dúró fún wákàtí kan ó pọ̀ jù, títí ẹ ó fi ka ìpín ti òní; ẹ lè dá a dúró.</string>
+    <string name="quran_set_level">Bí yóò ṣe rán yín létí</string>
+    <!-- %1$s = what's missing, e.g. "Usage access, Display over other apps". -->
+    <string name="quran_lockdown_needs">Títìpa nílò %1$s. Ẹ tẹ̀ ẹ́ láti gbà á láàyè.</string>
+</resources>

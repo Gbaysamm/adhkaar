@@ -49,6 +49,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Brightness2
 import androidx.compose.material.icons.rounded.Calculate
@@ -167,6 +171,37 @@ fun SettingsScreen(onOpenSetup: () -> Unit, onOpenPrayerTimes: () -> Unit, onOpe
             )
         }
 
+        // Your pace: how to begin again, and whether the sessions may ever grow lighter.
+        GroupTitle(stringResource(R.string.settings_group_pace))
+        val pace = remember { org.adhkaar.app.data.PaceStore.get(context) }
+        var paceStart by remember { mutableStateOf(pace.start) }
+        var paceAlways by remember { mutableStateOf(pace.always) }
+        PaceOptions(paceStart) { s -> paceStart = s; pace.begin(s) }
+        Spacer(Modifier.height(Space.m))
+        GlassSwitchRow(stringResource(R.string.settings_pace_always), paceAlways, Modifier.padding(horizontal = Space.xs)) { on ->
+            paceAlways = on
+            pace.always = on
+            if (on) paceStart = org.adhkaar.app.data.PaceStore.Start.COMPLETE
+        }
+        Text(stringResource(R.string.settings_pace_always_hint), style = Type.caption, modifier = Modifier.padding(top = Space.xs, start = Space.xs))
+        // Your essentials: what every set keeps.
+        var choosingEssentials by remember { mutableStateOf(false) }
+        var essentialsCount by remember { mutableStateOf(pace.essentials.size to pace.essentialsChosen) }
+        Spacer(Modifier.height(Space.m))
+        SettingsGroup(Modifier.testTag("essentials_row")) {
+            SettingsRow(
+                stringResource(R.string.settings_essentials),
+                if (essentialsCount.second) pluralStringResource(R.plurals.settings_essentials_chosen, essentialsCount.first, essentialsCount.first)
+                else stringResource(R.string.settings_essentials_recommended, essentialsCount.first),
+                Icons.Rounded.Shield,
+                onClick = { choosingEssentials = true },
+            )
+        }
+        if (choosingEssentials) EssentialsScreen {
+            choosingEssentials = false
+            essentialsCount = pace.essentials.size to pace.essentialsChosen
+        }
+
         SessionType.entries.forEach { type ->
             GroupTitle(stringResource(if (type == SessionType.MORNING) R.string.settings_group_morning else R.string.settings_group_evening))
             ScheduleGroup(type, settings.schedule(type)) { updated ->
@@ -271,7 +306,19 @@ fun SettingsScreen(onOpenSetup: () -> Unit, onOpenPrayerTimes: () -> Unit, onOpe
                 SettingsRow(stringResource(R.string.settings_friday_reminder), stringResource(R.string.settings_friday_reminder_hint), Icons.Rounded.Mosque, onClick = { fridayPicker = true }, trailing = {
                     ValueText(formatTime(context, ZonedDateTime.now().withHour(settings.fridayReminderMinute / 60).withMinute(settings.fridayReminderMinute % 60)))
                 })
+                RowDivider()
+                SettingsRow(stringResource(R.string.settings_ramadan_reminders), stringResource(R.string.settings_ramadan_reminders_hint), Icons.Rounded.NightsStay, trailing = {
+                    GlassSwitch(settings.ramadanReminders, { v -> updateSettings(context) { it.copy(ramadanReminders = v) } })
+                })
             }
+            RowDivider()
+            SettingsRow(stringResource(R.string.settings_recap_notes), stringResource(R.string.settings_recap_notes_hint), Icons.Rounded.AutoAwesome, trailing = {
+                GlassSwitch(settings.recapNotes, { v -> updateSettings(context) { it.copy(recapNotes = v) } })
+            })
+            RowDivider()
+            SettingsRow(stringResource(R.string.settings_progress_notes), stringResource(R.string.settings_progress_notes_hint), Icons.Rounded.EmojiEvents, trailing = {
+                GlassSwitch(settings.progressNotes, { v -> updateSettings(context) { it.copy(progressNotes = v) } })
+            })
         }
 
         GroupTitle(stringResource(R.string.settings_group_hijri))
@@ -328,6 +375,10 @@ fun SettingsScreen(onOpenSetup: () -> Unit, onOpenPrayerTimes: () -> Unit, onOpe
             RowDivider()
             SettingsRow(stringResource(R.string.settings_auto_advance), stringResource(R.string.settings_auto_advance_hint), Icons.Rounded.SkipNext, trailing = {
                 GlassSwitch(settings.autoAdvance, { v -> updateSettings(context) { it.copy(autoAdvance = v) } })
+            })
+            RowDivider()
+            SettingsRow(stringResource(R.string.settings_volume_count), stringResource(R.string.settings_volume_count_hint), Icons.Rounded.TouchApp, trailing = {
+                GlassSwitch(settings.volumeKeysCount, { v -> updateSettings(context) { it.copy(volumeKeysCount = v) } })
             })
             RowDivider()
             SettingsRow(stringResource(R.string.settings_auto_play), stringResource(R.string.settings_auto_play_hint), Icons.Rounded.GraphicEq, trailing = {

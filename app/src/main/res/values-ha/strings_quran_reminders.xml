@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- The daily Qur'an reminder. %1$d = pages still to read today. -->
+    <plurals name="quran_notif_daily_title">
+        <item quantity="one">Lokacin Alƙur\'anin yau: shafi %1$d</item>
+        <item quantity="other">Lokacin Alƙur\'anin yau: shafuka %1$d</item>
+    </plurals>
+    <!-- %1$d = the page it opens at. -->
+    <string name="quran_notif_daily_text">Taɓa don karantawa daga shafi %1$d. Kowane shafi yana ƙidayuwa yayin da kake karanta shi.</string>
+    <!-- Behind an even pace on a goal with an end date. %1$d = pages behind, %2$d = today's pages, which catch up. -->
+    <plurals name="quran_notif_behind_text">
+        <item quantity="one">Ka yi baya da shafi %1$d. Karanta %2$d a rana daga yau, za ka gama a kan lokaci.</item>
+        <item quantity="other">Ka yi baya da shafuka %1$d. Karanta %2$d a rana daga yau, za ka gama a kan lokaci.</item>
+    </plurals>
+    <!-- Surah al-Mulk at night. -->
+    <string name="quran_notif_mulk_title">Suratul Mulk kafin ka yi barci</string>
+    <string name="quran_notif_mulk_text">Annabi ﷺ ba ya barci sai ya karanta Suratul Mulk (at-Tirmidhi 2892). Taɓa don karanta ta.</string>
+    <!-- The day's Qur'an held as a pop-up or under Lockdown. -->
+    <string name="quran_held_title">Alƙur\'anin yau</string>
+    <string name="quran_held_text">Karatunka yana jiranka · shafuka kaɗan, sannan ka gama</string>
+    <!-- Fills "Your %1$s are waiting" on the Lockdown cover. -->
+    <string name="quran_held_cover">Shafukan Alƙur\'ani</string>
+    <string name="quran_pause">Dakata</string>
+    <string name="quran_pause_title">Dakatar da karatun</string>
+    <string name="quran_pause_hint">Karatun zai dawo idan dakatarwar ta ƙare.</string>
+    <string name="quran_pause_none">Tunatarwar za ta ƙare nan ba da daɗewa ba. Ƙara karantawa kaɗan, za ta sake ka.</string>
+    <!-- %1$d = minutes. -->
+    <string name="quran_pause_for">Na minti %1$d</string>
+    <!-- The day's Qur'an in the main Settings, beside the adhkaar reminders. -->
+    <string name="settings_quran_reminder">Alƙur\'ani na yau da kullum</string>
+    <string name="settings_quran_hint">Tunatarwa don karatun yau</string>
+    <!-- %1$s and %2$s = times. -->
+    <string name="settings_quran_between">A lokacin bazata, %1$s – %2$s</string>
+    <string name="collection_mode_hint_quran">Sassauƙa sanarwa ce kawai. Cikakken allo yana kawo shafin a gaba, kuma za ka iya rufe shi. Kulle yana riƙe shi har zuwa awa ɗaya, har sai an karanta kason yau; za ka iya dakatar da shi.</string>
+    <string name="quran_set_level">Yadda yake tunatar da kai</string>
+    <!-- Under the Qur'an reminder's level when Lockdown can't work yet. %1$s = what's missing, e.g. "Usage access, Display over other apps". -->
+    <string name="quran_lockdown_needs">Kulle yana buƙatar %1$s. Taɓa don ba da izini.</string>
+</resources>

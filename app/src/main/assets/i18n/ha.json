@@ -1,0 +1,525 @@
+{
+  "language": "ha",
+  "source": "Draft translation (AI-assisted), pending review",
+  "reviewedBy": "",
+  "adhkaar": {
+    "ayat_al_kursi": {
+      "title": "Ayatul Kursiyyu",
+      "translation": "Allah, babu abin bautawa da gaskiya sai Shi, Rayayye, Mai tsayuwa da kome. Gyangyaɗi ba ya kama Shi, kuma barci ba ya kama Shi. Nasa ne abin da ke cikin sammai da abin da ke cikin ƙasa. Wane ne wanda zai yi ceto a wurinsa face da izninsa? Yana sanin abin da ke gabansu da abin da ke bayansu, kuma ba su kewaye da kome daga saninsa face abin da Ya so. Kursiyyunsa ya yalwaci sammai da ƙasa, kuma kiyaye su ba ya nauyaya Shi. Kuma Shi ne Maɗaukaki, Mai girma.",
+      "virtue": "Wanda ya karanta ta da safe za a kiyaye shi daga aljannu har yamma, wanda kuma ya karanta ta da yamma za a kiyaye shi har safiya."
+    },
+    "al_ikhlas": {
+      "title": "Suratul Ikhlas",
+      "translation": "Da sunan Allah Mai rahama, Mai jinƙai. Ka ce: Shi ne Allah, Makaɗaici. Allah ne Wanda ake nufa da buƙata. Bai haifa ba, kuma ba a haife Shi ba. Kuma babu ɗaya da ya kasance tamka a gare Shi.",
+      "virtue": "Karanta surorin Ƙul guda uku sau uku safe da yamma zai isar maka daga kome."
+    },
+    "al_falaq": {
+      "title": "Suratul Falaƙ",
+      "translation": "Da sunan Allah Mai rahama, Mai jinƙai. Ka ce: Ina neman tsari ga Ubangijin safiya, daga sharrin abin da Ya halitta, da sharrin dare idan ya yi duhu, da sharrin masu tofi a cikin ƙulle-ƙulle, da sharrin mai hassada idan ya yi hassada."
+    },
+    "an_nas": {
+      "title": "Suratun Nas",
+      "translation": "Da sunan Allah Mai rahama, Mai jinƙai. Ka ce: Ina neman tsari ga Ubangijin mutane, Mamallakin mutane, Abin bautawar mutane, daga sharrin mai sanya waswasi, mai ɓoyewa, wanda ke sanya waswasi a cikin ƙirazan mutane, daga aljannu da mutane."
+    },
+    "asbahna_al_mulk": {
+      "title": "Mulki na Allah ne",
+      "translation": "Mun wayi gari, kuma mulki ya wayi gari ga Allah, kuma godiya ta tabbata ga Allah. Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya; Nasa ne mulki, Nasa ne godiya, kuma Shi Mai iko ne a kan kome. Ya Ubangijina, ina roƙonka alherin wannan rana da alherin abin da ke bayanta, kuma ina neman tsarinka daga sharrin wannan rana da sharrin abin da ke bayanta. Ya Ubangijina, ina neman tsarinka daga kasala da muguntar tsufa. Ya Ubangijina, ina neman tsarinka daga azaba a cikin Wuta da azaba a cikin kabari.",
+      "translationEvening": "Mun yi maraice, kuma mulki ya yi maraice ga Allah, kuma godiya ta tabbata ga Allah. Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya; Nasa ne mulki, Nasa ne godiya, kuma Shi Mai iko ne a kan kome. Ya Ubangijina, ina roƙonka alherin wannan dare da alherin abin da ke bayansa, kuma ina neman tsarinka daga sharrin wannan dare da sharrin abin da ke bayansa. Ya Ubangijina, ina neman tsarinka daga kasala da muguntar tsufa. Ya Ubangijina, ina neman tsarinka daga azaba a cikin Wuta da azaba a cikin kabari."
+    },
+    "bika_asbahna": {
+      "title": "Da Kai muke rayuwa da mutuwa",
+      "translation": "Ya Allah, da Kai muka wayi gari, da Kai muka yi maraice, da Kai muke rayuwa, da Kai muke mutuwa, kuma zuwa gare Ka ne tashinmu.",
+      "translationEvening": "Ya Allah, da Kai muka yi maraice, da Kai muka wayi gari, da Kai muke rayuwa, da Kai muke mutuwa, kuma zuwa gare Ka ne makomarmu."
+    },
+    "sayyid_al_istighfar": {
+      "title": "Sayyidul Istigfari",
+      "translation": "Ya Allah, Kai ne Ubangijina; babu abin bautawa da gaskiya sai Kai. Ka halicce ni, kuma ni bawanka ne, kuma ina kan alƙawarinka da wa'adinka gwargwadon ikona. Ina neman tsarinka daga sharrin abin da na aikata. Ina furta ni'imarka a gare ni, kuma ina furta zunubina, saboda haka Ka gafarta mini, domin babu mai gafarta zunubai sai Kai.",
+      "virtue": "Wanda ya faɗe shi da rana yana mai yaƙini da shi, sannan ya mutu kafin yamma, yana cikin ƴan Aljanna; haka ma da dare."
+    },
+    "ushhiduka": {
+      "title": "Ina shaida Ka",
+      "translation": "Ya Allah, lallai na wayi gari ina shaida Ka, kuma ina shaida masu ɗauke da Al'arshinka, da mala'ikunka, da dukkan halittunka, cewa Kai ne Allah, babu abin bautawa da gaskiya sai Kai, Kai kaɗai, ba Ka da abokin tarayya, kuma cewa Muhammadu bawanka ne kuma Manzonka.",
+      "translationEvening": "Ya Allah, lallai na yi maraice ina shaida Ka, kuma ina shaida masu ɗauke da Al'arshinka, da mala'ikunka, da dukkan halittunka, cewa Kai ne Allah, babu abin bautawa da gaskiya sai Kai, Kai kaɗai, ba Ka da abokin tarayya, kuma cewa Muhammadu bawanka ne kuma Manzonka.",
+      "virtue": "Wanda ya faɗe shi sau ɗaya, Allah zai ƴanta rubu'insa daga Wuta; wanda ya faɗe shi sau biyu, Allah zai ƴanta rabinsa; wanda ya faɗe shi sau uku, Allah zai ƴanta kashi uku cikin huɗu nasa; idan kuma ya faɗe shi sau huɗu, Allah zai ƴanta shi daga Wuta."
+    },
+    "ma_asbaha_bi": {
+      "title": "Kowace ni'ima daga gare Ka take",
+      "translation": "Ya Allah, duk wata ni'ima da na wayi gari da ita, ko wani daga cikin halittunka, daga gare Ka kaɗai take, ba Ka da abokin tarayya; saboda haka yabo duka naka ne, kuma godiya duka taka ce.",
+      "translationEvening": "Ya Allah, duk wata ni'ima da na yi maraice da ita, ko wani daga cikin halittunka, daga gare Ka kaɗai take, ba Ka da abokin tarayya; saboda haka yabo duka naka ne, kuma godiya duka taka ce.",
+      "virtue": "Wanda ya faɗi wannan da safe, haƙiƙa ya yi godiyar ranarsa, wanda kuma ya faɗe shi da yamma, haƙiƙa ya yi godiyar darensa."
+    },
+    "afini_fi_badani": {
+      "title": "Lafiya a jiki, ji da gani",
+      "translation": "Ya Allah, Ka ba ni lafiya a jikina. Ya Allah, Ka ba ni lafiya a jina. Ya Allah, Ka ba ni lafiya a ganina. Babu abin bautawa da gaskiya sai Kai. Ya Allah, ina neman tsarinka daga kafirci da talauci, kuma ina neman tsarinka daga azabar kabari. Babu abin bautawa da gaskiya sai Kai."
+    },
+    "al_afwa_wal_afiyah": {
+      "title": "Afuwa da lafiya",
+      "translation": "Ya Allah, ina roƙonka afuwa da lafiya a duniya da Lahira. Ya Allah, ina roƙonka afuwa da lafiya a addinina, da al'amurana na duniya, da iyalina, da dukiyata. Ya Allah, Ka suturta aibobina, Ka kwantar da tsorona. Ya Allah, Ka kiyaye ni ta gabana da ta bayana, ta damana da ta hagu na, da ta samana, kuma ina neman tsari da girmanka daga a halaka ni ba zato ta ƙasana."
+    },
+    "alim_al_ghayb": {
+      "title": "Masanin gaibu",
+      "translation": "Ya Allah, Masanin gaibu da bayyane, Mahaliccin sammai da ƙasa, Ubangijin kome kuma Mamallakinsa, ina shaidawa cewa babu abin bautawa da gaskiya sai Kai. Ina neman tsarinka daga sharrin raina, da sharrin Shaiɗan da kiransa zuwa ga shirka, da kuma daga in aikata laifi a kan kaina ko in jawo shi ga wani Musulmi."
+    },
+    "bismillah_la_yadurr": {
+      "title": "Da sunan Allah, babu abin da ke cutarwa",
+      "translation": "Da sunan Allah wanda tare da sunansa babu wani abu a ƙasa ko a sama da zai iya cutarwa, kuma Shi ne Mai ji, Masani.",
+      "virtue": "Wanda ya faɗe shi sau uku da safe da yamma, babu abin da zai cuce shi."
+    },
+    "raditu_billahi": {
+      "title": "Na yarda da Allah a matsayin Ubangiji",
+      "translation": "Na yarda da Allah a matsayin Ubangijina, da Musulunci a matsayin addinina, da Muhammadu ﷺ a matsayin Annabina."
+    },
+    "ya_hayyu_ya_qayyum": {
+      "title": "Ya Rayayye, Ya Mai tsayuwa da kome",
+      "translation": "Ya Rayayye, Ya Mai tsayuwa da kome, da rahamarka nake neman taimako. Ka gyara mini al'amurana dukkansu, kuma kada Ka bar ni ga kaina ko da na ƙyaftawar ido."
+    },
+    "asbahna_fathahu": {
+      "title": "Alherin wannan rana",
+      "translation": "Mun wayi gari, kuma a wannan lokaci mulki ya wayi gari ga Allah, Ubangijin talikai. Ya Allah, ina roƙonka alherin wannan rana: buɗinta da nasararta, haskenta da albarkarta da shiriyarta, kuma ina neman tsarinka daga sharrin wannan rana da sharrin abin da ke bayanta.",
+      "translationEvening": "Mun yi maraice, kuma a wannan lokaci mulki ya yi maraice ga Allah, Ubangijin talikai. Ya Allah, ina roƙonka alherin daren yau: buɗinsa da nasararsa, haskensa da albarkarsa da shiriyarsa, kuma ina neman tsarinka daga sharrin daren yau da sharrin abin da ke bayansa."
+    },
+    "fitrat_al_islam": {
+      "title": "A kan fiɗirar Musulunci",
+      "translation": "Mun wayi gari a kan fiɗirar Musulunci, da kalmar ikhlasi, da addinin Annabinmu Muhammadu ﷺ, da tafarkin ubanmu Ibrahim, wanda ya kasance mai karkata zuwa ga gaskiya, Musulmi, kuma bai kasance daga cikin masu shirka ba.",
+      "translationEvening": "Mun yi maraice a kan fiɗirar Musulunci, da kalmar ikhlasi, da addinin Annabinmu Muhammadu ﷺ, da tafarkin ubanmu Ibrahim, wanda ya kasance mai karkata zuwa ga gaskiya, Musulmi, kuma bai kasance daga cikin masu shirka ba."
+    },
+    "hasbiyallah": {
+      "title": "Allah Ya isar mini",
+      "translation": "Allah Ya isar mini; babu abin bautawa da gaskiya sai Shi. A gare Shi na dogara, kuma Shi ne Ubangijin Al'arshi mai girma."
+    },
+    "adada_khalqihi": {
+      "title": "Tsarki ya tabbata ga Allah, gwargwadon adadin halittunsa",
+      "translation": "Tsarki ya tabbata ga Allah, da godiya gare Shi, gwargwadon adadin halittunsa, da gwargwadon yardarsa, da gwargwadon nauyin Al'arshinsa, da gwargwadon tawadar kalmominsa."
+    },
+    "ilman_nafia": {
+      "title": "Ilimi mai amfani",
+      "translation": "Ya Allah, ina roƙonka ilimi mai amfani, da arziki mai kyau, da aiki karɓaɓɓe."
+    },
+    "kalimat_at_tammat": {
+      "title": "Neman tsari da cikakkun kalmomin Allah",
+      "translation": "Ina neman tsari da cikakkun kalmomin Allah daga sharrin abin da Ya halitta.",
+      "virtue": "Wanda ya faɗe shi sau uku da yamma, babu wani harbi (na dabba mai dafi) da zai cuce shi a wannan dare."
+    },
+    "la_ilaha_illallah_10": {
+      "title": "Tahlili",
+      "translation": "Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya. Nasa ne mulki, Nasa ne godiya, kuma Shi Mai iko ne a kan kome."
+    },
+    "tahlil_100": {
+      "title": "Tahlili, sau ɗari",
+      "translation": "Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya; Nasa ne dukkan mulki da yabo, kuma Shi Mai iko ne a kan kome.",
+      "virtue": "Wanda ya faɗi sau ɗari a rana ɗaya: “Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya; Nasa ne mulki, Nasa ne dukkan yabo, kuma Shi Mai iko ne a kan kome,” zai sami ladan ƴanta bayi goma, za a rubuta masa kyawawan ayyuka ɗari, a shafe masa munanan ayyuka ɗari, kuma za a kiyaye shi daga Shaiɗan a wannan rana tun safe har yamma."
+    },
+    "istighfar_100": {
+      "title": "Neman gafara, sau ɗari",
+      "translation": "Ina neman gafarar Allah, kuma ina tuba zuwa gare Shi.",
+      "virtue": "Ya ku mutane, ku tuba zuwa ga Allah. Lallai ni ina tuba zuwa gare Shi sau ɗari a kowace rana."
+    },
+    "subhanallahi_wa_bihamdihi": {
+      "title": "Tasbihi",
+      "translation": "Tsarki ya tabbata ga Allah, da godiya gare Shi.",
+      "virtue": "Babu wanda zai zo Ranar Alƙiyama da abin da ya fi shi, sai wanda ya faɗi irinsa ko ya ƙara a kai."
+    },
+    "salawat_10": {
+      "title": "Salati ga Annabi ﷺ",
+      "translation": "Ya Allah, Ka yi salati da aminci ga Annabinmu Muhammadu."
+    },
+    "salah_istighfar": {
+      "title": "Neman gafara",
+      "translation": "Ina neman gafarar Allah."
+    },
+    "salah_antas_salam": {
+      "title": "Kai ne Aminci",
+      "translation": "Ya Allah, Kai ne Aminci, kuma daga gare Ka aminci yake. Albarkarka ta yawaita, Ya Mai girma da karamci."
+    },
+    "salah_la_mani": {
+      "title": "Babu mai hana abin da Ka bayar",
+      "translation": "Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya. Nasa ne mulki, Nasa ne godiya, kuma Shi Mai iko ne a kan kome. Ya Allah, babu mai hana abin da Ka bayar, babu mai bayar da abin da Ka hana, kuma wadatar mawadaci ba ta amfanar da shi kome a wurinka."
+    },
+    "salah_subhanallah": {
+      "title": "Tasbihi",
+      "translation": "Tsarki ya tabbata ga Allah."
+    },
+    "salah_alhamdulillah": {
+      "title": "Tahmidi",
+      "translation": "Godiya ta tabbata ga Allah."
+    },
+    "salah_allahu_akbar": {
+      "title": "Kabbara",
+      "translation": "Allah ne Mafi girma."
+    },
+    "salah_completing_hundred": {
+      "title": "Cika ɗari",
+      "translation": "Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya. Nasa ne mulki, Nasa ne godiya, kuma Shi Mai iko ne a kan kome."
+    },
+    "after_salah/ayat_al_kursi": {
+      "virtue": "Wanda ya karanta ta bayan kowace sallar farilla, babu abin da zai hana shi shiga Aljanna sai mutuwa."
+    },
+    "after_salah/al_ikhlas": {
+      "virtue": "Karanta surorin Ƙul guda uku bayan kowace sallah; bayan Asuba da Magariba, sau uku kowacce."
+    },
+    "salah_ainni": {
+      "title": "Ka taimake ni in ambace Ka",
+      "translation": "Ya Allah, Ka taimake ni wajen ambatonka, da gode maka, da kyautata bautarka."
+    },
+    "before_sleep/al_ikhlas": {
+      "virtue": "Haɗa tafukan hannayenka, ka karanta surorin Ƙul guda uku, ka tofa a cikinsu, sannan ka shafa iya abin da za ka iya na jikinka. Ka yi haka sau uku."
+    },
+    "before_sleep/ayat_al_kursi": {
+      "virtue": "Mai tsaro daga Allah zai kasance tare da kai, kuma babu wani shaiɗan da zai kusance ka har safiya."
+    },
+    "sleep_amana_rasul": {
+      "title": "Ayoyi biyu na ƙarshen Suratul Baƙara",
+      "translation": "Manzo ya yi imani da abin da aka saukar zuwa gare shi daga Ubangijinsa, haka ma muminai. Kowanne ya yi imani da Allah, da mala'ikunsa, da littattafansa, da manzanninsa: “Ba mu rarrabewa tsakanin kowa daga cikin manzanninsa.” Kuma suka ce: “Mun ji, kuma mun yi biyayya. Muna neman gafararka, Ubangijinmu, kuma zuwa gare Ka makoma take.” Allah ba Ya ɗora wa wani rai face abin da yake iyawa. Tana da abin da ta aikata na alheri, kuma a kanta akwai abin da ta aikata na sharri. “Ubangijinmu, kada Ka kama mu idan mun manta ko mun yi kuskure. Ubangijinmu, kada Ka ɗora mana nauyi kamar yadda Ka ɗora shi a kan waɗanda ke gabaninmu. Ubangijinmu, kada Ka ɗora mana abin da ba mu da ikonsa. Ka yafe mana, Ka gafarta mana, Ka yi mana rahama. Kai ne Majiɓincinmu, saboda haka Ka taimake mu a kan mutane kafirai.”",
+      "virtue": "Wanda ya karanta waɗannan ayoyi biyu da dare, za su isar masa."
+    },
+    "sleep_subhanallah": {
+      "title": "Tasbihi",
+      "translation": "Tsarki ya tabbata ga Allah.",
+      "virtue": "Annabi ﷺ ya koya wa Faɗima da Aliyu wannan: shi ne mafi alheri a gare ku daga mai yi muku hidima."
+    },
+    "sleep_alhamdulillah": {
+      "title": "Tahmidi",
+      "translation": "Godiya ta tabbata ga Allah."
+    },
+    "sleep_allahu_akbar": {
+      "title": "Kabbara",
+      "translation": "Allah ne Mafi girma."
+    },
+    "sleep_bismika_rabbi": {
+      "title": "Da sunanka nake kwanciya",
+      "translation": "Da sunanka, Ubangijina, na kwanta, kuma da Kai nake tashi. Idan Ka riƙe raina, Ka yi mata rahama; idan kuma Ka mayar da ita, Ka kiyaye ta kamar yadda Kake kiyaye bayinka salihai."
+    },
+    "sleep_qini_adhabak": {
+      "title": "Ka kare ni daga azabarka",
+      "translation": "Ya Allah, Ka kare ni daga azabarka a ranar da za Ka tayar da bayinka."
+    },
+    "sleep_aslamtu": {
+      "title": "Na miƙa kaina gare Ka",
+      "translation": "Ya Allah, na miƙa kaina gare Ka, na sallama al'amarina gare Ka, na fuskantar da fuskata gare Ka, kuma na jingina bayana gare Ka, ina mai kwaɗayinka kuma ina mai tsoronka. Babu mafaka kuma babu tsira daga gare Ka sai zuwa gare Ka. Na yi imani da Littafinka wanda Ka saukar, da Annabinka wanda Ka aiko.",
+      "virtue": "Ka sanya shi ya zama abu na ƙarshe da za ka faɗa. Idan ka mutu a wannan dare, ka mutu a kan fiɗira."
+    },
+    "sleep_bismika_amutu": {
+      "title": "Da sunanka nake mutuwa da rayuwa",
+      "translation": "Da sunanka, ya Allah, nake mutuwa kuma nake rayuwa."
+    },
+    "waking_ahyana": {
+      "title": "Godiya lokacin farkawa",
+      "translation": "Godiya ta tabbata ga Allah wanda Ya raya mu bayan Ya kashe mu, kuma zuwa gare Shi ne tashi."
+    },
+    "waking_afani": {
+      "title": "Lafiya ta dawo",
+      "translation": "Godiya ta tabbata ga Allah wanda Ya ba ni lafiya a jikina, Ya mayar mini da raina, kuma Ya yi mini izni in ambace Shi."
+    },
+    "waking_night": {
+      "title": "Farkawa da dare",
+      "translation": "Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya; Nasa ne mulki, Nasa ne godiya, kuma Shi Mai iko ne a kan kome. Tsarki ya tabbata ga Allah, godiya ta tabbata ga Allah, babu abin bautawa da gaskiya sai Allah, Allah ne Mafi girma, kuma babu dabara babu ƙarfi sai ga Allah. Ya Ubangijina, Ka gafarta mini.",
+      "virtue": "Wanda ya farka da dare ya faɗi wannan, sannan ya nemi gafara, za a gafarta masa; idan kuma ya yi sallah, za a karɓi sallarsa."
+    },
+    "daily_leaving_home": {
+      "title": "Fita daga gida",
+      "translation": "Da sunan Allah, na dogara ga Allah, kuma babu dabara babu ƙarfi sai ga Allah.",
+      "virtue": "Za a ce masa: an shiryar da kai, an isar maka, an kuma kiyaye ka, kuma Shaiɗan zai kauce masa."
+    },
+    "daily_entering_home": {
+      "title": "Shiga gida",
+      "translation": "Da sunan Allah.",
+      "virtue": "Idan mutum ya ambaci Allah yayin shigarsa gidansa da kuma wajen cin abincinsa, Shaiɗan yakan ce: babu wurin kwana kuma babu abincin dare a gare ku."
+    },
+    "daily_before_eating": {
+      "title": "Kafin cin abinci",
+      "translation": "Da sunan Allah. (Idan ka manta: Da sunan Allah a farkonsa da ƙarshensa.)"
+    },
+    "daily_after_eating": {
+      "title": "Bayan cin abinci",
+      "translation": "Godiya ta tabbata ga Allah wanda Ya ciyar da ni wannan, Ya kuma arzuta ni da shi, ba tare da wata dabara ko ƙarfi daga gare ni ba."
+    },
+    "daily_entering_toilet": {
+      "title": "Shiga banɗaki",
+      "translation": "Ya Allah, ina neman tsarinka daga sharri da masu sharri."
+    },
+    "daily_leaving_toilet": {
+      "title": "Fita daga banɗaki",
+      "translation": "Ina neman gafararka."
+    },
+    "daily_entering_mosque": {
+      "title": "Shiga masallaci",
+      "translation": "Ya Allah, Ka buɗe mini ƙofofin rahamarka."
+    },
+    "daily_leaving_mosque": {
+      "title": "Fita daga masallaci",
+      "translation": "Ya Allah, ina roƙonka daga falalarka."
+    },
+    "daily_sneezing": {
+      "title": "Bayan atishawa",
+      "translation": "Godiya ta tabbata ga Allah. (Amsa: Allah Ya yi maka rahama. Sannan: Allah Ya shiryar da ku, Ya kuma gyara al'amuranku.)"
+    },
+    "daily_istikharah": {
+      "title": "Neman zaɓin Allah (istikhara)",
+      "translation": "Ya Allah, ina neman zaɓinka saboda iliminka, kuma ina neman ikonka saboda ƙudurarka, kuma ina roƙonka daga falalarka mai girma. Lallai Kai Kana da iko, ni kuwa ba ni da iko, Kai Kana sani, ni kuwa ban sani ba, kuma Kai ne Masanin abubuwan gaibu. Ya Allah, idan Ka san cewa wannan al'amari alheri ne a gare ni a addinina, da rayuwata, da ƙarshen al'amarina, (ko ya ce: a al'amarina na yanzu da na gaba), to Ka ƙaddara mini shi, Ka sauƙaƙa mini shi, sannan Ka sanya mini albarka a cikinsa. Idan kuma Ka san cewa wannan al'amari sharri ne a gare ni a addinina, da rayuwata, ko ƙarshen al'amarina, (ko ya ce: a al'amarina na yanzu da na gaba), to Ka kawar da shi daga gare ni, Ka kawar da ni daga gare shi, Ka ƙaddara mini alheri duk inda yake, sannan Ka sa in yarda da shi.",
+      "virtue": "Idan ɗayanku ya yi niyyar yin wani abu, to ya yi raka'a biyu ba ta farilla ba, sannan ya ce: … Kuma ya ambaci buƙatarsa."
+    },
+    "night_al_imran": {
+      "title": "Ayoyin ƙarshe na Suratu Ali Imran",
+      "translation": "Lallai a cikin halittar sammai da ƙasa, da sassaɓawar dare da yini, akwai ayoyi ga ma'abota hankali — waɗanda suke ambaton Allah a tsaye, da a zaune, da a kan sassansu (a kwance), kuma suke tunani a cikin halittar sammai da ƙasa, (suna cewa): “Ubangijinmu, ba Ka halitta wannan a banza ba; tsarki ya tabbata a gare Ka, saboda haka Ka kare mu daga azabar Wuta. Ubangijinmu, lallai wanda Ka shigar da shi Wuta, haƙiƙa Ka kunyata shi, kuma azzalumai ba su da wasu mataimaka. Ubangijinmu, lallai mu mun ji wani mai kira (wato Annabi Muhammadu ﷺ) yana kira zuwa ga imani, (yana cewa): ‘Ku yi imani da Ubangijinku,’ sai muka yi imani. Ubangijinmu, saboda haka Ka gafarta mana zunubanmu, Ka kankare mana munanan ayyukanmu, kuma Ka karɓi rayukanmu tare da salihai. Ubangijinmu, kuma Ka ba mu abin da Ka yi mana alƙawari ta hannun manzanninka, kuma kada Ka kunyata mu a Ranar Alƙiyama. Lallai Kai ba Ka saɓa alƙawari.” Sai Ubangijinsu Ya amsa musu: “Lallai Ni ba zan tozarta aikin wani mai aiki daga cikinku ba, namiji ne ko mace; sashenku daga sashe yake. To waɗanda suka yi hijira, kuma aka fitar da su daga gidajensu, kuma aka cutar da su a cikin hanyata, kuma suka yi yaƙi, kuma aka kashe su, lallai zan kankare musu munanan ayyukansu, kuma lallai zan shigar da su gidajen Aljanna waɗanda ƙoramu ke gudana a ƙarƙashinsu, a matsayin lada daga wurin Allah, kuma Allah a wurinsa akwai kyakkyawan lada.” Kada jujjuyawar waɗanda suka kafirta a cikin ƙasashe ta ruɗe ka. Ɗan jin daɗi ne kaɗan; sannan makomarsu Jahannama ce, kuma tir da wannan shimfiɗa. Amma waɗanda suka ji tsoron Ubangijinsu, suna da gidajen Aljanna waɗanda ƙoramu ke gudana a ƙarƙashinsu, suna masu dawwama a cikinsu, a matsayin liyafa daga wurin Allah. Kuma abin da ke wurin Allah shi ne mafi alheri ga masu biyayya. Kuma lallai daga cikin Ma'abota Littafi akwai waɗanda suke yin imani da Allah, da abin da aka saukar zuwa gare ku, da abin da aka saukar zuwa gare su, suna masu ƙasƙantar da kai ga Allah. Ba sa sayar da ayoyin Allah da ɗan kuɗi kaɗan. Waɗannan suna da ladansu a wurin Ubangijinsu. Lallai Allah Mai gaggawar hisabi ne. Ya ku waɗanda suka yi imani, ku yi haƙuri, ku rinjayi (maƙiya) da haƙuri, ku yi zaman dako, kuma ku ji tsoron Allah, tsammaninku ku ci nasara.",
+      "virtue": "Manzon Allah ﷺ ya yi barci har tsakiyar dare, ko kaɗan kafin haka ko kaɗan bayan haka, sannan ya farka, yana goge alamun barci daga fuskarsa da hannayensa. Sannan ya karanta ayoyi goma na ƙarshen Suratu Ali Imran."
+    },
+    "night_opening_praise": {
+      "title": "Godiya taka ce, Hasken sammai",
+      "translation": "Ya Allah, godiya taka ce; Kai ne hasken sammai da ƙasa. Godiya taka ce; Kai ne Mai tsayar da sammai da ƙasa. Godiya taka ce; Kai ne Ubangijin sammai da ƙasa da abin da ke cikinsu. Kai ne Gaskiya; alƙawarinka gaskiya ne, haɗuwa da Kai gaskiya ce. Aljanna gaskiya ce, Wuta gaskiya ce, Alƙiyama gaskiya ce. Ya Allah, gare Ka na miƙa wuya, da Kai na yi imani, gare Ka na dogara, kuma gare Ka na koma da tuba; da taimakonka nake jayayya, kuma gare Ka nake kai hukunci; saboda haka Ka gafarta mini zunubaina na farko da na ƙarshe, waɗanda na aikata a ɓoye da na bayyane. Kai ne Abin bautawata. Babu abin bautawa da gaskiya sai Kai."
+    },
+    "night_jibril": {
+      "title": "Ubangijin Jibrilu, Mika'ilu da Israfilu",
+      "translation": "Ya Allah, Ubangijin Jibrilu, da Mika'ilu, da Israfilu, Mahaliccin sammai da ƙasa, Masanin gaibu da bayyane; Kai ne Kake yin hukunci tsakanin bayinka a cikin abin da suka kasance suna saɓani a kai. Ka shiryar da ni da izninka zuwa ga gaskiya a cikin abin da aka saɓa a kai, domin Kai ne Kake shiryar da wanda Ka so zuwa ga tafarki madaidaici.",
+      "virtue": "Idan ya tashi da dare, yakan buɗe sallarsa da waɗannan kalmomi."
+    },
+    "night_ten_each": {
+      "title": "Ka gafarta mini, Ka shiryar da ni, Ka arzuta ni",
+      "translation": "Ya Allah, Ka gafarta mini, Ka shiryar da ni, Ka arzuta ni, kuma Ka ba ni lafiya.",
+      "virtue": "Idan ya tashi (sallah), yakan yi kabbara (Allah ne Mafi girma) sau goma, ya ce “Godiya ta tabbata ga Allah” sau goma, ya ce “Tsarki ya tabbata ga Allah” sau goma, ya ce “Babu abin bautawa da gaskiya sai Allah” sau goma, kuma ya nemi gafara sau goma."
+    },
+    "night_light": {
+      "title": "Ka sanya haske a zuciyata",
+      "translation": "Ya Allah, Ka sanya haske a zuciyata, haske a ganina, haske a jina, haske a damana, haske a hagu na, haske a samana, haske a ƙasana, haske a gabana, haske a bayana, kuma Ka sanya mini haske!"
+    },
+    "night_prostration": {
+      "title": "Neman tsari da yardarka daga fushinka",
+      "translation": "Ya Allah, ina neman tsari da yardarka daga fushinka, da afuwarka daga uƙubarka, kuma ina neman tsarinka daga gare Ka. Ba zan iya ƙididdige yabonka ba; Kai kamar yadda Ka yabi kanka ne.",
+      "virtue": "Wani dare ban sami Manzon Allah ﷺ a kan shimfiɗa ba, sai na laluɓe shi, hannuna ya faɗa a kan tafin ƙafafunsa, yana cikin masallaci, ƙafafun kuma a kafe suke."
+    },
+    "night_qunut": {
+      "title": "Alƙunutu a cikin witiri",
+      "translation": "Ya Allah, Ka shiryar da ni cikin waɗanda Ka shiryar, Ka yafe mini cikin waɗanda Ka yafe wa, Ka jiɓinci al'amarina cikin waɗanda Ka jiɓinta, kuma Ka sanya mini albarka a cikin abin da Ka ba ni. Ka kare ni daga sharrin abin da Ka hukunta, domin lallai Kai ne Kake hukuntawa, kuma ba a yin hukunci a kanka. Lallai wanda Ka jiɓinta ba ya ƙasƙanta, kuma wanda Ka yi gaba da shi ba ya ɗaukaka ko samun buwaya. Ubangijinmu, albarkarka ta yawaita, kuma Ka ɗaukaka.",
+      "virtue": "Manzon Allah ﷺ ya koya mini wasu kalmomi da nake faɗa a cikin witiri."
+    },
+    "night_after_witr": {
+      "title": "Bayan witiri",
+      "translation": "Tsarki ya tabbata ga Sarki, Mai tsarki.",
+      "virtue": "Kuma yakan yi Alƙunutu kafin ruku'u, idan kuma ya gama yakan ce: Subhanal-Malikil-Quddus (Tsarki ya tabbata ga Sarki, Mai tsarki) sau uku, yana jan kalmomin a ta ƙarshe."
+    },
+    "ramadan_new_moon": {
+      "title": "Lokacin ganin jinjirin wata",
+      "translation": "Ya Allah, Ka bijiro mana da shi tare da albarka da imani, da aminci da Musulunci. Ubangijina da Ubangijinka Allah ne."
+    },
+    "ramadan_i_am_fasting": {
+      "title": "Idan wani ya tsokane ka kana azumi",
+      "translation": "Ina azumi, ina azumi.",
+      "virtue": "Idan ɗayanku ya wayi gari yana azumi, kada ya yi maganar batsa, kuma kada ya yi wani aikin jahilci. Idan wani ya zage shi ko ya yi faɗa da shi, sai ya ce: “Ina azumi, ina azumi.”"
+    },
+    "ramadan_iftar": {
+      "title": "Lokacin buɗa baki",
+      "translation": "Ƙishirwa ta tafi, jijiyoyi sun jiƙe, kuma lada ya tabbata, in Allah Ya so."
+    },
+    "ramadan_host": {
+      "title": "Ga waɗanda suka ciyar da kai",
+      "translation": "Masu azumi su yi buɗa baki a gidanku, mutanen kirki su ci abincinku, kuma mala'iku su yi muku addu'ar gafara da rahama."
+    },
+    "ramadan_laylat_al_qadr": {
+      "title": "A Lailatul Ƙadari",
+      "translation": "Ya Allah, lallai Kai Mai yawan afuwa ne, Kana son afuwa, saboda haka Ka yafe mini.",
+      "virtue": "Wanda ya tsaya sallah a Lailatul Ƙadari saboda imani da neman lada daga Allah, za a gafarta masa dukkan zunubansa da suka gabata."
+    },
+    "dhul_hijjah_four_words": {
+      "title": "Kalmomi huɗu mafiya soyuwa",
+      "translation": "Tsarki ya tabbata ga Allah, godiya ta tabbata ga Allah, babu abin bautawa da gaskiya sai Allah, kuma Allah ne Mafi girma.",
+      "virtue": "“Babu wasu kwanaki da ayyuka nagari suka fi soyuwa ga Allah a cikinsu fiye da waɗannan kwanaki,” yana nufin kwanaki goma na farkon Zul Hijja."
+    },
+    "dhul_hijjah_arafah": {
+      "title": "Mafi kyawun addu'a, a ranar Arafa",
+      "translation": "Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya; Nasa ne dukkan mulki, Nasa ne yabo, kuma Shi Mai iko ne a kan kome.",
+      "virtue": "Mafi kyawun addu'a ita ce addu'ar Ranar Arafa."
+    },
+    "dhul_hijjah_talbiyah": {
+      "title": "Talbiyar mahajjaci",
+      "translation": "Na amsa kiranka, ya Allah, na amsa. Na amsa kiranka, ba Ka da abokin tarayya, na amsa. Lallai yabo da ni'ima naka ne, da mulki; ba Ka da abokin tarayya."
+    },
+    "dhul_hijjah_corners": {
+      "title": "Tsakanin Rukunin Yamani da Baƙin Dutse",
+      "translation": "Ubangijinmu, Ka ba mu abu mai kyau a duniya, kuma a Lahira (Ka ba mu) abu mai kyau, kuma Ka kare mu daga azabar Wuta."
+    },
+    "dhul_hijjah_safa": {
+      "title": "A kan Safa da Marwa",
+      "translation": "Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya. Nasa ne mulki, Nasa ne yabo, kuma Shi Mai iko ne a kan kome. Babu abin bautawa da gaskiya sai Allah Shi kaɗai, wanda Ya cika alƙawarinsa, Ya taimaki bawansa, kuma Ya karya rundunonin ƙungiyoyi Shi kaɗai.",
+      "virtue": "Ya fara hawa Safa har ya ga Ɗakin (Ka'aba), sannan ya fuskanci alƙibla, ya kaɗaita Allah, ya girmama Shi, ya ce: “Babu abin bautawa da gaskiya sai Allah, Shi kaɗai, ba Shi da abokin tarayya. Nasa ne mulki, Nasa ne yabo, kuma Shi Mai iko ne a kan kome. Babu abin bautawa da gaskiya sai Allah Shi kaɗai, wanda Ya cika alƙawarinsa, Ya taimaki bawansa, kuma Ya karya rundunonin ƙungiyoyi Shi kaɗai.” Sannan ya yi addu'a a tsakanin haka, yana faɗin irin waɗannan kalmomi sau uku."
+    },
+    "dhul_hijjah_sacrifice": {
+      "title": "Lokacin yanka layya",
+      "translation": "Da sunan Allah, kuma Allah ne Mafi girma."
+    },
+    "travel_farewell": {
+      "title": "Yin bankwana da matafiyi",
+      "translation": "Ina ba da amanar addininka, da amanoninka, da ƙarshen ayyukanka ga Allah."
+    },
+    "travel_provision": {
+      "title": "Guzuri ga matafiyi",
+      "translation": "Allah Ya ba ka guzurin taƙawa, Ya gafarta maka zunubanka, kuma Ya sauƙaƙa maka alheri duk inda kake."
+    },
+    "travel_entrusting": {
+      "title": "Barin wasu a hannun Allah",
+      "translation": "Ina ba da kai amana ga Allah, wanda amanarsa ba ta taɓa ɓacewa."
+    },
+    "travel_riding": {
+      "title": "Hawan abin hawa",
+      "translation": "Da sunan Allah, kuma godiya ta tabbata ga Allah. Tsarki ya tabbata ga wanda Ya hore mana wannan (abin hawa), alhali ba mu kasance masu iya rinjayarsa ba, kuma lallai zuwa ga Ubangijinmu za mu koma. Godiya ta tabbata ga Allah, godiya ta tabbata ga Allah, godiya ta tabbata ga Allah. Allah ne Mafi girma, Allah ne Mafi girma, Allah ne Mafi girma. Tsarki ya tabbata a gare Ka, ya Allah, lallai na zalunci kaina, saboda haka Ka gafarta mini, domin babu mai gafarta zunubai sai Kai.",
+      "virtue": "Ubangijinka Maɗaukaki Yana farin ciki da bawansa idan ya nemi gafararsa, yana sane cewa babu mai gafarta zunubai sai Allah."
+    },
+    "daily_travel": {
+      "title": "Fara tafiya",
+      "translation": "Tsarki ya tabbata ga wanda Ya hore mana wannan (abin hawa), alhali ba mu kasance masu iya rinjayarsa ba, kuma lallai mu masu komawa ne zuwa ga Ubangijinmu. Ya Allah, muna roƙonka a cikin wannan tafiya tamu biyayya da taƙawa, da aikin da Ka yarda da shi. Ya Allah, Ka sauƙaƙa mana wannan tafiya tamu, kuma Ka naɗe mana nisanta. Ya Allah, Kai ne Abokin tafiya, kuma Mai kula da iyali da dukiya a bayanmu. Ya Allah, ina neman tsarinka daga wahalar tafiya, da baƙin cikin mummunan gani, da mummunan sauyi a dukiya da iyali.",
+      "virtue": "Duk lokacin da Manzon Allah ﷺ ya hau raƙuminsa yana fita tafiya, yakan yi kabbara sau uku."
+    },
+    "travel_ascending": {
+      "title": "Hawa da sauka",
+      "translation": "Idan muka hau (tudu), mukan yi kabbara, idan kuma muka sauka, mukan yi tasbihi."
+    },
+    "travel/kalimat_at_tammat": {
+      "virtue": "Duk wanda ya sauka a wani wuri, sannan ya ce: “Ina neman tsari da cikakkun kalmomin Allah daga sharrin abin da Ya halitta,” babu abin da zai cuce shi har ya tashi daga wannan masauki."
+    },
+    "travel_returning": {
+      "title": "Dawowa gida",
+      "translation": "Babu abin bautawa da gaskiya sai Allah; Shi kaɗai ne, ba Shi da abokin tarayya. Nasa ne dukkan mulki, Nasa ne dukkan yabo, kuma Shi Mai iko ne a kan kome. Muna dawowa, muna masu tuba, masu bauta, masu sujjada, masu yabon Ubangijinmu. Ya cika alƙawarinsa, Ya taimaki bawansa, kuma Shi kaɗai Ya karya dukkan ƙungiyoyin (kafirai).",
+      "virtue": "Duk lokacin da Manzon Allah ﷺ ya dawo daga yaƙi, ko Hajji, ko Umra, yakan yi kabbara sau uku a kan kowane tudu, sannan ya ce: …"
+    },
+    "daily_distress": {
+      "title": "Lokacin tsananin damuwa",
+      "translation": "Babu abin bautawa da gaskiya sai Allah, Mai girma, Mai haƙuri. Babu abin bautawa da gaskiya sai Allah, Ubangijin Al'arshi mai girma. Babu abin bautawa da gaskiya sai Allah, Ubangijin sammai, Ubangijin ƙasa, kuma Ubangijin Al'arshi mai daraja."
+    },
+    "daily_anxiety": {
+      "title": "Don damuwa da baƙin ciki",
+      "translation": "Ya Allah, ina neman tsarinka daga damuwa da baƙin ciki, daga gajiyawa da kasala, daga rowa da tsoro, da kuma daga nauyin bashi da rinjayar mutane."
+    },
+    "daily_yunus": {
+      "title": "Addu'ar Annabi Yunusa",
+      "translation": "Babu abin bautawa da gaskiya sai Kai. Tsarki ya tabbata a gare Ka; lallai ni na kasance daga cikin azzalumai.",
+      "virtue": "Babu wani Musulmi da zai yi addu'a da ita a kan wani abu, face Allah Ya amsa masa."
+    },
+    "hardship_ya_hayyu": {
+      "title": "Ya Rayayye, da rahamarka nake neman agaji",
+      "translation": "Ya Rayayye, Ya Mai tsayuwa da kome! Da rahamarka nake neman agaji.",
+      "virtue": "Duk lokacin da wani al'amari ya dami Annabi ﷺ, yakan ce: …"
+    },
+    "hardship_rahmataka": {
+      "title": "Rahamarka nake fata",
+      "translation": "Ya Allah, rahamarka nake fata, saboda haka kada Ka bar ni ga kaina ko da na ƙyaftawar ido, kuma Ka gyara mini al'amurana dukkansu. Babu abin bautawa da gaskiya sai Kai."
+    },
+    "hardship_allah_rabbi": {
+      "title": "Allah, Allah ne Ubangijina",
+      "translation": "Allah, Allah ne Ubangijina, ba na haɗa Shi da kome."
+    },
+    "hardship_hasbunallah": {
+      "title": "Allah Ya isar mana",
+      "translation": "Allah Ya isar mana, kuma madalla da Shi Wakili.",
+      "virtue": "“Allah Ya isar mana, kuma madalla da Shi Wakili,” Annabi Ibrahim ne ya faɗe ta lokacin da aka jefa shi a cikin wuta."
+    },
+    "hardship_calamity": {
+      "title": "Lokacin da musiba ta auku",
+      "translation": "Lallai mu na Allah ne, kuma lallai mu zuwa gare Shi za mu koma. Ya Allah, Ka ba ni lada a cikin musibata, kuma Ka musanya mini da abin da ya fi ta alheri.",
+      "virtue": "Babu wani Musulmi da musiba za ta same shi, sannan ya faɗi abin da Allah Ya umarta … face Allah Ya musanya masa da abin da ya fi ta alheri."
+    },
+    "hardship_debt": {
+      "title": "Lokacin da bashi ya yi maka nauyi",
+      "translation": "Ya Allah, Ka isar mini da abin da Ka halatta ga barin abin da Ka haramta, kuma Ka wadatar da ni da falalarka ga barin kowa ba Kai ba.",
+      "virtue": "Ko da a ce kana da bashi kamar dutsen Sir, Allah zai biya maka shi."
+    },
+    "rain_wind": {
+      "title": "Lokacin da iska ta kaɗa",
+      "translation": "Ya Allah, ina roƙonka alherinta, da alherin abin da ke cikinta, da alherin abin da aka aiko ta da shi; kuma ina neman tsarinka daga sharrinta, da sharrin abin da ke cikinta, da sharrin abin da aka aiko ta da shi."
+    },
+    "rain_clouds": {
+      "title": "Lokacin da gajimare ya taru",
+      "translation": "Ya Allah! Ina neman tsarinka daga sharrinsa.",
+      "virtue": "Idan Annabi ﷺ ya ga gajimare yana taruwa a sararin sama, yakan bar aikinsa, ko da yana cikin sallah ne."
+    },
+    "daily_rain": {
+      "title": "Lokacin da ake ruwan sama",
+      "translation": "Ya Allah, Ka sanya shi ruwan sama mai amfani."
+    },
+    "rain_after": {
+      "title": "Bayan ruwan sama",
+      "translation": "An yi mana ruwan sama saboda falalar Allah da rahamarsa.",
+      "virtue": "Allah Ya ce: ‘A wannan safiya, wasu daga cikin bayina sun wayi gari muminai na gaskiya, wasu kuma kafirai; duk wanda ya ce ruwan sama ya sauka saboda falalar Allah da rahamarsa, to ya yi imani da Ni.’"
+    },
+    "rain_asking": {
+      "title": "Roƙon ruwan sama",
+      "translation": "Ya Allah, Ka shayar da mu ruwan sama mai agaji, mai daɗi, mai albarka, mai amfani ba mai cutarwa ba, nan take ba a makara ba."
+    },
+    "rain_aghithna": {
+      "title": "Ya Allah, Ka yi mana ruwa",
+      "translation": "Ya Allah, Ka agaje mu da ruwa. Ya Allah, Ka agaje mu da ruwa. Ya Allah, Ka agaje mu da ruwa."
+    },
+    "rain_too_much": {
+      "title": "Lokacin da ruwan sama ya yi yawa",
+      "translation": "Ya Allah, a kewayenmu ba a kanmu ba. Ya Allah, a kan tuddai, da ƙananan duwatsu, da kwaruruka, da wuraren da bishiyoyi ke fitowa."
+    },
+    "illness_pain": {
+      "title": "Don ciwo a jiki",
+      "translation": "Ina neman tsari da Allah da ikonsa daga sharrin abin da nake ji kuma nake tsoro.",
+      "virtue": "Ka ɗora hannunka a kan wurin da kake jin ciwo a jikinka, ka ce: ‘Bismillah (Da sunan Allah)’ sau uku; sannan ka ce sau bakwai: …"
+    },
+    "illness_visiting": {
+      "title": "Ziyartar mara lafiya",
+      "translation": "Babu laifi, (zai zama) tsarkakewa (daga zunubai), in Allah Ya so.",
+      "virtue": "Wanda ya ziyarci mara lafiya, haƙiƙa yana kamar wanda ke cikin lambun ƴaƴan itace na Aljanna, muddin bai dawo ba."
+    },
+    "illness_seven": {
+      "title": "Roƙon samun waraka",
+      "translation": "Ina roƙon Allah Mai girma, Ubangijin Al'arshi mai girma, Ya warkar da kai.",
+      "virtue": "Wanda ya ziyarci mara lafiya wanda ajalinsa bai yi ba, ya faɗi sau bakwai a gabansa: … face Allah Ya warkar da shi daga wannan ciwo."
+    },
+    "illness_remove_harm": {
+      "title": "Ka yaye cuta, Ubangijin mutane",
+      "translation": "Ka yaye cuta, Ubangijin mutane, kuma Ka warkar, domin Kai ne Mai warkarwa. Babu waraka sai warakarka, waraka wadda ba ta barin wata cuta.",
+      "virtue": "Idan Manzon Allah ﷺ ya ziyarci mara lafiya, yakan yi masa addu'a."
+    },
+    "illness_jibril": {
+      "title": "Ruƙiyyar Jibrilu",
+      "translation": "Da sunan Allah nake yi maka ruƙiyya, daga duk abin da ke cutar da kai, daga sharrin kowane rai ko idon mai hassada. Allah Ya warkar da kai. Da sunan Allah nake yi maka ruƙiyya.",
+      "virtue": "Jibrilu ya zo wurin Annabi ﷺ ya ce: Ya Muhammadu, ka yi rashin lafiya ne? Ya ce: “Ee.”"
+    }
+  },
+  "collections": {
+    "after_salah": {
+      "title": "Bayan sallah",
+      "subtitle": "Bayan kowace sallar farilla"
+    },
+    "before_sleep": {
+      "title": "Kafin barci",
+      "subtitle": "Yayin da kake kwanciya da dare"
+    },
+    "waking": {
+      "title": "Lokacin farkawa",
+      "subtitle": "Kalmomin farko na rana"
+    },
+    "daily": {
+      "title": "Addu'o'in yau da kullum",
+      "subtitle": "Domin lokuta daban-daban na yini"
+    },
+    "night_prayer": {
+      "title": "Sallar dare",
+      "subtitle": "Tashi don tahajjudi"
+    },
+    "ramadan": {
+      "title": "Ramadan",
+      "subtitle": "Watan, azumi da Lailatul Ƙadari"
+    },
+    "dhul_hijjah": {
+      "title": "Zul Hijja",
+      "subtitle": "Kwanaki goma, Arafa da Hajji"
+    },
+    "travel": {
+      "title": "Tafiya",
+      "subtitle": "Daga fita har dawowa gida"
+    },
+    "hardship": {
+      "title": "Damuwa da wahala",
+      "subtitle": "Lokacin da zuciya ta yi nauyi"
+    },
+    "rain": {
+      "title": "Ruwan sama da iska",
+      "subtitle": "Lokacin da sararin sama ya sauya"
+    },
+    "illness": {
+      "title": "Rashin lafiya da waraka",
+      "subtitle": "Don ciwo, da ziyartar mara lafiya"
+    }
+  }
+}

@@ -14,4 +14,5 @@
     <string name="moment_title_waking">Adhkaar mgbe ị tetara</string>
     <string name="hero_best_until">Kacha mma tupu %1$s</string>
     <string name="hero_best_read_times">Kacha mma ịgụ ya site na %1$s ruo %2$s.</string>
+    <string name="hero_best_read_until">Ọ kacha mma ịgụ ya tupu %1$s</string>
 </resources>

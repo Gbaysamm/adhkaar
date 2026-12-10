@@ -27,4 +27,8 @@
     <string name="kit_toast">10 سیکنڈ میں آ رہا ہے۔ کوئی اور ایپ کھولیں یا اسکرین لاک کریں۔</string>
     <string name="kit_missed">رہ جانے والے اذکار</string>
     <string name="kit_missed_expect">10 سیکنڈ میں: وہ کارڈ جو اذکار کا وقت پڑھے بغیر ختم ہونے پر آتا ہے، جو کھلا ہو اس کے اوپر۔</string>
+    <string name="kit_quran">قرآن کی یاد دہانی</string>
+    <string name="kit_quran_expect">10 سیکنڈ میں: آج کی قرآن کی یاد دہانی، چاہے آج کے صفحات پڑھے جا چکے ہوں۔ اس پر ٹیپ کرنے سے ریڈر اگلے صفحے پر کھلتا ہے۔</string>
+    <string name="kit_mulk">رات کو سورۃ الملک</string>
+    <string name="kit_mulk_expect">10 سیکنڈ میں: سورۃ الملک کی رات کی خاموش یاد دہانی۔ اس پر ٹیپ کرنے سے ریڈر سورۃ الملک پر کھلتا ہے۔</string>
 </resources>

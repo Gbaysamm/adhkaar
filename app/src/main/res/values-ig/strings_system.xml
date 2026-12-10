@@ -80,4 +80,5 @@
     <string name="hijri_month_date_format">%1$d %2$s %3$d</string>
 
     <!-- Lockdown overlay, drawn over other apps until the session is completed. -->
+    <string name="event_dhul_hijjah_ten_eve_body">Ọ dịghị ụbọchị ndị ezi omume n\'ime ha ka Allah hụrụ n\'anya karịa ụbọchị iri ndị a. Mụbaa takbir, tahlil na tahmid; ọ bụrụ na ị ga-egbu anụ Eid (udhiyah), akpụla isi ma ọ bụ bee mbọ site n\'abalị a. (al-Bukhari 969, Muslim 1977)</string>
 </resources>

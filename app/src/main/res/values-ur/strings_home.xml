@@ -172,4 +172,18 @@
     <string name="widget_tomorrow">کل</string>
     <!-- After the countdown: "6:52 left". -->
     <string name="today_now_prayer">ابھی</string>
+    <string name="insights_section_adhkaar">اذکار</string>
+    <string name="insights_section_quran">قرآن</string>
+    <!-- Under the number of days in a row with Qur'an read. -->
+    <plurals name="insights_quran_streak">
+        <item quantity="one">دن کا تلاوت کا تسلسل</item>
+        <item quantity="other">دن کا تلاوت کا تسلسل</item>
+    </plurals>
+    <string name="insights_quran_pages_month">اس مہینے کے صفحات</string>
+    <string name="insights_quran_30_days">پچھلے 30 دن</string>
+    <!-- %1$d = the longest run of reading days. -->
+    <plurals name="insights_quran_best">
+        <item quantity="one">سب سے لمبا تسلسل: %1$d دن</item>
+        <item quantity="other">سب سے لمبا تسلسل: %1$d دن</item>
+    </plurals>
 </resources>

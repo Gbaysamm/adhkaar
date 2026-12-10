@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <string name="quran_looking">Ịchọ ihe · gụọ n\'ihu, a ga-agụ ya</string>
+    <string name="quran_counted_auto">A gụrụ ya dị ka ọgụgụ gị</string>
+    <string name="quran_counted_undo">Kagbuo</string>
+    <string name="quran_ring_counting">A ga-agụ peeji a dị ka nke a gụrụ mgbe okirikiri ahụ juru. Oge ayah mepere anaghị agụ.</string>
+    <string name="quran_ring_looking">I mepere peeji a ka ịchọ ihe, ya mere a naghị agụ ya ugbu a. Gụchaa peeji abụọ n\'usoro, a ga-agụ ha n\'onwe ha.</string>
+    <string name="quran_count_from_here">Gụọ site na peeji a</string>
+    <string name="quran_hint_counting">A na-agụ ya dị ka ọgụgụ</string>
+    <string name="quran_hint_looking">Naanị ilele</string>
+    <string name="quran_hint_to_looking">Naanị ilele</string>
+    <string name="quran_hint_to_counting">Gụọ ya</string>
+    <string name="quran_search">Chọọ</string>
+    <string name="quran_search_hint">Surah, 2:255, peeji, ma ọ bụ okwu</string>
+    <string name="quran_search_prompt">Chọọ na Kur\'an</string>
+    <string name="quran_search_close">Mechie ọchụchọ</string>
+    <string name="quran_search_clear">Hichapụ</string>
+    <string name="quran_search_try">Nwaa</string>
+    <string name="quran_search_tips">Chọọ site n\'aha ma ọ bụ nọmba surah, ayah dị ka 2:255, peeji ma ọ bụ juz, ma ọ bụ okwu n\'Arabik ma ọ bụ Bekee.</string>
+    <string name="quran_search_none">Ahụghị ihe ọ bụla maka “%1$s”</string>
+    <string name="quran_search_surahs">Surah</string>
+    <string name="quran_search_go">Gaa na</string>
+    <plurals name="quran_search_ayahs">
+        <item quantity="one">Ayah %1$d</item>
+        <item quantity="other">Ayah %1$d</item>
+    </plurals>
+    <string name="quran_search_capped">Na-egosi %1$d mbụ. Tinyekwuo otu okwu ka ọ dị warara.</string>
+    <string name="quran_search_where">%1$s %2$d:%3$d · peeji %4$d</string>
+    <string name="quran_search_ayah">%1$s, ayah %3$d (%2$d:%3$d)</string>
+    <string name="quran_recent">Nso nso a</string>
+    <string name="quran_todays_goal">Ebumnuche taa</string>
+    <plurals name="quran_today_of">
+        <item quantity="one">%1$d n\'ime peeji %2$d taa</item>
+        <item quantity="other">%1$d n\'ime peeji %2$d taa</item>
+    </plurals>
+    <string name="quran_goal_complete">Emechaala ebumnuche, alhamdulillah</string>
+    <string name="quran_goal_overdue">Oge ebumnuche agafeela</string>
+    <string name="reading_title">Ọgụgụ gị</string>
+    <string name="reading_subtitle">Ebumnuche gị, ebe i ruru, na mgbe a ga-echetara gị.</string>
+    <string name="reading_goal">Ebumnuche</string>
+    <string name="reading_change_goal">Gbanwee ebumnuche</string>
+    <string name="reading_new_goal">Tọọ ebumnuche ọhụrụ</string>
+    <string name="reading_reminders">Ncheta</string>
+    <string name="reading_history">Ebumnuche gara aga</string>
+    <string name="home_surah_mulk">Surah al-Mulk</string>
+    <string name="home_surah_kahf">Surah al-Kahf</string>
+    <string name="home_surah_mulk_when">Tupu ị rahụ ụra</string>
+    <string name="home_surah_kahf_when">Jumuʿah</string>
+    <string name="home_surah_mulk_line">sunnah kwa abalị</string>
+    <string name="home_surah_kahf_line">ìhè n\'etiti Jumuʿah abụọ</string>
+    <plurals name="home_surah_pages">
+        <item quantity="one">Peeji %1$d</item>
+        <item quantity="other">Peeji %1$d</item>
+    </plurals>
+    <string name="home_quran_overline">Kur\'an · %1$s</string>
+    <string name="home_quran_next">Gaa n\'ihu site na %1$s, peeji %2$d</string>
+    <string name="home_quran_more">Gụkwuo site na %1$s, peeji %2$d</string>
+    <plurals name="reading_history_finished">
+        <item quantity="one">ebumnuche zuru</item>
+        <item quantity="other">ebumnuche zuru</item>
+    </plurals>
+    <plurals name="reading_history_pages">
+        <item quantity="one">peeji a gụrụ maka ha</item>
+        <item quantity="other">peeji a gụrụ maka ha</item>
+    </plurals>
+    <string name="reading_history_all">Gosi ha niile %1$s</string>
+    <string name="reading_history_fewer">Gosi ole na ole</string>
+</resources>

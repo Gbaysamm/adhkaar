@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <plurals name="nudge_streak_title">
+        <item quantity="zero">حافظ على مواظبتك منذ %1$d يوم</item>
+        <item quantity="one">حافظ على مواظبتك منذ يوم</item>
+        <item quantity="two">حافظ على مواظبتك منذ يومين</item>
+        <item quantity="few">حافظ على مواظبتك منذ %1$d أيام</item>
+        <item quantity="many">حافظ على مواظبتك منذ %1$d يومًا</item>
+        <item quantity="other">حافظ على مواظبتك منذ %1$d يوم</item>
+    </plurals>
+    <string name="nudge_streak_text_morning">أذكار الصباح متاحة حتى %1$s. تكفي دقائق قليلة.</string>
+    <string name="nudge_streak_text_evening">أذكار المساء متاحة حتى %1$s. تكفي دقائق قليلة.</string>
+    <string name="nudge_open_morning">أذكار الصباح ما زالت متاحة</string>
+    <string name="nudge_open_evening">أذكار المساء ما زالت متاحة</string>
+    <string name="nudge_open_text">حتى %1$s. تكفي دقائق قليلة.</string>
+    <string name="nudge_comeback_one">فاتك يوم أمس. ابدأ من جديد اليوم: تكفي دقائق قليلة.</string>
+    <string name="nudge_comeback_more">مضت أيام. عُد برفق: ابدأ بأذكار هذا الصباح.</string>
+    <string name="nudge_comeback_short">مضت أيام. عُد برفق: %1$d من الأذكار هذا الصباح، نحو %2$d د.</string>
+    <plurals name="lapse_grace_title">
+        <item quantity="zero">يوم سماح يحفظ مواظبتك التي دامت %1$d يوم</item>
+        <item quantity="one">يوم سماح يحفظ مواظبتك التي دامت يومًا واحدًا</item>
+        <item quantity="two">يوم سماح يحفظ مواظبتك التي دامت يومين</item>
+        <item quantity="few">يوم سماح يحفظ مواظبتك التي دامت %1$d أيام</item>
+        <item quantity="many">يوم سماح يحفظ مواظبتك التي دامت %1$d يومًا</item>
+        <item quantity="other">يوم سماح يحفظ مواظبتك التي دامت %1$d يوم</item>
+    </plurals>
+    <string name="lapse_grace_text">لم يُنجَز شيء يومين، فحفظ يوم سماح مواظبتك. حافظ على اليوم وتستمر.</string>
+    <plurals name="lapse_ended_title">
+        <item quantity="zero">انتهت مواظبتك التي دامت %1$d يوم</item>
+        <item quantity="one">انتهت مواظبتك التي دامت يومًا واحدًا</item>
+        <item quantity="two">انتهت مواظبتك التي دامت يومين</item>
+        <item quantity="few">انتهت مواظبتك التي دامت %1$d أيام</item>
+        <item quantity="many">انتهت مواظبتك التي دامت %1$d يومًا</item>
+        <item quantity="other">انتهت مواظبتك التي دامت %1$d يوم</item>
+    </plurals>
+    <string name="lapse_ended_text_no_mend">أنهاها يومان بلا أذكار. وتبدأ مواظبة جديدة بأذكار اليوم.</string>
+    <string name="lapse_ended_text">أنهاها يومان بلا أذكار، لكن يمكن إصلاحها: اقرأ أذكار الصباح والمساء اليوم وغدًا.</string>
+    <string name="lapse_two_title">يومان بلا أذكارك</string>
+    <string name="lapse_two_text">يتسرّب الأمر بهدوء، يومًا بعد يوم. قل ذكرًا واحدًا اليوم ويُحفظ يومك.</string>
+    <string name="lapse_two_text_goal">انتظرتك أذكارك وقرآنك يومين. ذكر واحد أو صفحة واحدة اليوم تحفظ يومك.</string>
+    <string name="lapse_three_title">ثلاثة أيام الآن</string>
+    <string name="lapse_three_text">ثلاثة أيام بلا أذكارك. لا تجعل الترك عادة: قل ذكرًا واحدًا اليوم.</string>
+    <string name="lapse_three_text_goal">ثلاثة أيام بلا أذكارك ولا قرآنك. لا تجعل الترك عادة: ذكر واحد أو صفحة واحدة اليوم.</string>
+    <plurals name="lapse_days_title">
+        <item quantity="zero">%1$d يوم بلا أذكارك</item>
+        <item quantity="one">يوم واحد بلا أذكارك</item>
+        <item quantity="two">يومان بلا أذكارك</item>
+        <item quantity="few">%1$d أيام بلا أذكارك</item>
+        <item quantity="many">%1$d يومًا بلا أذكارك</item>
+        <item quantity="other">%1$d يوم بلا أذكارك</item>
+    </plurals>
+    <string name="lapse_few_text_shield">أذكار الصباح حصن ليومك، وقد مضى عليك دونها %1$d من الأيام. استعدها هذا الصباح.</string>
+    <string name="lapse_few_text_back">بدأت تتراخى. دقائق قليلة اليوم وتعود إلى طريقك.</string>
+    <string name="lapse_week_title">أسبوع من الغياب</string>
+    <string name="lapse_two_weeks_title">أسبوعان من الغياب</string>
+    <string name="lapse_week_text_hadith">«أحبّ الأعمال إلى الله أدومها وإن قلّ». ابدأ من جديد بالقليل: جلسة واحدة اليوم.</string>
+    <string name="lapse_week_text_sky">سماؤك مظلمة منذ %1$d من الليالي. أضئ نجمة اليوم بجلسة واحدة.</string>
+    <string name="lapse_long_text">لم يفت الأوان أبدًا. يقول الله تعالى: ﴿فَاذْكُرُونِي أَذْكُرْكُمْ﴾ (البقرة ١٥٢)</string>
+    <string name="lapse_month_text">متى عدت فالباب مفتوح. ابدأ بآية الكرسي هذا الصباح؛ وهذا يكفي.</string>
+    <string name="lapse_quran_two_title">هدفك في القرآن ينتظرك</string>
+    <string name="lapse_quran_two_text">يومان بلا قراءة. حافظت على أذكارك؛ فأضف صفحة واحدة اليوم.</string>
+    <plurals name="lapse_quran_title">
+        <item quantity="zero">%1$d يوم بلا هدفك في القرآن</item>
+        <item quantity="one">يوم واحد بلا هدفك في القرآن</item>
+        <item quantity="two">يومان بلا هدفك في القرآن</item>
+        <item quantity="few">%1$d أيام بلا هدفك في القرآن</item>
+        <item quantity="many">%1$d يومًا بلا هدفك في القرآن</item>
+        <item quantity="other">%1$d يوم بلا هدفك في القرآن</item>
+    </plurals>
+    <string name="lapse_quran_text_few">أذكارك محفوظة، أحسنت. وقرآنك ينتظرك منذ %1$d من الأيام: اقرأ صفحة اليوم.</string>
+    <string name="lapse_quran_text_week">«اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعًا لأصحابه» (مسلم ٨٠٤). صفحة واحدة اليوم.</string>
+    <plurals name="mend_title">
+        <item quantity="zero">أصلح مواظبتك التي دامت %1$d يوم</item>
+        <item quantity="one">أصلح مواظبتك التي دامت يومًا واحدًا</item>
+        <item quantity="two">أصلح مواظبتك التي دامت يومين</item>
+        <item quantity="few">أصلح مواظبتك التي دامت %1$d أيام</item>
+        <item quantity="many">أصلح مواظبتك التي دامت %1$d يومًا</item>
+        <item quantity="other">أصلح مواظبتك التي دامت %1$d يوم</item>
+    </plurals>
+    <string name="mend_text_start">اقرأ أذكار الصباح والمساء اليوم وغدًا، وتعود مواظبتك.</string>
+    <string name="mend_text_today_done">أتممت اليوم كاملًا. افعل مثله غدًا وتعود مواظبتك.</string>
+    <string name="mend_text_yesterday_done">أتممت أمس كاملًا. أتمّ اليوم كاملًا وتعود مواظبتك.</string>
+    <string name="comeback_title_one">ابدأ من جديد اليوم</string>
+    <string name="comeback_text_one">فاتك يوم أمس. أذكار اليوم تبدأ مواظبتك من جديد.</string>
+    <string name="comeback_title_more">عُد برفق</string>
+    <string name="comeback_title_welcome">مرحبًا بعودتك</string>
+    <string name="comeback_text_welcome">لا حاجة إلى التعويض. ابدأ بجلسة واحدة اليوم.</string>
+    <string name="comeback_text_welcome_lighter">لا حاجة إلى التعويض. أذكارك أخفّ الآن، وتزيد كلما حافظت عليها.</string>
+    <string name="comeback_hadith">«عليكم بما تطيقون، فوالله لا يملّ الله حتى تملّوا»</string>
+    <string name="comeback_hadith_ref">البخاري ٤٣</string>
+    <plurals name="comeback_text_more">
+        <item quantity="zero">مضى %1$d يوم. ابدأ بجلسة واحدة اليوم، وسيتبعها الباقي.</item>
+        <item quantity="one">مضى يوم. ابدأ بجلسة واحدة اليوم، وسيتبعها الباقي.</item>
+        <item quantity="two">مضى يومان. ابدأ بجلسة واحدة اليوم، وسيتبعها الباقي.</item>
+        <item quantity="few">مضت %1$d أيام. ابدأ بجلسة واحدة اليوم، وسيتبعها الباقي.</item>
+        <item quantity="many">مضى %1$d يومًا. ابدأ بجلسة واحدة اليوم، وسيتبعها الباقي.</item>
+        <item quantity="other">مضى %1$d يوم. ابدأ بجلسة واحدة اليوم، وسيتبعها الباقي.</item>
+    </plurals>
+    <plurals name="ramadan_in">
+        <item quantity="zero">رمضان بعد %1$d يوم</item>
+        <item quantity="one">رمضان بعد يوم واحد</item>
+        <item quantity="two">رمضان بعد يومين</item>
+        <item quantity="few">رمضان بعد %1$d أيام</item>
+        <item quantity="many">رمضان بعد %1$d يومًا</item>
+        <item quantity="other">رمضان بعد %1$d يوم</item>
+    </plurals>
+    <string name="ramadan_begun">بدأ رمضان</string>
+    <string name="ramadan_goal_title">حدّد هدفك في القرآن لرمضان</string>
+    <string name="ramadan_goal_text">جزء في اليوم يختم القرآن في الشهر. اختر ما تستطيع المداومة عليه.</string>
+</resources>

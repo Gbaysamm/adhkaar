@@ -166,6 +166,49 @@ class GoalScreenshotTest {
     }
 
     @Test
+    fun goalHistory() {
+        // Six goals before this one: four finished, two ended part-way.
+        val records = listOf(
+            org.adhkaar.app.data.quran.GoalRecord(ReadingGoal(GoalKind.JUZ, 2, today.minusDays(20), today.minusDays(14), GoalSpan.WEEK), true, 40, today.minusDays(14)),
+            org.adhkaar.app.data.quran.GoalRecord(ReadingGoal(GoalKind.PORTIONS, 0, today.minusDays(40), today.minusDays(25), GoalSpan.DATE, surahs = listOf(18), pages = listOf(293..304)), true, 12, today.minusDays(27)),
+            org.adhkaar.app.data.quran.GoalRecord(ReadingGoal(GoalKind.PAGES, 60, today.minusDays(70), today.minusDays(41), GoalSpan.MONTH), false, 38, today.minusDays(45)),
+            org.adhkaar.app.data.quran.GoalRecord(ReadingGoal(GoalKind.KHATM, 1, today.minusDays(330), today.minusDays(300), GoalSpan.RAMADAN), true, 604, today.minusDays(301)),
+            org.adhkaar.app.data.quran.GoalRecord(ReadingGoal(GoalKind.JUZ, 1, today.minusDays(340), today.minusDays(334), GoalSpan.WEEK), false, 9, today.minusDays(334)),
+            org.adhkaar.app.data.quran.GoalRecord(ReadingGoal(GoalKind.PAGES, 30, today.minusDays(380), today.minusDays(351), GoalSpan.MONTH), true, 30, today.minusDays(352)),
+        )
+        context.getSharedPreferences("quran", Context.MODE_PRIVATE).edit().putString("goal_history", records.joinToString("\n") { it.encode() }).commit()
+        QuranStore::class.java.getDeclaredField("instance").apply { isAccessible = true }.set(null, null)
+        store = QuranStore.get(context)
+        store.setGoal(ReadingGoal(GoalKind.JUZ, 5, today.minusDays(4), today.minusDays(4).plusMonths(1).minusDays(1), GoalSpan.MONTH), today.minusDays(4))
+        read(2, 21, 22, 23, 24, 25)
+        shoot("30-goal-history", act = {
+            compose.onNodeWithText("Show all 6").performScrollTo().performClick()
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.onNodeWithText("Show fewer").performScrollTo()
+        }) { org.adhkaar.app.ui.quran.GoalPage {} }
+    }
+
+    @Test
+    fun skyInRamadan() {
+        // The 24th of Ramadan, a streak of thirty: the last twenty-three days in Ramadan's gold.
+        val state = org.adhkaar.app.data.SessionState.get(context)
+        context.getSharedPreferences("session", Context.MODE_PRIVATE).edit().putString("first_seen", today.minusDays(35).toString()).commit()
+        for (ago in 1L..30L) {
+            state.complete(org.adhkaar.app.data.SessionType.MORNING, today.minusDays(ago), 6 * 60)
+            state.complete(org.adhkaar.app.data.SessionType.EVENING, today.minusDays(ago), 17 * 60)
+            if (ago < 20) read(ago, (ago * 2).toInt())
+        }
+        org.adhkaar.app.data.Ramadan.preview = org.adhkaar.app.data.Ramadan.Today(
+            24, org.adhkaar.app.data.Ramadan.Phase.NIGHT, java.time.LocalTime.of(5, 20), java.time.LocalTime.of(18, 40), true, 25,
+        )
+        try {
+            shoot("31-sky-ramadan") { org.adhkaar.app.ui.home.StreakSheet(emptySet(), today) {} }
+        } finally {
+            org.adhkaar.app.data.Ramadan.preview = null
+        }
+    }
+
+    @Test
     fun goalPageReminders() {
         store.update { it.copy(reminderOn = true, reminderRandom = false, mulkReminder = true) }
         shoot("15-goal-page-reminders", act = { compose.onNodeWithText("Al-Mulk at night").performScrollTo() }) { org.adhkaar.app.ui.quran.GoalPage {} }
@@ -202,6 +245,27 @@ class GoalScreenshotTest {
     @Test
     fun readerFound() = shoot("23-reader-found-ayah", settle = 0) {
         org.adhkaar.app.ui.quran.QuranReader(42, onClose = {}, counting = false, focusAyah = org.adhkaar.app.data.quran.Quran.index(2, 255))
+    }
+
+    @Test
+    fun readerShot() {
+        org.adhkaar.app.ui.share.ScreenshotPreview.shot = true
+        try { shoot("25-reader-screenshot") { org.adhkaar.app.ui.quran.QuranReader(50, onClose = {}, counting = false) } }
+        finally { org.adhkaar.app.ui.share.ScreenshotPreview.shot = false }
+    }
+
+    @Test
+    fun readerPick() {
+        org.adhkaar.app.ui.share.ScreenshotPreview.picking = true
+        try { shoot("26-reader-pick-ayah") { org.adhkaar.app.ui.quran.QuranReader(50, onClose = {}, counting = false) } }
+        finally { org.adhkaar.app.ui.share.ScreenshotPreview.picking = false }
+    }
+
+    @Test
+    fun readerTip() {
+        org.adhkaar.app.ui.components.Tips.preview = true
+        try { shoot("27-reader-ayah-tip") { org.adhkaar.app.ui.quran.QuranReader(50, onClose = {}, counting = false) } }
+        finally { org.adhkaar.app.ui.components.Tips.preview = false }
     }
 
     @Test

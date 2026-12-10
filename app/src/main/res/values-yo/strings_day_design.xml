@@ -14,4 +14,6 @@
     <string name="moment_title_waking">Àdúà ìjí</string>
     <string name="hero_best_until">Ó dára jù ṣáájú %1$s</string>
     <string name="hero_best_read_times">Ó dára jù láti kà á láti %1$s títí di %2$s.</string>
+    <!-- Under "Opens at …" while the session isn't open yet. %1$s = when its best time ends. -->
+    <string name="hero_best_read_until">Ó dára jù láti kà á títí di %1$s</string>
 </resources>

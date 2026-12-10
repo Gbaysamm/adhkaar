@@ -117,6 +117,9 @@ object SessionLauncher {
             val closes = AdhkaarWindows.window(settings, type, LocalDate.now(), java.time.ZoneId.systemDefault()).closes.toInstant().toEpochMilli()
             state.fix(closes, settings.strictness)
             AlarmScheduler.scheduleWindowEnd(context, type, closes)
+            // When the reminder rang: set against when reading began, it says whether the time suits.
+            val minute = java.time.LocalTime.now().let { it.hour * 60 + it.minute }
+            org.adhkaar.app.data.BehaviourStore.get(context).update(type, LocalDate.now()) { if (it.reminderMinute == null) it.copy(reminderMinute = minute) else it }
         }
         AdhkaarWidget.refresh(context)
         Notifications.show(context, type, fullScreen = settings.strictness != Strictness.GENTLE)
@@ -302,6 +305,8 @@ object SessionLauncher {
             else -> return end(context)
         }
         end(context)
+        // A streak that reached a milestone just now: Home will show it, the shade says so meanwhile.
+        if (pending?.test != true) ProgressNotes.milestones(context)
     }
 
     /** Ends a test session at once: no ringing, no cover, nothing recorded. */

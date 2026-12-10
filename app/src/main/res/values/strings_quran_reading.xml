@@ -58,10 +58,18 @@
     <string name="reading_new_goal">Set a new goal</string>
     <string name="reading_reminders">Reminders</string>
     <string name="reading_history">Past goals</string>
-    <!-- %1$s = when it closed. -->
-    <string name="reading_history_done">Completed · %1$s</string>
-    <!-- %1$d = pages read, %2$d = pages in all, %3$s = when it ended. -->
-    <string name="reading_history_ended">%1$d of %2$d pages · ended %3$s</string>
+    <!-- Under the big numbers at the top of past goals: "3 / goals finished", "412 / pages read". The number is shown separately. -->
+    <plurals name="reading_history_finished">
+        <item quantity="one">goal finished</item>
+        <item quantity="other">goals finished</item>
+    </plurals>
+    <plurals name="reading_history_pages">
+        <item quantity="one">page read toward them</item>
+        <item quantity="other">pages read toward them</item>
+    </plurals>
+    <!-- %1$s: how many past goals there are. -->
+    <string name="reading_history_all">Show all %1$s</string>
+    <string name="reading_history_fewer">Show fewer</string>
 
     <!-- The surah of the moment, on the home page, beside the adhkaar of the moment. -->
     <string name="home_surah_mulk">Surah al-Mulk</string>

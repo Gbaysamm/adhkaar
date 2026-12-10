@@ -180,4 +180,9 @@
     <string name="collection_daily">Dua kwa ụbọchị</string>
     <string name="collection_daily_subtitle">Maka oge dị iche iche nke ụbọchị</string>
     <string name="library_morning_subtitle_until">Mgbe Fajr gasịrị, ruo %1$s</string>
+    <string name="session_volume_count">Jiri bọtịnụ olu gụọ ọnụ</string>
+    <string name="share_text_both">Arabik &amp; Bekee</string>
+    <string name="share_text_arabic">Arabik</string>
+    <string name="share_text_english">Bekee</string>
+    <string name="share_quran">Kur\'an Dị Nsọ</string>
 </resources>

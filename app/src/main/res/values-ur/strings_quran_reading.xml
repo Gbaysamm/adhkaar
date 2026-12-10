@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- Reading or looking up, in the reader. -->
+    <!-- At the foot of the reader while a page was opened from a list or a search. -->
+    <string name="quran_looking">صرف دیکھ رہے ہیں · آگے پڑھیں تو شمار ہوگا</string>
+    <!-- Shown when two pages in a row were read through while looking up. -->
+    <string name="quran_counted_auto">آپ کی تلاوت میں شمار ہو گیا</string>
+    <string name="quran_counted_undo">واپس کریں</string>
+    <!-- Under the page's ring, when it's tapped. -->
+    <string name="quran_ring_counting">دائرہ بھرنے پر یہ صفحہ پڑھا ہوا شمار ہوگا۔ کسی آیت کے کھلے رہنے کا وقت شمار نہیں ہوتا۔</string>
+    <string name="quran_ring_looking">آپ نے یہ صفحہ کچھ دیکھنے کے لیے کھولا ہے، اس لیے ابھی شمار نہیں ہو رہا۔ لگاتار دو صفحات پورے پڑھیں تو وہ خود شمار ہو جائیں گے۔</string>
+    <string name="quran_count_from_here">اس صفحے سے شمار کریں</string>
+    <!-- Under the ring as the mushaf opens, for a few seconds, with the other choice beside it. -->
+    <string name="quran_hint_counting">تلاوت میں شمار ہو رہا ہے</string>
+    <string name="quran_hint_looking">صرف دیکھ رہے ہیں</string>
+    <string name="quran_hint_to_looking">صرف دیکھنا ہے</string>
+    <string name="quran_hint_to_counting">شمار کریں</string>
+    <!-- The Qur'an tab. -->
+    <string name="quran_search">تلاش</string>
+    <string name="quran_search_hint">سورت، 2:255، صفحہ، یا الفاظ</string>
+    <string name="quran_search_prompt">قرآن میں تلاش کریں</string>
+    <string name="quran_search_close">تلاش بند کریں</string>
+    <string name="quran_search_clear">صاف کریں</string>
+    <string name="quran_search_try">آزمائیں</string>
+    <string name="quran_search_tips">سورت کے نام یا نمبر سے، 2:255 جیسی آیت سے، صفحے یا پارے سے، یا عربی یا انگریزی الفاظ سے تلاش کریں۔</string>
+    <!-- %1$s = what was searched for. -->
+    <string name="quran_search_none">”%1$s“ کے لیے کچھ نہیں ملا</string>
+    <string name="quran_search_surahs">سورتیں</string>
+    <string name="quran_search_go">یہاں جائیں</string>
+    <!-- %1$d = ayahs found. -->
+    <plurals name="quran_search_ayahs">
+        <item quantity="one">%1$d آیت</item>
+        <item quantity="other">%1$d آیات</item>
+    </plurals>
+    <!-- %1$d = the most shown. -->
+    <string name="quran_search_capped">پہلے %1$d دکھائے جا رہے ہیں۔ محدود کرنے کے لیے کوئی لفظ شامل کریں۔</string>
+    <!-- An ayah found: %1$s = surah, %2$d:%3$d = surah:ayah, %4$d = page. -->
+    <string name="quran_search_where">%1$s %2$d:%3$d · صفحہ %4$d</string>
+    <!-- %1$s = surah, %2$d = surah number, %3$d = ayah. -->
+    <string name="quran_search_ayah">%1$s، آیت %3$d (%2$d:%3$d)</string>
+    <string name="quran_recent">حالیہ</string>
+    <!-- Heads the goal part of the page card, before the goal's name. -->
+    <string name="quran_todays_goal">آج کا ہدف</string>
+    <!-- Today's share on the page card. %1$d = read, %2$d = share. -->
+    <plurals name="quran_today_of">
+        <item quantity="one">آج %2$d میں سے %1$d صفحہ</item>
+        <item quantity="other">آج %2$d میں سے %1$d صفحات</item>
+    </plurals>
+    <string name="quran_goal_complete">ہدف مکمل، الحمدللہ</string>
+    <string name="quran_goal_overdue">ہدف کا وقت گزر گیا</string>
+    <!-- The goal and progress page (the flag). -->
+    <string name="reading_title">آپ کی تلاوت</string>
+    <string name="reading_subtitle">آپ کا ہدف، آپ کہاں تک پہنچے، اور یاد دہانی کب ہو۔</string>
+    <string name="reading_goal">ہدف</string>
+    <string name="reading_change_goal">ہدف بدلیں</string>
+    <string name="reading_new_goal">نیا ہدف مقرر کریں</string>
+    <string name="reading_reminders">یاد دہانیاں</string>
+    <string name="reading_history">پچھلے اہداف</string>
+    <!-- The surah of the moment, on the home page, beside the adhkaar of the moment. -->
+    <string name="home_surah_mulk">سورۃ الملک</string>
+    <string name="home_surah_kahf">سورۃ الکہف</string>
+    <string name="home_surah_mulk_when">سونے سے پہلے</string>
+    <string name="home_surah_kahf_when">جمعہ</string>
+    <string name="home_surah_mulk_line">ہر رات کی ایک سنت</string>
+    <string name="home_surah_kahf_line">دو جمعوں کے درمیان ایک نور</string>
+    <!-- %1$d = pages in the surah. -->
+    <plurals name="home_surah_pages">
+        <item quantity="one">%1$d صفحہ</item>
+        <item quantity="other">%1$d صفحات</item>
+    </plurals>
+    <!-- Today's Qur'an on the home page. %1$s = the goal, e.g. "3 pages a day". -->
+    <string name="home_quran_overline">قرآن · %1$s</string>
+    <!-- %1$s = surah, %2$d = page. -->
+    <string name="home_quran_next">%1$s، صفحہ %2$d سے جاری رکھیں</string>
+    <string name="home_quran_more">%1$s، صفحہ %2$d سے آگے پڑھیں</string>
+    <plurals name="reading_history_finished">
+        <item quantity="one">ہدف مکمل ہوا</item>
+        <item quantity="other">اہداف مکمل ہوئے</item>
+    </plurals>
+    <plurals name="reading_history_pages">
+        <item quantity="one">صفحہ ان کے لیے پڑھا</item>
+        <item quantity="other">صفحات ان کے لیے پڑھے</item>
+    </plurals>
+    <string name="reading_history_all">سب دیکھیں (%1$s)</string>
+    <string name="reading_history_fewer">کم دیکھیں</string>
+</resources>

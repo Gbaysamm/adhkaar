@@ -1,0 +1,525 @@
+{
+  "language": "ar",
+  "source": "Draft (AI-assisted), pending review",
+  "reviewedBy": "",
+  "adhkaar": {
+    "ayat_al_kursi": {
+      "title": "آية الكرسي",
+      "translation": "",
+      "virtue": "من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح."
+    },
+    "al_ikhlas": {
+      "title": "سورة الإخلاص",
+      "translation": "",
+      "virtue": "«قل هو الله أحد والمعوذتين حين تمسي وحين تصبح ثلاث مرات، تكفيك من كل شيء»."
+    },
+    "al_falaq": {
+      "title": "سورة الفلق",
+      "translation": ""
+    },
+    "an_nas": {
+      "title": "سورة الناس",
+      "translation": ""
+    },
+    "asbahna_al_mulk": {
+      "title": "أصبحنا وأصبح الملك لله",
+      "translation": "",
+      "translationEvening": ""
+    },
+    "bika_asbahna": {
+      "title": "اللهم بك أصبحنا",
+      "translation": "",
+      "translationEvening": ""
+    },
+    "sayyid_al_istighfar": {
+      "title": "سيد الاستغفار",
+      "translation": "",
+      "virtue": "«ومن قالها من النهار موقنًا بها فمات من يومه قبل أن يمسي فهو من أهل الجنة، ومن قالها من الليل وهو موقن بها فمات قبل أن يصبح فهو من أهل الجنة»."
+    },
+    "ushhiduka": {
+      "title": "اللهم إني أصبحت أشهدك",
+      "translation": "",
+      "translationEvening": "",
+      "virtue": "من قالها مرة أعتق الله ربعه من النار، ومن قالها مرتين أعتق الله نصفه، ومن قالها ثلاثًا أعتق الله ثلاثة أرباعه، فإن قالها أربعًا أعتقه الله من النار."
+    },
+    "ma_asbaha_bi": {
+      "title": "اللهم ما أصبح بي من نعمة",
+      "translation": "",
+      "virtue": "من قالها حين يصبح «فقد أدى شكر يومه، ومن قال مثل ذلك حين يمسي فقد أدى شكر ليلته».",
+      "translationEvening": ""
+    },
+    "afini_fi_badani": {
+      "title": "اللهم عافني في بدني",
+      "translation": ""
+    },
+    "al_afwa_wal_afiyah": {
+      "title": "أسألك العفو والعافية",
+      "translation": ""
+    },
+    "alim_al_ghayb": {
+      "title": "اللهم عالم الغيب والشهادة",
+      "translation": ""
+    },
+    "bismillah_la_yadurr": {
+      "title": "بسم الله الذي لا يضر مع اسمه شيء",
+      "translation": "",
+      "virtue": "«ما من عبد يقول في صباح كل يوم ومساء كل ليلة: بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم، ثلاث مرات، فيضره شيء»."
+    },
+    "raditu_billahi": {
+      "title": "رضيت بالله ربًّا",
+      "translation": ""
+    },
+    "ya_hayyu_ya_qayyum": {
+      "title": "يا حي يا قيوم، أصلح لي شأني كله",
+      "translation": ""
+    },
+    "asbahna_fathahu": {
+      "title": "خير هذا اليوم: فتحه ونصره",
+      "translation": "",
+      "translationEvening": ""
+    },
+    "fitrat_al_islam": {
+      "title": "أصبحنا على فطرة الإسلام",
+      "translation": "",
+      "translationEvening": ""
+    },
+    "hasbiyallah": {
+      "title": "حسبي الله لا إله إلا هو",
+      "translation": ""
+    },
+    "adada_khalqihi": {
+      "title": "سبحان الله وبحمده عدد خلقه",
+      "translation": ""
+    },
+    "ilman_nafia": {
+      "title": "اللهم إني أسألك علمًا نافعًا",
+      "translation": ""
+    },
+    "kalimat_at_tammat": {
+      "title": "أعوذ بكلمات الله التامات",
+      "translation": "",
+      "virtue": "«من قال حين يمسي ثلاث مرات: أعوذ بكلمات الله التامات من شر ما خلق، لم تضره حُمَة تلك الليلة»."
+    },
+    "la_ilaha_illallah_10": {
+      "title": "التهليل",
+      "translation": ""
+    },
+    "tahlil_100": {
+      "title": "التهليل مئة مرة",
+      "translation": "",
+      "virtue": "«من قال: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، في يوم مئة مرة، كانت له عدل عشر رقاب، وكُتبت له مئة حسنة، ومُحيت عنه مئة سيئة، وكانت له حرزًا من الشيطان يومه ذلك حتى يمسي»."
+    },
+    "istighfar_100": {
+      "title": "الاستغفار مئة مرة",
+      "translation": "",
+      "virtue": "«يا أيها الناس توبوا إلى الله، فإني أتوب في اليوم إليه مئة مرة»."
+    },
+    "subhanallahi_wa_bihamdihi": {
+      "title": "سبحان الله وبحمده",
+      "translation": "",
+      "virtue": "«من قال حين يصبح وحين يمسي: سبحان الله وبحمده، مئة مرة، لم يأت أحد يوم القيامة بأفضل مما جاء به، إلا أحد قال مثل ما قال أو زاد عليه»."
+    },
+    "salawat_10": {
+      "title": "الصلاة على النبي ﷺ",
+      "translation": ""
+    },
+    "salah_istighfar": {
+      "title": "الاستغفار",
+      "translation": ""
+    },
+    "salah_antas_salam": {
+      "title": "اللهم أنت السلام",
+      "translation": ""
+    },
+    "salah_la_mani": {
+      "title": "لا مانع لما أعطيت",
+      "translation": ""
+    },
+    "salah_subhanallah": {
+      "title": "التسبيح",
+      "translation": ""
+    },
+    "salah_alhamdulillah": {
+      "title": "التحميد",
+      "translation": ""
+    },
+    "salah_allahu_akbar": {
+      "title": "التكبير",
+      "translation": ""
+    },
+    "salah_completing_hundred": {
+      "title": "تمام المئة",
+      "translation": ""
+    },
+    "after_salah/ayat_al_kursi": {
+      "virtue": "«من قرأ آية الكرسي في دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا أن يموت»."
+    },
+    "after_salah/al_ikhlas": {
+      "virtue": "«اقرأ بالمعوذات في دبر كل صلاة»، وتُقرأ ثلاث مرات بعد الفجر والمغرب."
+    },
+    "salah_ainni": {
+      "title": "اللهم أعني على ذكرك",
+      "translation": ""
+    },
+    "before_sleep/al_ikhlas": {
+      "virtue": "اجمع كفيك، واقرأ فيهما المعوذات وانفث فيهما، ثم امسح بهما ما استطعت من جسدك، تفعل ذلك ثلاث مرات."
+    },
+    "before_sleep/ayat_al_kursi": {
+      "virtue": "«لن يزال عليك من الله حافظ، ولا يقربك شيطان حتى تصبح»."
+    },
+    "sleep_amana_rasul": {
+      "title": "خواتيم سورة البقرة",
+      "translation": "",
+      "virtue": "«من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه»."
+    },
+    "sleep_subhanallah": {
+      "title": "التسبيح",
+      "translation": "",
+      "virtue": "علّمه النبي ﷺ فاطمة وعليًّا وقال: «فهو خير لكما من خادم»."
+    },
+    "sleep_alhamdulillah": {
+      "title": "التحميد",
+      "translation": ""
+    },
+    "sleep_allahu_akbar": {
+      "title": "التكبير",
+      "translation": ""
+    },
+    "sleep_bismika_rabbi": {
+      "title": "باسمك ربي وضعت جنبي",
+      "translation": ""
+    },
+    "sleep_qini_adhabak": {
+      "title": "اللهم قني عذابك",
+      "translation": ""
+    },
+    "sleep_aslamtu": {
+      "title": "اللهم أسلمت نفسي إليك",
+      "translation": "",
+      "virtue": "«فإن مِتَّ من ليلتك فأنت على الفطرة، واجعلهن آخر ما تتكلم به»."
+    },
+    "sleep_bismika_amutu": {
+      "title": "باسمك اللهم أموت وأحيا",
+      "translation": ""
+    },
+    "waking_ahyana": {
+      "title": "الحمد لله الذي أحيانا",
+      "translation": ""
+    },
+    "waking_afani": {
+      "title": "الحمد لله الذي عافاني في جسدي",
+      "translation": ""
+    },
+    "waking_night": {
+      "title": "إذا استيقظ من الليل",
+      "translation": "",
+      "virtue": "«من تعارّ من الليل فقال: ... ثم قال: اللهم اغفر لي، أو دعا، استُجيب له، فإن توضأ وصلى قُبلت صلاته»."
+    },
+    "daily_leaving_home": {
+      "title": "الخروج من المنزل",
+      "translation": "",
+      "virtue": "«يقال حينئذ: هُديت وكُفيت ووُقيت، فتتنحى له الشياطين»."
+    },
+    "daily_entering_home": {
+      "title": "دخول المنزل",
+      "translation": "",
+      "virtue": "«إذا دخل الرجل بيته فذكر الله عند دخوله وعند طعامه قال الشيطان: لا مبيت لكم ولا عشاء»."
+    },
+    "daily_before_eating": {
+      "title": "قبل الطعام",
+      "translation": ""
+    },
+    "daily_after_eating": {
+      "title": "بعد الطعام",
+      "translation": ""
+    },
+    "daily_entering_toilet": {
+      "title": "دخول الخلاء",
+      "translation": ""
+    },
+    "daily_leaving_toilet": {
+      "title": "الخروج من الخلاء",
+      "translation": ""
+    },
+    "daily_entering_mosque": {
+      "title": "دخول المسجد",
+      "translation": ""
+    },
+    "daily_leaving_mosque": {
+      "title": "الخروج من المسجد",
+      "translation": ""
+    },
+    "daily_sneezing": {
+      "title": "عند العطاس",
+      "translation": ""
+    },
+    "daily_istikharah": {
+      "title": "دعاء الاستخارة",
+      "translation": "",
+      "virtue": "«إذا همّ أحدكم بالأمر فليركع ركعتين من غير الفريضة، ثم ليقل: ... ويسمي حاجته»."
+    },
+    "night_al_imran": {
+      "title": "خواتيم سورة آل عمران",
+      "translation": "",
+      "virtue": "«فنام رسول الله ﷺ حتى إذا انتصف الليل، أو قبله بقليل أو بعده بقليل، استيقظ رسول الله ﷺ فجلس يمسح النوم عن وجهه بيده، ثم قرأ العشر الآيات الخواتم من سورة آل عمران»."
+    },
+    "night_opening_praise": {
+      "title": "اللهم لك الحمد، أنت نور السماوات والأرض",
+      "translation": ""
+    },
+    "night_jibril": {
+      "title": "اللهم رب جبرائيل وميكائيل وإسرافيل",
+      "translation": "",
+      "virtue": "«كان إذا قام من الليل افتتح صلاته» بهذا الدعاء."
+    },
+    "night_ten_each": {
+      "title": "اللهم اغفر لي واهدني وارزقني وعافني",
+      "translation": "",
+      "virtue": "كان ﷺ إذا قام من الليل كبّر عشرًا، وحمد الله عشرًا، وسبّح عشرًا، وهلّل عشرًا، واستغفر عشرًا."
+    },
+    "night_light": {
+      "title": "اللهم اجعل في قلبي نورًا",
+      "translation": ""
+    },
+    "night_prostration": {
+      "title": "أعوذ برضاك من سخطك",
+      "translation": "",
+      "virtue": "«فقدتُ رسول الله ﷺ ليلة من الفراش فالتمسته، فوقعت يدي على بطن قدميه وهو في المسجد وهما منصوبتان»."
+    },
+    "night_qunut": {
+      "title": "دعاء القنوت في الوتر",
+      "translation": "",
+      "virtue": "«علّمني رسول الله ﷺ كلمات أقولهن في الوتر»."
+    },
+    "night_after_witr": {
+      "title": "بعد الوتر",
+      "translation": "",
+      "virtue": "وكان يقنت قبل الركوع، فإذا فرغ قال: سبحان الملك القدوس، ثلاث مرات، يمدّ صوته في الأخيرة."
+    },
+    "ramadan_new_moon": {
+      "title": "عند رؤية الهلال",
+      "translation": ""
+    },
+    "ramadan_i_am_fasting": {
+      "title": "إني صائم",
+      "translation": "",
+      "virtue": "«إذا أصبح أحدكم يومًا صائمًا فلا يرفث ولا يجهل، فإن امرؤ شاتمه أو قاتله فليقل: إني صائم، إني صائم»."
+    },
+    "ramadan_iftar": {
+      "title": "عند الإفطار",
+      "translation": ""
+    },
+    "ramadan_host": {
+      "title": "الدعاء لمن أفطرت عنده",
+      "translation": ""
+    },
+    "ramadan_laylat_al_qadr": {
+      "title": "في ليلة القدر",
+      "translation": "",
+      "virtue": "«من قام ليلة القدر إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه»."
+    },
+    "dhul_hijjah_four_words": {
+      "title": "أحب الكلام إلى الله",
+      "translation": "",
+      "virtue": "«ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام»، يعني أيام العشر من ذي الحجة."
+    },
+    "dhul_hijjah_arafah": {
+      "title": "خير الدعاء، دعاء يوم عرفة",
+      "translation": "",
+      "virtue": "«خير الدعاء دعاء يوم عرفة»."
+    },
+    "dhul_hijjah_talbiyah": {
+      "title": "التلبية",
+      "translation": ""
+    },
+    "dhul_hijjah_corners": {
+      "title": "بين الركن اليماني والحجر الأسود",
+      "translation": ""
+    },
+    "dhul_hijjah_safa": {
+      "title": "على الصفا والمروة",
+      "translation": "",
+      "virtue": "«فبدأ بالصفا فرقي عليه حتى رأى البيت، فاستقبل القبلة فوحّد الله وكبّره، وقال: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، لا إله إلا الله وحده، أنجز وعده، ونصر عبده، وهزم الأحزاب وحده، ثم دعا بين ذلك، قال مثل هذا ثلاث مرات»."
+    },
+    "dhul_hijjah_sacrifice": {
+      "title": "عند الذبح",
+      "translation": ""
+    },
+    "travel_farewell": {
+      "title": "توديع المسافر",
+      "translation": ""
+    },
+    "travel_provision": {
+      "title": "زوّدك الله التقوى",
+      "translation": ""
+    },
+    "travel_entrusting": {
+      "title": "أستودعكم الله",
+      "translation": ""
+    },
+    "travel_riding": {
+      "title": "دعاء الركوب",
+      "translation": "",
+      "virtue": "«إن ربك يعجب من عبده إذا قال: اغفر لي ذنوبي، يعلم أنه لا يغفر الذنوب غيري»."
+    },
+    "daily_travel": {
+      "title": "دعاء السفر",
+      "translation": "",
+      "virtue": "«كان رسول الله ﷺ إذا استوى على بعيره خارجًا إلى سفر كبّر ثلاثًا»."
+    },
+    "travel_ascending": {
+      "title": "في الصعود والنزول",
+      "translation": ""
+    },
+    "travel/kalimat_at_tammat": {
+      "virtue": "«من نزل منزلًا ثم قال: أعوذ بكلمات الله التامات من شر ما خلق، لم يضره شيء حتى يرتحل من منزله ذلك»."
+    },
+    "travel_returning": {
+      "title": "الرجوع من السفر",
+      "translation": "",
+      "virtue": "«كان رسول الله ﷺ إذا قفل من غزو أو حج أو عمرة يكبّر على كل شَرَف من الأرض ثلاث تكبيرات، ثم يقول: ...»."
+    },
+    "daily_distress": {
+      "title": "دعاء الكرب",
+      "translation": ""
+    },
+    "daily_anxiety": {
+      "title": "دعاء الهم والحزن",
+      "translation": ""
+    },
+    "daily_yunus": {
+      "title": "دعوة ذي النون",
+      "translation": "",
+      "virtue": "«لم يدعُ بها رجل مسلم في شيء قط إلا استجاب الله له»."
+    },
+    "hardship_ya_hayyu": {
+      "title": "يا حي يا قيوم برحمتك أستغيث",
+      "translation": "",
+      "virtue": "«كان النبي ﷺ إذا كربه أمر قال: يا حي يا قيوم برحمتك أستغيث»."
+    },
+    "hardship_rahmataka": {
+      "title": "اللهم رحمتك أرجو",
+      "translation": ""
+    },
+    "hardship_allah_rabbi": {
+      "title": "الله الله ربي لا أشرك به شيئًا",
+      "translation": ""
+    },
+    "hardship_hasbunallah": {
+      "title": "حسبنا الله ونعم الوكيل",
+      "translation": "",
+      "virtue": "«حسبنا الله ونعم الوكيل، قالها إبراهيم عليه السلام حين أُلقي في النار»."
+    },
+    "hardship_calamity": {
+      "title": "عند المصيبة",
+      "translation": "",
+      "virtue": "«ما من مسلم تصيبه مصيبة فيقول ما أمره الله: إنا لله وإنا إليه راجعون، اللهم أجرني في مصيبتي وأخلف لي خيرًا منها، إلا أخلف الله له خيرًا منها»."
+    },
+    "hardship_debt": {
+      "title": "دعاء قضاء الدين",
+      "translation": "",
+      "virtue": "«لو كان عليك مثل جبل صِيرٍ دَينًا أدّاه الله عنك»."
+    },
+    "rain_wind": {
+      "title": "عند هبوب الريح",
+      "translation": ""
+    },
+    "rain_clouds": {
+      "title": "عند رؤية السحاب",
+      "translation": "",
+      "virtue": "كان النبي ﷺ إذا رأى سحابًا ناشئًا في أفق السماء ترك العمل وإن كان في صلاة."
+    },
+    "daily_rain": {
+      "title": "عند نزول المطر",
+      "translation": ""
+    },
+    "rain_after": {
+      "title": "بعد نزول المطر",
+      "translation": "",
+      "virtue": "قال الله تعالى: «أصبح من عبادي مؤمن بي وكافر، فأما من قال: مُطرنا بفضل الله ورحمته، فذلك مؤمن بي كافر بالكوكب»."
+    },
+    "rain_asking": {
+      "title": "دعاء الاستسقاء",
+      "translation": ""
+    },
+    "rain_aghithna": {
+      "title": "اللهم أغثنا",
+      "translation": ""
+    },
+    "rain_too_much": {
+      "title": "اللهم حوالينا ولا علينا",
+      "translation": ""
+    },
+    "illness_pain": {
+      "title": "عند الألم في الجسد",
+      "translation": "",
+      "virtue": "«ضع يدك على الذي تألّم من جسدك وقل: بسم الله، ثلاثًا، وقل سبع مرات: ...»."
+    },
+    "illness_visiting": {
+      "title": "عيادة المريض",
+      "translation": "",
+      "virtue": "«إن المسلم إذا عاد أخاه المسلم لم يزل في خُرْفة الجنة حتى يرجع»."
+    },
+    "illness_seven": {
+      "title": "الدعاء للمريض بالشفاء",
+      "translation": "",
+      "virtue": "«من عاد مريضًا لم يحضر أجله فقال عنده سبع مرار: أسأل الله العظيم رب العرش العظيم أن يشفيك، إلا عافاه الله من ذلك المرض»."
+    },
+    "illness_remove_harm": {
+      "title": "أذهب البأس رب الناس",
+      "translation": "",
+      "virtue": "كان رسول الله ﷺ إذا عاد مريضًا دعا له بهذا الدعاء."
+    },
+    "illness_jibril": {
+      "title": "رقية جبريل",
+      "translation": "",
+      "virtue": "«أن جبريل أتى النبي ﷺ فقال: يا محمد، اشتكيت؟ فقال: نعم»."
+    }
+  },
+  "collections": {
+    "after_salah": {
+      "title": "بعد الصلاة",
+      "subtitle": "بعد كل صلاة مفروضة"
+    },
+    "before_sleep": {
+      "title": "قبل النوم",
+      "subtitle": "حين تأوي إلى فراشك"
+    },
+    "waking": {
+      "title": "عند الاستيقاظ",
+      "subtitle": "أول ما تقوله في يومك"
+    },
+    "daily": {
+      "title": "أدعية اليوم",
+      "subtitle": "للحظات يومك"
+    },
+    "night_prayer": {
+      "title": "قيام الليل",
+      "subtitle": "حين تقوم للتهجد"
+    },
+    "ramadan": {
+      "title": "رمضان",
+      "subtitle": "الشهر والصيام وليلة القدر"
+    },
+    "dhul_hijjah": {
+      "title": "ذو الحجة",
+      "subtitle": "العشر وعرفة والحج"
+    },
+    "travel": {
+      "title": "السفر",
+      "subtitle": "من الخروج حتى العودة"
+    },
+    "hardship": {
+      "title": "الهم والشدة",
+      "subtitle": "حين يثقل القلب"
+    },
+    "rain": {
+      "title": "المطر والريح",
+      "subtitle": "حين تتغير السماء"
+    },
+    "illness": {
+      "title": "المرض والشفاء",
+      "subtitle": "للألم ولعيادة المريض"
+    }
+  }
+}

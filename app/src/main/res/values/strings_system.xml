@@ -61,6 +61,8 @@
     <string name="event_arafah_eve_body">Fasting it expiates the sins of the past year and the coming year. Make the intention tonight.</string>
     <string name="event_tasua_eve_body">Fast tomorrow, and Ashura the day after, as the Prophet ﷺ intended.</string>
     <string name="event_ashura_eve_body">Fasting it expiates the sins of the past year. Make the intention tonight.</string>
+    <!-- The evening before 1 Dhul Hijjah. "takbir" etc. are transliterated; keep them. -->
+    <string name="event_dhul_hijjah_ten_eve_body">No days are dearer to Allah for good deeds. Increase takbir, tahlil and tahmid; and if you will offer a sacrifice, leave your hair and nails from tonight. (al-Bukhari 969, Muslim 1977)</string>
     <!-- The 13th, 14th and 15th of each Hijri month. -->
     <string name="event_white_days_title">The white days</string>
     <string name="event_white_days_body">Fasting the 13th, 14th and 15th of the month is sunnah.</string>

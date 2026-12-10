@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <plurals name="quran_notif_daily_title">
+        <item quantity="one">Oge Kur\'an taa: peeji %1$d</item>
+        <item quantity="other">Oge Kur\'an taa: peeji %1$d</item>
+    </plurals>
+    <string name="quran_notif_daily_text">Pịa ka ị gụọ site na peeji %1$d. A na-agụ peeji ọ bụla ka ị na-agụ ya.</string>
+    <plurals name="quran_notif_behind_text">
+        <item quantity="one">Ị nọ peeji %1$d n\'azụ. Ịgụ %2$d kwa ụbọchị site taa ka ga-emecha n\'oge.</item>
+        <item quantity="other">Ị nọ peeji %1$d n\'azụ. Ịgụ %2$d kwa ụbọchị site taa ka ga-emecha n\'oge.</item>
+    </plurals>
+    <string name="quran_notif_mulk_title">Surah al-Mulk tupu ị rahụ ụra</string>
+    <string name="quran_notif_mulk_text">Onye Amụma ﷺ anaghị arahụ ụra ruo mgbe ọ gụrụ Surah al-Mulk (at-Tirmidhi 2892). Pịa ka ị gụọ ya.</string>
+    <string name="quran_held_title">Kur\'an taa</string>
+    <string name="quran_held_text">Ọgụgụ gị na-eche · peeji ole na ole, ị mechaa</string>
+    <string name="quran_held_cover">Peeji Kur\'an</string>
+    <string name="quran_pause">Kwụsịtụ</string>
+    <string name="quran_pause_title">Kwụsịtụ ọgụgụ</string>
+    <string name="quran_pause_hint">Ọgụgụ ga-alọghachi mgbe nkwụsịtụ gwụrụ.</string>
+    <string name="quran_pause_none">Ncheta ga-agwụ n\'oge na-adịghị anya. Gụkwuo ntakịrị, ọ ga-ahapụ gị.</string>
+    <string name="quran_pause_for">Maka nkeji %1$d</string>
+    <string name="settings_quran_reminder">Kur\'an kwa ụbọchị</string>
+    <string name="settings_quran_hint">Ncheta maka ọgụgụ taa</string>
+    <string name="settings_quran_between">N\'oge a na-atụghị anya, %1$s – %2$s</string>
+    <string name="collection_mode_hint_quran">Nwayọọ bụ ọkwa. Ihuenyo zuru ezu na-ewepụta peeji ahụ, ị nwere ike imechi ya. Mkpọchi na-edebe ya ruo otu awa, ruo mgbe a gụrụ òkè taa; ị nwere ike ịkwụsịtụ ya.</string>
+    <string name="quran_set_level">Otú o si echetara gị</string>
+    <string name="quran_lockdown_needs">Mkpọchi chọrọ %1$s. Pịa ka ị kwe.</string>
+</resources>

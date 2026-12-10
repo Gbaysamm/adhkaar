@@ -1,5 +1,7 @@
 package org.adhkaar.app.ui.quran
 
+import org.adhkaar.app.ui.components.digits
+import org.adhkaar.app.ui.components.appLocale
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
@@ -452,7 +454,7 @@ private fun NumberDial(key: String, value: Int, range: IntRange, onChange: (Int)
                         .pressable(haptic = false, ripple = false) { scope.launch { state.animateScrollToItem(i) } },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("$n", style = Type.stat.copy(fontSize = size.sp, color = color))
+                    Text(digits(n), style = Type.stat.copy(fontSize = size.sp, color = color))
                 }
             }
         }

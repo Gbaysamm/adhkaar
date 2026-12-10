@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- The Qur'an reminders' notifications (English only, like the rest of the Qur'an strings). -->
+    <!-- The daily Qur'an reminder. %1$d = pages still to read today. -->
+    <plurals name="quran_notif_daily_title">
+        <item quantity="one">آج کی تلاوت کا وقت: %1$d صفحہ</item>
+        <item quantity="other">آج کی تلاوت کا وقت: %1$d صفحات</item>
+    </plurals>
+    <!-- %1$d = the page it opens at. -->
+    <string name="quran_notif_daily_text">صفحہ %1$d سے پڑھنے کے لیے ٹیپ کریں۔ ہر صفحہ پڑھتے ہی شمار ہوتا ہے۔</string>
+    <!-- Behind an even pace on a goal with an end date. %1$d = pages behind, %2$d = today's pages, which catch up. -->
+    <plurals name="quran_notif_behind_text">
+        <item quantity="one">آپ %1$d صفحہ پیچھے ہیں۔ آج سے روزانہ %2$d پڑھیں تو پھر بھی وقت پر مکمل ہو جائے گا۔</item>
+        <item quantity="other">آپ %1$d صفحات پیچھے ہیں۔ آج سے روزانہ %2$d پڑھیں تو پھر بھی وقت پر مکمل ہو جائے گا۔</item>
+    </plurals>
+    <!-- Surah al-Mulk at night. -->
+    <string name="quran_notif_mulk_title">سونے سے پہلے سورۃ الملک</string>
+    <string name="quran_notif_mulk_text">نبی ﷺ اس وقت تک نہیں سوتے تھے جب تک سورۃ الملک کی تلاوت نہ فرما لیتے (جامع ترمذی ۲۸۹۲)۔ پڑھنے کے لیے ٹیپ کریں۔</string>
+    <!-- The day's Qur'an held as a pop-up or under Lockdown. -->
+    <string name="quran_held_title">آج کا قرآن</string>
+    <string name="quran_held_text">آپ کی تلاوت منتظر ہے · چند صفحات، پھر آپ فارغ</string>
+    <!-- Fills "Your %1$s are waiting" on the Lockdown cover. -->
+    <string name="quran_held_cover">قرآن کے صفحات</string>
+    <string name="quran_pause">روکیں</string>
+    <string name="quran_pause_title">تلاوت روکیں</string>
+    <string name="quran_pause_hint">وقفہ ختم ہونے پر تلاوت واپس آ جائے گی۔</string>
+    <string name="quran_pause_none">یاد دہانی جلد ختم ہو رہی ہے۔ تھوڑا اور پڑھ لیں، اور یہ ہٹ جائے گی۔</string>
+    <!-- %1$d = minutes. -->
+    <string name="quran_pause_for">%1$d منٹ کے لیے</string>
+    <!-- The day's Qur'an in the main Settings, beside the adhkaar reminders. -->
+    <string name="settings_quran_reminder">روزانہ قرآن</string>
+    <string name="settings_quran_hint">آج کی تلاوت کے لیے یاد دہانی</string>
+    <!-- %1$s and %2$s = times. -->
+    <string name="settings_quran_between">کسی بھی وقت، %1$s – %2$s</string>
+    <string name="collection_mode_hint_quran">نرم ایک اطلاع ہے۔ پوری اسکرین صفحہ سامنے لے آتی ہے، اور آپ اسے بند کر سکتے ہیں۔ لاک ڈاؤن اسے ایک گھنٹے تک سامنے رکھتا ہے، جب تک آج کا حصہ پڑھ نہ لیا جائے؛ آپ اسے روک سکتے ہیں۔</string>
+    <string name="quran_set_level">یاد دہانی کا انداز</string>
+    <!-- Under the Qur'an reminder's level when Lockdown can't work yet. %1$s = what's missing, e.g. "Usage access, Display over other apps". -->
+    <string name="quran_lockdown_needs">لاک ڈاؤن کو %1$s درکار ہے۔ اجازت دینے کے لیے ٹیپ کریں۔</string>
+</resources>

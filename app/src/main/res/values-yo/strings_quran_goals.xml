@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <string name="goal_title">Àfojúsùn kíkà</string>
+    <string name="goal_read">Ka</string>
+    <string name="goal_unit_pages">Ojú-ìwé</string>
+    <string name="goal_unit_juz">Juz</string>
+    <string name="goal_unit_portions">Ìpín</string>
+    <string name="goal_unit_quran">Kùránì</string>
+    <plurals name="goal_what_pages">
+        <item quantity="one">ojú-ìwé %1$d</item>
+        <item quantity="other">ojú-ìwé %1$d</item>
+    </plurals>
+    <plurals name="goal_what_juz">
+        <item quantity="one">juz %1$d</item>
+        <item quantity="other">juz %1$d</item>
+    </plurals>
+    <string name="goal_what_quran_once">gbogbo Kùránì</string>
+    <!-- %1$d = times. -->
+    <string name="goal_what_quran">gbogbo Kùránì ní ìgbà %1$d</string>
+    <string name="goal_what_portions_none">ohun tí ẹ bá yàn</string>
+    <plurals name="goal_what_portions">
+        <item quantity="one">ìpín %1$d</item>
+        <item quantity="other">ìpín %1$d</item>
+    </plurals>
+    <string name="goal_when_daily">lójoojúmọ́</string>
+    <string name="goal_when_week">ní ọ̀sẹ̀ yìí</string>
+    <string name="goal_when_month">ní oṣù yìí</string>
+    <string name="goal_when_before_ramadan">kí Ramadan tó dé</string>
+    <string name="goal_when_ramadan">nínú Ramadan</string>
+    <string name="goal_when_date">kí ó tó di %1$s</string>
+    <string name="goal_when_pick_date">kí ó tó di ọjọ́ kan…</string>
+    <string name="goal_portions_choose">Yàn</string>
+    <string name="goal_portions_hint">Àwọn surah, juz tàbí hizb, láti ìbẹ̀rẹ̀ dé òpin</string>
+    <plurals name="goal_pace">
+        <item quantity="one">Bí ojú-ìwé %1$d lójúmọ́, títí di %2$s</item>
+        <item quantity="other">Bí ojú-ìwé %1$d lójúmọ́, títí di %2$s</item>
+    </plurals>
+    <string name="goal_pace_daily">Lójoojúmọ́, láìsí ọjọ́ ìparí</string>
+    <string name="goal_pace_pick">Ẹ yan ohun tí ẹ fẹ́ kà láti rí ìwọ̀n rẹ̀</string>
+    <string name="goal_starts_on">Yóò bẹ̀rẹ̀ pẹ̀lú Ramadan, ní %1$s</string>
+    <!-- %1$s = the current goal, e.g. "3 juz · this week". -->
+    <string name="goal_replaces">Yóò rọ́pò %1$s</string>
+    <string name="goal_start">Bẹ̀rẹ̀ àfojúsùn yìí</string>
+    <string name="goal_end">Parí àfojúsùn lọ́wọ́lọ́wọ́</string>
+    <string name="goal_choose_date">Parí kí ó tó di</string>
+    <string name="goal_set_date">Ṣètò ọjọ́</string>
+    <plurals name="goal_name_daily">
+        <item quantity="one">Ojú-ìwé %1$d lójúmọ́</item>
+        <item quantity="other">Ojú-ìwé %1$d lójúmọ́</item>
+    </plurals>
+    <plurals name="goal_name_juz_daily">
+        <item quantity="one">Juz %1$d lójúmọ́</item>
+        <item quantity="other">Juz %1$d lójúmọ́</item>
+    </plurals>
+    <!-- A goal and when it's for. %1$s = what, %2$s = when. -->
+    <string name="goal_named">%1$s · %2$s</string>
+    <plurals name="goal_today_left">
+        <item quantity="one">Ojú-ìwé %1$d sí i lónìí</item>
+        <item quantity="other">Ojú-ìwé %1$d sí i lónìí</item>
+    </plurals>
+    <string name="goal_today_done">Kíkà òní ti parí</string>
+    <plurals name="goal_starts_in">
+        <item quantity="one">Yóò bẹ̀rẹ̀ lọ́la</item>
+        <item quantity="other">Yóò bẹ̀rẹ̀ lẹ́yìn ọjọ́ %1$d</item>
+    </plurals>
+    <string name="goal_complete">Ó ti parí, alhamdulillah. Ẹ ṣètò àfojúsùn tuntun</string>
+    <string name="goal_overdue">Àkókò ti kọjá. Ẹ ṣètò àfojúsùn tuntun</string>
+    <string name="goal_progress">%1$d nínú ojú-ìwé %2$d</string>
+    <plurals name="goal_read_today">
+        <item quantity="one">Ojú-ìwé %1$d ni ẹ kà lónìí</item>
+        <item quantity="other">Ojú-ìwé %1$d ni ẹ kà lónìí</item>
+    </plurals>
+    <string name="goal_none_today">Ẹ kò tíì ka nǹkan lónìí</string>
+    <plurals name="goal_days_left">
+        <item quantity="one">ọjọ́ tó kẹ́yìn</item>
+        <item quantity="other">ọjọ́ %1$d ló kù</item>
+    </plurals>
+    <string name="goal_open_page">Ṣí mushaf</string>
+    <string name="portion_title">Ohun tí ẹ ó kà</string>
+    <string name="portion_surahs">Àwọn surah</string>
+    <string name="portion_juz">Juz</string>
+    <string name="portion_hizb">Hizb</string>
+    <string name="portion_none">Kò tíì sí èyí tí ẹ yàn</string>
+    <plurals name="portion_count">
+        <item quantity="one">%1$d ni ẹ yàn · ojú-ìwé %2$d</item>
+        <item quantity="other">%1$d ni ẹ yàn · ojú-ìwé %2$d</item>
+    </plurals>
+    <plurals name="portion_meta">
+        <item quantity="one">Láti %1$s · ojú-ìwé %2$d</item>
+        <item quantity="other">Láti %1$s · ojú-ìwé %2$d</item>
+    </plurals>
+    <string name="portion_hizb_n">Hizb %1$d</string>
+</resources>

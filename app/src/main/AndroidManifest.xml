@@ -18,6 +18,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Only to record your own duas in your voice; asked the first time you tap Record. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Android 14+: told when the person screenshots a dhikr or a page, to offer a clean card instead. Install-time, no prompt. -->
+    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
@@ -35,6 +37,10 @@
         <package android:name="com.asus.mobilemanager" />
         <package android:name="com.oneplus.security" />
         <package android:name="com.transsion.phonemaster" />
+        <!-- The phone's speech recognition, for listening to a recitation in memorisation. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
     </queries>
 
     <application
@@ -68,6 +74,12 @@
             android:launchMode="singleTask"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
+            android:theme="@style/Theme.Adhkaar" />
+
+        <!-- The week told back as stories (Friday after Jumu'ah), from its note or Home. -->
+        <activity
+            android:name=".ui.RecapActivity"
+            android:exported="false"
             android:theme="@style/Theme.Adhkaar" />
 
         <!-- The salah or collection reminder card over the lock screen, from its notification. -->

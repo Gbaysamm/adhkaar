@@ -1,0 +1,525 @@
+{
+  "language": "yo",
+  "source": "Draft translation (AI-assisted), pending review",
+  "reviewedBy": "",
+  "adhkaar": {
+    "ayat_al_kursi": {
+      "title": "Ayat al-Kursi",
+      "translation": "Allāhu, kò sí ọlọ́hun kan tí ìjọsìn tọ́ sí àfi Òun, Alààyè, Olùdúró-tìrẹ tí ń mójú tó gbogbo ẹ̀dá. Òògbé kì í kùn Ún, oorun kì í sì í kùn Ún. TiRẹ̀ ni ohunkóhun tí ó wà nínú àwọn sánmọ̀ àti ohunkóhun tí ó wà lórí ilẹ̀. Ta ni ẹni tí ó lè ṣìpẹ̀ lọ́dọ̀ Rẹ̀ àfi pẹ̀lú ìyọ̀ǹda Rẹ̀? Ó mọ ohun tí ó wà níwájú wọn àti ohun tí ó wà lẹ́yìn wọn, wọn kò sì ní àmọ̀tán kan nínú ìmọ̀ Rẹ̀ àfi ohun tí Ó bá fẹ́. Àga Kursiyy Rẹ̀ gbààyè àwọn sánmọ̀ àti ilẹ̀, ṣíṣọ́ àwọn méjèèjì kò sì kó àárẹ̀ bá A. Òun sì ni Ẹni Gíga jùlọ, Ẹni Ńlá jùlọ.",
+      "virtue": "Ẹni tí ó bá kà á ní àárọ̀, a óò dáàbò bò ó lọ́wọ́ àwọn àlùjànnú títí di ìrọ̀lẹ́; ẹni tí ó bá sì kà á ní ìrọ̀lẹ́, a óò dáàbò bò ó títí di àárọ̀."
+    },
+    "al_ikhlas": {
+      "title": "Surah al-Ikhlas",
+      "translation": "Ní orúkọ Allāhu, Àjọkẹ́-ayé, Àṣàkẹ́-ọ̀run. Sọ pé: Òun ni Allāhu, Ọ̀kan ṣoṣo. Allāhu ni Ẹni tí gbogbo ẹ̀dá ń forí tì (fún bùkátà wọn). Kò bímọ, a kò sì bí I. Kò sì sí ẹnì kan tí ó jọ Ọ́.",
+      "virtue": "Kíka àwọn Qul mẹ́tẹ̀ẹ̀ta ní ẹ̀ẹ̀mẹ́ta ní àárọ̀ àti ìrọ̀lẹ́ yóò tó yín fún gbogbo nǹkan."
+    },
+    "al_falaq": {
+      "title": "Surah al-Falaq",
+      "translation": "Ní orúkọ Allāhu, Àjọkẹ́-ayé, Àṣàkẹ́-ọ̀run. Sọ pé: Mo sá di Olúwa àfẹ̀mọ́júmọ́, kúrò nínú aburú ohun tí Ó dá, àti kúrò nínú aburú òkùnkùn nígbà tí ó bá ṣú bolẹ̀, àti kúrò nínú aburú àwọn tí ń fẹ́ èémí sínú àwọn ońdè, àti kúrò nínú aburú onílara nígbà tí ó bá ń ṣe ìlara."
+    },
+    "an_nas": {
+      "title": "Surah an-Nas",
+      "translation": "Ní orúkọ Allāhu, Àjọkẹ́-ayé, Àṣàkẹ́-ọ̀run. Sọ pé: Mo sá di Olúwa àwọn ènìyàn, Ọba àwọn ènìyàn, Ọlọ́hun àwọn ènìyàn, kúrò nínú aburú oníròyíròyí tí ń fà sẹ́yìn — ẹni tí ń kó ròyíròyí sínú igbá-àyà àwọn ènìyàn — láti inú àwọn àlùjànnú àti ènìyàn."
+    },
+    "asbahna_al_mulk": {
+      "title": "Ti Allāhu ni ìjọba",
+      "translation": "A ti wọ àárọ̀, ìjọba sì ti Allāhu ni, gbogbo ọpẹ́ sì ni fún Allāhu. Kò sí ọlọ́hun kan àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́; TiRẹ̀ ni ìjọba, TiRẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan. Olúwa mi, mo tọrọ oore ọjọ́ yìí lọ́wọ́ Rẹ àti oore ohun tí ó tẹ̀lé e, mo sì sá di Ọ́ kúrò nínú aburú ọjọ́ yìí àti aburú ohun tí ó tẹ̀lé e. Olúwa mi, mo sá di Ọ́ kúrò nínú ìmẹ́lẹ́ àti ìnira ọjọ́ ogbó. Olúwa mi, mo sá di Ọ́ kúrò nínú ìyà Iná àti ìyà inú sàréè.",
+      "translationEvening": "A ti wọ ìrọ̀lẹ́, ìjọba sì ti Allāhu ni, gbogbo ọpẹ́ sì ni fún Allāhu. Kò sí ọlọ́hun kan àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́; TiRẹ̀ ni ìjọba, TiRẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan. Olúwa mi, mo tọrọ oore òru yìí lọ́wọ́ Rẹ àti oore ohun tí ó tẹ̀lé e, mo sì sá di Ọ́ kúrò nínú aburú òru yìí àti aburú ohun tí ó tẹ̀lé e. Olúwa mi, mo sá di Ọ́ kúrò nínú ìmẹ́lẹ́ àti ìnira ọjọ́ ogbó. Olúwa mi, mo sá di Ọ́ kúrò nínú ìyà Iná àti ìyà inú sàréè."
+    },
+    "bika_asbahna": {
+      "title": "Pẹ̀lú Rẹ ni a fi wà láàyè, tí a sì ń kú",
+      "translation": "Allāhu, pẹ̀lú Rẹ ni a fi wọ àárọ̀, pẹ̀lú Rẹ ni a fi wọ ìrọ̀lẹ́, pẹ̀lú Rẹ ni a fi wà láàyè, pẹ̀lú Rẹ ni a fi ń kú, ọ̀dọ̀ Rẹ sì ni àjíǹde wà.",
+      "translationEvening": "Allāhu, pẹ̀lú Rẹ ni a fi wọ ìrọ̀lẹ́, pẹ̀lú Rẹ ni a fi wọ àárọ̀, pẹ̀lú Rẹ ni a fi wà láàyè, pẹ̀lú Rẹ ni a fi ń kú, ọ̀dọ̀ Rẹ sì ni àbọ̀ wa."
+    },
+    "sayyid_al_istighfar": {
+      "title": "Sayyid al-Istighfar (Olórí ìtọrọ àforíjìn)",
+      "translation": "Allāhu, Ìwọ ni Olúwa mi; kò sí ọlọ́hun kan àfi Ìwọ. Ìwọ ni O dá mi, ẹrú Rẹ sì ni mí, mo sì wà lórí àdéhùn Rẹ àti ìlérí Rẹ bí mo ti lágbára tó. Mo sá di Ọ́ kúrò nínú aburú ohun tí mo ṣe. Mo jẹ́wọ́ ìdẹ̀ra Rẹ lórí mi, mo sì jẹ́wọ́ ẹ̀ṣẹ̀ mi, nítorí náà forí jìn mí, nítorí kò sí ẹni tí ń forí ẹ̀ṣẹ̀ jini àfi Ìwọ.",
+      "virtue": "Ẹni tí ó bá sọ ọ́ ní ọ̀sán pẹ̀lú àmọ̀dájú, tí ó sì kú ṣáájú ìrọ̀lẹ́, ó wà lára àwọn ará Ọgbà Ìdẹ̀ra (Al-Jannah); bẹ́ẹ̀ náà ni ní òru."
+    },
+    "ushhiduka": {
+      "title": "Mo fi Ọ́ ṣe ẹlẹ́rìí",
+      "translation": "Allāhu, dájúdájú mo ti wọ àárọ̀, mo sì ń fi Ọ́ ṣe ẹlẹ́rìí, àti àwọn tí ń ru Ìtẹ́ Rẹ, àwọn mọlāika Rẹ àti gbogbo ẹ̀dá Rẹ, pé dájúdájú Ìwọ ni Allāhu, kò sí ẹni tí ìjọsìn tọ́ sí àfi Ìwọ nìkan ṣoṣo, Ìwọ kò ní akẹgbẹ́, àti pé Muhammad ẹrú Rẹ ni, Òjíṣẹ́ Rẹ sì ni.",
+      "translationEvening": "Allāhu, dájúdájú mo ti wọ ìrọ̀lẹ́, mo sì ń fi Ọ́ ṣe ẹlẹ́rìí, àti àwọn tí ń ru Ìtẹ́ Rẹ, àwọn mọlāika Rẹ àti gbogbo ẹ̀dá Rẹ, pé dájúdájú Ìwọ ni Allāhu, kò sí ẹni tí ìjọsìn tọ́ sí àfi Ìwọ nìkan ṣoṣo, Ìwọ kò ní akẹgbẹ́, àti pé Muhammad ẹrú Rẹ ni, Òjíṣẹ́ Rẹ sì ni.",
+      "virtue": "Ẹni tí ó bá sọ ọ́ lẹ́ẹ̀kan, Allāhu yóò gba ìdá kan nínú mẹ́rin rẹ̀ là kúrò nínú Iná; ẹni tí ó bá sọ ọ́ ní ẹ̀ẹ̀mejì, Allāhu yóò gba ìdajì rẹ̀ là; ẹni tí ó bá sọ ọ́ ní ẹ̀ẹ̀mẹ́ta, Allāhu yóò gba ìdá mẹ́ta nínú mẹ́rin rẹ̀ là; bí ó bá sì sọ ọ́ ní ẹ̀ẹ̀mẹ́rin, Allāhu yóò gbà á là kúrò nínú Iná pátápátá."
+    },
+    "ma_asbaha_bi": {
+      "title": "Ọ̀dọ̀ Rẹ ni gbogbo ìdẹ̀ra ti wá",
+      "translation": "Allāhu, ìdẹ̀ra yòówù tí ó bá èmi tàbí ẹnikẹ́ni nínú ẹ̀dá Rẹ ní àárọ̀ yìí, láti ọ̀dọ̀ Rẹ nìkan ṣoṣo ni, Ìwọ kò ní akẹgbẹ́; nítorí náà TiRẹ ni gbogbo ọpẹ́, TiRẹ sì ni gbogbo ìdúpẹ́.",
+      "translationEvening": "Allāhu, ìdẹ̀ra yòówù tí ó bá èmi tàbí ẹnikẹ́ni nínú ẹ̀dá Rẹ ní ìrọ̀lẹ́ yìí, láti ọ̀dọ̀ Rẹ nìkan ṣoṣo ni, Ìwọ kò ní akẹgbẹ́; nítorí náà TiRẹ ni gbogbo ọpẹ́, TiRẹ sì ni gbogbo ìdúpẹ́.",
+      "virtue": "Ẹni tí ó bá sọ èyí ní àárọ̀, ó ti san ọpẹ́ ọjọ́ rẹ̀; ẹni tí ó bá sì sọ ọ́ ní ìrọ̀lẹ́, ó ti san ọpẹ́ òru rẹ̀."
+    },
+    "afini_fi_badani": {
+      "title": "Àlàáfíà ara, ìgbọ́rọ̀ àti ìríran",
+      "translation": "Allāhu, fún mi ní àlàáfíà nínú ara mi. Allāhu, fún mi ní àlàáfíà nínú ìgbọ́rọ̀ mi. Allāhu, fún mi ní àlàáfíà nínú ìríran mi. Kò sí ọlọ́hun kan àfi Ìwọ. Allāhu, mo sá di Ọ́ kúrò nínú àìgbàgbọ́ (kufr) àti òṣì, mo sì sá di Ọ́ kúrò nínú ìyà inú sàréè. Kò sí ọlọ́hun kan àfi Ìwọ."
+    },
+    "al_afwa_wal_afiyah": {
+      "title": "Àforíjìn àti àlàáfíà",
+      "translation": "Allāhu, mo tọrọ àforíjìn àti àlàáfíà lọ́dọ̀ Rẹ ní ayé yìí àti ní ọ̀run. Allāhu, mo tọrọ àforíjìn àti àlàáfíà lọ́dọ̀ Rẹ nínú ẹ̀sìn mi, ọ̀rọ̀ ayé mi, ará ilé mi àti dúkìá mi. Allāhu, bo àṣírí mi, kí O sì fi ọkàn mi balẹ̀ kúrò nínú ìpáyà. Allāhu, ṣọ́ mi láti iwájú mi àti láti ẹ̀yìn mi, láti ọ̀tún mi àti láti òsì mi, àti láti òkè mi; mo sì sá di títóbi Rẹ kí a má ṣe fi ìparun mú mi lójijì láti ìsàlẹ̀ mi."
+    },
+    "alim_al_ghayb": {
+      "title": "Onímọ̀ ohun ìkọ̀kọ̀",
+      "translation": "Allāhu, Onímọ̀ ohun ìkọ̀kọ̀ àti ohun gbangba, Ẹlẹ́dàá àwọn sánmọ̀ àti ilẹ̀, Olúwa gbogbo nǹkan àti Ọba rẹ̀, mo jẹ́rìí pé kò sí ọlọ́hun kan àfi Ìwọ. Mo sá di Ọ́ kúrò nínú aburú ẹ̀mí ara mi, kúrò nínú aburú Shaytān àti ìpè rẹ̀ sí ẹbọ (shirk), àti kí n má ṣe ṣe aburú sí ẹ̀mí ara mi tàbí kí n kó o bá Mùsùlùmí kan."
+    },
+    "bismillah_la_yadurr": {
+      "title": "Ní orúkọ Allāhu, kò sí ohun tí yóò pani lára",
+      "translation": "Ní orúkọ Allāhu, Ẹni tí kò sí nǹkan kan lórí ilẹ̀ tàbí nínú sánmọ̀ tí ó lè ṣe ìpalára pẹ̀lú orúkọ Rẹ̀, Òun sì ni Olùgbọ́, Onímọ̀.",
+      "virtue": "Ẹni tí ó bá sọ ọ́ ní ẹ̀ẹ̀mẹ́ta ní àárọ̀ àti ìrọ̀lẹ́, kò sí ohun tí yóò pa á lára."
+    },
+    "raditu_billahi": {
+      "title": "Mo yọ́nú sí Allāhu ní Olúwa",
+      "translation": "Mo yọ́nú sí Allāhu ní Olúwa mi, sí Islām ní ẹ̀sìn mi, àti sí Muhammad ﷺ ní Ànọ́bì mi."
+    },
+    "ya_hayyu_ya_qayyum": {
+      "title": "Ìrẹ Alààyè, Ìrẹ Olùmójútó",
+      "translation": "Ìrẹ Alààyè, Ìrẹ Olùmójútó gbogbo nǹkan, àánú Rẹ ni mo fi ń wá ìrànlọ́wọ́. Tún gbogbo ọ̀rọ̀ mi ṣe fún mi, má sì fi mí lé ẹ̀mí ara mi lọ́wọ́ kódà fún ìpajúpẹ́ kan."
+    },
+    "asbahna_fathahu": {
+      "title": "Oore ọjọ́ yìí",
+      "translation": "A ti wọ àárọ̀, ní àkókò yìí gan-an gbogbo ìjọba sì ti Allāhu ni, Olúwa gbogbo ẹ̀dá. Allāhu, mo tọrọ oore ọjọ́ yìí lọ́wọ́ Rẹ: ìṣínà rẹ̀ àti ìṣẹ́gun rẹ̀, ìmọ́lẹ̀ rẹ̀, ìbùkún rẹ̀ àti ìmọ̀nà rẹ̀; mo sì sá di Ọ́ kúrò nínú aburú ọjọ́ yìí àti aburú ohun tí ó tẹ̀lé e.",
+      "translationEvening": "A ti wọ ìrọ̀lẹ́, ní àkókò yìí gan-an gbogbo ìjọba sì ti Allāhu ni, Olúwa gbogbo ẹ̀dá. Allāhu, mo tọrọ oore òru yìí lọ́wọ́ Rẹ: ìṣínà rẹ̀ àti ìṣẹ́gun rẹ̀, ìmọ́lẹ̀ rẹ̀, ìbùkún rẹ̀ àti ìmọ̀nà rẹ̀; mo sì sá di Ọ́ kúrò nínú aburú òru yìí àti aburú ohun tí ó tẹ̀lé e."
+    },
+    "fitrat_al_islam": {
+      "title": "Lórí fítírà Islām",
+      "translation": "A ti wọ àárọ̀ lórí fítírà (àdámọ́) Islām, lórí gbólóhùn ìmọ̀kanńgá (ikhlās), lórí ẹ̀sìn Ànọ́bì wa Muhammad ﷺ, àti lórí ọ̀nà bàbá wa Ibrāhīm, ẹni tí ó dúró ṣinṣin lórí òdodo, tí ó jẹ́ Mùsùlùmí, tí kò sì sí lára àwọn ọ̀ṣẹbọ.",
+      "translationEvening": "A ti wọ ìrọ̀lẹ́ lórí fítírà (àdámọ́) Islām, lórí gbólóhùn ìmọ̀kanńgá (ikhlās), lórí ẹ̀sìn Ànọ́bì wa Muhammad ﷺ, àti lórí ọ̀nà bàbá wa Ibrāhīm, ẹni tí ó dúró ṣinṣin lórí òdodo, tí ó jẹ́ Mùsùlùmí, tí kò sì sí lára àwọn ọ̀ṣẹbọ."
+    },
+    "hasbiyallah": {
+      "title": "Allāhu tó fún mi",
+      "translation": "Allāhu tó fún mi; kò sí ọlọ́hun kan àfi Òun. Òun ni mo gbẹ́kẹ̀lé, Òun sì ni Olúwa Ìtẹ́ ńlá."
+    },
+    "adada_khalqihi": {
+      "title": "Mímọ́ ni fún Allāhu, ní òǹkà ẹ̀dá Rẹ̀",
+      "translation": "Mímọ́ ni fún Allāhu, ọpẹ́ sì ni fún Un, ní òǹkà ẹ̀dá Rẹ̀, ní ìwọ̀n ohun tí ó yọ́ Ọ lọ́rùn, ní ìwúwo Ìtẹ́ Rẹ̀, àti ní ìwọ̀n yíǹkì àwọn ọ̀rọ̀ Rẹ̀."
+    },
+    "ilman_nafia": {
+      "title": "Ìmọ̀ tí ó ní àǹfààní",
+      "translation": "Allāhu, mo tọrọ ìmọ̀ tí ó ní àǹfààní lọ́wọ́ Rẹ, àti arísìkí tí ó dára, àti iṣẹ́ tí a gbà."
+    },
+    "kalimat_at_tammat": {
+      "title": "Sísá di àwọn ọ̀rọ̀ pípé Allāhu",
+      "translation": "Mo sá di àwọn ọ̀rọ̀ Allāhu tí ó pé kúrò nínú aburú ohun tí Ó dá.",
+      "virtue": "Ẹni tí ó bá sọ ọ́ ní ẹ̀ẹ̀mẹ́ta ní ìrọ̀lẹ́, oró kankan kò ní pa á lára ní òru náà."
+    },
+    "la_ilaha_illallah_10": {
+      "title": "Tahlīl",
+      "translation": "Kò sí ọlọ́hun kan àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́. TiRẹ̀ ni ìjọba, TiRẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan."
+    },
+    "tahlil_100": {
+      "title": "Tahlīl, ní ìgbà ọgọ́rùn-ún",
+      "translation": "Kò sí ẹni tí ìjọsìn tọ́ sí àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́; TiRẹ̀ ni gbogbo ìjọba àti ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan.",
+      "virtue": "Ẹni tí ó bá sọ ní ìgbà ọgọ́rùn-ún ní ọjọ́ kan pé: “Kò sí ẹni tí ìjọsìn tọ́ sí àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́, TiRẹ̀ ni ìjọba, TiRẹ̀ sì ni gbogbo ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan”, yóò rí ẹ̀san ẹni tí ó tú ẹrú mẹ́wàá sílẹ̀, a óò kọ ọgọ́rùn-ún iṣẹ́ rere sílẹ̀ fún un, a óò pa ọgọ́rùn-ún iṣẹ́ aburú rẹ́ kúrò fún un, yóò sì jẹ́ ààbò fún un lọ́wọ́ Shaytān ní ọjọ́ náà láti àárọ̀ títí di ìrọ̀lẹ́."
+    },
+    "istighfar_100": {
+      "title": "Títọrọ àforíjìn, ní ìgbà ọgọ́rùn-ún",
+      "translation": "Mo tọrọ àforíjìn lọ́dọ̀ Allāhu, mo sì ronú pìwàdà sí ọ̀dọ̀ Rẹ̀.",
+      "virtue": "Ẹ̀yin ènìyàn, ẹ ronú pìwàdà sí ọ̀dọ̀ Allāhu. Dájúdájú, èmi ń ronú pìwàdà sí ọ̀dọ̀ Rẹ̀ ní ìgbà ọgọ́rùn-ún lójúmọ́."
+    },
+    "subhanallahi_wa_bihamdihi": {
+      "title": "Tasbīh",
+      "translation": "Mímọ́ ni fún Allāhu, ọpẹ́ sì ni fún Un.",
+      "virtue": "Kò sí ẹni tí yóò wá ní Ọjọ́ Àjíǹde pẹ̀lú ohun tí ó lóore jù ú lọ, àfi ẹni tí ó sọ irú rẹ̀ tàbí tí ó ṣe àlékún lórí rẹ̀."
+    },
+    "salawat_10": {
+      "title": "Salawat fún Ànọ́bì ﷺ",
+      "translation": "Allāhu, ṣe ìkẹ́ àti ọlà fún Ànọ́bì wa Muhammad."
+    },
+    "salah_istighfar": {
+      "title": "Títọrọ àforíjìn",
+      "translation": "Mo tọrọ àforíjìn lọ́dọ̀ Allāhu."
+    },
+    "salah_antas_salam": {
+      "title": "Ìwọ ni Àlàáfíà",
+      "translation": "Allāhu, Ìwọ ni Àlàáfíà, láti ọ̀dọ̀ Rẹ sì ni àlàáfíà ti ń wá. Ìbùkún ni fún Ọ, Ìrẹ Oníyì àti Àpọ́nlé."
+    },
+    "salah_la_mani": {
+      "title": "Kò sí ẹni tí ó lè dí ohun tí O fúnni lọ́wọ́",
+      "translation": "Kò sí ọlọ́hun kan àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́. TiRẹ̀ ni ìjọba, TiRẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan. Allāhu, kò sí ẹni tí ó lè dí ohun tí O fúnni lọ́wọ́, kò sí ẹni tí ó lè fúnni ní ohun tí O dí lọ́wọ́, ọrọ̀ ọlọ́rọ̀ kò sì lè ṣe é ní àǹfààní kankan lọ́dọ̀ Rẹ."
+    },
+    "salah_subhanallah": {
+      "title": "Tasbīh",
+      "translation": "Mímọ́ ni fún Allāhu."
+    },
+    "salah_alhamdulillah": {
+      "title": "Tahmīd",
+      "translation": "Gbogbo ọpẹ́ ni fún Allāhu."
+    },
+    "salah_allahu_akbar": {
+      "title": "Takbīr",
+      "translation": "Allāhu ni Ó tóbi jùlọ."
+    },
+    "salah_completing_hundred": {
+      "title": "Píparí ọgọ́rùn-ún",
+      "translation": "Kò sí ọlọ́hun kan àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́. TiRẹ̀ ni ìjọba, TiRẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan."
+    },
+    "after_salah/ayat_al_kursi": {
+      "virtue": "Ẹni tí ó bá ń kà á lẹ́yìn gbogbo ìrun ọ̀ranyàn, kò sí ohun tí ó dí i lọ́wọ́ wíwọ Ọgbà Ìdẹ̀ra àfi ikú."
+    },
+    "after_salah/al_ikhlas": {
+      "virtue": "Ẹ ka àwọn Qul mẹ́tẹ̀ẹ̀ta lẹ́yìn ìrun kọ̀ọ̀kan; lẹ́yìn Subh àti Maghrib, ẹ ka ọ̀kọ̀ọ̀kan ní ẹ̀ẹ̀mẹ́ta."
+    },
+    "salah_ainni": {
+      "title": "Ràn mí lọ́wọ́ láti rántí Rẹ",
+      "translation": "Allāhu, ràn mí lọ́wọ́ láti máa rántí Rẹ, láti máa dúpẹ́ fún Ọ, àti láti máa jọ́sìn fún Ọ dáadáa."
+    },
+    "before_sleep/al_ikhlas": {
+      "virtue": "Ẹ pa àtẹ́lẹwọ́ yín pọ̀, ẹ ka àwọn Qul mẹ́tẹ̀ẹ̀ta, ẹ fẹ́ èémí sínú wọn, kí ẹ sì fi wọ́n pa ara yín níbi tí ọwọ́ yín bá tó. Ẹ ṣe èyí ní ẹ̀ẹ̀mẹ́ta."
+    },
+    "before_sleep/ayat_al_kursi": {
+      "virtue": "Olùṣọ́ kan láti ọ̀dọ̀ Allāhu yóò máa wà pẹ̀lú yín, Shaytān kankan kò sì ní sún mọ́ yín títí di àárọ̀."
+    },
+    "sleep_amana_rasul": {
+      "title": "Āyah méjì tí ó gbẹ̀yìn Surah al-Baqarah",
+      "translation": "Òjíṣẹ́ náà gbàgbọ́ nínú ohun tí a sọ̀ kalẹ̀ fún un láti ọ̀dọ̀ Olúwa rẹ̀, àwọn onígbàgbọ́ òdodo náà sì gbàgbọ́. Ìkọ̀ọ̀kan wọn gbàgbọ́ nínú Allāhu, àwọn mọlāika Rẹ̀, àwọn Tírà Rẹ̀ àti àwọn Òjíṣẹ́ Rẹ̀, (wọ́n ń sọ pé): “A kò ya ẹnì kan sọ́tọ̀ nínú àwọn Òjíṣẹ́ Rẹ̀.” Wọ́n sì sọ pé: “A gbọ́, a sì tẹ̀lé e. (A ń tọrọ) àforíjìn Rẹ, Olúwa wa; ọ̀dọ̀ Rẹ sì ni àbọ̀ wa.” Allāhu kò níí gbé ẹrù ka ẹ̀mí kan lórí ju ìkápá rẹ̀ lọ. Tirẹ̀ ni (ẹ̀san) rere tí ó ṣe, (ìyà) aburú tí ó ṣe sì wà lórí rẹ̀. “Olúwa wa, má ṣe bá wa ṣírò bí a bá gbàgbé tàbí tí a bá ṣàṣìṣe. Olúwa wa, má ṣe gbé ẹrù wíwúwo kà wá lórí bí O ti gbé e ka àwọn tí ó ṣíwájú wa lórí. Olúwa wa, má ṣe dì ohun tí a kò lágbára rẹ̀ rù wá. Ṣe àmójúkúrò fún wa, forí jìn wá, kí O sì kẹ́ wa. Ìwọ ni Aláàbò wa, nítorí náà ràn wá lọ́wọ́ lórí àwọn aláìgbàgbọ́.”",
+      "virtue": "Ẹni tí ó bá ka āyah méjì wọ̀nyí ní òru, wọn yóò tó o."
+    },
+    "sleep_subhanallah": {
+      "title": "Tasbīh",
+      "translation": "Mímọ́ ni fún Allāhu.",
+      "virtue": "Ànọ́bì ﷺ kọ́ Fātimah àti ‘Alī ní èyí: ó lóore fún yín ju ìránṣẹ́ lọ."
+    },
+    "sleep_alhamdulillah": {
+      "title": "Tahmīd",
+      "translation": "Gbogbo ọpẹ́ ni fún Allāhu."
+    },
+    "sleep_allahu_akbar": {
+      "title": "Takbīr",
+      "translation": "Allāhu ni Ó tóbi jùlọ."
+    },
+    "sleep_bismika_rabbi": {
+      "title": "Ní orúkọ Rẹ ni mo fi dùbúlẹ̀",
+      "translation": "Ní orúkọ Rẹ, Olúwa mi, ni mo fi gbé ẹ̀gbẹ́ mi lélẹ̀, pẹ̀lú Rẹ sì ni mo fi ń dìde. Bí O bá gba ẹ̀mí mi, ṣàánú rẹ̀; bí O bá sì dá a padà, ṣọ́ ọ gẹ́gẹ́ bí O ti ń ṣọ́ àwọn ẹrú Rẹ olódodo."
+    },
+    "sleep_qini_adhabak": {
+      "title": "Ṣọ́ mi kúrò nínú ìyà Rẹ",
+      "translation": "Allāhu, ṣọ́ mi kúrò nínú ìyà Rẹ ní ọjọ́ tí O bá gbé àwọn ẹrú Rẹ dìde."
+    },
+    "sleep_aslamtu": {
+      "title": "Mo jọ̀wọ́ ara mi fún Ọ",
+      "translation": "Allāhu, mo jọ̀wọ́ ẹ̀mí mi fún Ọ, mo fa ọ̀rọ̀ mi lé Ọ lọ́wọ́, mo kọjú mi sí Ọ, mo sì gbẹ́kẹ̀lé Ọ, ní ìrètí sí Ọ àti ní ìbẹ̀rù Rẹ. Kò sí ibùsásí, kò sì sí ibùsálà kúrò lọ́dọ̀ Rẹ àfi sí ọ̀dọ̀ Rẹ. Mo gbàgbọ́ nínú Tírà Rẹ tí O sọ̀ kalẹ̀, àti nínú Ànọ́bì Rẹ tí O rán níṣẹ́.",
+      "virtue": "Ẹ jẹ́ kí ó jẹ́ ohun tí ẹ ó sọ gbẹ̀yìn. Bí ẹ bá kú ní òru náà, ẹ kú lórí fítírà (àdámọ́ Islām)."
+    },
+    "sleep_bismika_amutu": {
+      "title": "Ní orúkọ Rẹ ni mo fi ń kú, tí mo sì fi ń wà láàyè",
+      "translation": "Ní orúkọ Rẹ, Allāhu, ni mo fi ń kú, ni mo sì fi ń wà láàyè."
+    },
+    "waking_ahyana": {
+      "title": "Ọpẹ́ nígbà tí a bá jí",
+      "translation": "Gbogbo ọpẹ́ ni fún Allāhu, Ẹni tí ó sọ wá di alààyè lẹ́yìn tí Ó ti pa wá, ọ̀dọ̀ Rẹ̀ sì ni àjíǹde wà."
+    },
+    "waking_afani": {
+      "title": "Àlàáfíà tí a dá padà",
+      "translation": "Gbogbo ọpẹ́ ni fún Allāhu, Ẹni tí ó fún ara mi ní àlàáfíà, tí ó dá ẹ̀mí mi padà sí mi, tí ó sì yọ̀ǹda fún mi láti rántí Rẹ̀."
+    },
+    "waking_night": {
+      "title": "Jíjí ní òru",
+      "translation": "Kò sí ọlọ́hun kan àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́; TiRẹ̀ ni ìjọba, TiRẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan. Mímọ́ ni fún Allāhu, gbogbo ọpẹ́ ni fún Allāhu, kò sí ọlọ́hun kan àfi Allāhu, Allāhu ni Ó tóbi jùlọ, kò sì sí ọgbọ́n kan tàbí agbára kan àfi pẹ̀lú Allāhu. Olúwa mi, forí jìn mí.",
+      "virtue": "Ẹni tí ó bá jí ní òru, tí ó sì sọ èyí, lẹ́yìn náà tí ó tọrọ àforíjìn, a óò forí jìn ín; bí ó bá sì kírun, a óò gba ìrun rẹ̀."
+    },
+    "daily_leaving_home": {
+      "title": "Jíjáde kúrò nínú ilé",
+      "translation": "Ní orúkọ Allāhu, mo gbẹ́kẹ̀lé Allāhu, kò sì sí ọgbọ́n kan tàbí agbára kan àfi pẹ̀lú Allāhu.",
+      "virtue": "A óò sọ fún un pé: a ti tọ́ ọ sọ́nà, a ti tó ọ, a sì ti dáàbò bò ọ́; Shaytān yóò sì yẹra fún un."
+    },
+    "daily_entering_home": {
+      "title": "Wíwọ inú ilé",
+      "translation": "Ní orúkọ Allāhu.",
+      "virtue": "Nígbà tí ènìyàn bá dárúkọ Allāhu nígbà tí ó ń wọ ilé rẹ̀ àti nígbà oúnjẹ rẹ̀, Shaytān yóò sọ (fún àwọn ọmọ ẹ̀yìn rẹ̀) pé: kò sí ibùsùn, kò sì sí oúnjẹ alẹ́ fún yín."
+    },
+    "daily_before_eating": {
+      "title": "Ṣáájú oúnjẹ",
+      "translation": "Ní orúkọ Allāhu. (Bí ẹ bá gbàgbé: Ní orúkọ Allāhu ní ìbẹ̀rẹ̀ rẹ̀ àti ní ìparí rẹ̀.)"
+    },
+    "daily_after_eating": {
+      "title": "Lẹ́yìn oúnjẹ",
+      "translation": "Gbogbo ọpẹ́ ni fún Allāhu, Ẹni tí ó fún mi ní èyí jẹ, tí ó sì pèsè rẹ̀ fún mi, láìsí ọgbọ́n tàbí agbára kankan láti ọ̀dọ̀ mi."
+    },
+    "daily_entering_toilet": {
+      "title": "Wíwọ ilé ìgbọ̀nsẹ̀",
+      "translation": "Allāhu, mo sá di Ọ́ kúrò nínú aburú àti àwọn tí ń ṣe aburú."
+    },
+    "daily_leaving_toilet": {
+      "title": "Jíjáde kúrò ní ilé ìgbọ̀nsẹ̀",
+      "translation": "Mo tọrọ àforíjìn Rẹ."
+    },
+    "daily_entering_mosque": {
+      "title": "Wíwọ mọ́ṣáláṣí",
+      "translation": "Allāhu, ṣí àwọn ìlẹ̀kùn àánú Rẹ fún mi."
+    },
+    "daily_leaving_mosque": {
+      "title": "Jíjáde kúrò ní mọ́ṣáláṣí",
+      "translation": "Allāhu, mo tọrọ oore àjùlọ Rẹ lọ́dọ̀ Rẹ."
+    },
+    "daily_sneezing": {
+      "title": "Lẹ́yìn sísín",
+      "translation": "Gbogbo ọpẹ́ ni fún Allāhu. (Ìdáhùn: Kí Allāhu kẹ́ ọ. Lẹ́yìn náà: Kí Allāhu tọ́ ọ sọ́nà, kí Ó sì tún ọ̀rọ̀ rẹ ṣe.)"
+    },
+    "daily_istikharah": {
+      "title": "Títọrọ ìmọ̀nà Allāhu (istikhārah)",
+      "translation": "Allāhu, mo ń wá ìmọ̀ràn lọ́dọ̀ Rẹ pẹ̀lú ìmọ̀ Rẹ, mo ń tọrọ agbára lọ́dọ̀ Rẹ pẹ̀lú agbára Rẹ, mo sì ń tọrọ nínú oore àjùlọ Rẹ tí ó tóbi. Dájúdájú Ìwọ ni Alágbára, èmi kò sì lágbára; Ìwọ ni O mọ̀, èmi kò sì mọ̀, Ìwọ sì ni Onímọ̀ àwọn ohun ìkọ̀kọ̀. Allāhu, bí O bá mọ̀ pé ọ̀rọ̀ yìí dára fún mi nínú ẹ̀sìn mi, ìgbésí ayé mi àti ìkángun ọ̀rọ̀ mi, (tàbí ó sọ pé:) ọ̀rọ̀ mi ti ìsinsìnyí àti ti ọjọ́ iwájú, nígbà náà kọ ọ́ ní kádàrá fún mi, ṣe é ní ìrọ̀rùn fún mi, lẹ́yìn náà fi ìbùkún sí i fún mi. Bí O bá sì mọ̀ pé ọ̀rọ̀ yìí burú fún mi nínú ẹ̀sìn mi, ìgbésí ayé mi tàbí ìkángun ọ̀rọ̀ mi, (tàbí ó sọ pé:) ọ̀rọ̀ mi ti ìsinsìnyí àti ti ọjọ́ iwájú, nígbà náà gbé e kúrò lọ́dọ̀ mi, kí O sì gbé mi kúrò lọ́dọ̀ rẹ̀, kí O kọ ohun rere ní kádàrá fún mi níbikíbi tí ó bá wà, kí O sì mú mi yọ́nú sí i.",
+      "virtue": "Nígbà tí ẹnìkan nínú yín bá gbèrò láti ṣe nǹkan kan, kí ó kírun rak‘ah méjì yàtọ̀ sí ìrun ọ̀ranyàn, lẹ́yìn náà kí ó sọ pé: … Kí ó sì dárúkọ bùkátà rẹ̀."
+    },
+    "night_al_imran": {
+      "title": "Àwọn āyah tí ó gbẹ̀yìn Surah Āl ‘Imrān",
+      "translation": "Dájúdájú, nínú ìṣẹ̀dá àwọn sánmọ̀ àti ilẹ̀, àti ìtẹ̀léra òru àti ọ̀sán, àwọn àmì wà fún àwọn onílàákàyè — àwọn tí ń rántí Allāhu ní ìdúró, ní ìjókòó àti ní ìdùbúlẹ̀ ẹ̀gbẹ́ wọn, tí wọ́n sì ń ronú nípa ìṣẹ̀dá àwọn sánmọ̀ àti ilẹ̀, (tí wọ́n ń sọ pé): “Olúwa wa, O kò dá èyí lásán; mímọ́ ni fún Ọ (kúrò nínú irú rẹ̀); nítorí náà ṣọ́ wa kúrò nínú ìyà Iná. Olúwa wa, dájúdájú ẹni tí O bá mú wọ Iná, O ti yẹ̀yẹ́ rẹ̀, kò sì sí àwọn olùrànlọ́wọ́ fún àwọn alábòsí. Olúwa wa, dájúdájú a gbọ́ olùpèpè kan [ìyẹn Ànọ́bì Muhammad ﷺ] tí ń pèpè sí ìgbàgbọ́ (pé): ‘Ẹ gbàgbọ́ nínú Olúwa yín,’ a sì gbàgbọ́. Olúwa wa, nítorí náà forí àwọn ẹ̀ṣẹ̀ wa jìn wá, pa àwọn aburú wa rẹ́ fún wa, kí O sì pa wá pẹ̀lú àwọn ẹni rere. Olúwa wa, fún wa ní ohun tí O ṣe ní àdéhùn fún wa láti ọwọ́ àwọn Òjíṣẹ́ Rẹ, má sì ṣe yẹ̀yẹ́ wa ní Ọjọ́ Àjíǹde. Dájúdájú Ìwọ kì í yẹ àdéhùn.” Olúwa wọn sì dá wọn lóhùn (pé): “Dájúdájú Èmi kò níí jẹ́ kí iṣẹ́ ẹnikẹ́ni nínú yín tí ó bá ṣiṣẹ́ sọnù, ọkùnrin ni tàbí obìnrin; apá kan yín láti ara apá kan ni. Nítorí náà, àwọn tí wọ́n ṣe hijrah, tí a lé jáde kúrò nínú ilé wọn, tí a fi ìnira kàn wọ́n ní ojú ọ̀nà Mi, tí wọ́n jagun, tí a sì pa wọ́n — dájúdájú Èmi yóò pa àwọn aburú wọn rẹ́ fún wọn, dájúdájú Èmi yóò sì mú wọn wọ àwọn ọgbà tí àwọn odò ń ṣàn ní ìsàlẹ̀ rẹ̀, gẹ́gẹ́ bí ẹ̀san láti ọ̀dọ̀ Allāhu; ọ̀dọ̀ Allāhu sì ni ẹ̀san tí ó dára jùlọ wà.” Má ṣe jẹ́ kí ìrìnkiri àwọn aláìgbàgbọ́ káàkiri ìlú tàn ọ́ jẹ. (Ó jẹ́) ìgbádùn díẹ̀; lẹ́yìn náà ibùgbé wọn (ìkẹyìn) ni iná Jahannam, ibùsinmi náà sì burú. Ṣùgbọ́n àwọn tí wọ́n bẹ̀rù Olúwa wọn, tiwọn ni àwọn ọgbà tí àwọn odò ń ṣàn ní ìsàlẹ̀ rẹ̀, wọn yóò máa ṣe gbére nínú rẹ̀, gẹ́gẹ́ bí ìgbàlejò láti ọ̀dọ̀ Allāhu. Ohun tí ó sì wà lọ́dọ̀ Allāhu lóore jùlọ fún àwọn ẹni rere. Dájúdájú, nínú àwọn Onítírà, àwọn kan wà tí wọ́n gbàgbọ́ nínú Allāhu, àti ohun tí a sọ̀ kalẹ̀ fún ọ àti ohun tí a sọ̀ kalẹ̀ fún wọn, wọ́n ń tẹríba fún Allāhu. Wọn kì í fi àwọn āyah Allāhu ta owó kékeré. Àwọn wọ̀nyẹn ni ẹ̀san wọn wà lọ́dọ̀ Olúwa wọn. Dájúdájú Allāhu yára níbi ìṣírò. Ẹ̀yin tí ẹ gbàgbọ́ òdodo, ẹ ṣe sùúrù, ẹ borí (àwọn ọ̀tá) níbi sùúrù, ẹ dúró ṣinṣin (ní ojú ogun), kí ẹ sì bẹ̀rù Allāhu kí ẹ lè jèrè.",
+      "virtue": "Òjíṣẹ́ Allāhu ﷺ sùn títí di ààbọ̀ òru, ṣáájú rẹ̀ díẹ̀ tàbí lẹ́yìn rẹ̀ díẹ̀, lẹ́yìn náà ó jí, ó ń fi ọwọ́ rẹ̀ pa ojú rẹ̀ láti mú oorun kúrò. Lẹ́yìn náà ó ka āyah mẹ́wàá tí ó gbẹ̀yìn Surah Āl ‘Imrān."
+    },
+    "night_opening_praise": {
+      "title": "TiRẹ ni gbogbo ọpẹ́, Ìmọ́lẹ̀ àwọn sánmọ̀",
+      "translation": "Allāhu, TiRẹ ni ọpẹ́; Ìwọ ni ìmọ́lẹ̀ àwọn sánmọ̀ àti ilẹ̀. TiRẹ ni ọpẹ́; Ìwọ ni Olùgbé àwọn sánmọ̀ àti ilẹ̀ ró. TiRẹ ni ọpẹ́; Ìwọ ni Olúwa àwọn sánmọ̀ àti ilẹ̀ àti ohunkóhun tí ó wà nínú wọn. Ìwọ ni Òdodo; àdéhùn Rẹ òdodo ni, pípàdé Rẹ òdodo ni. Ọgbà Ìdẹ̀ra òdodo ni, Iná òdodo ni, Àkókò náà (Ọjọ́ Ìkẹyìn) òdodo ni. Allāhu, mo jọ̀wọ́ ara mi fún Ọ; mo gbàgbọ́ nínú Rẹ; mo gbẹ́kẹ̀lé Ọ; mo sì ronú pìwàdà sí ọ̀dọ̀ Rẹ; pẹ̀lú ìrànlọ́wọ́ Rẹ ni mo fi ń jiyàn (pẹ̀lú àwọn alátakò); ọ̀dọ̀ Rẹ sì ni mo wá fún ìdájọ́; nítorí náà forí àwọn ẹ̀ṣẹ̀ mi ti àtẹ̀yìnwá àti ti ẹ̀yìn ọ̀la jìn mí, èyí tí mo ṣe ní ìkọ̀kọ̀ àti èyí tí mo ṣe ní gbangba. Ìwọ ni Ọlọ́hun mi. Kò sí ọlọ́hun kan àfi Ìwọ."
+    },
+    "night_jibril": {
+      "title": "Olúwa Jibril, Mikail àti Israfil",
+      "translation": "Allāhu, Olúwa Jibril, Mikail àti Israfil, Ẹlẹ́dàá àwọn sánmọ̀ àti ilẹ̀, Onímọ̀ ohun ìkọ̀kọ̀ àti ohun gbangba; Ìwọ ni O ń ṣe ìdájọ́ láàrin àwọn ẹrú Rẹ nínú ohun tí wọ́n ń yapa sí. Fi ìyọ̀ǹda Rẹ tọ́ mi sọ́nà sí òdodo nínú ohun tí wọ́n yapa sí, dájúdájú Ìwọ ni O ń tọ́ ẹni tí O bá fẹ́ sọ́nà sí ọ̀nà tààrà.",
+      "virtue": "Nígbà tí ó bá dìde ní òru, ó máa ń fi àwọn ọ̀rọ̀ wọ̀nyí bẹ̀rẹ̀ ìrun rẹ̀."
+    },
+    "night_ten_each": {
+      "title": "Forí jìn mí, tọ́ mi sọ́nà, pèsè fún mi",
+      "translation": "Allāhu, forí jìn mí, tọ́ mi sọ́nà, pèsè arísìkí fún mi, kí O sì fún mi ní àlàáfíà.",
+      "virtue": "Nígbà tí ó bá dìde (fún ìrun òru), ó máa ń ṣe takbīr (Allāhu ni Ó tóbi jùlọ) ní ẹ̀ẹ̀mẹ́wàá, ó máa ń sọ “Gbogbo ọpẹ́ ni fún Allāhu” ní ẹ̀ẹ̀mẹ́wàá, “Mímọ́ ni fún Allāhu” ní ẹ̀ẹ̀mẹ́wàá, “Kò sí ọlọ́hun kan àfi Allāhu” ní ẹ̀ẹ̀mẹ́wàá, ó sì máa ń tọrọ àforíjìn ní ẹ̀ẹ̀mẹ́wàá."
+    },
+    "night_light": {
+      "title": "Fi ìmọ́lẹ̀ sínú ọkàn mi",
+      "translation": "Allāhu, fi ìmọ́lẹ̀ sínú ọkàn mi, ìmọ́lẹ̀ sínú ìríran mi, ìmọ́lẹ̀ sínú ìgbọ́rọ̀ mi, ìmọ́lẹ̀ ní ọ̀tún mi, ìmọ́lẹ̀ ní òsì mi, ìmọ́lẹ̀ lókè mi, ìmọ́lẹ̀ nísàlẹ̀ mi, ìmọ́lẹ̀ níwájú mi, ìmọ́lẹ̀ lẹ́yìn mi, kí O sì ṣe ìmọ́lẹ̀ fún mi!"
+    },
+    "night_prostration": {
+      "title": "Sísá di ìyọ́nú Rẹ kúrò nínú ìbínú Rẹ",
+      "translation": "Allāhu, mo sá di ìyọ́nú Rẹ kúrò nínú ìbínú Rẹ, mo sá di àmójúkúrò Rẹ kúrò nínú ìyà Rẹ, mo sì sá di Ọ́ kúrò lọ́dọ̀ Rẹ. Èmi kò lè ka ẹyìn Rẹ tán; Ìwọ rí gẹ́gẹ́ bí O ti ṣe ẹyìn ara Rẹ.",
+      "virtue": "Ní òru kan, èmi kò rí Òjíṣẹ́ Allāhu ﷺ lórí ibùsùn, bí mo sì ti ń fọwọ́ wá a, ọwọ́ mi bà àtẹ́lẹsẹ̀ rẹ̀ nígbà tí ó wà nínú mọ́ṣáláṣí (ní ìforíkanlẹ̀), ẹsẹ̀ rẹ̀ méjèèjì sì nàró."
+    },
+    "night_qunut": {
+      "title": "Qunut nínú ìrun Witr",
+      "translation": "Allāhu, tọ́ mi sọ́nà pẹ̀lú àwọn tí O tọ́ sọ́nà, ṣe àmójúkúrò fún mi pẹ̀lú àwọn tí O ṣe àmójúkúrò fún, jẹ́ Alátìlẹ́yìn mi pẹ̀lú àwọn tí O jẹ́ Alátìlẹ́yìn fún, kí O sì fi ìbùkún sí ohun tí O fún mi. Ṣọ́ mi kúrò nínú aburú ohun tí O ti kọ ní kádàrá, nítorí dájúdájú Ìwọ ni O ń pinnu, kò sì sí ẹni tí ó lè pinnu lé Ọ lórí. Dájúdájú, ẹni tí O bá fà mọ́ra kò níí yẹpẹrẹ, ẹni tí O bá sì bá ṣọ̀tá kò níí níyì, kò sì níí lágbára. Olúwa wa, ìbùkún ni fún Ọ, O sì ga.",
+      "virtue": "Òjíṣẹ́ Allāhu ﷺ kọ́ mi ní àwọn ọ̀rọ̀ kan tí mo máa ń sọ nínú ìrun Witr."
+    },
+    "night_after_witr": {
+      "title": "Lẹ́yìn Witr",
+      "translation": "Mímọ́ ni fún Ọba náà, Ẹni-Mímọ́ jùlọ.",
+      "virtue": "Ó máa ń ṣe Qunut ṣáájú rukū‘, nígbà tí ó bá sì parí, ó máa ń sọ pé: Subhānal-Malikil-Quddūs (Mímọ́ ni fún Ọba náà, Ẹni-Mímọ́ jùlọ) ní ẹ̀ẹ̀mẹ́ta, yóò sì fa ohùn rẹ̀ gùn ní ìgbà ìkẹyìn."
+    },
+    "ramadan_new_moon": {
+      "title": "Nígbà tí a bá rí oṣù tuntun",
+      "translation": "Allāhu, mú un yọ lé wa lórí pẹ̀lú ìbùkún àti ìgbàgbọ́, pẹ̀lú ààbò àti Islām. Olúwa mi àti Olúwa rẹ ni Allāhu."
+    },
+    "ramadan_i_am_fasting": {
+      "title": "Nígbà tí ẹnìkan bá ń mú yín bínú nígbà ààwẹ̀",
+      "translation": "Èmi ń gba ààwẹ̀, èmi ń gba ààwẹ̀.",
+      "virtue": "Nígbà tí ẹnikẹ́ni nínú yín bá jí ní àárọ̀ pẹ̀lú ààwẹ̀, kí ó má ṣe sọ ọ̀rọ̀ ìbàjẹ́, kí ó má sì ṣe ìwà òmùgọ̀. Bí ẹnìkan bá sì bú u tàbí bá a jà, kí ó sọ pé: “Èmi ń gba ààwẹ̀, èmi ń gba ààwẹ̀.”"
+    },
+    "ramadan_iftar": {
+      "title": "Nígbà ìsínu",
+      "translation": "Òùngbẹ ti lọ, àwọn iṣan ti rin, ẹ̀san sì ti fìdí múlẹ̀, bí Allāhu bá fẹ́."
+    },
+    "ramadan_host": {
+      "title": "Fún àwọn tí ó fún yín ní oúnjẹ",
+      "translation": "Kí àwọn olùgbààwẹ̀ máa sínu nínú ilé yín, kí àwọn ẹni rere máa jẹ oúnjẹ yín, kí àwọn mọlāika sì máa tọrọ àforíjìn àti àánú fún yín."
+    },
+    "ramadan_laylat_al_qadr": {
+      "title": "Ní Laylatul-Qadr",
+      "translation": "Allāhu, dájúdájú Ìwọ ni Aláforíjìn, O sì fẹ́ràn àforíjìn, nítorí náà forí jìn mí.",
+      "virtue": "Ẹni tí ó bá kírun ní òru Laylatul-Qadr pẹ̀lú ìgbàgbọ́ òdodo àti ní ìrètí ẹ̀san láti ọ̀dọ̀ Allāhu, a óò forí gbogbo ẹ̀ṣẹ̀ rẹ̀ tí ó ti ṣáájú jìn ín."
+    },
+    "dhul_hijjah_four_words": {
+      "title": "Àwọn ọ̀rọ̀ mẹ́rin tí Allāhu fẹ́ràn jùlọ",
+      "translation": "Mímọ́ ni fún Allāhu, gbogbo ọpẹ́ ni fún Allāhu. Kò sí ẹni tí ìjọsìn tọ́ sí àfi Allāhu, Allāhu sì ni Ó tóbi jùlọ.",
+      "virtue": "“Kò sí àwọn ọjọ́ kan tí iṣẹ́ rere nínú wọn wù Allāhu jù àwọn ọjọ́ wọ̀nyí lọ,” ìyẹn ni ọjọ́ mẹ́wàá àkọ́kọ́ oṣù Dhul-Hijjah."
+    },
+    "dhul_hijjah_arafah": {
+      "title": "Àdúà tí ó lóore jùlọ, ní ọjọ́ Arafah",
+      "translation": "Kò sí ẹni tí ìjọsìn tọ́ sí àfi Allāhu nìkan ṣoṣo, kò ní akẹgbẹ́; TiRẹ̀ ni ìjọba gbogbo ohun tí ó wà, TiRẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan.",
+      "virtue": "Àdúà tí ó lóore jùlọ ni àdúà Ọjọ́ Arafah."
+    },
+    "dhul_hijjah_talbiyah": {
+      "title": "Talbiyah àwọn tí ń ṣe Hajj",
+      "translation": "Allāhu, mo jẹ́ ìpè Rẹ, mo jẹ́ ìpè Rẹ. Mo jẹ́ ìpè Rẹ, Ìwọ kò ní akẹgbẹ́, mo jẹ́ ìpè Rẹ. Dájúdájú ọpẹ́, ìdẹ̀ra àti ìjọba, TiRẹ ni; Ìwọ kò ní akẹgbẹ́."
+    },
+    "dhul_hijjah_corners": {
+      "title": "Láàrin igun Yamani àti Òkúta Dúdú",
+      "translation": "Olúwa wa, fún wa ní (ohun tí ó jẹ́) rere ní ayé yìí àti (ohun tí ó jẹ́) rere ní ọ̀run, kí O sì ṣọ́ wa kúrò nínú ìyà Iná."
+    },
+    "dhul_hijjah_safa": {
+      "title": "Lórí Safa àti Marwah",
+      "translation": "Kò sí ọlọ́hun kan àfi Allāhu, Ọ̀kan ṣoṣo, kò ní akẹgbẹ́. TiRẹ̀ ni ìjọba, TiRẹ̀ ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan. Kò sí ọlọ́hun kan àfi Allāhu nìkan ṣoṣo, Ẹni tí ó mú àdéhùn Rẹ̀ ṣẹ, tí ó ran ẹrú Rẹ̀ lọ́wọ́, tí ó sì ṣẹ́gun àwọn ìjọ-ogun (Ahzāb) ní Òun nìkan.",
+      "virtue": "Ó kọ́kọ́ gun orí Safa títí ó fi rí Ilé (Ka‘bah), ó kọjú sí Qiblah, ó kéde ìṣọ̀kan Allāhu, ó gbé E tóbi, ó sì sọ pé: “Kò sí ọlọ́hun kan àfi Allāhu, Ọ̀kan ṣoṣo, kò ní akẹgbẹ́. TiRẹ̀ ni ìjọba, TiRẹ̀ ni ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan. Kò sí ọlọ́hun kan àfi Allāhu nìkan ṣoṣo, Ẹni tí ó mú àdéhùn Rẹ̀ ṣẹ, tí ó ran ẹrú Rẹ̀ lọ́wọ́, tí ó sì ṣẹ́gun àwọn ìjọ-ogun ní Òun nìkan.” Lẹ́yìn náà ó ṣe àdúà láàrin rẹ̀, ó sì sọ irú ọ̀rọ̀ yìí ní ẹ̀ẹ̀mẹ́ta."
+    },
+    "dhul_hijjah_sacrifice": {
+      "title": "Nígbà tí a bá ń pa ẹran ọrẹ",
+      "translation": "Ní orúkọ Allāhu, Allāhu sì ni Ó tóbi jùlọ."
+    },
+    "travel_farewell": {
+      "title": "Dídágbére fún arìnrìn-àjò",
+      "translation": "Mo fi ẹ̀sìn rẹ, àwọn àmànà rẹ àti ìparí iṣẹ́ rẹ lé Allāhu lọ́wọ́."
+    },
+    "travel_provision": {
+      "title": "Ìpèsè fún arìnrìn-àjò",
+      "translation": "Kí Allāhu fún ọ ní ìbẹ̀rù Rẹ̀ (taqwa), kí Ó forí àwọn ẹ̀ṣẹ̀ rẹ jìn ọ́, kí Ó sì ṣe gbogbo oore ní ìrọ̀rùn fún ọ níbikíbi tí o bá wà."
+    },
+    "travel_entrusting": {
+      "title": "Fífi àwọn ènìyàn sí ìkáwọ́ Allāhu",
+      "translation": "Mo fi yín sí ìkáwọ́ Allāhu, Ẹni tí ohun tí a fi sí ìkáwọ́ Rẹ̀ kì í sọnù."
+    },
+    "travel_riding": {
+      "title": "Gígun ọkọ̀",
+      "translation": "Ní orúkọ Allāhu, gbogbo ọpẹ́ sì ni fún Allāhu. Mímọ́ ni fún Ẹni tí ó fi (ọkọ̀) yìí sí ìkáwọ́ wa, àwa kì bá tí lágbára rẹ̀, dájúdájú ọ̀dọ̀ Olúwa wa sì ni a ó padà sí. Gbogbo ọpẹ́ ni fún Allāhu, gbogbo ọpẹ́ ni fún Allāhu, gbogbo ọpẹ́ ni fún Allāhu. Allāhu ni Ó tóbi jùlọ, Allāhu ni Ó tóbi jùlọ, Allāhu ni Ó tóbi jùlọ. Mímọ́ ni fún Ọ, Allāhu, dájúdájú mo ti ṣe àbòsí sí ẹ̀mí ara mi, nítorí náà forí jìn mí, nítorí kò sí ẹni tí ń forí ẹ̀ṣẹ̀ jini àfi Ìwọ.",
+      "virtue": "Inú Olúwa yín, Ẹni Gíga, máa ń dùn sí ẹrú Rẹ̀ nígbà tí ó bá tọrọ àforíjìn Rẹ̀; (ẹrú náà) mọ̀ pé kò sí ẹni tí ń forí ẹ̀ṣẹ̀ jini àfi Allāhu."
+    },
+    "daily_travel": {
+      "title": "Bíbẹ̀rẹ̀ ìrìn-àjò",
+      "translation": "Mímọ́ ni fún Ẹni tí ó fi (ọkọ̀) yìí sí ìkáwọ́ wa, àwa kì bá tí lágbára láti lò ó, dájúdájú ọ̀dọ̀ Olúwa wa sì ni a ó padà sí. Allāhu, a tọrọ dáadáa àti ìbẹ̀rù Rẹ lọ́dọ̀ Rẹ nínú ìrìn-àjò wa yìí, àti iṣẹ́ tí ó yọ́ Ọ lọ́rùn. Allāhu, ṣe ìrìn-àjò wa yìí ní ìrọ̀rùn fún wa, kí O sì ká jíjìn rẹ̀ kúrú fún wa. Allāhu, Ìwọ ni Alábàárìn nínú ìrìn-àjò, Ìwọ sì ni Olùṣọ́ ará ilé àti dúkìá lẹ́yìn wa. Allāhu, mo sá di Ọ́ kúrò nínú ìnira ìrìn-àjò, ìbànújẹ́ tí ó ń wá láti inú ìran burúkú, àti ìpadàbọ̀ burúkú nínú dúkìá àti ará ilé.",
+      "virtue": "Nígbàkígbà tí Òjíṣẹ́ Allāhu ﷺ bá gun ràkúnmí rẹ̀ láti bẹ̀rẹ̀ ìrìn-àjò, ó máa ń ṣe Takbīr ní ẹ̀ẹ̀mẹ́ta."
+    },
+    "travel_ascending": {
+      "title": "Gígun òkè àti sísọ̀kalẹ̀",
+      "translation": "Nígbà tí a bá ń gun òkè (ilẹ̀ gíga), a máa ń ṣe Takbīr, nígbà tí a bá sì ń sọ̀kalẹ̀, a máa ń ṣe Tasbīh."
+    },
+    "travel/kalimat_at_tammat": {
+      "virtue": "Ẹni tí ó bá dé ibì kan, tí ó sì sọ pé: “Mo sá di àwọn ọ̀rọ̀ Allāhu tí ó pé kúrò nínú aburú ohun tí Ó dá,” kò sí ohun tí yóò pa á lára títí yóò fi kúrò níbẹ̀."
+    },
+    "travel_returning": {
+      "title": "Ìpadàbọ̀ sí ilé",
+      "translation": "Kò sí ẹni tí ìjọsìn tọ́ sí àfi Allāhu; Ọ̀kan ṣoṣo ni, kò ní akẹgbẹ́. TiRẹ̀ ni gbogbo ìjọba, TiRẹ̀ sì ni gbogbo ọpẹ́, Òun sì ni Alágbára lórí gbogbo nǹkan. A ń padà bọ̀ pẹ̀lú ìronúpìwàdà, a ń jọ́sìn, a ń forí kanlẹ̀, a sì ń yin Olúwa wa. Ó ti mú àdéhùn Rẹ̀ ṣẹ, Ó ti ran ẹrú Rẹ̀ lọ́wọ́ láti ṣẹ́gun, Òun nìkan sì ṣẹ́gun gbogbo àwọn ìjọ-ogun (aláìgbàgbọ́).",
+      "virtue": "Nígbàkígbà tí Òjíṣẹ́ Allāhu ﷺ bá padà dé láti ogun ẹ̀sìn, Hajj tàbí ‘Umrah, ó máa ń ṣe Takbīr ní ẹ̀ẹ̀mẹ́ta lórí gbogbo ilẹ̀ gíga, lẹ́yìn náà yóò sọ pé: …"
+    },
+    "daily_distress": {
+      "title": "Nígbà ìdààmú",
+      "translation": "Kò sí ọlọ́hun kan àfi Allāhu, Atóbi, Aláfaradà. Kò sí ọlọ́hun kan àfi Allāhu, Olúwa Ìtẹ́ ńlá. Kò sí ọlọ́hun kan àfi Allāhu, Olúwa àwọn sánmọ̀, Olúwa ilẹ̀, àti Olúwa Ìtẹ́ alápọ̀ọ́nlé."
+    },
+    "daily_anxiety": {
+      "title": "Fún ìdààmú ọkàn àti ìbànújẹ́",
+      "translation": "Allāhu, mo sá di Ọ́ kúrò nínú ìdààmú ọkàn àti ìbànújẹ́, kúrò nínú àìlágbára àti ìmẹ́lẹ́, kúrò nínú ahun àti ojo, àti kúrò nínú ẹrù gbèsè àti kí àwọn ènìyàn borí mi."
+    },
+    "daily_yunus": {
+      "title": "Àdúà Ànọ́bì Yunus",
+      "translation": "Kò sí ọlọ́hun kan àfi Ìwọ. Mímọ́ ni fún Ọ; dájúdájú mo wà lára àwọn alábòsí.",
+      "virtue": "Kò sí Mùsùlùmí kan tí yóò fi tọrọ nǹkan kan àfi kí Allāhu gbà á fún un."
+    },
+    "hardship_ya_hayyu": {
+      "title": "Ìrẹ Alààyè, àánú Rẹ ni mo fi ń wá ìtura",
+      "translation": "Ìrẹ Alààyè, Ìrẹ Olùdúró-tìrẹ, Olùmójútó! Àánú Rẹ ni mo fi ń wá ìtura.",
+      "virtue": "Nígbàkígbà tí ọ̀rọ̀ kan bá kó ìdààmú bá Ànọ́bì ﷺ, ó máa ń sọ pé: …"
+    },
+    "hardship_rahmataka": {
+      "title": "Àánú Rẹ ni mo ń retí",
+      "translation": "Allāhu, àánú Rẹ ni mo ń retí, nítorí náà má ṣe fi mí lé ẹ̀mí ara mi lọ́wọ́ kódà fún ìpajúpẹ́ kan, kí O sì tún gbogbo ọ̀rọ̀ mi ṣe fún mi. Kò sí ẹni tí ìjọsìn tọ́ sí àfi Ìwọ."
+    },
+    "hardship_allah_rabbi": {
+      "title": "Allāhu, Allāhu ni Olúwa mi",
+      "translation": "Allāhu, Allāhu ni Olúwa mi, èmi kò fi nǹkan kan ṣe akẹgbẹ́ Rẹ̀."
+    },
+    "hardship_hasbunallah": {
+      "title": "Allāhu tó fún wa",
+      "translation": "Allāhu ti tó fún wa, (Òun sì ni) Ẹni tí a fi ọ̀rọ̀ lé lọ́wọ́ tí ó dára jùlọ.",
+      "virtue": "“Allāhu ti tó fún wa, Òun sì ni Ẹni tí a fi ọ̀rọ̀ lé lọ́wọ́ tí ó dára jùlọ” — Ànọ́bì Ibrāhīm ló sọ ọ́ nígbà tí wọ́n jù ú sínú iná."
+    },
+    "hardship_calamity": {
+      "title": "Nígbà tí àdánwò bá dé",
+      "translation": "Dájúdájú ti Allāhu ni àwa, ọ̀dọ̀ Rẹ̀ sì ni a ó padà sí. Allāhu, san ẹ̀san fún mi nínú àdánwò mi, kí O sì fi ohun tí ó dára jù ú lọ rọ́pò rẹ̀ fún mi.",
+      "virtue": "Kò sí Mùsùlùmí kan tí àdánwò kan bá, tí ó sì sọ ohun tí Allāhu pa láṣẹ … àfi kí Allāhu fi ohun tí ó dára jù ú lọ rọ́pò rẹ̀ fún un."
+    },
+    "hardship_debt": {
+      "title": "Nígbà tí gbèsè bá wọni lọ́rùn",
+      "translation": "Allāhu, fi ohun tí O ṣe ní ẹ̀tọ́ (halāl) tó mi kúrò nínú ohun tí O ṣe ní èèwọ̀ (harām), kí O sì fi oore àjùlọ Rẹ rọ̀ mí lọ́rọ̀ kúrò lọ́dọ̀ ẹnikẹ́ni yàtọ̀ sí Ọ.",
+      "virtue": "Bí gbèsè bá tilẹ̀ wà lọ́rùn yín tí ó tó òkè Sīr, Allāhu yóò bá yín san án."
+    },
+    "rain_wind": {
+      "title": "Nígbà tí atẹ́gùn bá ń fẹ́",
+      "translation": "Allāhu, mo tọrọ oore rẹ̀ lọ́dọ̀ Rẹ, àti oore ohun tí ó wà nínú rẹ̀, àti oore ohun tí a rán an fún; mo sì sá di Ọ́ kúrò nínú aburú rẹ̀, àti aburú ohun tí ó wà nínú rẹ̀, àti aburú ohun tí a rán an fún."
+    },
+    "rain_clouds": {
+      "title": "Nígbà tí ìkùukùu bá kóra jọ",
+      "translation": "Allāhu! Mo sá di Ọ́ kúrò nínú aburú rẹ̀.",
+      "virtue": "Nígbà tí Ànọ́bì ﷺ bá rí ìkùukùu tí ó ń kóra jọ ní sánmọ̀, ó máa ń fi iṣẹ́ tí ó ń ṣe sílẹ̀, kódà bí ó bá wà nínú ìrun."
+    },
+    "daily_rain": {
+      "title": "Nígbà tí òjò bá ń rọ̀",
+      "translation": "Allāhu, jẹ́ kí ó jẹ́ òjò tí ó ní àǹfààní."
+    },
+    "rain_after": {
+      "title": "Lẹ́yìn òjò",
+      "translation": "A rí òjò gbà nípa oore àjùlọ Allāhu àti àánú Rẹ̀.",
+      "virtue": "Allāhu sọ pé: ‘Ní àárọ̀ yìí, lára àwọn ẹrú Mi, àwọn kan wà ní onígbàgbọ́ òdodo, àwọn kan sì di aláìgbàgbọ́; ẹni tí ó bá sọ pé òjò rọ̀ nípa oore àjùlọ Allāhu àti àánú Rẹ̀, onígbàgbọ́ nínú Mi ni.’"
+    },
+    "rain_asking": {
+      "title": "Títọrọ òjò",
+      "translation": "Allāhu, rọ̀ òjò ìrànlọ́wọ́ sí wa, òjò tí ó dára tí ó sì ń mú ohun ọ̀gbìn hù, òjò tí ó ní àǹfààní tí kò ní ìpalára, ní kíákíá, kì í ṣe ní ìgbà pípẹ́."
+    },
+    "rain_aghithna": {
+      "title": "Allāhu, fún wa ní òjò",
+      "translation": "Allāhu, fún wa ní òjò. Allāhu, fún wa ní òjò. Allāhu, fún wa ní òjò."
+    },
+    "rain_too_much": {
+      "title": "Nígbà tí òjò bá pọ̀ jù",
+      "translation": "Allāhu, ní àyíká wa, kì í ṣe lé wa lórí. Allāhu, sórí àwọn òkè, àwọn òkè kéékèèké, àwọn àfonífojì, àti àwọn ibi tí igi ń hù sí."
+    },
+    "illness_pain": {
+      "title": "Fún ìrora ara",
+      "translation": "Mo sá di Allāhu àti agbára Rẹ̀ kúrò nínú aburú ohun tí mo ń rí lára, tí mo sì ń bẹ̀rù.",
+      "virtue": "Ẹ gbé ọwọ́ yín lé ibi tí ó ń dùn yín lára, kí ẹ sì sọ pé: ‘Bismillāh (Ní orúkọ Allāhu)’ ní ẹ̀ẹ̀mẹ́ta; lẹ́yìn náà ẹ sọ ní ẹ̀ẹ̀méje pé: …"
+    },
+    "illness_visiting": {
+      "title": "Bíbẹ aláìsàn wò",
+      "translation": "Kò sí ìnira, (yóò jẹ́) ìfọ̀mọ́ (kúrò nínú ẹ̀ṣẹ̀) bí Allāhu bá fẹ́.",
+      "virtue": "Ẹni tí ó ń bẹ aláìsàn wò dàbí ẹni tí ó wà nínú ọgbà èso Ọgbà Ìdẹ̀ra títí tí yóò fi padà."
+    },
+    "illness_seven": {
+      "title": "Títọrọ ìwòsàn fún wọn",
+      "translation": "Mo tọrọ lọ́wọ́ Allāhu Atóbi, Olúwa Ìtẹ́ ńlá, kí Ó wò ọ́ sàn.",
+      "virtue": "Ẹni tí ó bá bẹ aláìsàn kan wò tí àkókò ikú rẹ̀ kò tíì dé, tí ó sì sọ ní ẹ̀ẹ̀méje lọ́dọ̀ rẹ̀ pé: … àfi kí Allāhu wò ó sàn kúrò nínú àìsàn náà."
+    },
+    "illness_remove_harm": {
+      "title": "Mú ìnira kúrò, Olúwa àwọn ènìyàn",
+      "translation": "Mú ìnira kúrò, Olúwa àwọn ènìyàn, kí O sì wòsàn, nítorí Ìwọ ni Olùwòsàn. Kò sí ìwòsàn kan àfi ìwòsàn Rẹ, ìwòsàn tí kò níí ṣẹ́ àìsàn kankan kù.",
+      "virtue": "Nígbà tí Òjíṣẹ́ Allāhu ﷺ bá bẹ aláìsàn kan wò, ó máa ń ṣe àdúà fún un."
+    },
+    "illness_jibril": {
+      "title": "Ruqyah Jibril",
+      "translation": "Ní orúkọ Allāhu ni mo fi ń ṣe ruqyah fún ọ, kúrò nínú gbogbo ohun tí ń pa ọ́ lára, kúrò nínú aburú gbogbo ẹ̀mí tàbí ojú onílara. Kí Allāhu wò ọ́ sàn. Ní orúkọ Allāhu ni mo fi ń ṣe ruqyah fún ọ.",
+      "virtue": "Jibril wá bá Ànọ́bì ﷺ ó sì sọ pé: Ìrẹ Muhammad, ṣé ara rẹ kò yá ni? Ó sọ pé: “Bẹ́ẹ̀ni.”"
+    }
+  },
+  "collections": {
+    "after_salah": {
+      "title": "Lẹ́yìn ìrun",
+      "subtitle": "Lẹ́yìn ìrun ọ̀ranyàn kọ̀ọ̀kan"
+    },
+    "before_sleep": {
+      "title": "Kí a tó sùn",
+      "subtitle": "Bí ẹ ti ń dùbúlẹ̀ ní òru"
+    },
+    "waking": {
+      "title": "Nígbà tí a bá jí",
+      "subtitle": "Àwọn ọ̀rọ̀ àkọ́kọ́ ọjọ́"
+    },
+    "daily": {
+      "title": "Àdúà ojoojúmọ́",
+      "subtitle": "Fún onírúurú àsìkò ọjọ́"
+    },
+    "night_prayer": {
+      "title": "Ìrun òru",
+      "subtitle": "Dídìde fún tahajjud"
+    },
+    "ramadan": {
+      "title": "Ramadan",
+      "subtitle": "Oṣù náà, ààwẹ̀ àti Laylatul-Qadr"
+    },
+    "dhul_hijjah": {
+      "title": "Dhul Hijjah",
+      "subtitle": "Ọjọ́ mẹ́wàá, Arafah àti Hajj"
+    },
+    "travel": {
+      "title": "Ìrìn-àjò",
+      "subtitle": "Láti ìgbà tí a bá gbéra títí a ó fi padà délé"
+    },
+    "hardship": {
+      "title": "Ìdààmú àti ìnira",
+      "subtitle": "Nígbà tí ọkàn bá wúwo"
+    },
+    "rain": {
+      "title": "Òjò àti atẹ́gùn",
+      "subtitle": "Nígbà tí sánmọ̀ bá yí padà"
+    },
+    "illness": {
+      "title": "Àìsàn àti ìwòsàn",
+      "subtitle": "Fún ìrora, àti fún bíbẹ aláìsàn wò"
+    }
+  }
+}

@@ -18,6 +18,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.platform.testTag
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.ui.test.performClick
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
@@ -35,6 +37,8 @@ import org.adhkaar.app.data.SettingsStore
 import org.adhkaar.app.data.Strictness
 import org.adhkaar.app.ui.components.AuraBackground
 import org.adhkaar.app.ui.library.LibraryScreen
+import org.adhkaar.app.ui.share.forShare
+import androidx.compose.foundation.layout.fillMaxWidth
 import org.adhkaar.app.ui.session.CollectionSessionScreen
 import org.adhkaar.app.ui.session.CompletionView
 import org.adhkaar.app.ui.session.SessionScreen
@@ -158,7 +162,7 @@ class ScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w393dp-h3600dp-xhdpi")
+    @Config(qualifiers = "w393dp-h4600dp-xhdpi")
     fun settings() {
         shoot("settings") { Screen { SettingsScreen(onOpenSetup = {}, onOpenPrayerTimes = {}, onOpenGuide = {}) } }
         listOf("reminders", "hijri", "language", "reading").forEach {
@@ -219,6 +223,23 @@ class ScreenshotTest {
     fun sessionMorning() {
         startSessionWithProgress(SessionType.MORNING)
         shoot("session-morning") { AdhkaarTheme(Auras.dawn) { SessionScreen(SessionType.MORNING, onFinish = {}) } }
+    }
+
+    @Test
+    fun sessionScreenshot() {
+        startSessionWithProgress(SessionType.MORNING)
+        org.adhkaar.app.ui.share.ScreenshotPreview.shot = true
+        try { shoot("session-screenshot") { AdhkaarTheme(Auras.dawn) { SessionScreen(SessionType.MORNING, onFinish = {}) } } }
+        finally { org.adhkaar.app.ui.share.ScreenshotPreview.shot = false }
+    }
+
+    /** One-time tips in a session: share any dhikr as a card, and hold the circle to move on. */
+    @Test
+    fun sessionTips() {
+        startSessionWithProgress(SessionType.MORNING)
+        org.adhkaar.app.ui.components.Tips.preview = true
+        try { shoot("session-tips") { AdhkaarTheme(Auras.dawn) { SessionScreen(SessionType.MORNING, onFinish = {}) } } }
+        finally { org.adhkaar.app.ui.components.Tips.preview = false }
     }
 
     @Test
@@ -325,13 +346,16 @@ class ScreenshotTest {
             "short" to (short to false),
             "long" to (long to false),
             "ayah" to (ayah to true),
+            "ayah-arabic" to (ayah.forShare(org.adhkaar.app.ui.share.ShareText.ARABIC) to true),
+            "english" to (medium.forShare(org.adhkaar.app.ui.share.ShareText.ENGLISH) to false),
         )
         // One composition per test: switch the case through state.
         var shown by androidx.compose.runtime.mutableStateOf(cases.first().second)
         compose.setContent {
             Screen {
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    org.adhkaar.app.ui.share.ShareCard(shown.first, Modifier.padding(20.dp).clip(RoundedCornerShape(28.dp)), quran = shown.second)
+                    // The card, exactly as it is exported.
+                    org.adhkaar.app.ui.share.ShareCard(shown.first, Modifier.fillMaxWidth(if (org.adhkaar.app.ui.share.isLong(shown.first)) 0.8f else 1f).testTag("shareCard"), quran = shown.second)
                 }
             }
         }
@@ -339,7 +363,7 @@ class ScreenshotTest {
             shown = case
             compose.mainClock.advanceTimeBy(1_000)
             compose.waitForIdle()
-            compose.onRoot().captureRoboImage("../docs/screenshots/new-share-card-$name.png")
+            compose.onNodeWithTag("shareCard").captureRoboImage("../docs/screenshots/new-share-card-$name.png")
         }
     }
 
@@ -403,6 +427,10 @@ class ScreenshotTest {
         SettingsStore.get(context).update { it.copy(onboarded = false) }
         compose.setContent { AppRoot() }
         compose.onNodeWithText("Get started").performClick()
+        // Step 1: how to begin (your pace).
+        compose.mainClock.advanceTimeBy(3_000)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("../docs/screenshots/onboarding-step-1.png")
         repeat(2) { step ->
             compose.mainClock.advanceTimeBy(3_000)
             compose.onNodeWithText("Continue").performClick()
@@ -435,6 +463,314 @@ class ScreenshotTest {
     fun completion() = shoot("complete") {
         AdhkaarTheme(Auras.dawn) { CompletionView(SessionType.MORNING, Summary(19, 8, 5), onDone = {}) }
     }
+
+    /** The pop-up over a finished set: how it was, and a few more. */
+    @Test
+    fun afterSet() = shoot("after-set") { AfterSetAt(0) }
+
+    @Test
+    fun afterSetChosen() = shoot("after-set-chosen") { AfterSetAt(0, org.adhkaar.app.data.Feel.RIGHT) }
+
+    @Test
+    fun afterSetNext() = shoot("after-set-next") { AfterSetAt(1) }
+
+    @androidx.compose.runtime.Composable
+    private fun AfterSetAt(step: Int, feel: org.adhkaar.app.data.Feel? = null) {
+        Screen(SessionType.MORNING) {
+            val rest = org.adhkaar.app.data.AdhkaarRepository.forSession(context, SessionType.MORNING).takeLast(13)
+            org.adhkaar.app.ui.session.AfterSetDialog(
+                SessionType.MORNING, org.adhkaar.app.ui.session.Summary(8, 4, 5), question = true, onFeel = {},
+                next = rest.take(3), all = rest, onNext = {}, onAll = {}, onDone = {}, startStep = step, startFeel = feel,
+            )
+        }
+    }
+
+    /** The Friday recap: a sample week, each page as it stands. */
+    private fun sampleRecap(): org.adhkaar.app.data.PeriodRecap {
+        val start = LocalDate.of(2026, 12, 4)
+        val d = org.adhkaar.app.data.Habit.Day.KEPT
+        return org.adhkaar.app.data.PeriodRecap(
+            start = start,
+            days = listOf(d, d, d, org.adhkaar.app.data.Habit.Day.GRACED, d, org.adhkaar.app.data.Habit.Day.MISSED, d),
+            kept = 5, lastKept = 3, morning = 6, evening = 4, adhkaar = 142, minutes = 48,
+            pages = 12, lastPages = 7, usualMorning = 6 * 60 + 40, usualEvening = 17 * 60 + 10,
+            held = "x", heldTimes = 3, streak = 17,
+            pagesByDay = listOf(2, 3, 1, 0, 2, 0, 4), fullDays = 3, collections = 9, extras = 14,
+            goal = org.adhkaar.app.data.GoalWeek(daily = 2, metDays = 4), kahf = listOf(true),
+        )
+    }
+
+    /** Ramadan as a month recap: steadier week by week. */
+    private fun sampleMonth(): org.adhkaar.app.data.PeriodRecap {
+        val K = org.adhkaar.app.data.Habit.Day.KEPT
+        val M = org.adhkaar.app.data.Habit.Day.MISSED
+        val G = org.adhkaar.app.data.Habit.Day.GRACED
+        val days = listOf(K, M, K, M, M, K, M, K, K, M, K, K, G, K, K, K, M, K, K, K, K, K, K, K, K, K, K, K, K, K)
+        val weeks = days.chunked(7).mapIndexed { i, w ->
+            org.adhkaar.app.data.Bucket(i + 1, w.count { it == K }, w.size, 0)
+        }
+        return sampleRecap().copy(
+            kind = org.adhkaar.app.data.RecapKind.MONTH, start = LocalDate.of(2027, 2, 8), days = days,
+            kept = days.count { it == K }, lastKept = 14, lastLength = 29, hijriMonth = 9, hijriYear = 1448,
+            adhkaar = 812, minutes = 410, morning = 27, evening = 22, pages = 96, lastPages = 31,
+            pagesByDay = List(30) { (it * 7 % 5) + if (it > 14) 3 else 1 }, longest = 13, streak = 13,
+            goal = org.adhkaar.app.data.GoalWeek(daily = 4, metDays = 18), buckets = weeks,
+            fullDays = 19, collections = 64, extras = 120, kahf = listOf(true, false, true, true),
+        )
+    }
+
+    /** A Hijri year: twelve months, rising, Ramadan its own colour. */
+    private fun sampleYear(): org.adhkaar.app.data.PeriodRecap {
+        val rates = listOf(0.3f, 0.35f, 0.4f, 0.38f, 0.5f, 0.55f, 0.6f, 0.62f, 0.93f, 0.7f, 0.74f, 0.8f)
+        val buckets = rates.mapIndexed { i, r ->
+            val len = if (i % 2 == 0) 30 else 29
+            org.adhkaar.app.data.Bucket(i + 1, (r * len).toInt(), len, (r * 60).toInt(), ramadan = i == 8)
+        }
+        val days = buckets.flatMap { b -> List(b.length) { d -> if (d < b.kept) org.adhkaar.app.data.Habit.Day.KEPT else org.adhkaar.app.data.Habit.Day.MISSED } }
+        return sampleRecap().copy(
+            kind = org.adhkaar.app.data.RecapKind.YEAR, start = LocalDate.of(2026, 6, 16), days = days,
+            kept = buckets.sumOf { it.kept }, lastKept = null, lastLength = null, hijriMonth = 1, hijriYear = 1447,
+            adhkaar = 7480, minutes = 3900, morning = 210, evening = 180, pages = buckets.sumOf { it.pages }, lastPages = 0,
+            pagesByDay = List(days.size) { 0 }, longest = 41, streak = 23, buckets = buckets,
+            goal = org.adhkaar.app.data.GoalWeek(daily = null, fromPercent = 0, toPercent = 64),
+            fullDays = 150, collections = 600, extras = 900, kahf = List(50) { it % 4 != 1 },
+        )
+    }
+
+    private fun recapPage(
+        page: org.adhkaar.app.ui.recap.RecapPage,
+        recap: org.adhkaar.app.data.PeriodRecap = sampleRecap(),
+        name: String = "recap-${page.name.lowercase()}",
+    ) = shoot(name) {
+        AdhkaarTheme(Auras.dawn) {
+            val held = org.adhkaar.app.data.AdhkaarRepository.forSession(context, SessionType.MORNING)
+                .first { it.arabic.length > 80 }
+            val pages = org.adhkaar.app.ui.recap.pagesOf(recap, held)
+            org.adhkaar.app.ui.recap.RecapStories(recap, held, onClose = {}, startAt = pages.indexOf(page), still = true)
+        }
+    }
+
+    @Test fun recapCover() = recapPage(org.adhkaar.app.ui.recap.RecapPage.COVER)
+    @Test fun recapDays() = recapPage(org.adhkaar.app.ui.recap.RecapPage.DAYS)
+    @Test fun recapAdhkaar() = recapPage(org.adhkaar.app.ui.recap.RecapPage.ADHKAAR)
+    @Test fun recapQuran() = recapPage(org.adhkaar.app.ui.recap.RecapPage.QURAN)
+    @Test fun recapTime() = recapPage(org.adhkaar.app.ui.recap.RecapPage.TIME)
+    @Test fun recapBeyond() = recapPage(org.adhkaar.app.ui.recap.RecapPage.BEYOND)
+    @Test fun recapHeld() = recapPage(org.adhkaar.app.ui.recap.RecapPage.HELD)
+    @Test fun recapStreak() = recapPage(org.adhkaar.app.ui.recap.RecapPage.STREAK)
+    @Test fun recapClose() = recapPage(org.adhkaar.app.ui.recap.RecapPage.CLOSE)
+
+    @Test fun monthCover() = recapPage(org.adhkaar.app.ui.recap.RecapPage.COVER, sampleMonth(), "recap-month-cover")
+    @Test fun monthDays() = recapPage(org.adhkaar.app.ui.recap.RecapPage.DAYS, sampleMonth(), "recap-month-days")
+    @Test fun monthTrend() = recapPage(org.adhkaar.app.ui.recap.RecapPage.TREND, sampleMonth(), "recap-month-trend")
+    @Test fun monthQuran() = recapPage(org.adhkaar.app.ui.recap.RecapPage.QURAN, sampleMonth(), "recap-month-quran")
+    @Test fun monthStreak() = recapPage(org.adhkaar.app.ui.recap.RecapPage.STREAK, sampleMonth(), "recap-month-streak")
+    @Test fun yearCover() = recapPage(org.adhkaar.app.ui.recap.RecapPage.COVER, sampleYear(), "recap-year-cover")
+    @Test fun yearDays() = recapPage(org.adhkaar.app.ui.recap.RecapPage.DAYS, sampleYear(), "recap-year-days")
+    @Test fun yearTrend() = recapPage(org.adhkaar.app.ui.recap.RecapPage.TREND, sampleYear(), "recap-year-trend")
+    @Test fun yearQuran() = recapPage(org.adhkaar.app.ui.recap.RecapPage.QURAN, sampleYear(), "recap-year-quran")
+
+    /** Ramadan mode's card through the day: fasting, iftar, an odd night of the last ten, the eve, before suhoor ends on the person's own times. */
+    @Test fun ramadanCards() = ramadanCards("ramadan-cards", 0..1)
+    @Test fun ramadanCardsNight() = ramadanCards("ramadan-cards-night", 2..2)
+    @Test fun ramadanCardsMore() = ramadanCards("ramadan-cards-more", 3..4)
+
+    private fun ramadanCards(name: String, which: IntRange) = shoot(name) {
+        Screen {
+            val f = java.time.LocalTime.of(5, 20)
+            val m = java.time.LocalTime.of(18, 40)
+            val day = java.time.LocalDate.of(2027, 2, 20)
+            fun at(h: Int, min: Int) = java.time.ZonedDateTime.of(day, java.time.LocalTime.of(h, min), java.time.ZoneId.systemDefault())
+            fun r(d: Int, ph: org.adhkaar.app.data.Ramadan.Phase, night: Int? = null, exact: Boolean = true) = org.adhkaar.app.data.Ramadan.Today(d, ph, f, m, exact, night)
+            androidx.compose.foundation.layout.Column(
+                Modifier.padding(16.dp),
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp),
+            ) {
+                if (0 in which) org.adhkaar.app.ui.home.RamadanTodayCard(r(12, org.adhkaar.app.data.Ramadan.Phase.FASTING), at(13, 5), onDua = {}, onMore = {})
+                if (1 in which) org.adhkaar.app.ui.home.RamadanTodayCard(r(12, org.adhkaar.app.data.Ramadan.Phase.IFTAR), at(18, 31), onDua = {}, onMore = {})
+                if (2 in which) org.adhkaar.app.ui.home.RamadanTodayCard(r(22, org.adhkaar.app.data.Ramadan.Phase.NIGHT, night = 23), at(22, 10), onDua = {}, onMore = {})
+                if (3 in which) org.adhkaar.app.ui.home.RamadanTodayCard(r(0, org.adhkaar.app.data.Ramadan.Phase.EVE), at(20, 0), onDua = {}, onMore = {})
+                if (4 in which) org.adhkaar.app.ui.home.RamadanTodayCard(r(5, org.adhkaar.app.data.Ramadan.Phase.SUHOOR, exact = false), at(4, 12), onDua = {}, onMore = {})
+            }
+        }
+    }
+
+    /** Home in Ramadan: the card leads the day. */
+    @Test
+    fun todayRamadan() {
+        org.adhkaar.app.data.Ramadan.preview = org.adhkaar.app.data.Ramadan.Today(12, org.adhkaar.app.data.Ramadan.Phase.FASTING, java.time.LocalTime.of(5, 20), java.time.LocalTime.of(18, 40), true, null)
+        try { shoot("today-ramadan") { AppRoot() } } finally { org.adhkaar.app.data.Ramadan.preview = null }
+    }
+
+    /** The dua for breaking the fast, opened from the card. */
+    @Test
+    fun ramadanDua() = shoot("ramadan-dua") {
+        val c = androidx.compose.ui.platform.LocalContext.current
+        val dua = org.adhkaar.app.data.CollectionsRepository.get(c, "ramadan")!!.items.first { it.id == "ramadan_iftar" }
+        Screen { org.adhkaar.app.ui.home.RamadanDuaDialog(dua) {} }
+    }
+
+    /** A milestone reached: forty days, and the whole Qur'an. */
+    @Test fun milestoneStreak() = shoot("milestone-streak") {
+        Screen { org.adhkaar.app.ui.home.MilestoneMoment(org.adhkaar.app.data.Milestones.Moment(org.adhkaar.app.data.Milestones.Kind.STREAK, 40)) {} }
+    }
+    @Test fun milestoneKhatm() = shoot("milestone-khatm") {
+        Screen { org.adhkaar.app.ui.home.MilestoneMoment(org.adhkaar.app.data.Milestones.Moment(org.adhkaar.app.data.Milestones.Kind.PAGES, 604)) {} }
+    }
+
+    /** Your essentials: the recommended seven, and a choice of your own. */
+    @Test fun essentials() = shoot("essentials") { Screen { org.adhkaar.app.ui.settings.EssentialsScreen {} } }
+    @Test fun essentialsChosen() {
+        val pace = org.adhkaar.app.data.PaceStore.get(androidx.test.core.app.ApplicationProvider.getApplicationContext())
+        pace.essentials = setOf("ayat_al_kursi", "al_ikhlas", "al_falaq", "an_nas", "sayyid_al_istighfar", "subhanallahi_wa_bihamdihi")
+        try { shoot("essentials-chosen") { Screen { org.adhkaar.app.ui.settings.EssentialsScreen {} } } } finally { pace.resetEssentials() }
+    }
+
+    /** Home the first time it opens after a recap arrives: it says so, once. */
+    @Test
+    fun todayRecap() {
+        org.adhkaar.app.data.Recap.preview = listOf(sampleMonth(), sampleRecap())
+        try {
+            shoot("today-recap") { AppRoot() }
+        } finally {
+            org.adhkaar.app.data.Recap.preview = null
+        }
+    }
+
+    /** The pill beside the streak (new, seen), the bubble after "Later", and the choice of recaps. */
+    @Test
+    fun recapEntry() = shoot("recap-entry") {
+        Screen {
+            androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)) {
+                androidx.compose.foundation.layout.Row(
+                    Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End,
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    org.adhkaar.app.ui.recap.RecapPill(new = true) {}
+                    androidx.compose.foundation.layout.Spacer(Modifier.padding(4.dp))
+                    org.adhkaar.app.ui.components.GlassPill("17", color = org.adhkaar.app.ui.theme.Nur.gold, icon = androidx.compose.material.icons.Icons.Rounded.LocalFireDepartment)
+                }
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.TopEnd) {
+                    org.adhkaar.app.ui.recap.RecapTip(visible = true) {}
+                }
+                androidx.compose.foundation.layout.Row(
+                    Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End,
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    org.adhkaar.app.ui.recap.RecapPill(new = false) {}
+                    androidx.compose.foundation.layout.Spacer(Modifier.padding(4.dp))
+                    org.adhkaar.app.ui.components.GlassPill("17", color = org.adhkaar.app.ui.theme.Nur.gold, icon = androidx.compose.material.icons.Icons.Rounded.LocalFireDepartment)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun recapChooser() = shoot("recap-chooser") {
+        Screen {
+            org.adhkaar.app.ui.recap.RecapChooser(listOf(sampleYear(), sampleMonth(), sampleRecap()), isNew = { it.kind != org.adhkaar.app.data.RecapKind.YEAR }, onPick = {}, onDismiss = {})
+        }
+    }
+
+    @Test
+    fun recapArrivalMonth() = shoot("recap-arrival-month") {
+        Screen { org.adhkaar.app.ui.recap.RecapArrival(sampleMonth(), onWatch = {}, onLater = {}) }
+    }
+
+    @Test
+    fun recapArrivalWeek() = shoot("recap-arrival-week") {
+        Screen { org.adhkaar.app.ui.recap.RecapArrival(sampleRecap(), onWatch = {}, onLater = {}) }
+    }
+
+    /** The pictures alone, as they are sent: a week, a month, a year. */
+    @Test fun recapShareCard() = shareCardOf(sampleRecap(), "recap-share-card")
+    @Test fun recapShareMonth() = shareCardOf(sampleMonth(), "recap-share-month")
+    @Test fun recapShareYear() = shareCardOf(sampleYear(), "recap-share-year")
+
+    private fun shareCardOf(recap: org.adhkaar.app.data.PeriodRecap, name: String) {
+        compose.setContent {
+            AdhkaarTheme(Auras.evening) {
+                org.adhkaar.app.ui.recap.RecapShareCard(recap, Modifier.fillMaxWidth().testTag("recapShare"))
+            }
+        }
+        compose.mainClock.advanceTimeBy(3_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag("recapShare").captureRoboImage("../docs/screenshots/$name.png")
+    }
+
+    /** Suggestions from behaviour: move the reminder, or lighter for a while. */
+    @Test
+    fun suggestions() = shoot("suggestions") {
+        Screen {
+            androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+                org.adhkaar.app.ui.home.SuggestionCard(
+                    org.adhkaar.app.ui.home.Suggestion.MoveReminder(SessionType.MORNING, 40, java.time.ZonedDateTime.now().withHour(6).withMinute(40)),
+                ) {}
+                org.adhkaar.app.ui.home.SuggestionCard(org.adhkaar.app.ui.home.Suggestion.Lighter(SessionType.EVENING, 22, 17)) {}
+            }
+        }
+    }
+
+    /** A broken streak open to mending, half done. */
+    @Test
+    fun mendCard() = shoot("mend-card") {
+        Screen {
+            androidx.compose.foundation.layout.Column(Modifier.padding(16.dp)) {
+                org.adhkaar.app.ui.home.MendCard(org.adhkaar.app.data.Habit.Mend(19, listOf(LocalDate.now().minusDays(2)), 1, todayFull = true), Modifier) {}
+            }
+        }
+    }
+
+    /** The way back: a day slipped, a few days, and a longer gap (a welcome, the set lighter). */
+    @Test
+    fun comebackCards() = shoot("comeback-cards") {
+        Screen {
+            androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+                org.adhkaar.app.ui.home.ComebackCard(1, Modifier) {}
+                org.adhkaar.app.ui.home.ComebackCard(2, Modifier) {}
+                org.adhkaar.app.ui.home.ComebackCard(9, Modifier, lighter = true) {}
+            }
+        }
+    }
+
+    /** The new screens in each language: essentials, the way back, and a month's Qur'an page. */
+    private fun inLanguage(code: String, what: String) {
+        org.robolectric.RuntimeEnvironment.setQualifiers("+$code")
+        org.adhkaar.app.data.Languages.set(context, code)
+        when (what) {
+            "essentials" -> shoot("lang-$code-essentials") { Screen { org.adhkaar.app.ui.settings.EssentialsScreen {} } }
+            "comeback" -> shoot("lang-$code-comeback") {
+                Screen {
+                    androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+                        org.adhkaar.app.ui.home.ComebackCard(2, Modifier) {}
+                        org.adhkaar.app.ui.home.ComebackCard(9, Modifier, lighter = true) {}
+                    }
+                }
+            }
+            "session" -> shoot("lang-$code-session") { AdhkaarTheme(Auras.dawn) { SessionScreen(SessionType.MORNING, onFinish = {}) } }
+            else -> recapPage(org.adhkaar.app.ui.recap.RecapPage.QURAN, sampleMonth(), "lang-$code-recap-quran")
+        }
+    }
+    @Test fun langArComeback() = inLanguage("ar", "comeback")
+    @Test fun langArRecap() = inLanguage("ar", "recap")
+    @Test fun langUrComeback() = inLanguage("ur", "comeback")
+    @Test fun langUrRecap() = inLanguage("ur", "recap")
+    @Test fun langHaComeback() = inLanguage("ha", "comeback")
+    @Test fun langHaRecap() = inLanguage("ha", "recap")
+    @Test fun langYoComeback() = inLanguage("yo", "comeback")
+    @Test fun langYoRecap() = inLanguage("yo", "recap")
+    @Test fun langIgComeback() = inLanguage("ig", "comeback")
+    @Test fun langIgRecap() = inLanguage("ig", "recap")
+    @Test fun langArSession() = inLanguage("ar", "session")
+    @Test fun langUrSession() = inLanguage("ur", "session")
+    @Test fun langHaSession() = inLanguage("ha", "session")
+    @Test fun langYoSession() = inLanguage("yo", "session")
+    @Test fun langIgSession() = inLanguage("ig", "session")
+    @Test fun langArEssentials() = inLanguage("ar", "essentials")
+    @Test fun langUrEssentials() = inLanguage("ur", "essentials")
+    @Test fun langHaEssentials() = inLanguage("ha", "essentials")
+    @Test fun langYoEssentials() = inLanguage("yo", "essentials")
+    @Test fun langIgEssentials() = inLanguage("ig", "essentials")
 
     @Test
     fun onboardingWelcome() {

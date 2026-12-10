@@ -9,11 +9,19 @@ import kotlinx.serialization.json.Json
  * assets/i18n/<language>.json. Anything missing falls back to English, so a partial
  * translation is safe to ship. The Arabic and the hadith references are never translated.
  *
- * These must come from trusted human translations, never machine translation.
+ * The ar/ur/ha/yo/ig files are drafts (AI-assisted, the owner's decision of 2026-12-10), each marked
+ * in its "source"; they must be reviewed by native speakers and a scholar before launch, and their
+ * "reviewedBy" filled in. In Arabic the meaning is left empty: the words are the meaning.
  */
 object ContentTranslations {
     @Serializable
-    data class Text(val title: String? = null, val translation: String? = null, val virtue: String? = null)
+    data class Text(
+        val title: String? = null,
+        val translation: String? = null,
+        /** The meaning of the evening wording, for adhkaar whose evening words differ. */
+        val translationEvening: String? = null,
+        val virtue: String? = null,
+    )
 
     @Serializable
     data class CollectionText(val title: String? = null, val subtitle: String? = null)
@@ -34,7 +42,9 @@ object ContentTranslations {
 
     /** The translation file for the app's current language, or null for English / none yet. */
     fun current(context: Context): File? {
-        val language = context.resources.configuration.locales[0].language
+        // The language chosen in the app first: the application context (held by stores such as
+        // PaceStore) keeps the phone's language on Android 12 and below, and a stale one after a switch.
+        val language = Languages.current(context) ?: context.resources.configuration.locales[0].language
         if (language == "en") return null
         return synchronized(cache) {
             cache.getOrPut(language) {
@@ -45,12 +55,16 @@ object ContentTranslations {
         }
     }
 
-    /** Applies [file] to a dhikr, keeping English wherever a field isn't translated yet. */
-    fun apply(file: File?, dhikr: SessionDhikr): SessionDhikr {
+    /**
+     * Applies [file] to a dhikr, keeping English wherever a field isn't translated yet. With
+     * [eveningWording] (the evening's words differ) only an evening meaning will do: never the
+     * morning's, which would no longer match the words above it.
+     */
+    fun apply(file: File?, dhikr: SessionDhikr, eveningWording: Boolean = false): SessionDhikr {
         val t = file?.adhkaar?.get(dhikr.id) ?: return dhikr
         return dhikr.copy(
             title = t.title ?: dhikr.title,
-            translation = t.translation ?: dhikr.translation,
+            translation = (if (eveningWording) t.translationEvening else t.translation) ?: dhikr.translation,
             virtue = t.virtue ?: dhikr.virtue,
         )
     }

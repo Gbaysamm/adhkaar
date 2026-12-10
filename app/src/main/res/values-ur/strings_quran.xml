@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- The Qur'an tab and the mushaf reader. -->
+    <string name="tab_quran">قرآن</string>
+    <string name="quran_title">قرآن</string>
+    <string name="quran_subtitle">روزانہ ایک صفحہ، مصحف سے۔</string>
+    <string name="quran_settings">تلاوت کی ترتیبات</string>
+    <string name="quran_close">بند کریں</string>
+    <!-- While a page's font downloads, the first time the page is opened. Tapping retries. -->
+    <string name="quran_page_loading">یہ صفحہ تیار ہو رہا ہے… اگر آپ آف لائن ہیں تو دوبارہ کوشش کے لیے ٹیپ کریں</string>
+    <!-- %1$d = page, %2$d = juz. -->
+    <string name="quran_page_juz">صفحہ %1$d · پارہ %2$d</string>
+    <!-- At the foot of the reader. %1$d = pages read today, %2$d = today's target. -->
+    <string name="quran_set_reminder">روزانہ یاد دہانی</string>
+    <string name="quran_set_reminder_hint">آج کی تلاوت کے لیے ایک یاد دہانی، جو آپ کے اگلے صفحے پر کھلتی ہے</string>
+    <string name="quran_rem_fixed">مقررہ وقت پر</string>
+    <string name="quran_rem_random">کسی بھی وقت</string>
+    <string name="quran_rem_time">وقت</string>
+    <string name="quran_rem_between">کے درمیان</string>
+    <string name="quran_rem_between_hint">ہر دن ایک مختلف وقت</string>
+    <string name="quran_set_mulk">رات کو سورۃ الملک</string>
+    <string name="quran_set_mulk_hint">سونے سے پہلے سورۃ الملک پڑھنے کی یاد دہانی</string>
+    <string name="quran_mulk_after_isha">عشاء کے بعد</string>
+    <string name="quran_mulk_set">وقت مقرر کریں</string>
+    <string name="quran_pick_title">آپ کی سورتیں</string>
+    <string name="quran_pick_search">سورت تلاش کریں، نام یا نمبر سے</string>
+    <string name="quran_pick_none">ابھی کوئی منتخب نہیں</string>
+    <string name="quran_pick_all">پورا قرآن، یا کچھ سورتیں چنیں</string>
+    <string name="quran_pick_field">آپ کی سورتیں</string>
+    <string name="quran_pick_button">منتخب کریں</string>
+    <plurals name="quran_pick_count">
+        <item quantity="one">%1$d سورت · %2$d صفحات</item>
+        <item quantity="other">%1$d سورتیں · %2$d صفحات</item>
+    </plurals>
+    <string name="quran_today_progress">آج · %2$d میں سے %1$d صفحات</string>
+    <string name="quran_today">آج</string>
+    <!-- %1$d = pages still to read today. -->
+    <string name="quran_today_left">آج مزید %1$d پڑھنے ہیں</string>
+    <string name="quran_today_done">آج کی تلاوت مکمل ہو گئی</string>
+    <!-- %1$d = page, %2$s = surah name. -->
+    <string name="quran_page_of">صفحہ %1$d · %2$s</string>
+    <string name="quran_read_today">آج کا صفحہ پڑھیں</string>
+    <string name="quran_continue">تلاوت جاری رکھیں</string>
+    <string name="quran_pass">قرآن کا ختم</string>
+    <!-- %1$d = pages read in this pass, %2$d = 604. -->
+    <string name="quran_pass_pages">%2$d میں سے %1$d صفحات</string>
+    <!-- %1$s = a date. -->
+    <string name="quran_pass_finish">اس رفتار سے آپ %1$s کو مکمل کر لیں گے</string>
+    <string name="quran_pass_start">ایک صفحہ پڑھیں، اور تکمیل کی تاریخ یہاں نظر آئے گی</string>
+    <!-- %1$d = times the whole Qur'an has been read here. -->
+    <string name="quran_passes_done">%1$d× مکمل، الحمدللہ</string>
+    <string name="quran_sunnah_kahf">جمعہ کے لیے</string>
+    <string name="quran_sunnah_mulk">سونے سے پہلے</string>
+    <!-- %1$d = number of saved ayahs. -->
+    <string name="quran_saved_title">محفوظ آیات · %1$d</string>
+    <string name="quran_surahs">سورتیں</string>
+    <string name="quran_juz">پارے</string>
+    <string name="quran_juz_n">پارہ %1$d</string>
+    <string name="quran_page_n">صفحہ %1$d</string>
+    <!-- %1$d = number of ayahs, %2$d = the page it begins on. -->
+    <string name="quran_surah_meta">%1$d آیات · صفحہ %2$d</string>
+    <string name="quran_save">محفوظ کریں</string>
+    <string name="quran_saved">محفوظ</string>
+    <string name="quran_copy">کاپی کریں</string>
+    <string name="quran_share">شیئر کریں</string>
+    <!-- Above the page scrubber while dragging. %1$d = page, %2$s = surah, %3$d = juz. -->
+    <string name="quran_done">ہو گیا</string>
+    <!-- Reading settings. -->
+    <string name="quran_set_daily">روزانہ صفحات</string>
+    <string name="quran_set_daily_hint">کم از کم ایک، ہر روز</string>
+    <string name="quran_set_time">ایک صفحے پر وقت</string>
+    <string name="quran_set_time_hint">صفحہ کتنی دیر کھلا رہے کہ پڑھا ہوا شمار ہو</string>
+    <string name="quran_set_theme">صفحہ</string>
+    <string name="quran_theme_auto">خودکار</string>
+    <string name="quran_theme_sepia">سیپیا</string>
+    <string name="quran_theme_night">رات</string>
+    <string name="quran_theme_white">سفید</string>
+    <string name="quran_set_order">ہر دن کہاں سے کھلے</string>
+    <string name="quran_set_order_hint">جہاں آپ رکے تھے، یا کوئی بھی صفحہ۔ منتخب سورتوں والا ہدف اپنے اگلے صفحے پر کھلتا ہے۔</string>
+    <string name="quran_order_continue">جہاں میں رکا تھا</string>
+    <string name="quran_order_chosen">میری سورتیں</string>
+    <string name="quran_order_random">کوئی بھی صفحہ</string>
+    <string name="quran_set_sunnah">دن کی سورتیں</string>
+    <string name="quran_set_sunnah_hint">ہوم پیج پر: جمعہ کو سورۃ الکہف، رات کو سورۃ الملک</string>
+</resources>

@@ -27,4 +27,9 @@
     <string name="kit_toast">بعد ١٠ ثوانٍ. افتح تطبيقًا آخر أو اقفل الشاشة.</string>
     <string name="kit_missed">الأذكار الفائتة</string>
     <string name="kit_missed_expect">بعد ١٠ ثوانٍ: البطاقة التي تظهر حين ينتهي وقت الأذكار دون قراءتها، فوق ما هو مفتوح.</string>
+
+    <string name="kit_quran">تذكير القرآن</string>
+    <string name="kit_quran_expect">بعد ١٠ ثوانٍ: تذكير قرآن اليوم، حتى لو قُرئت صفحات اليوم. المسه ليفتح القارئ على الصفحة التالية.</string>
+    <string name="kit_mulk">سورة الملك ليلًا</string>
+    <string name="kit_mulk_expect">بعد ١٠ ثوانٍ: التذكير الليلي الهادئ بسورة الملك. المسه ليفتح القارئ على سورة الملك.</string>
 </resources>

@@ -1,5 +1,7 @@
 package org.adhkaar.app.ui.home
 
+import org.adhkaar.app.ui.components.digits
+import org.adhkaar.app.ui.components.appLocale
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -40,6 +42,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -64,15 +67,9 @@ import org.adhkaar.app.ui.theme.Type
 import java.time.LocalDate
 import kotlin.random.Random
 
-/**
- * Streak lengths worth marking. 40 is there on purpose: forty days is a span that carries weight
- * in the tradition. Past the list, every full year is the next one.
- */
-private val Milestones = listOf(3, 7, 14, 30, 40, 100, 200, 365)
+private fun nextMilestone(streak: Int): Int = org.adhkaar.app.data.Milestones.next(streak)
 
-private fun nextMilestone(streak: Int): Int = Milestones.firstOrNull { it > streak } ?: ((streak / 365 + 1) * 365)
-
-private fun previousMilestone(streak: Int): Int = Milestones.lastOrNull { it <= streak }?.let { maxOf(it, streak / 365 * 365) } ?: 0
+private fun previousMilestone(streak: Int): Int = org.adhkaar.app.data.Milestones.previous(streak)
 
 /**
  * "Your sky", opened from the streak on Today. Each day kept is a star; a day a grace covered, a
@@ -101,16 +98,27 @@ fun StreakSheet(@Suppress("UNUSED_PARAMETER") history: Set<String>, today: Local
         generateSequence(monthStart) { it.plusDays(1) }.takeWhile { !it.isAfter(today) }.count { d -> log.any { e -> e.startsWith("$d|") } }
     }
 
-    GlassDialog(stringResource(R.string.streak_title), onDismiss, hero = { Sky(habit, quranDays / 30f) }) {
+    // In Ramadan the sky is Ramadan's: lanterns, a deeper night, and its days' stars in gold.
+    val ramadanPreview = org.adhkaar.app.data.Ramadan.preview
+    val ramadanDay = ramadanPreview?.day ?: hijri.day.takeIf { hijri.month == 9 }
+    val ramadanDays = remember(habit, ramadanDay, settings) {
+        if (ramadanDay == null) emptySet()
+        else habit.days.keys.filter { d ->
+            if (ramadanPreview != null) !d.isBefore(today.minusDays((ramadanPreview.day - 1).toLong()))
+            else MoonSighting.hijriFor(context, d, settings).month == 9
+        }.toSet()
+    }
+
+    GlassDialog(stringResource(R.string.streak_title), onDismiss, hero = { Sky(habit, quranDays / 30f, ramadanDay, ramadanDays) }) {
 
         // Two numbers, side by side.
         Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
             Stat(
-                Modifier.weight(1f), "$quranDays", "/30",
+                Modifier.weight(1f), digits(quranDays), "/" + digits(30),
                 stringResource(R.string.sky_stat_moon), stringResource(R.string.sky_stat_moon_sub),
             )
             Stat(
-                Modifier.weight(1f), "${habit.graces}", "/${Habit.GRACE_MAX}",
+                Modifier.weight(1f), digits(habit.graces), "/" + digits(Habit.GRACE_MAX),
                 stringResource(R.string.sky_stat_grace), stringResource(R.string.sky_stat_grace_sub, Habit.GRACE_EVERY),
             )
         }
@@ -161,13 +169,13 @@ fun StreakSheet(@Suppress("UNUSED_PARAMETER") history: Set<String>, today: Local
         Spacer(Modifier.height(Space.xl))
 
         Text(
-            stringResource(R.string.sky_hadith),
+            stringResource(if (ramadanDay != null) R.string.sky_hadith_ramadan else R.string.sky_hadith),
             style = Type.caption.copy(color = Nur.textSecondary, textAlign = TextAlign.Center),
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(Space.xs))
         Text(
-            stringResource(R.string.sky_hadith_source),
+            stringResource(if (ramadanDay != null) R.string.sky_hadith_ramadan_source else R.string.sky_hadith_source),
             style = Type.caption.copy(color = Nur.gold, fontSize = 11.sp, textAlign = TextAlign.Center),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -229,10 +237,12 @@ private fun TodayPart(modifier: Modifier, label: String, done: Boolean) {
  * Stars keep clear of the streak's figure and of the moon, so nothing sits on either.
  */
 @Composable
-private fun Sky(habit: Habit.Status, moon: Float) {
-    val days = remember(habit) {
-        habit.days.entries.toList().takeLastWhile { it.value != Habit.Day.MISSED }.map { it.value == Habit.Day.GRACED }
+private fun Sky(habit: Habit.Status, moon: Float, ramadanDay: Int? = null, ramadanDays: Set<LocalDate> = emptySet()) {
+    // Each star: graced (fainter), and whether its day was in Ramadan (gold).
+    val days = remember(habit, ramadanDays) {
+        habit.days.entries.toList().takeLastWhile { it.value != Habit.Day.MISSED }.map { (it.value == Habit.Day.GRACED) to (it.key in ramadanDays) }
     }
+    val ramadan = ramadanDay != null
     // A calm sky: past a few months, the oldest stars rest (the figure still counts them all).
     val shown = days.takeLast(90)
     val appear = remember { Animatable(0f) }
@@ -247,7 +257,9 @@ private fun Sky(habit: Habit.Status, moon: Float) {
             .fillMaxWidth()
             .height(232.dp)
             .background(
-                Brush.verticalGradient(
+                if (ramadan) Brush.verticalGradient(
+                    0f to Color(0xFF03101A), 0.55f to Color(0xFF0A2733), 0.82f to Color(0xFF103238).copy(alpha = 0.6f), 1f to Color.Transparent,
+                ) else Brush.verticalGradient(
                     0f to Color(0xFF060918), 0.55f to Color(0xFF141A3C), 0.82f to Color(0xFF1A1940).copy(alpha = 0.6f), 1f to Color.Transparent,
                 ),
             ),
@@ -263,7 +275,7 @@ private fun Sky(habit: Habit.Status, moon: Float) {
                 val y = size.height * (0.04f + 0.80f * r.nextFloat())
                 drawCircle(Color.White.copy(alpha = 0.10f + 0.10f * r.nextFloat()), (0.5f + 0.4f * r.nextFloat()).dp.toPx(), Offset(x, y))
             }
-            shown.forEachIndexed { i, graced ->
+            shown.forEachIndexed { i, (graced, inRamadan) ->
                 val lit = (appear.value - i).coerceIn(0f, 1f)
                 if (lit <= 0f) return@forEachIndexed
                 val r = Random(i * 7919 + 17)
@@ -276,27 +288,39 @@ private fun Sky(habit: Habit.Status, moon: Float) {
                     val onTitle = x < size.width * 0.50f && y < size.height * 0.28f
                     val onFigure = x < size.width * 0.42f && y > size.height * 0.40f
                     val onMoon = (Offset(x, y) - moonAt).getDistance() < moonR * 2.4f
-                    if (!onTitle && !onFigure && !onMoon) break
+                    val onLanterns = ramadan && x > size.width * 0.52f && x < size.width * 0.76f && y < size.height * 0.40f
+                    if (!onTitle && !onFigure && !onMoon && !onLanterns) break
                 }
                 val bright = r.nextFloat() < 0.18f
                 val twinkle = 0.7f + 0.3f * kotlin.math.sin((breath + r.nextFloat()) * 2f * Math.PI.toFloat())
                 val radius = (if (bright) 1.6f else 0.8f + 0.6f * r.nextFloat()).dp.toPx()
-                if (bright && !graced) drawCircle(
-                    Brush.radialGradient(listOf(Color(0xFFFFE6A6).copy(alpha = 0.16f * lit * twinkle), Color.Transparent), Offset(x, y), radius * 3f),
-                    radius * 3f, Offset(x, y),
+                // A day of Ramadan kept: a gold star with its own glow.
+                val gold = inRamadan && !graced
+                val size1 = if (gold) radius.coerceAtLeast(1.3.dp.toPx()) else radius
+                if ((bright || gold) && !graced) drawCircle(
+                    Brush.radialGradient(listOf((if (gold) Color(0xFFFFC870) else Color(0xFFFFE6A6)).copy(alpha = (if (gold) 0.26f else 0.16f) * lit * twinkle), Color.Transparent), Offset(x, y), size1 * 3.2f),
+                    size1 * 3.2f, Offset(x, y),
                 )
-                val alpha = if (graced) 0.3f * lit else (if (bright) 0.95f else 0.6f) * lit * twinkle
-                drawCircle(Color(0xFFFFF4DA).copy(alpha = alpha), radius, Offset(x, y))
+                val alpha = if (graced) 0.3f * lit else (if (bright || gold) 0.95f else 0.6f) * lit * twinkle
+                drawCircle((if (gold) Color(0xFFFFD98A) else Color(0xFFFFF4DA)).copy(alpha = alpha), size1, Offset(x, y))
             }
             drawMoon(moonAt, moonR, moonFill.value)
+            // Ramadan's lanterns, hung between the title and the moon, swaying a little.
+            if (ramadan) listOf(Triple(0.58f, 14f, 0f), Triple(0.69f, 40f, 0.5f)).forEach { (fx, cord, phase) ->
+                val anchor = Offset(size.width * fx, 0f)
+                val swing = 2.5f * kotlin.math.sin(2f * Math.PI.toFloat() * (breath + phase))
+                rotate(swing, anchor) { drawLantern(anchor, cord.dp.toPx(), if (phase == 0f) 0.72f else 0.86f) }
+            }
         }
-        Text(
-            stringResource(R.string.streak_title),
-            style = Type.displayM.copy(color = Color.White),
-            modifier = Modifier.align(Alignment.TopStart).padding(start = Space.gutter, top = Space.gutter),
-        )
+        Column(Modifier.align(Alignment.TopStart).padding(start = Space.gutter, top = Space.gutter)) {
+            Text(stringResource(R.string.streak_title), style = Type.displayM.copy(color = Color.White))
+            if (ramadanDay != null) Text(
+                stringResource(R.string.sky_ramadan_day, digits(ramadanDay.coerceAtLeast(1))),
+                style = Type.caption.copy(color = Color(0xFFFFD98A)),
+            )
+        }
         Column(Modifier.align(Alignment.BottomStart).padding(start = Space.gutter, bottom = 28.dp)) {
-            Text("${habit.streak}", style = Type.countdown.copy(fontSize = 44.sp, lineHeight = 46.sp, color = Color.White))
+            Text(digits(habit.streak), style = Type.countdown.copy(fontSize = 44.sp, lineHeight = 46.sp, color = Color.White))
             Text(
                 pluralStringResource(R.plurals.sky_days_kept, habit.streak),
                 style = Type.caption.copy(color = Color.White.copy(alpha = 0.7f)),

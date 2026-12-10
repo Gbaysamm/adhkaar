@@ -31,10 +31,13 @@ object MissedAdhkaar {
         val settings = SettingsStore.get(context).current
         val state = SessionState.get(context)
         val waiting = state.pending?.takeIf { it.collection == null && !it.test }?.let { Missed(it.type, it.date) }
-        return latest(settings, state.historyFlow.value, state.missedSeen(), state.firstSeen(), now).takeIf { it != waiting }
+        return latest(settings, state.historyFlow.value + state.partialFlow.value, state.missedSeen(), state.firstSeen(), now).takeIf { it != waiting }
     }
 
-    /** Pure, for tests: [history] as "date|type" keys, [seen] the missed keys already shown. */
+    /**
+     * Pure, for tests: [history] as "date|type" keys (sessions read in part count: their day is
+     * kept, nothing was missed), [seen] the missed keys already shown.
+     */
     fun latest(settings: AppSettings, history: Set<String>, seen: Set<String>, since: LocalDate, now: ZonedDateTime): Missed? {
         val today = now.toLocalDate()
         val candidates = listOf(
@@ -66,6 +69,9 @@ object MissedAdhkaar {
         val today = LocalDate.now()
         if (Streaks.isDone(state.historyFlow.value, today, type)) return
         val pending = state.pending
+        // Read in part: the day is kept (see Habit.kept), so it isn't called missed. Let the
+        // waiting session go quietly once no one is still reading.
+        val part = Streaks.key(pending?.date ?: today, type) in state.partialFlow.value
         // Still reading when the time ends: that isn't missing them. Let go of the ringing and the
         // lock, leave them open to finish, and look again in a while (up to an hour).
         val mine = pending != null && pending.type == type && pending.collection == null && !pending.test
@@ -86,6 +92,6 @@ object MissedAdhkaar {
             EnforcementService.stop(context)
             AlertPlayer.stop()
         }
-        Notifications.showMissed(context, type)
+        if (!part) Notifications.showMissed(context, type)
     }
 }

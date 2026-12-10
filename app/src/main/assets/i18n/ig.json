@@ -1,0 +1,525 @@
+{
+  "language": "ig",
+  "source": "Draft translation (AI-assisted), pending review",
+  "reviewedBy": "",
+  "adhkaar": {
+    "ayat_al_kursi": {
+      "title": "Ayat al-Kursi",
+      "translation": "Allah: ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Ya, Onye Dị Ndụ Ebighị Ebi, Onye Na-ejide ihe niile dị adị. Ụra ntakịrị anaghị ejide Ya, ụra anaghịkwa ejide Ya. Ihe niile dị n'eluigwe na ihe niile dị n'ụwa bụ nke Ya. Onye bụ onye ahụ nwere ike ịrịọchitere onye ọ bụla arịrịọ n'ihu Ya ma ọ bụghị site n'ikike Ya? Ọ maara ihe dị n'ihu ha na ihe ga-abịa n'azụ ha, ha apụghịkwa ịghọta ihe ọ bụla n'ime ihe ọmụma Ya ma ọ bụghị ihe Ọ chọrọ. Kursi Ya gbasara eluigwe na ụwa, ichekwa ha anaghịkwa agwụ Ya ike. Ọ bụkwa Onye Kachasị Elu, Onye Kachasị Ukwuu.",
+      "virtue": "Onye kwuru ya n'ụtụtụ, a ga-echebe ya pụọ n'aka jinn ruo mgbede; onye kwuru ya na mgbede, a ga-echebe ya ruo ụtụtụ."
+    },
+    "al_ikhlas": {
+      "title": "Surah al-Ikhlas",
+      "translation": "N'aha Allah, Onye Ebere nke Ukwuu, Onye Na-eme Ebere mgbe niile. Sị: Ọ bụ Allah, Onye bụ Otu. Allah, Onye ihe niile na-adabere na Ya ebighị ebi. Ọ mụghị nwa, a mụghịkwa Ya, ọ dịghịkwa onye ọ bụla Ya na ya ha.",
+      "virtue": "Ịgụ Qul atọ ahụ ugboro atọ n'ụtụtụ na mgbede ga-ezuru gị megide ihe niile."
+    },
+    "al_falaq": {
+      "title": "Surah al-Falaq",
+      "translation": "N'aha Allah, Onye Ebere nke Ukwuu, Onye Na-eme Ebere mgbe niile. Sị: Ana m agbaba n'aka Onyenwe chi ọbụbọ, pụọ n'ihe ọjọọ nke ihe O kere, na n'ihe ọjọọ nke ọchịchịrị mgbe ọ gbasara, na n'ihe ọjọọ nke ndị na-afụ ume n'eriri a kekọrọ ekekọ, na n'ihe ọjọọ nke onye ekworo mgbe ọ na-ekwo ekworo."
+    },
+    "an_nas": {
+      "title": "Surah an-Nas",
+      "translation": "N'aha Allah, Onye Ebere nke Ukwuu, Onye Na-eme Ebere mgbe niile. Sị: Ana m agbaba n'aka Onyenwe mmadụ, Eze mmadụ, Onye mmadụ kwesịrị ife ofufe, pụọ n'ihe ọjọọ nke onye na-atụ aro ọjọọ na nzuzo, onye na-agbalaga mgbe a kpọrọ aha Allah, onye na-atụ aro ọjọọ n'obi mmadụ, site na jinn na mmadụ."
+    },
+    "asbahna_al_mulk": {
+      "title": "Ọchịchị bụ nke Allah",
+      "translation": "Anyị abịala n'ụtụtụ, ọchịchị bụkwa nke Allah, otuto niile dịkwara Allah. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Ọ nweghị onye mmekọ; ọchịchị bụ nke Ya, otuto bụkwa nke Ya, Ọ nwekwara ike n'ihe niile. Onyenwe m, ana m arịọ Gị ihe ọma nke ụbọchị a na ihe ọma nke ihe na-eso ya, ana m agbabakwa n'aka Gị pụọ n'ihe ọjọọ nke ụbọchị a na ihe ọjọọ nke ihe na-eso ya. Onyenwe m, ana m agbaba n'aka Gị pụọ n'ume ngwụ na n'ahụhụ nke ịka nká. Onyenwe m, ana m agbaba n'aka Gị pụọ na ntaramahụhụ n'Ọkụ na ntaramahụhụ n'ili.",
+      "translationEvening": "Anyị abịala na mgbede, ọchịchị bụkwa nke Allah, otuto niile dịkwara Allah. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Ọ nweghị onye mmekọ; ọchịchị bụ nke Ya, otuto bụkwa nke Ya, Ọ nwekwara ike n'ihe niile. Onyenwe m, ana m arịọ Gị ihe ọma nke abalị a na ihe ọma nke ihe na-eso ya, ana m agbabakwa n'aka Gị pụọ n'ihe ọjọọ nke abalị a na ihe ọjọọ nke ihe na-eso ya. Onyenwe m, ana m agbaba n'aka Gị pụọ n'ume ngwụ na n'ahụhụ nke ịka nká. Onyenwe m, ana m agbaba n'aka Gị pụọ na ntaramahụhụ n'Ọkụ na ntaramahụhụ n'ili."
+    },
+    "bika_asbahna": {
+      "title": "Site n'aka Gị ka anyị na-adị ndụ ma na-anwụ",
+      "translation": "Ya Allah, site n'aka Gị ka anyị ji bata n'ụtụtụ, site n'aka Gị ka anyị ji bata na mgbede, site n'aka Gị ka anyị na-adị ndụ, site n'aka Gị ka anyị na-anwụ, ọ bụkwa n'ebe Ị nọ ka mbilite n'ọnwụ dị.",
+      "translationEvening": "Ya Allah, site n'aka Gị ka anyị ji bata na mgbede, site n'aka Gị ka anyị ji bata n'ụtụtụ, site n'aka Gị ka anyị na-adị ndụ, site n'aka Gị ka anyị na-anwụ, ọ bụkwa n'ebe Ị nọ ka nlọghachi ikpeazụ dị."
+    },
+    "sayyid_al_istighfar": {
+      "title": "Sayyid al-Istighfar",
+      "translation": "Ya Allah, Ị bụ Onyenwe m; ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị. Ị kere m, abụ m ohu Gị, ana m edebekwa ọgbụgba ndụ Gị na nkwa Gị dị ka ike m ha. Ana m agbaba n'aka Gị pụọ n'ihe ọjọọ nke ihe m mere. Ana m ekweta amara Gị n'ahụ m, ana m ekwetakwa mmehie m, ya mere gbaghara m, n'ihi na ọ dịghị onye na-agbaghara mmehie ma ọ bụghị Gị.",
+      "virtue": "Onye kwuru ya n'ehihie n'ejighị obi abụọ, wee nwụọ tupu mgbede, ọ so na ndị Aljanna; otu a kwa ma ọ kwuo ya n'abalị."
+    },
+    "ushhiduka": {
+      "title": "Ana m eme Gị onye akaebe",
+      "translation": "Ya Allah, n'ezie abịala m n'ụtụtụ, ana m emekwa Gị, na ndị na-ebu Ocheeze Gị, na ndị mmụọ ozi Gị, na ihe niile I kere, ndị akaebe na Ị bụ Allah, na ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị naanị, Ị nweghị onye mmekọ, nakwa na Muhammad bụ Ohu Gị na Onye Ozi Gị.",
+      "translationEvening": "Ya Allah, n'ezie abịala m na mgbede, ana m emekwa Gị, na ndị na-ebu Ocheeze Gị, na ndị mmụọ ozi Gị, na ihe niile I kere, ndị akaebe na Ị bụ Allah, na ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị naanị, Ị nweghị onye mmekọ, nakwa na Muhammad bụ Ohu Gị na Onye Ozi Gị.",
+      "virtue": "Onye kwuru ya otu ugboro, Allah ga-agbapụta otu ụzọ n'ime ụzọ anọ nke ya site n'Ọkụ Jahannam; onye kwuru ya ugboro abụọ, Allah ga-agbapụta ọkara ya; onye kwuru ya ugboro atọ, Allah ga-agbapụta ụzọ atọ n'ime ụzọ anọ nke ya; onye kwuru ya ugboro anọ, Allah ga-agbapụta ya kpamkpam site n'Ọkụ Jahannam."
+    },
+    "ma_asbaha_bi": {
+      "title": "Ngọzi ọ bụla si n'aka Gị",
+      "translation": "Ya Allah, ngọzi ọ bụla mụ onwe m ma ọ bụ onye ọ bụla n'ime ihe I kere nwetara n'ụtụtụ a, ọ bụ naanị n'aka Gị ka o si, Ị nweghị onye mmekọ; ya mere otuto niile dịrị Gị, ekele niile dịkwara Gị.",
+      "translationEvening": "Ya Allah, ngọzi ọ bụla mụ onwe m ma ọ bụ onye ọ bụla n'ime ihe I kere nwetara na mgbede a, ọ bụ naanị n'aka Gị ka o si, Ị nweghị onye mmekọ; ya mere otuto niile dịrị Gị, ekele niile dịkwara Gị.",
+      "virtue": "Onye kwuru nke a n'ụtụtụ enyela ekele nke ụbọchị ya, onye kwuru ya na mgbede enyekwala ekele nke abalị ya."
+    },
+    "afini_fi_badani": {
+      "title": "Ahụ ike n'ahụ, na nti na n'anya",
+      "translation": "Ya Allah, nye m ahụ ike n'ahụ m. Ya Allah, nye m ahụ ike na nti m. Ya Allah, nye m ahụ ike n'anya m. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị. Ya Allah, ana m agbaba n'aka Gị pụọ n'ekweghị ekwe na n'ịda ogbenye, ana m agbabakwa n'aka Gị pụọ na ntaramahụhụ ili. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị."
+    },
+    "al_afwa_wal_afiyah": {
+      "title": "Mgbaghara na ọdịmma",
+      "translation": "Ya Allah, ana m arịọ Gị mgbaghara na ọdịmma n'ụwa a na n'Akhirah. Ya Allah, ana m arịọ Gị mgbaghara na ọdịmma n'okpukpe m, n'ihe gbasara ndụ m n'ụwa, n'ezinụlọ m na n'akụ m. Ya Allah, kpuchie ntụpọ m, meekwa ka obi m dajụọ n'egwu m na-atụ. Ya Allah, chebe m site n'ihu m na n'azụ m, site n'aka nri m na n'aka ekpe m, na site n'elu m; ana m agbabakwa n'ịdị ukwuu Gị ka a ghara ịlụgbu m na mberede site n'okpuru m."
+    },
+    "alim_al_ghayb": {
+      "title": "Onye Maara Ihe Nzuzo",
+      "translation": "Ya Allah, Onye Maara ihe nzuzo na ihe a na-ahụ anya, Onye Kere eluigwe na ụwa, Onyenwe na Eze nke ihe niile, ana m agba akaebe na ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị. Ana m agbaba n'aka Gị pụọ n'ihe ọjọọ nke onwe m, n'ihe ọjọọ nke Shaytan na ọkpụkpọ ya gaa na shirk (ime Allah onye mmekọ), na n'imejọ onwe m ma ọ bụ ibute ihe ọjọọ n'ahụ onye Muslim."
+    },
+    "bismillah_la_yadurr": {
+      "title": "N'aha Allah, ọ dịghị ihe na-emerụ ahụ",
+      "translation": "N'aha Allah, Onye ọ dịghị ihe ọ bụla dị n'ụwa ma ọ bụ n'eluigwe nwere ike imerụ ahụ mgbe a kpọrọ aha Ya, Ọ bụkwa Onye Na-anụ Ihe Niile, Onye Maara Ihe Niile.",
+      "virtue": "Onye kwuru ya ugboro atọ n'ụtụtụ na mgbede, ọ dịghị ihe ga-emerụ ya ahụ."
+    },
+    "raditu_billahi": {
+      "title": "Obi dị m ụtọ na Allah bụ Onyenwe m",
+      "translation": "Obi dị m ụtọ na Allah bụ Onyenwe m, na Islam bụ okpukpe m, nakwa na Muhammad ﷺ bụ Onye Amụma m."
+    },
+    "ya_hayyu_ya_qayyum": {
+      "title": "Onye Dị Ndụ Ebighị Ebi, Onye Na-ejide Ihe Niile",
+      "translation": "Gị Onye Dị Ndụ Ebighị Ebi, Gị Onye Na-ejide ihe niile, ọ bụ site n'ebere Gị ka m na-arịọ enyemaka. Dozie ihe niile gbasara m, ahapụkwala m n'aka onwe m ọbụna otu ntabi anya."
+    },
+    "asbahna_fathahu": {
+      "title": "Ihe ọma nke ụbọchị a",
+      "translation": "Anyị abịala n'ụtụtụ, n'oge a kpọmkwem, ọchịchị niile bụkwa nke Allah, Onyenwe ụwa niile. Ya Allah, ana m arịọ Gị ihe ọma nke ụbọchị a: mmeghe ya na mmeri ya, ìhè ya, ngọzi ya na nduzi ya; ana m agbabakwa n'aka Gị pụọ n'ihe ọjọọ nke ụbọchị a na ihe ọjọọ nke na-eso ya.",
+      "translationEvening": "Anyị abịala na mgbede, n'oge a kpọmkwem, ọchịchị niile bụkwa nke Allah, Onyenwe ụwa niile. Ya Allah, ana m arịọ Gị ihe ọma nke abalị a: mmeghe ya na mmeri ya, ìhè ya, ngọzi ya na nduzi ya; ana m agbabakwa n'aka Gị pụọ n'ihe ọjọọ nke abalị a na ihe ọjọọ nke na-eso ya."
+    },
+    "fitrat_al_islam": {
+      "title": "N'elu fitrah nke Islam",
+      "translation": "Anyị abịala n'ụtụtụ n'elu fitrah nke Islam, n'elu okwu nke ezi obi, n'elu okpukpe Onye Amụma anyị Muhammad ﷺ, na n'elu ụzọ nna anyị Ibrahim, onye kwụ ọtọ, onye Muslim, onye na-esoghị na ndị na-eme Allah onye mmekọ.",
+      "translationEvening": "Anyị abịala na mgbede n'elu fitrah nke Islam, n'elu okwu nke ezi obi, n'elu okpukpe Onye Amụma anyị Muhammad ﷺ, na n'elu ụzọ nna anyị Ibrahim, onye kwụ ọtọ, onye Muslim, onye na-esoghị na ndị na-eme Allah onye mmekọ."
+    },
+    "hasbiyallah": {
+      "title": "Allah ezuru m",
+      "translation": "Allah ezuru m; ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Ya. Ya ka m tụkwasịrị obi, Ọ bụkwa Onyenwe Ocheeze dị Ukwuu."
+    },
+    "adada_khalqihi": {
+      "title": "Allah dị nsọ, dị ka ọnụ ọgụgụ ihe O kere",
+      "translation": "Allah dị nsọ, otuto dịkwara Ya, dị ka ọnụ ọgụgụ ihe O kere, dị ka ihe na-atọ Ya ụtọ, dị ka ịdị arọ nke Ocheeze Ya, na dị ka inki e ji ede okwu Ya."
+    },
+    "ilman_nafia": {
+      "title": "Ihe ọmụma bara uru",
+      "translation": "Ya Allah, ana m arịọ Gị ihe ọmụma bara uru, ihe ndụ dị mma (rizq), na omume a nabatara."
+    },
+    "kalimat_at_tammat": {
+      "title": "Mgbaba n'okwu Allah zuru oke",
+      "translation": "Ana m agbaba n'okwu Allah zuru oke pụọ n'ihe ọjọọ nke ihe O kere.",
+      "virtue": "Onye kwuru ya ugboro atọ na mgbede, ọ dịghị ihe na-agba agba (dị ka akpị) ga-emerụ ya ahụ n'abalị ahụ."
+    },
+    "la_ilaha_illallah_10": {
+      "title": "Tahlil",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Ọ nweghị onye mmekọ. Ọchịchị bụ nke Ya, otuto bụkwa nke Ya, Ọ nwekwara ike n'ihe niile."
+    },
+    "tahlil_100": {
+      "title": "Tahlil, ugboro otu narị",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Ọ nweghị onye mmekọ; ọchịchị niile na otuto niile bụ nke Ya, Ọ nwekwara ike n'ihe niile.",
+      "virtue": "Onye kwuru ugboro otu narị n'otu ụbọchị: \"Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Onye na-enweghị onye mmekọ; ọchịchị bụ nke Ya, otuto niile bụkwa nke Ya, Ọ nwekwara ike n'ihe niile\", ọ ga-enweta ụgwọ ọrụ dị ka onye tọhapụrụ ohu iri, a ga-edenye ezi omume otu narị n'akwụkwọ ya, a ga-ehichapụkwa ajọ omume otu narị n'akwụkwọ ya, a ga-echebekwa ya pụọ n'aka Shaytan n'ụbọchị ahụ site n'ụtụtụ ruo mgbede."
+    },
+    "istighfar_100": {
+      "title": "Ịrịọ mgbaghara, ugboro otu narị",
+      "translation": "Ana m arịọ Allah mgbaghara, ana m echegharịkwa laghachikwute Ya.",
+      "virtue": "Unu ndị mmadụ, chegharịanụ laghachikwute Allah. N'ezie, ana m echegharị laghachikwute Ya ugboro otu narị kwa ụbọchị."
+    },
+    "subhanallahi_wa_bihamdihi": {
+      "title": "Tasbih",
+      "translation": "Allah dị nsọ, otuto dịkwara Ya.",
+      "virtue": "Ọ dịghị onye ga-abịa n'Ụbọchị Mbilite n'Ọnwụ were ihe ka nke a mma, ma ọ bụghị onye kwuru otu ihe ahụ ma ọ bụ karịa ya."
+    },
+    "salawat_10": {
+      "title": "Salawat maka Onye Amụma ﷺ",
+      "translation": "Ya Allah, zite ngọzi na udo n'ahụ Onye Amụma anyị Muhammad."
+    },
+    "salah_istighfar": {
+      "title": "Ịrịọ mgbaghara",
+      "translation": "Ana m arịọ Allah mgbaghara."
+    },
+    "salah_antas_salam": {
+      "title": "Ị bụ Udo",
+      "translation": "Ya Allah, Ị bụ Udo, ọ bụkwa n'aka Gị ka udo si. Ị jupụtara na ngọzi, Gị Onye nwe ebube na nsọpụrụ."
+    },
+    "salah_la_mani": {
+      "title": "Ọ dịghị onye nwere ike igbochi ihe I nyere",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Ọ nweghị onye mmekọ. Ọchịchị bụ nke Ya, otuto bụkwa nke Ya, Ọ nwekwara ike n'ihe niile. Ya Allah, ọ dịghị onye nwere ike igbochi ihe I nyere, ọ dịghị onye nwere ike inye ihe I gbochiri, akụ na ụba onye bara ọgaranya apụghịkwa ịbara ya uru n'ihu Gị."
+    },
+    "salah_subhanallah": {
+      "title": "Tasbih",
+      "translation": "Allah dị nsọ."
+    },
+    "salah_alhamdulillah": {
+      "title": "Tahmid",
+      "translation": "Otuto niile dịrị Allah."
+    },
+    "salah_allahu_akbar": {
+      "title": "Takbir",
+      "translation": "Allah kacha ukwuu."
+    },
+    "salah_completing_hundred": {
+      "title": "Imecha otu narị",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Ọ nweghị onye mmekọ. Ọchịchị bụ nke Ya, otuto bụkwa nke Ya, Ọ nwekwara ike n'ihe niile."
+    },
+    "after_salah/ayat_al_kursi": {
+      "virtue": "Onye gụrụ ya mgbe salah ọ bụla e nyere n'iwu gasịrị, ọ dịghị ihe na-egbochi ya ịbanye Aljanna ma ọ bụghị ọnwụ."
+    },
+    "after_salah/al_ikhlas": {
+      "virtue": "Gụọ Qul atọ ahụ mgbe salah ọ bụla gasịrị; mgbe Fajr na Maghrib gasịrị, gụọ nke ọ bụla ugboro atọ."
+    },
+    "salah_ainni": {
+      "title": "Nyere m aka icheta Gị",
+      "translation": "Ya Allah, nyere m aka icheta Gị, inye Gị ekele, na ife Gị ofufe nke ọma."
+    },
+    "before_sleep/al_ikhlas": {
+      "virtue": "Chịkọta aka gị abụọ, gụọ Qul atọ ahụ, fụọ ume n'ime ha, were ha hichaa akụkụ ahụ gị niile ị ga-eruli. Mee nke a ugboro atọ."
+    },
+    "before_sleep/ayat_al_kursi": {
+      "virtue": "Onye nche si n'aka Allah ga-anọnyere gị, ọ dịghịkwa shaytan ga-abịaru gị nso ruo ụtụtụ."
+    },
+    "sleep_amana_rasul": {
+      "title": "Amaokwu abụọ ikpeazụ nke al-Baqarah",
+      "translation": "Onye Ozi kwere n'ihe e zitere ya site n'aka Onyenwe ya, ndị kwere ekwe kwekwara. Onye ọ bụla n'ime ha kwere na Allah, na ndị mmụọ ozi Ya, na akwụkwọ Ya, na ndị ozi Ya: \"Anyị anaghị akpa oke n'etiti onye ọ bụla n'ime ndị ozi Ya.\" Ha sịkwara: \"Anyị anụla, anyị erubekwala isi. Gbaghara anyị, Onyenwe anyị; ọ bụkwa n'ebe Ị nọ ka nlọghachi ikpeazụ dị.\" Allah anaghị ebokwasị mkpụrụ obi ibu karịrị ike ya. Ọ ga-enweta ihe ọma o nwetara, ọ ga-ebukwa ihe ọjọọ o mere. \"Onyenwe anyị, ejidela anyị ụta ma ọ bụrụ na anyị chefuru ma ọ bụ mehie. Onyenwe anyị, ebokwasịla anyị ibu dị ka nke I bokwasịrị ndị bu anyị ụzọ. Onyenwe anyị, ebokwasịla anyị ibu karịrị ike anyị. Kagbuo mmehie anyị, gbaghara anyị, meekwa anyị ebere. Ị bụ Onye Nchekwa anyị, ya mere nyere anyị aka imeri ndị na-ekweghị ekwe.\"",
+      "virtue": "Onye gụrụ amaokwu abụọ ndị a n'abalị, ha ga-ezuru ya."
+    },
+    "sleep_subhanallah": {
+      "title": "Tasbih",
+      "translation": "Allah dị nsọ.",
+      "virtue": "Onye Amụma ﷺ kuziri Fatimah na Ali nke a: ọ ka mma nye unu karịa onye na-ejere unu ozi."
+    },
+    "sleep_alhamdulillah": {
+      "title": "Tahmid",
+      "translation": "Otuto niile dịrị Allah."
+    },
+    "sleep_allahu_akbar": {
+      "title": "Takbir",
+      "translation": "Allah kacha ukwuu."
+    },
+    "sleep_bismika_rabbi": {
+      "title": "N'aha Gị ka m dinara",
+      "translation": "N'aha Gị, Onyenwe m, ka m dinara ala, ọ bụkwa site n'aka Gị ka m ga-ebili. Ọ bụrụ na I were mkpụrụ obi m, meere ya ebere; ọ bụrụkwa na I zighachiri ya, chebe ya dị ka I si echebe ndị ohu Gị nwere ezi omume."
+    },
+    "sleep_qini_adhabak": {
+      "title": "Chebe m pụọ na ntaramahụhụ Gị",
+      "translation": "Ya Allah, chebe m pụọ na ntaramahụhụ Gị n'ụbọchị Ị ga-akpọlite ndị ohu Gị n'ọnwụ."
+    },
+    "sleep_aslamtu": {
+      "title": "Ana m enyefe onwe m n'aka Gị",
+      "translation": "Ya Allah, ana m enyefe onwe m n'aka Gị, ana m enyefe ihe gbasara m n'aka Gị, ana m echigharịkwute Gị ihu m, ana m adaberekwa na Gị, site n'olileanya na Gị na egwu Gị. Ọ dịghị ebe mgbaba, ọ dịghịkwa ebe nnapụta site n'aka Gị ma ọ bụghị n'ebe Ị nọ. Ekwere m n'Akwụkwọ Gị nke I zitere, na n'Onye Amụma Gị onye I zitere.",
+      "virtue": "Mee ya ka ọ bụrụ ihe ikpeazụ ị ga-ekwu. Ọ bụrụ na ị nwụọ n'abalị ahụ, ị nwụrụ n'elu fitrah."
+    },
+    "sleep_bismika_amutu": {
+      "title": "N'aha Gị ka m na-anwụ ma na-adị ndụ",
+      "translation": "N'aha Gị, Ya Allah, ka m na-anwụ, ka m na-adịkwa ndụ."
+    },
+    "waking_ahyana": {
+      "title": "Otuto mgbe ị tetara",
+      "translation": "Otuto niile dịrị Allah, Onye mere ka anyị dị ndụ mgbe O mesịrị ka anyị nwụọ, ọ bụkwa n'ebe Ọ nọ ka mbilite n'ọnwụ dị."
+    },
+    "waking_afani": {
+      "title": "Ahụ ike e weghachiri",
+      "translation": "Otuto niile dịrị Allah, Onye weghachiri ahụ ike n'ahụ m, weghachitere m mkpụrụ obi m, kwekwa ka m cheta Ya."
+    },
+    "waking_night": {
+      "title": "Iteta n'abalị",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Ọ nweghị onye mmekọ; ọchịchị bụ nke Ya, otuto bụkwa nke Ya, Ọ nwekwara ike n'ihe niile. Allah dị nsọ, otuto niile dịrị Allah, ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah, Allah kacha ukwuu, ọ dịghịkwa ike ma ọ bụ ume ma ọ bụghị site n'aka Allah. Onyenwe m, gbaghara m.",
+      "virtue": "Onye tetara n'abalị wee kwuo nke a, wee rịọ mgbaghara, a ga-agbaghara ya; ọ bụrụkwa na o kpee salah, a ga-anabata salah ya."
+    },
+    "daily_leaving_home": {
+      "title": "Ịpụ n'ụlọ",
+      "translation": "N'aha Allah, ana m atụkwasị Allah obi, ọ dịghịkwa ike ma ọ bụ ume ma ọ bụghị site n'aka Allah.",
+      "virtue": "A na-asị ya: e duziela gị, e mezuola gị, e chebekwala gị; Shaytan wee wezụga onwe ya n'ebe ọ nọ."
+    },
+    "daily_entering_home": {
+      "title": "Ịbanye n'ụlọ",
+      "translation": "N'aha Allah.",
+      "virtue": "Mgbe mmadụ kpọrọ aha Allah ka ọ na-abanye n'ụlọ ya na mgbe ọ na-eri nri, Shaytan na-asị: unu enweghị ebe unu ga-anọ, unu enweghịkwa nri abalị."
+    },
+    "daily_before_eating": {
+      "title": "Tupu iri nri",
+      "translation": "N'aha Allah. (Ọ bụrụ na i chefuo: N'aha Allah na mmalite ya na na njedebe ya.)"
+    },
+    "daily_after_eating": {
+      "title": "Mgbe e richara nri",
+      "translation": "Otuto niile dịrị Allah, Onye nyere m nri a ka m rie, nyekwa m ya, n'enweghị ike ma ọ bụ ume ọ bụla si n'aka m."
+    },
+    "daily_entering_toilet": {
+      "title": "Ịbanye n'ụlọ mposi",
+      "translation": "Ya Allah, ana m agbaba n'aka Gị pụọ n'ihe ọjọọ na n'aka ndị na-eme ihe ọjọọ."
+    },
+    "daily_leaving_toilet": {
+      "title": "Ịpụta n'ụlọ mposi",
+      "translation": "Ana m arịọ Gị mgbaghara."
+    },
+    "daily_entering_mosque": {
+      "title": "Ịbanye n'ụlọ alakụba",
+      "translation": "Ya Allah, meghere m ọnụ ụzọ ebere Gị."
+    },
+    "daily_leaving_mosque": {
+      "title": "Ịpụ n'ụlọ alakụba",
+      "translation": "Ya Allah, ana m arịọ Gị site n'amara Gị."
+    },
+    "daily_sneezing": {
+      "title": "Mgbe ị zere uzere",
+      "translation": "Otuto niile dịrị Allah. (Nzaghachi: Ka Allah meere gị ebere. Mgbe ahụ: Ka Allah duzie gị, meekwa ka ihe gbasara gị dị mma.)"
+    },
+    "daily_istikharah": {
+      "title": "Ịrịọ Allah nduzi (istikharah)",
+      "translation": "Ya Allah, ana m arịọ Gị ndụmọdụ site n'ihe ọmụma Gị, ana m arịọ Gị ike site n'ike Gị, ana m arịọkwa Gị site n'amara Gị dị ukwuu. N'ezie, Ị nwere ike, mụ enweghị; Ị ma ihe, mụ amaghị; Ị bụkwa Onye Maara ihe nzuzo niile. Ya Allah, ọ bụrụ na Ị ma na okwu a dị m mma n'okpukpe m, na ndụ m, na n'ọgwụgwụ ihe gbasara m (ma ọ bụ ọ sịrị: n'ihe gbasara m ugbu a na n'ọdịnihu), kpebiere m ya, mee ka ọ dịrị m mfe, ma gọzie m n'ime ya. Ọ bụrụkwa na Ị ma na okwu a dị njọ n'okpukpe m, na ndụ m ma ọ bụ n'ọgwụgwụ ihe gbasara m (ma ọ bụ ọ sịrị: n'ihe gbasara m ugbu a na n'ọdịnihu), wezụga ya n'ebe m nọ, wezụgakwa m n'ebe ọ nọ, kpebiere m ihe ọma ebe ọ bụla ọ dị, meekwa ka obi dị m ụtọ na ya.",
+      "virtue": "Mgbe onye ọ bụla n'ime unu bu n'obi ime ihe, ya kpee raka'a abụọ nke na-abụghị salah e nyere n'iwu, wee sị: … Ya kpọkwaa ihe ọ chọrọ aha."
+    },
+    "night_al_imran": {
+      "title": "Amaokwu ikpeazụ nke Al Imran",
+      "translation": "N'ezie, n'okike eluigwe na ụwa, na n'ọgbanwe abalị na ehihie, e nwere ihe ịrịba ama nye ndị nwere nghọta: ndị na-echeta Allah mgbe ha guzoro, mgbe ha nọdụrụ ala, na mgbe ha dinara n'akụkụ ha, ma na-atụgharị uche n'okike eluigwe na ụwa, [na-asị]: \"Onyenwe anyị, I keghị nke a n'efu; Ị dị nsọ [pụọ n'ihe dị otu a]; ya mere chebe anyị pụọ na ntaramahụhụ nke Ọkụ. Onyenwe anyị, n'ezie onye ọ bụla I tinyere n'Ọkụ, I menyela ya ihere, ndị na-eme ajọ omume enweghịkwa ndị inyeaka. Onyenwe anyị, n'ezie anyị anụla onye na-akpọ oku [ya bụ Onye Amụma Muhammad ﷺ] na-akpọ ndị mmadụ n'okwukwe, [na-asị]: 'Kwerenụ n'Onyenwe unu,' anyị ekwekwala. Onyenwe anyị, ya mere gbaghara anyị mmehie anyị, kpochapụ ajọ omume anyị, meekwa ka anyị nwụọ n'etiti ndị ezi omume. Onyenwe anyị, nyekwa anyị ihe I kwere anyị ná nkwa site n'ọnụ ndị ozi Gị, emenyekwala anyị ihere n'Ụbọchị Mbilite n'Ọnwụ. N'ezie, Ị naghị emebi nkwa [Gị].\" Onyenwe ha wee zaa ha: \"M agaghị ekwe ka ọrụ onye ọ bụla na-arụ ọrụ n'etiti unu tụfuo, ma nwoke ma nwanyị; unu si n'otu ebe. Ya mere ndị kwagara ebe ọzọ, ma ọ bụ ndị a chụpụrụ n'ụlọ ha, ma ọ bụ ndị a kpagburu n'ụzọ M, ma ọ bụ ndị lụrụ ọgụ, ma ọ bụ ndị e gburu, n'ezie M ga-ekpochapụ ajọ omume ha, M ga-etinyekwa ha n'ubi ndị iyi na-asọ n'okpuru ha, dị ka ụgwọ ọrụ si n'aka Allah; Allah nwekwara ụgwọ ọrụ kacha mma n'ebe Ọ nọ.\" Ekwela ka ije [na-enweghị mgbochi] nke ndị na-ekweghị ekwe n'ala ahụ ghọgbuo gị. [Ọ bụ naanị] obere ụtọ ndụ; mgbe ahụ ebe mgbaba [ikpeazụ] ha bụ Jahannam, ebe izu ike ahụ jọkwa njọ. Ma ndị na-atụ egwu Onyenwe ha ga-enwe ubi ndị iyi na-asọ n'okpuru ha, ha ga-anọ n'ime ha ebighị ebi, dị ka ebe nnabata si n'aka Allah. Ihe dị n'ebe Allah nọ kacha mma nye ndị ezi omume. N'ezie, n'etiti Ndị E Nyere Akwụkwọ Nsọ, e nwere ndị kwere na Allah na ihe e zitere unu na ihe e zitere ha, [na-eweda onwe ha ala] n'ihu Allah. Ha anaghị ere amaokwu Allah n'obere ọnụahịa. Ndị ahụ ga-enweta ụgwọ ọrụ ha n'ebe Onyenwe ha nọ. N'ezie, Allah na-agụ ọnụ ngwa ngwa. Unu ndị kwere ekwe, nwenụ ndidi, gbasienụ ike na ndidi, guzosienụ ike, tụọkwanụ egwu Allah ka unu wee nwee ihe ịga nke ọma.",
+      "virtue": "Onye Ozi Allah ﷺ rahụrụ ụra ruo n'etiti abalị, ma ọ bụ ntakịrị tupu ya ma ọ bụ ntakịrị mgbe ya gasịrị, wee teta, were aka ya na-ehichapụ ụra n'ihu ya. Mgbe ahụ ọ gụrụ amaokwu iri ikpeazụ nke Surah Al Imran."
+    },
+    "night_opening_praise": {
+      "title": "Otuto niile bụ nke Gị, Ìhè nke eluigwe",
+      "translation": "Ya Allah, otuto dịrị Gị; Ị bụ ìhè nke eluigwe na ụwa. Otuto dịrị Gị; Ị bụ Onye Na-ejide eluigwe na ụwa. Otuto dịrị Gị; Ị bụ Onyenwe eluigwe na ụwa na ihe niile dị n'ime ha. Ị bụ Eziokwu; nkwa Gị bụ eziokwu, izute Gị bụ eziokwu. Aljanna bụ eziokwu, Jahannam bụ eziokwu, Oge Ikpeazụ ahụ bụ eziokwu. Ya Allah, enyefela m onwe m n'aka Gị; ekwere m na Gị; atụkwasịla m Gị obi; ana m echegharịkwa laghachikwute Gị; site n'enyemaka Gị ka m ji rụọ ụka; ọ bụkwa n'ebe Ị nọ ka m bịara ka I kpee ikpe. Ya mere gbaghara m mmehie m mere na mbụ na nke m mere emesị, nke m mere na nzuzo na nke m mere n'ihu ọha. Ị bụ Onye m na-efe ofufe. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị."
+    },
+    "night_jibril": {
+      "title": "Onyenwe Jibril, Mikail na Israfil",
+      "translation": "Ya Allah, Onyenwe Jibril, Mikail na Israfil, Onye Kere eluigwe na ụwa, Onye Maara ihe nzuzo na ihe a na-ahụ anya; Ị na-ekpe ikpe n'etiti ndị ohu Gị n'ihe ha na-ese okwu na ya. Site n'ikike Gị, duzie m gaa n'eziokwu n'ihe ndị mmadụ na-ese okwu na ya, n'ihi na Ị na-eduzi onye Ị chọrọ gaa n'Ụzọ Ziri Ezi.",
+      "virtue": "Mgbe o biliri n'abalị, ọ na-eji okwu ndị a amalite salah ya."
+    },
+    "night_ten_each": {
+      "title": "Gbaghara m, duzie m, nye m ihe ndụ",
+      "translation": "Ya Allah, gbaghara m, duzie m, nye m ihe ndụ, meekwa ka ahụ dị m mma.",
+      "virtue": "Mgbe o biliri, ọ na-ekwu takbir (Allah kacha ukwuu) ugboro iri, kwuo \"Otuto dịrị Allah\" ugboro iri, kwuo \"Allah dị nsọ\" ugboro iri, kwuo \"Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah\" ugboro iri, ma rịọ mgbaghara ugboro iri."
+    },
+    "night_light": {
+      "title": "Tinye ìhè n'obi m",
+      "translation": "Ya Allah, tinye ìhè n'obi m, ìhè n'anya m, ìhè na nti m, ìhè n'aka nri m, ìhè n'aka ekpe m, ìhè n'elu m, ìhè n'okpuru m, ìhè n'ihu m, ìhè n'azụ m; nyekwa m ìhè!"
+    },
+    "night_prostration": {
+      "title": "Mgbaba n'ihe na-atọ Gị ụtọ pụọ n'iwe Gị",
+      "translation": "Ya Allah, ana m agbaba n'ihe na-atọ Gị ụtọ pụọ n'iwe Gị, na mgbaghara Gị pụọ na ntaramahụhụ Gị, ana m agbabakwa n'aka Gị pụọ n'ebe Ị nọ. Apụghị m ịgụcha otuto Gị; Ị dị ka I si too Onwe Gị.",
+      "virtue": "Otu abalị, ahụghị m Onye Ozi Allah ﷺ n'ihe ndina, mgbe m na-akpatụ aka chọọ ya, aka m metụrụ ọbụ ụkwụ ya, mgbe ọ nọ n'ụlọ alakụba, ụkwụ ya abụọ guzokwa ọtọ."
+    },
+    "night_qunut": {
+      "title": "Qunut na witr",
+      "translation": "Ya Allah, duzie m n'etiti ndị I duziri, gbaghara m n'etiti ndị I gbaghara, bụrụ onye nlekọta m n'etiti ndị Ị na-elekọta, gọzie m n'ihe I nyere m. Chebe m pụọ n'ihe ọjọọ nke I kpebiri, n'ihi na n'ezie Ị na-ekpebi, ọ dịghịkwa onye na-ekpebi megide Gị. N'ezie, onye Ị bụ enyi ya anaghị eweda ala, onye Ị bụ onye iro ya anaghịkwa enwe nsọpụrụ na ike. Onyenwe anyị, Ị jupụtara na ngọzi, Ị dịkwa elu.",
+      "virtue": "Onye Ozi Allah ﷺ kuziri m okwu ụfọdụ m na-ekwu n'ime witr."
+    },
+    "night_after_witr": {
+      "title": "Mgbe witr gasịrị",
+      "translation": "Eze ahụ, Onye Kachasị Nsọ, dị nsọ.",
+      "virtue": "Ọ na-ekwu Qunut tupu ọ hulata (ruku'), mgbe o mechara, ọ na-asị: Subhanal-Malikil-Quddus (Eze ahụ, Onye Kachasị Nsọ, dị nsọ) ugboro atọ, na-agbatị okwu ahụ n'ugboro ikpeazụ."
+    },
+    "ramadan_new_moon": {
+      "title": "Mgbe ị hụrụ ọnwa ọhụrụ",
+      "translation": "Ya Allah, mee ka ọ pụtara anyị na ngọzi na okwukwe, na nchekwa na Islam. Onyenwe m na Onyenwe gị bụ Allah."
+    },
+    "ramadan_i_am_fasting": {
+      "title": "Mgbe mmadụ kpasuru gị iwe ka ị na-ebu ọnụ",
+      "translation": "Ana m ebu ọnụ, ana m ebu ọnụ.",
+      "virtue": "Mgbe onye ọ bụla n'ime unu tetara n'ụtụtụ ka ọ na-ebu ọnụ, ya ekwula okwu rụrụ arụ, emekwala omume amaghị ihe. Ọ bụrụ na onye ọ bụla kparịrị ya ma ọ bụ soo ya ese okwu, ya sị: \"Ana m ebu ọnụ, ana m ebu ọnụ.\""
+    },
+    "ramadan_iftar": {
+      "title": "Mgbe ị na-emebi ibu ọnụ",
+      "translation": "Akpịrị ịkpọ nkụ agaala, akwara emeela mmiri, ụgwọ ọrụ akwụsiekwala ike, ma ọ bụrụ na Allah chọrọ."
+    },
+    "ramadan_host": {
+      "title": "Maka ndị nyere gị nri",
+      "translation": "Ka ndị na-ebu ọnụ mebie ibu ọnụ ha n'ụlọ gị, ka ndị ezi omume rie nri gị, ka ndị mmụọ ozi rịọkwara gị mgbaghara na ebere."
+    },
+    "ramadan_laylat_al_qadr": {
+      "title": "Na Laylat al-Qadr",
+      "translation": "Ya Allah, Ị bụ Onye Na-agbaghara, Ị na-ahụkwa mgbaghara n'anya, ya mere gbaghara m.",
+      "virtue": "Onye kpere salah n'abalị Qadr site n'ezi okwukwe na olileanya maka ụgwọ ọrụ si n'aka Allah, a ga-agbaghara ya mmehie ya niile gara aga."
+    },
+    "dhul_hijjah_four_words": {
+      "title": "Okwu anọ kacha amasị Allah",
+      "translation": "Allah dị nsọ, otuto niile dịrị Allah. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah, Allah kachakwa ukwuu.",
+      "virtue": "\"Ọ dịghị ụbọchị ọ bụla ezi omume kacha amasị Allah karịa n'ụbọchị ndị a,\" ọ na-ekwu maka ụbọchị iri mbụ nke Dhul-Hijjah."
+    },
+    "dhul_hijjah_arafah": {
+      "title": "Dua kacha mma, n'ụbọchị Arafah",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Ọ nweghị onye mmekọ; ihe niile dị adị bụ nke Ya, otuto bụkwa nke Ya, Ọ nwekwara ike n'ihe niile.",
+      "virtue": "Dua kacha mma bụ dua nke Ụbọchị Arafah."
+    },
+    "dhul_hijjah_talbiyah": {
+      "title": "Talbiyah nke onye Hajj",
+      "translation": "Ya Allah, ana m aza oku Gị, ana m aza n'ezie. Ana m aza oku Gị, Ị nweghị onye mmekọ, ana m aza n'ezie. N'ezie, otuto, ngọzi na ọchịchị bụ nke Gị; Ị nweghị onye mmekọ."
+    },
+    "dhul_hijjah_corners": {
+      "title": "N'etiti akụkụ Yemen na Nkume Ojii",
+      "translation": "Onyenwe anyị, nye anyị ihe ọma n'ụwa a, nyekwa anyị ihe ọma n'Akhirah, chebekwa anyị pụọ na ntaramahụhụ nke Ọkụ."
+    },
+    "dhul_hijjah_safa": {
+      "title": "Na Safa na Marwah",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah, Otu, Ọ nweghị onye mmekọ. Ọchịchị bụ nke Ya, otuto dịrị Ya, Ọ nwekwara ike n'ihe niile. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Onye mezuru nkwa Ya, nyere ohu Ya aka, ma merie ndị otu jikọrọ aka, naanị Ya.",
+      "virtue": "Ọ rịgoro Safa mbụ ruo mgbe ọ hụrụ Ụlọ ahụ (Ka'bah), o chee ihu na Qiblah, kwupụta ịbụ Otu nke Allah ma too Ya, wee sị: \"Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah, Otu, Ọ nweghị onye mmekọ. Ọchịchị bụ nke Ya, otuto dịrị Ya, Ọ nwekwara ike n'ihe niile. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah naanị, Onye mezuru nkwa Ya, nyere ohu Ya aka, ma merie ndị otu jikọrọ aka, naanị Ya.\" Mgbe ahụ o mere dua n'etiti ya, na-ekwu okwu ndị a ugboro atọ."
+    },
+    "dhul_hijjah_sacrifice": {
+      "title": "Mgbe ị na-egbu anụ àjà (udhiyah)",
+      "translation": "N'aha Allah, Allah kachakwa ukwuu."
+    },
+    "travel_farewell": {
+      "title": "Ịsị onye njem ka ọ gaa nke ọma",
+      "translation": "Ana m enyefe Allah okpukpe gị, ihe e nyefere gị n'aka, na ọrụ ikpeazụ gị."
+    },
+    "travel_provision": {
+      "title": "Ihe njem nye onye njem",
+      "translation": "Ka Allah nye gị taqwa (egwu Allah), gbaghara gị mmehie gị, meekwa ka ihe ọma niile dịrị gị mfe, ebe ọ bụla ị nọ."
+    },
+    "travel_entrusting": {
+      "title": "Ịhapụ ndị ọzọ n'aka Allah",
+      "translation": "Ana m enyefe gị n'aka Allah, Onye ihe e nyefere Ya anaghị efu."
+    },
+    "travel_riding": {
+      "title": "Ịrịgo ụgbọ",
+      "translation": "N'aha Allah, otuto niile dịrị Allah. Onye ahụ dị nsọ, Onye mere ka (ụgbọ) a dịrị anyị n'okpuru, n'agbanyeghị na anyị onwe anyị agaraghị enwe ike ime ya; ọ bụkwa n'ebe Onyenwe anyị nọ ka anyị ga-alaghachi. Otuto niile dịrị Allah, otuto niile dịrị Allah, otuto niile dịrị Allah; Allah kacha ukwuu, Allah kacha ukwuu, Allah kacha ukwuu. Ị dị nsọ, Ya Allah; n'ezie emejọla m onwe m, ya mere gbaghara m, n'ihi na ọ dịghị onye na-agbaghara mmehie ma ọ bụghị Gị.",
+      "virtue": "Onyenwe gị, Onye Kachasị Elu, na-enwe obi ụtọ mgbe ohu Ya rịọrọ Ya mgbaghara, ebe ọ (ohu ahụ) maara na ọ dịghị onye na-agbaghara mmehie ma ọ bụghị Allah."
+    },
+    "daily_travel": {
+      "title": "Ịmalite njem",
+      "translation": "Onye ahụ dị nsọ, Onye mere ka (ụgbọ) a dịrị anyị n'okpuru, anyị onwe anyị enweghịkwa ike ime ya, ọ bụkwa n'ebe Onyenwe anyị nọ ka anyị ga-alaghachi n'ezie. Ya Allah, anyị na-arịọ Gị na njem anyị a ezi omume, egwu Gị, na omume ndị na-atọ Gị ụtọ. Ya Allah, mee ka njem anyị a dịrị anyị mfe, mee ka ogologo ya dị anyị mkpụmkpụ. Ya Allah, Ị bụ Onye Mgbaso n'oge njem, na Onye Nlekọta ezinụlọ na akụ mgbe anyị anọghị. Ya Allah, ana m agbaba n'aka Gị pụọ n'ahụhụ njem, n'ọhụhụ na-ewute obi, na n'ihe ọjọọ na-eme akụ na ezinụlọ mgbe a lọtara.",
+      "virtue": "Mgbe ọ bụla Onye Ozi Allah ﷺ rịgoro n'elu kamel ya ka ọ na-amalite njem, ọ na-ekwu Takbir ugboro atọ."
+    },
+    "travel_ascending": {
+      "title": "Ịrịgo na ịrịdata",
+      "translation": "Mgbe anyị rịgoro (ebe dị elu), anyị na-ekwu Takbir, mgbe anyị rịdatara, anyị na-ekwu Tasbih."
+    },
+    "travel/kalimat_at_tammat": {
+      "virtue": "Mgbe onye ọ bụla ruru ebe ọ ga-anọ, wee sị: \"Ana m agbaba n'okwu Allah zuru oke pụọ n'ihe ọjọọ nke ihe O kere,\" ọ dịghị ihe ga-emerụ ya ahụ ruo mgbe ọ si ebe ahụ pụọ."
+    },
+    "travel_returning": {
+      "title": "Ịlọta n'ụlọ",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah; Ọ bụ Otu, Ọ nweghị onye mmekọ. Ọchịchị niile bụ nke Ya, otuto niile bụkwa nke Ya, Ọ nwekwara ike n'ihe niile. Anyị na-alọta na nchegharị, na-efe ofufe, na-akpọ isi ala, na-etokwa Onyenwe anyị. O mezuola nkwa Ya, mee ka ohu Ya merie, ọ bụkwa naanị Ya meriri otu niile (nke ndị na-ekweghị ekwe).",
+      "virtue": "Mgbe ọ bụla Onye Ozi Allah ﷺ lọtara site n'agha, Hajj ma ọ bụ Umrah, ọ na-ekwu Takbir ugboro atọ n'ebe ọ bụla dị elu, wee sị: …"
+    },
+    "daily_distress": {
+      "title": "N'oge nhụsianya",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah, Onye Dị Ike, Onye Nwere Ndidi. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah, Onyenwe Ocheeze dị Ukwuu. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Allah, Onyenwe eluigwe, Onyenwe ụwa, na Onyenwe Ocheeze dị Nsọpụrụ."
+    },
+    "daily_anxiety": {
+      "title": "Maka nchegbu na iru uju",
+      "translation": "Ya Allah, ana m agbaba n'aka Gị pụọ na nchegbu na iru uju, n'enweghị ike na ume ngwụ, n'ịdị aka chiri anya na ụjọ, na n'ibu ụgwọ dị arọ na n'ịbụ onye ndị mmadụ meriri."
+    },
+    "daily_yunus": {
+      "title": "Dua nke Yunus",
+      "translation": "Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị. Ị dị nsọ; n'ezie, anọ m n'etiti ndị na-eme ajọ omume.",
+      "virtue": "Ọ dịghị onye Muslim ọ bụla ji ya rịọ ihe ọ bụla ma Allah azaghị ya."
+    },
+    "hardship_ya_hayyu": {
+      "title": "Gị Onye Dị Ndụ Ebighị Ebi, site n'ebere Gị ka m na-arịọ enyemaka",
+      "translation": "Gị Onye Dị Ndụ, Gị Onye Na-adịgide n'Onwe Ya ma na-ejide ihe niile! Ọ bụ n'ebere Gị ka m na-arịọ enyemaka.",
+      "virtue": "Mgbe ọ bụla ihe wutere ya, Onye Amụma ﷺ na-asị: …"
+    },
+    "hardship_rahmataka": {
+      "title": "Ọ bụ ebere Gị ka m na-ele anya",
+      "translation": "Ya Allah, ọ bụ ebere Gị ka m na-ele anya, ya mere ahapụla m n'aka onwe m ọbụna otu ntabi anya, dozie m ihe niile gbasara m. Ọ dịghị onye e kwesịrị ife ofufe ma ọ bụghị Gị."
+    },
+    "hardship_allah_rabbi": {
+      "title": "Allah, Allah bụ Onyenwe m",
+      "translation": "Allah, Allah bụ Onyenwe m, anaghị m eme Ya ihe ọ bụla onye mmekọ."
+    },
+    "hardship_hasbunallah": {
+      "title": "Allah ezuru anyị",
+      "translation": "Allah ezuru anyị, [Ọ bụkwa] Onye kacha mma n'ilekọta ihe niile.",
+      "virtue": "\"Allah ezuru anyị, Ọ bụkwa Onye kacha mma n'ilekọta ihe niile,\" ka Ibrahim kwuru mgbe a tụbara ya n'ọkụ."
+    },
+    "hardship_calamity": {
+      "title": "Mgbe ọdachi dakwasịrị",
+      "translation": "Anyị bụ nke Allah, ọ bụkwa n'ebe Ọ nọ ka anyị ga-alaghachi. Ya Allah, kwụọ m ụgwọ ọrụ n'ọdachi m, nyekwa m ihe ka mma n'ọnọdụ ya.",
+      "virtue": "Ọ dịghị onye Muslim ọdachi dakwasịrị wee kwuo ihe Allah nyere n'iwu … ma Allah enyeghị ya ihe ka mma n'ọnọdụ ya."
+    },
+    "hardship_debt": {
+      "title": "Mgbe ụgwọ dị gị arọ",
+      "translation": "Ya Allah, were ihe I kwere ka ọ dị (halal) mee ka o zuru m ka m ghara ịchọ ihe I machibidoro (haram), were amara Gị mee ka m ghara ịchọ onye ọ bụla ọzọ ma ọ bụghị Gị.",
+      "virtue": "Ọbụna ma ọ bụrụ na ụgwọ dị ka ugwu Sīr dị gị n'olu, Allah ga-akwụrụ gị ya."
+    },
+    "rain_wind": {
+      "title": "Mgbe ifufe na-efe",
+      "translation": "Ya Allah, ana m arịọ Gị ihe ọma ya, ihe ọma nke ihe dị n'ime ya, na ihe ọma nke ebumnuche e ji zite ya; ana m agbabakwa n'aka Gị pụọ n'ihe ọjọọ ya, ihe ọjọọ nke ihe dị n'ime ya, na ihe ọjọọ nke ebumnuche e ji zite ya."
+    },
+    "rain_clouds": {
+      "title": "Mgbe igwe ojii gbakọrọ",
+      "translation": "Ya Allah! Ana m agbaba n'aka Gị pụọ n'ihe ọjọọ ya.",
+      "virtue": "Mgbe Onye Amụma ﷺ hụrụ igwe ojii ka ọ na-agbakọ na mbara igwe, ọ na-ahapụ ọrụ ọ na-arụ, ọbụna ma ọ bụrụ na ọ nọ na salah."
+    },
+    "daily_rain": {
+      "title": "Mgbe mmiri na-ezo",
+      "translation": "Ya Allah, mee ka ọ bụrụ mmiri ozuzo bara uru."
+    },
+    "rain_after": {
+      "title": "Mgbe mmiri zochara",
+      "translation": "E nyela anyị mmiri ozuzo site n'amara na ebere Allah.",
+      "virtue": "Allah sịrị: 'N'ụtụtụ a, ụfọdụ n'ime ndị ohu M nọgidere bụrụ ndị kwere ekwe n'ezie, ụfọdụ ghọkwara ndị na-ekweghị ekwe; onye sịrị na mmiri ozuzo ahụ si na ngọzi na ebere Allah kwere na M.'"
+    },
+    "rain_asking": {
+      "title": "Ịrịọ mmiri ozuzo",
+      "translation": "Ya Allah, zitere anyị mmiri ozuzo na-enye aka, nke dị mma, nke na-eme ka ihe too; mmiri bara uru, nke na-adịghị emerụ ahụ; ugbu a, ọ bụghị emesịa."
+    },
+    "rain_aghithna": {
+      "title": "Ya Allah, zitere anyị mmiri ozuzo",
+      "translation": "Ya Allah, zitere anyị mmiri ozuzo. Ya Allah, zitere anyị mmiri ozuzo. Ya Allah, zitere anyị mmiri ozuzo."
+    },
+    "rain_too_much": {
+      "title": "Mgbe mmiri ozuzo karịrị akarị",
+      "translation": "Ya Allah, gburugburu anyị, ọ bụghị n'elu anyị. Ya Allah, n'elu ugwu, n'obere ugwu, na ndagwurugwu, na n'ebe osisi na-eto."
+    },
+    "illness_pain": {
+      "title": "Maka mgbu n'ahụ",
+      "translation": "Ana m agbaba n'aka Allah na ike Ya pụọ n'ihe ọjọọ m na-enwe na nke m na-atụ egwu ya.",
+      "virtue": "Tinye aka gị n'akụkụ ahụ gị ebe ị na-enwe mgbu, sị: 'Bismillah (N'aha Allah)' ugboro atọ; mgbe ahụ sị ugboro asaa: …"
+    },
+    "illness_visiting": {
+      "title": "Ileta onye ọrịa",
+      "translation": "Ọ dịghị ihe ọjọọ; (ọ ga-abụ) nsacha (site na mmehie), ma ọ bụrụ na Allah chọrọ.",
+      "virtue": "Onye na-eleta onye ọrịa dị ka onye nọ n'ubi mkpụrụ osisi nke Aljanna ruo mgbe ọ lọghachiri."
+    },
+    "illness_seven": {
+      "title": "Ịrịọ ka ọ gbakee",
+      "translation": "Ana m arịọ Allah, Onye Dị Ukwuu, Onyenwe Ocheeze dị Ukwuu, ka Ọ gwọọ gị.",
+      "virtue": "Onye letara onye ọrịa oge ọnwụ ya na-erubeghị, wee kwuo ugboro asaa n'ihu ya: … Allah ga-agwọ ya ọrịa ahụ."
+    },
+    "illness_remove_harm": {
+      "title": "Wepụ nsogbu ahụ, Onyenwe mmadụ",
+      "translation": "Wepụ nsogbu ahụ, Onyenwe ndị mmadụ, gwọọ ya, n'ihi na Ị bụ Onye Na-agwọ Ọrịa. Ọ dịghị ọgwụgwọ ma ọ bụghị ọgwụgwọ Gị, ọgwụgwọ na-adịghị ahapụ ọrịa ọ bụla.",
+      "virtue": "Mgbe Onye Ozi Allah ﷺ letara onye ọrịa, ọ na-arịọrọ ya dua."
+    },
+    "illness_jibril": {
+      "title": "Ruqyah nke Jibril",
+      "translation": "N'aha Allah, ana m agụkwasị gị ruqyah, pụọ n'ihe ọ bụla na-emerụ gị ahụ, pụọ n'ihe ọjọọ nke mkpụrụ obi ọ bụla ma ọ bụ anya onye ekworo. Ka Allah gwọọ gị. N'aha Allah, ana m agụkwasị gị ruqyah.",
+      "virtue": "Jibril bịakwutere Onye Amụma ﷺ wee sị: Muhammad, ị na-arịa ọrịa? Ọ sịrị: \"Ee.\""
+    }
+  },
+  "collections": {
+    "after_salah": {
+      "title": "Mgbe salah gasịrị",
+      "subtitle": "Mgbe salah ọ bụla e nyere n'iwu gasịrị"
+    },
+    "before_sleep": {
+      "title": "Tupu ụra",
+      "subtitle": "Mgbe ị na-edina ala n'abalị"
+    },
+    "waking": {
+      "title": "Mgbe ị tetara",
+      "subtitle": "Okwu mbụ nke ụbọchị"
+    },
+    "daily": {
+      "title": "Dua kwa ụbọchị",
+      "subtitle": "Maka oge dị iche iche n'ụbọchị"
+    },
+    "night_prayer": {
+      "title": "Salah abalị",
+      "subtitle": "Ibili maka tahajjud"
+    },
+    "ramadan": {
+      "title": "Ramadan",
+      "subtitle": "Ọnwa ahụ, ibu ọnụ na Laylat al-Qadr"
+    },
+    "dhul_hijjah": {
+      "title": "Dhul Hijjah",
+      "subtitle": "Ụbọchị iri ahụ, Arafah na Hajj"
+    },
+    "travel": {
+      "title": "Njem",
+      "subtitle": "Site na mmalite ruo n'ịlọta n'ụlọ"
+    },
+    "hardship": {
+      "title": "Nchegbu na nsogbu",
+      "subtitle": "Mgbe obi dị arọ"
+    },
+    "rain": {
+      "title": "Mmiri ozuzo na ifufe",
+      "subtitle": "Mgbe mbara igwe gbanwere"
+    },
+    "illness": {
+      "title": "Ọrịa na ọgwụgwọ",
+      "subtitle": "Maka mgbu, na maka ileta onye ọrịa"
+    }
+  }
+}

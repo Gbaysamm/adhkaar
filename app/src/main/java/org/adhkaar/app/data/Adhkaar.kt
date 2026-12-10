@@ -62,7 +62,9 @@ object AdhkaarRepository {
     /** The session's adhkaar, with titles and meanings in the app's language where translated. */
     fun forSession(context: Context, type: SessionType): List<SessionDhikr> {
         val translation = ContentTranslations.current(context)
-        return resolve(all(context), type).map { ContentTranslations.apply(translation, it) }
+        val all = all(context)
+        val eveningWording = if (type == SessionType.EVENING) all.filter { it.translationEvening != null }.map { it.id }.toSet() else emptySet()
+        return resolve(all, type).map { ContentTranslations.apply(translation, it, it.id in eveningWording) }
     }
 
     fun resolve(all: List<Dhikr>, type: SessionType): List<SessionDhikr> =

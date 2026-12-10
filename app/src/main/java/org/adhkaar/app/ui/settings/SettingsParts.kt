@@ -1,6 +1,9 @@
 package org.adhkaar.app.ui.settings
 
 import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.runtime.getValue
 import android.Manifest
 import android.annotation.SuppressLint
@@ -207,6 +210,74 @@ fun StrictnessOptions(selected: Strictness, enabled: Boolean = true, onSelect: (
                         }
                         Spacer(Modifier.height(2.dp))
                         Text(strictnessDescription(s), style = Type.caption)
+                    }
+                    Spacer(Modifier.width(Space.m))
+                    RadioDot(isSelected)
+                }
+            }
+        }
+    }
+}
+
+/** How to begin: the complete adhkaar, the essentials first, or in between. Onboarding and Settings. */
+@Composable
+fun PaceOptions(selected: org.adhkaar.app.data.PaceStore.Start, onSelect: (org.adhkaar.app.data.PaceStore.Start) -> Unit) {
+    val accent = LocalAura.current.accent
+    val view = LocalView.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val pace = remember { org.adhkaar.app.data.PaceStore.get(context) }
+    Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
+        org.adhkaar.app.data.PaceStore.Start.entries.forEach { s ->
+            val isSelected = s == selected
+            val edge by animateColorAsState(if (isSelected) accent.copy(alpha = 0.7f) else Color.Transparent, tween(220), label = "edge")
+            // Minutes only for the lighter starts: the complete adhkaar are described, not timed.
+            val minutes = remember(s) { pace.minutesAt(s, org.adhkaar.app.data.SessionType.MORNING) }
+            GlassSurface(
+                Modifier
+                    .fillMaxWidth()
+                    .border(1.5.dp, edge, RoundedCornerShape(Radius.card)),
+                level = if (isSelected) 2 else 1,
+                onClick = {
+                    if (isSelected) Haptics.tap(view) else Haptics.tick(view)
+                    onSelect(s)
+                },
+                haptic = false,
+            ) {
+                Row(Modifier.padding(Space.gutter), verticalAlignment = Alignment.CenterVertically) {
+                    IconBadge(
+                        when (s) {
+                            org.adhkaar.app.data.PaceStore.Start.COMPLETE -> androidx.compose.material.icons.Icons.Rounded.AutoAwesome
+                            org.adhkaar.app.data.PaceStore.Start.ESSENTIALS -> androidx.compose.material.icons.Icons.Rounded.Shield
+                            org.adhkaar.app.data.PaceStore.Start.BETWEEN -> androidx.compose.material.icons.Icons.AutoMirrored.Rounded.TrendingUp
+                        },
+                        if (isSelected) accent else Nur.textTertiary,
+                    )
+                    Spacer(Modifier.width(Space.l))
+                    Column(Modifier.weight(1f)) {
+                        // "Recommended" on a line of its own above, so a long name never squeezes it.
+                        if (s == org.adhkaar.app.data.PaceStore.Start.COMPLETE) {
+                            Text(stringResource(R.string.mode_recommended), style = Type.overline.copy(color = accent))
+                            Spacer(Modifier.height(2.dp))
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                stringResource(when (s) {
+                                    org.adhkaar.app.data.PaceStore.Start.COMPLETE -> R.string.pace_start_complete
+                                    org.adhkaar.app.data.PaceStore.Start.ESSENTIALS -> R.string.pace_start_essentials
+                                    org.adhkaar.app.data.PaceStore.Start.BETWEEN -> R.string.pace_start_between
+                                }),
+                                style = Type.titleM,
+                            )
+                        }
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            when (s) {
+                                org.adhkaar.app.data.PaceStore.Start.COMPLETE -> stringResource(R.string.pace_start_complete_text)
+                                org.adhkaar.app.data.PaceStore.Start.ESSENTIALS -> stringResource(R.string.pace_start_essentials_text, minutes)
+                                org.adhkaar.app.data.PaceStore.Start.BETWEEN -> stringResource(R.string.pace_start_between_text, minutes)
+                            },
+                            style = Type.caption,
+                        )
                     }
                     Spacer(Modifier.width(Space.m))
                     RadioDot(isSelected)

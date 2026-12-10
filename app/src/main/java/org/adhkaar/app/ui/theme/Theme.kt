@@ -201,8 +201,9 @@ object Type {
     )
 
     // Arabic fonts reserve tall space above the letters for stacked marks, which sinks the letters
-    // low in their line; centring them keeps spacing even with the Latin layout.
-    private val centred = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both)
+    // low in their line; centring them keeps spacing even with the Latin layout. Not trimmed:
+    // trimming the last line's foot cut off the letters that reach below it (ي، م، ع).
+    private val centred = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     private val sans = TextStyle(fontFamily = Inter, color = Nur.textPrimary)
 
     val displayXl get() = serif.copy(fontSize = 60.sp, lineHeight = 62.sp, letterSpacing = (-1.2).sp)

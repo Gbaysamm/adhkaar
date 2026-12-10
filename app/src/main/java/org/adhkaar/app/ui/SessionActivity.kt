@@ -43,6 +43,21 @@ class SessionActivity : ComponentActivity() {
         SessionLauncher.silence(this)
     }
 
+    // Counting without looking: while a session counts with them, the volume keys count one.
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        val volume = keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP || keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN
+        if (volume && org.adhkaar.app.ui.session.CountKeys.active) {
+            if (event.repeatCount == 0) org.adhkaar.app.ui.session.CountKeys.presses.tryEmit(Unit)
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onKeyUp(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        val volume = keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP || keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN
+        return if (volume && org.adhkaar.app.ui.session.CountKeys.active) true else super.onKeyUp(keyCode, event)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(

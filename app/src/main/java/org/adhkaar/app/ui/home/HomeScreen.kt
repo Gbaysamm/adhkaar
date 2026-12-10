@@ -163,7 +163,8 @@ fun heroSession(context: android.content.Context, pending: PendingSession?, now:
 
 /** Rough duration: ~1.5s per recitation plus ~20s of reading per dhikr. */
 fun estimatedMinutes(context: android.content.Context, type: SessionType): Int {
-    val items = AdhkaarRepository.forSession(context, type)
+    // Today's set at the user's pace (see PaceStore), not the complete count.
+    val items = org.adhkaar.app.data.PaceStore.get(context).sessionItems(type)
     val seconds = items.sumOf { it.count } * 1.5 + items.size * 20
     return (seconds / 60).toInt().coerceAtLeast(1)
 }
@@ -205,8 +206,27 @@ fun TodayScreen(
     val missing = remember(settings.strictestInUse, resumeTick) { Requirement.missingRequired(context, settings.strictestInUse) }
     val hero = pending?.type ?: remember(next, now) { heroSession(context, null, now) }
     val habit = rememberHabit(today)
+    val mend = rememberMend(today)
     val streak = habit.streak
     var showStreak by rememberSaveable { mutableStateOf(false) }
+    // The week told back: from Friday after Jumu'ah until the next one replaces it.
+    // Recaps: the week (Friday after Jumu'ah), a Hijri month, a Hijri year; each until the next.
+    val recaps = remember(today, now.hour) { org.adhkaar.app.data.Recap.available(context) }
+    var recapsSeen by remember(recaps) { mutableStateOf(recaps.filter { org.adhkaar.app.data.Recap.seen(context, it) }.map { it.id }.toSet()) }
+    val recapNew = recaps.any { it.id !in recapsSeen }
+    // The first time the app opens after one arrives, it says so once; "Later" points to the pill.
+    var arriving by remember(recaps) {
+        mutableStateOf(recaps.firstOrNull { !org.adhkaar.app.data.Recap.announced(context, it) && it.id !in recapsSeen })
+    }
+    var recapTip by remember { mutableStateOf(false) }
+    var choosingRecap by remember { mutableStateOf(false) }
+    fun openRecap(recap: org.adhkaar.app.data.PeriodRecap) {
+        recapsSeen = recapsSeen + recap.id
+        context.startActivity(org.adhkaar.app.ui.RecapActivity.intent(context, recap.kind))
+    }
+    val onRecapPill: () -> Unit = {
+        if (recaps.size > 1) choosingRecap = true else recaps.firstOrNull()?.let { openRecap(it) }
+    }
     val times = remember(history) { state.completionTimes() }
     val hijri = remember(today, settings) { MoonSighting.hijriFor(context, today, settings) }
     val events = remember(today, hijri) { IslamicCalendar.eventsFor(today, hijri) }
@@ -240,6 +260,7 @@ fun TodayScreen(
     // The same reminder the calendar shows for today.
     val dayReminder = remember(today, hijri) { DayReminders.forDate(DayReminders.all(context), today, hijri) }
     var showReminder by rememberSaveable { mutableStateOf(false) }
+    var ramadanDua by rememberSaveable { mutableStateOf<RamadanDua?>(null) }
     val openCollection = { c: AdhkaarCollection -> if (c.mode == CollectionMode.SESSION) onOpenCollection(c.id) else onOpenShelf(c.id) }
 
     Column(
@@ -255,6 +276,22 @@ fun TodayScreen(
                 Text(gregorianLabel(context, today), style = Type.overline)
                 Spacer(Modifier.height(2.dp))
                 Text(IslamicCalendar.label(context, hijri), style = Type.caption)
+            }
+            if (recaps.isNotEmpty()) {
+                Box {
+                    org.adhkaar.app.ui.recap.RecapPill(new = recapNew, modifier = Modifier.testTag("recapPill"), onClick = onRecapPill)
+                    // After "Later": a bubble pointing at the pill, over everything, for a few seconds.
+                    if (recapTip) {
+                        val drop = with(androidx.compose.ui.platform.LocalDensity.current) { 32.dp.roundToPx() }
+                        androidx.compose.ui.window.Popup(
+                            alignment = Alignment.TopEnd,
+                            offset = androidx.compose.ui.unit.IntOffset(0, drop),
+                        ) {
+                            org.adhkaar.app.ui.recap.RecapTip(visible = true) { recapTip = false }
+                        }
+                    }
+                }
+                Spacer(Modifier.width(Space.s))
             }
             // Always there, so "Your sky" can be opened on a day that starts again too.
             run {
@@ -286,11 +323,48 @@ fun TodayScreen(
         Greeting()
         Spacer(Modifier.height(Space.xl))
 
+        arriving?.let { recap ->
+            org.adhkaar.app.ui.recap.RecapArrival(
+                recap,
+                onWatch = {
+                    org.adhkaar.app.data.Recap.markAnnounced(context, recap)
+                    arriving = null
+                    openRecap(recap)
+                },
+                onLater = {
+                    org.adhkaar.app.data.Recap.markAnnounced(context, recap)
+                    arriving = null
+                    recapTip = true
+                },
+            )
+        }
+        if (choosingRecap) {
+            org.adhkaar.app.ui.recap.RecapChooser(
+                recaps,
+                isNew = { it.id !in recapsSeen },
+                onPick = { choosingRecap = false; openRecap(it) },
+                onDismiss = { choosingRecap = false },
+            )
+        }
         // The day's cards, one gap between each whichever show (no card adds its own space).
         Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
             // After a day (or more) slipped, before anything else: start again, kindly.
-            AnimatedVisibility(habit.streak == 0 && habit.missedInARow > 0 && habit.best > 0 && !habit.keptToday) {
-                ComebackCard(habit.missedInARow, Modifier.testTag("comeback")) { showStreak = true }
+            // A streak that broke but can still be mended says so first: two full days bring it back.
+            AnimatedVisibility(mend != null) {
+                mend?.let { MendCard(it, Modifier.testTag("mend")) { showStreak = true } }
+            }
+            AnimatedVisibility(mend == null && habit.streak == 0 && habit.missedInARow > 0 && habit.best > 0 && !habit.keptToday) {
+                ComebackCard(habit.missedInARow, Modifier.testTag("comeback"), lighter = remember(today) { org.adhkaar.app.data.PaceStore.get(context).progress(hero).let { it.first < it.second } }) { showStreak = true }
+            }
+            // Ramadan, every year: the day of the fast, suhoor and iftar, the dua of the moment.
+            val ramadanToday = remember(now.hour, now.minute / 5, settings) { org.adhkaar.app.data.Ramadan.now(context, settings, today, now.toLocalTime()) }
+            ramadanToday?.let { r ->
+                RamadanTodayCard(r, now, Modifier.testTag("ramadan_today"), onDua = { ramadanDua = it }, onMore = { onOpenShelf("ramadan") })
+            }
+            // One suggestion from what the person does, if a pattern has repeated.
+            var suggested by remember(today) { mutableStateOf(suggestion(context)) }
+            AnimatedVisibility(suggested != null) {
+                suggested?.let { SuggestionCard(it, Modifier.testTag("suggestion")) { suggested = null } }
             }
 
             // In the order of the day: an after-salah (or other) moment that comes before the session
@@ -355,9 +429,7 @@ fun TodayScreen(
         // Said plainly under the times, so they aren't taken for the exact moment each prayer begins.
         Text(stringResource(R.string.today_prayer_times_caption), style = Type.caption, modifier = Modifier.padding(top = Space.s))
 
-        SectionHeader(stringResource(R.string.today_section_collections), null)
-        CollectionGrid(collections, onOpen = openCollection)
-
+        // Collections live on their own tab (Library); Today shows only the one the moment asks for.
         SectionHeader(
             stringResource(R.string.today_section_this_week),
             if (streak > 0) pluralStringResource(R.plurals.today_streak_days, streak, streak) else stringResource(R.string.today_start_streak),
@@ -405,6 +477,22 @@ fun TodayScreen(
 
     if (showStreak) StreakSheet(history, today) { showStreak = false }
     if (showReminder) DayReminderSheet(today) { showReminder = false }
+    // A milestone just reached (a streak, pages of the Qur'an): the whole screen for a moment,
+    // once, after any recap that arrived has had its say.
+    var milestone by remember { mutableStateOf<org.adhkaar.app.data.Milestones.Moment?>(null) }
+    androidx.compose.runtime.LaunchedEffect(habit.streak, quranLog, arriving) {
+        if (milestone == null && arriving == null) milestone = org.adhkaar.app.data.Milestones.pending(context, habit.streak, quranLog)
+    }
+    milestone?.let { m ->
+        MilestoneMoment(m) {
+            org.adhkaar.app.data.Milestones.markSeen(context, m)
+            org.adhkaar.app.session.ProgressNotes.milestoneSeen(context)
+            milestone = null
+        }
+    }
+    ramadanDua?.let { d ->
+        collections.firstOrNull { it.id == "ramadan" }?.items?.firstOrNull { it.id == d.id }?.let { RamadanDuaDialog(it) { ramadanDua = null } }
+    }
     // A missed morning or evening, said once and kindly.
     var missed by remember { mutableStateOf(MissedAdhkaar.latest(context)) }
     missed?.let { m ->
@@ -457,7 +545,7 @@ private fun HeroCard(
 ) {
     val context = LocalContext.current
     val minutes = remember(type) { estimatedMinutes(context, type) }
-    val count = remember(type) { AdhkaarRepository.forSession(context, type).size }
+    val count = remember(type) { org.adhkaar.app.data.PaceStore.get(context).sessionItems(type).size }
     val name = stringResource(if (type == SessionType.MORNING) R.string.today_hero_morning else R.string.today_hero_evening)
     val day = time?.toLocalDate() ?: now.toLocalDate()
     // The session's own window: opens after the prayer has been prayed, best until it ends.
@@ -466,8 +554,14 @@ private fun HeroCard(
     val opens = if (pending != null) null else opensLabel(context, window, now)
 
     val canStart = pending != null || window.canStart
+    // At a lighter pace: how far into the complete adhkaar, and that it grows.
+    val paced = remember(type) { org.adhkaar.app.data.PaceStore.get(context).progress(type) }
     val detail = listOf(
-        pluralStringResource(R.plurals.today_adhkaar_count, count, count),
+        if (paced.first < paced.second) {
+            pluralStringResource(R.plurals.today_pace_count, paced.second, paced.first, paced.second)
+        } else {
+            pluralStringResource(R.plurals.today_adhkaar_count, count, count)
+        },
         pluralStringResource(R.plurals.today_about_minutes, minutes, minutes),
     ).joinToString(" · ")
 
@@ -851,21 +945,99 @@ private fun RamadanCard(daysUntil: Int, modifier: Modifier, onClick: () -> Unit)
     }
 }
 
-/** After days that slipped: no blame, a way back in. */
+/** Days away, from which the way back is a welcome rather than a reminder. */
+internal const val WELCOME_BACK_DAYS = 3
+
+/**
+ * After days that slipped: no blame, a way back in. After a longer gap ([WELCOME_BACK_DAYS] or
+ * more) a welcome: no catching up, the set already lighter ([lighter]: the pace has eased), and
+ * the hadith on keeping a little.
+ */
 @Composable
-private fun ComebackCard(missed: Int, modifier: Modifier, onClick: () -> Unit) {
+internal fun ComebackCard(missed: Int, modifier: Modifier, lighter: Boolean = false, onClick: () -> Unit) {
+    val welcome = missed >= WELCOME_BACK_DAYS
     GlassSurface(modifier.fillMaxWidth(), RoundedCornerShape(Radius.card), onClick = onClick) {
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Nur.gold.copy(alpha = 0.12f), Color.Transparent))))
+        Column(Modifier.padding(Space.gutter)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconBadge(if (welcome) Icons.Rounded.WbTwilight else Icons.Rounded.WbSunny, tint = Nur.gold)
+                Spacer(Modifier.width(Space.l))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(
+                            when {
+                                welcome -> R.string.comeback_title_welcome
+                                missed == 1 -> R.string.comeback_title_one
+                                else -> R.string.comeback_title_more
+                            },
+                        ),
+                        style = Type.titleM,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        when {
+                            welcome -> stringResource(if (lighter) R.string.comeback_text_welcome_lighter else R.string.comeback_text_welcome)
+                            missed == 1 -> stringResource(R.string.comeback_text_one)
+                            else -> pluralStringResource(R.plurals.comeback_text_more, missed, missed)
+                        },
+                        style = Type.caption,
+                    )
+                }
+                Spacer(Modifier.width(Space.s))
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Nur.textTertiary)
+            }
+            if (welcome) {
+                // The hadith full width, as a quote: a gold rule down its side.
+                Spacer(Modifier.height(Space.l))
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min)) {
+                    Box(Modifier.width(3.dp).fillMaxHeight().clip(RoundedCornerShape(50)).background(Nur.gold.copy(alpha = 0.55f)))
+                    Spacer(Modifier.width(Space.m))
+                    Column {
+                        Text(
+                            stringResource(R.string.comeback_hadith),
+                            style = Type.bodyM.copy(fontStyle = FontStyle.Italic),
+                            color = Nur.textSecondary,
+                        )
+                        Spacer(Modifier.height(Space.xs))
+                        Text(stringResource(R.string.comeback_hadith_ref), style = Type.caption, color = Nur.gold.copy(alpha = 0.8f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A broken streak that can be mended: what was lost, what brings it back, and how far along. */
+@Composable
+internal fun MendCard(mend: org.adhkaar.app.data.Habit.Mend, modifier: Modifier, onClick: () -> Unit) {
+    GlassSurface(modifier.fillMaxWidth(), RoundedCornerShape(Radius.card), onClick = onClick) {
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Nur.gold.copy(alpha = 0.14f), Color.Transparent))))
         Row(Modifier.padding(Space.gutter), verticalAlignment = Alignment.CenterVertically) {
             IconBadge(Icons.Rounded.WbSunny, tint = Nur.gold)
             Spacer(Modifier.width(Space.l))
             Column(Modifier.weight(1f)) {
-                Text(stringResource(if (missed == 1) R.string.comeback_title_one else R.string.comeback_title_more), style = Type.titleM)
+                Text(pluralStringResource(R.plurals.mend_title, mend.lost, mend.lost), style = Type.titleM)
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    if (missed == 1) stringResource(R.string.comeback_text_one) else pluralStringResource(R.plurals.comeback_text_more, missed, missed),
+                    stringResource(
+                        when {
+                            mend.doneDays == 0 -> R.string.mend_text_start
+                            mend.todayFull -> R.string.mend_text_today_done
+                            else -> R.string.mend_text_yesterday_done
+                        },
+                    ),
                     style = Type.caption,
                 )
+                Spacer(Modifier.height(Space.s))
+                // Two days, lit as they're kept.
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    repeat(org.adhkaar.app.data.Habit.MEND_DAYS) { i ->
+                        Box(
+                            Modifier.width(28.dp).height(4.dp).clip(RoundedCornerShape(50))
+                                .background(if (i < mend.doneDays) Nur.gold else Color.White.copy(alpha = 0.14f)),
+                        )
+                    }
+                }
             }
             Spacer(Modifier.width(Space.s))
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Nur.textTertiary)
@@ -958,28 +1130,6 @@ private fun SurahMomentCard(due: org.adhkaar.app.data.quran.SunnahSurahs.Due, mo
             }
             Spacer(Modifier.width(Space.s))
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Nur.textTertiary)
-        }
-    }
-}
-
-/** Every collection, two to a row, with the same icons and colours as the Adhkaar tab. */
-@Composable
-private fun CollectionGrid(collections: List<AdhkaarCollection>, onOpen: (AdhkaarCollection) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
-        collections.chunked(2).forEach { row ->
-            // Equal heights when one title wraps to two lines.
-            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Space.m)) {
-                row.forEach { c ->
-                    GlassCard(Modifier.weight(1f).fillMaxHeight(), padding = PaddingValues(Space.l), onClick = { onOpen(c) }) {
-                        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                            IconBadge(shelfIcon(c.id), tint = collectionAura(c.id).accent, size = 36.dp)
-                            Spacer(Modifier.width(Space.m))
-                            Text(c.title, style = Type.label, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            }
         }
     }
 }

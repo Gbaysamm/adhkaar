@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- The Qur'an tab and the mushaf reader. -->
+    <string name="tab_quran">Alƙur\'ani</string>
+    <string name="quran_title">Alƙur\'ani</string>
+    <string name="quran_subtitle">Shafi ɗaya a rana, daga Mushafi.</string>
+    <string name="quran_settings">Saitunan karatu</string>
+    <string name="quran_close">Rufe</string>
+    <!-- While a page's font downloads, the first time the page is opened. Tapping retries. -->
+    <string name="quran_page_loading">Ana shirya wannan shafi… taɓa don sake gwadawa idan ba ka da intanet</string>
+    <!-- %1$d = page, %2$d = juz. -->
+    <string name="quran_page_juz">Shafi %1$d · Juz\'i %2$d</string>
+    <string name="quran_set_reminder">Tunatarwar yau da kullum</string>
+    <string name="quran_set_reminder_hint">Tunatarwa don karatun yau, mai buɗewa a shafinka na gaba</string>
+    <string name="quran_rem_fixed">A wani ƙayyadadden lokaci</string>
+    <string name="quran_rem_random">A lokacin bazata</string>
+    <string name="quran_rem_time">Lokaci</string>
+    <string name="quran_rem_between">Tsakanin</string>
+    <string name="quran_rem_between_hint">Lokaci daban kowace rana</string>
+    <string name="quran_set_mulk">Suratul Mulk da dare</string>
+    <string name="quran_set_mulk_hint">Tunatarwa don karanta Suratul Mulk kafin barci</string>
+    <string name="quran_mulk_after_isha">Bayan Isha</string>
+    <string name="quran_mulk_set">Saita lokaci</string>
+    <string name="quran_pick_title">Surorinka</string>
+    <string name="quran_pick_search">Nemi sura, da suna ko lamba</string>
+    <string name="quran_pick_none">Ba a zaɓi ko ɗaya ba tukuna</string>
+    <string name="quran_pick_all">Alƙur\'ani gaba ɗaya, ko zaɓi wasu</string>
+    <string name="quran_pick_field">Surorinka</string>
+    <string name="quran_pick_button">Zaɓi</string>
+    <plurals name="quran_pick_count">
+        <item quantity="one">Sura %1$d · shafuka %2$d</item>
+        <item quantity="other">Surori %1$d · shafuka %2$d</item>
+    </plurals>
+    <string name="quran_today_progress">Yau · shafi %1$d cikin %2$d</string>
+    <string name="quran_today">Yau</string>
+    <!-- %1$d = pages still to read today. -->
+    <string name="quran_today_left">Saura %1$d da za a karanta yau</string>
+    <string name="quran_today_done">An gama karatun yau</string>
+    <!-- %1$d = page, %2$s = surah name. -->
+    <string name="quran_page_of">Shafi %1$d · %2$s</string>
+    <string name="quran_read_today">Karanta shafin yau</string>
+    <string name="quran_continue">Ci gaba da karatu</string>
+    <string name="quran_pass">Zagayen Alƙur\'ani</string>
+    <!-- %1$d = pages read in this pass, %2$d = 604. -->
+    <string name="quran_pass_pages">Shafi %1$d cikin %2$d</string>
+    <!-- %1$s = a date. -->
+    <string name="quran_pass_finish">Da wannan sauri za ka sauke a ranar %1$s</string>
+    <string name="quran_pass_start">Karanta shafi ɗaya, ranar saukewa za ta bayyana a nan</string>
+    <!-- %1$d = times the whole Qur'an has been read here. -->
+    <string name="quran_passes_done">An sauke sau %1$d, alhamdulillah</string>
+    <string name="quran_sunnah_kahf">Don Juma\'a</string>
+    <string name="quran_sunnah_mulk">Kafin ka yi barci</string>
+    <!-- %1$d = number of saved ayahs. -->
+    <string name="quran_saved_title">Ayoyin da aka adana · %1$d</string>
+    <string name="quran_surahs">Surori</string>
+    <string name="quran_juz">Juz\'i</string>
+    <string name="quran_juz_n">Juz\'i %1$d</string>
+    <string name="quran_page_n">Shafi %1$d</string>
+    <!-- %1$d = number of ayahs, %2$d = the page it begins on. -->
+    <string name="quran_surah_meta">Ayoyi %1$d · shafi %2$d</string>
+    <string name="quran_save">Adana</string>
+    <string name="quran_saved">An adana</string>
+    <string name="quran_copy">Kwafa</string>
+    <string name="quran_share">Raba</string>
+    <string name="quran_done">An gama</string>
+    <!-- Reading settings. -->
+    <string name="quran_set_daily">Shafuka a rana</string>
+    <string name="quran_set_daily_hint">Aƙalla ɗaya, kowace rana</string>
+    <string name="quran_set_time">Lokaci a kan shafi</string>
+    <string name="quran_set_time_hint">Tsawon lokacin da shafi zai kasance a buɗe kafin a ƙidaya shi an karanta</string>
+    <string name="quran_set_theme">Shafi</string>
+    <string name="quran_theme_auto">Kai tsaye</string>
+    <string name="quran_theme_sepia">Ruwan ƙasa</string>
+    <string name="quran_theme_night">Dare</string>
+    <string name="quran_theme_white">Fari</string>
+    <string name="quran_set_order">Kowace rana tana buɗewa a</string>
+    <string name="quran_set_order_hint">Inda ka tsaya, ko wani shafi bazata. Burin surorin da aka zaɓa yana buɗewa a shafinsa na gaba.</string>
+    <string name="quran_order_continue">Inda na tsaya</string>
+    <string name="quran_order_chosen">Surorina</string>
+    <string name="quran_order_random">Bazata</string>
+    <string name="quran_set_sunnah">Surorin ranar</string>
+    <string name="quran_set_sunnah_hint">A shafin gida: Suratul Kahfi a ranar Juma\'a, Suratul Mulk da dare</string>
+</resources>

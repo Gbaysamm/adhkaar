@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="goal_title">هدف القراءة</string>
+    <string name="goal_read">اقرأ</string>
+    <string name="goal_unit_pages">صفحات</string>
+    <string name="goal_unit_juz">أجزاء</string>
+    <string name="goal_unit_portions">مقاطع</string>
+    <string name="goal_unit_quran">القرآن</string>
+    <plurals name="goal_what_pages">
+        <item quantity="zero">%1$d صفحة</item>
+        <item quantity="one">صفحة واحدة</item>
+        <item quantity="two">صفحتان</item>
+        <item quantity="few">%1$d صفحات</item>
+        <item quantity="many">%1$d صفحة</item>
+        <item quantity="other">%1$d صفحة</item>
+    </plurals>
+    <plurals name="goal_what_juz">
+        <item quantity="zero">%1$d جزء</item>
+        <item quantity="one">جزء واحد</item>
+        <item quantity="two">جزءان</item>
+        <item quantity="few">%1$d أجزاء</item>
+        <item quantity="many">%1$d جزءًا</item>
+        <item quantity="other">%1$d جزء</item>
+    </plurals>
+    <string name="goal_what_quran_once">القرآن كاملًا</string>
+    <string name="goal_what_quran">القرآن كاملًا ×%1$d</string>
+    <string name="goal_what_portions_none">ما تختاره</string>
+    <plurals name="goal_what_portions">
+        <item quantity="zero">%1$d مقطع</item>
+        <item quantity="one">مقطع واحد</item>
+        <item quantity="two">مقطعان</item>
+        <item quantity="few">%1$d مقاطع</item>
+        <item quantity="many">%1$d مقطعًا</item>
+        <item quantity="other">%1$d مقطع</item>
+    </plurals>
+    <string name="goal_when_daily">كل يوم</string>
+    <string name="goal_when_week">هذا الأسبوع</string>
+    <string name="goal_when_month">هذا الشهر</string>
+    <string name="goal_when_before_ramadan">قبل رمضان</string>
+    <string name="goal_when_ramadan">في رمضان</string>
+    <string name="goal_when_date">بحلول %1$s</string>
+    <string name="goal_when_pick_date">بحلول تاريخ…</string>
+    <string name="goal_portions_choose">اختر</string>
+    <string name="goal_portions_hint">سور أو أجزاء أو أحزاب، تُقرأ كاملة</string>
+    <plurals name="goal_pace">
+        <item quantity="zero">نحو %1$d صفحة في اليوم، حتى %2$s</item>
+        <item quantity="one">نحو صفحة في اليوم، حتى %2$s</item>
+        <item quantity="two">نحو صفحتين في اليوم، حتى %2$s</item>
+        <item quantity="few">نحو %1$d صفحات في اليوم، حتى %2$s</item>
+        <item quantity="many">نحو %1$d صفحة في اليوم، حتى %2$s</item>
+        <item quantity="other">نحو %1$d صفحة في اليوم، حتى %2$s</item>
+    </plurals>
+    <string name="goal_pace_daily">كل يوم، بلا تاريخ انتهاء</string>
+    <string name="goal_pace_pick">اختر ما ستقرؤه لترى الإيقاع</string>
+    <string name="goal_starts_on">يبدأ مع رمضان، في %1$s</string>
+    <string name="goal_replaces">يحلّ محلّ: %1$s</string>
+    <string name="goal_start">ابدأ هذا الهدف</string>
+    <string name="goal_end">أنهِ الهدف الحالي</string>
+    <string name="goal_choose_date">أتمّه بحلول</string>
+    <string name="goal_set_date">حدّد التاريخ</string>
+    <plurals name="goal_name_daily">
+        <item quantity="zero">%1$d صفحة في اليوم</item>
+        <item quantity="one">صفحة واحدة في اليوم</item>
+        <item quantity="two">صفحتان في اليوم</item>
+        <item quantity="few">%1$d صفحات في اليوم</item>
+        <item quantity="many">%1$d صفحة في اليوم</item>
+        <item quantity="other">%1$d صفحة في اليوم</item>
+    </plurals>
+    <plurals name="goal_name_juz_daily">
+        <item quantity="zero">%1$d جزء في اليوم</item>
+        <item quantity="one">جزء في اليوم</item>
+        <item quantity="two">جزءان في اليوم</item>
+        <item quantity="few">%1$d أجزاء في اليوم</item>
+        <item quantity="many">%1$d جزءًا في اليوم</item>
+        <item quantity="other">%1$d جزء في اليوم</item>
+    </plurals>
+    <string name="goal_named">%1$s · %2$s</string>
+    <plurals name="goal_today_left">
+        <item quantity="zero">بقيت %1$d صفحة اليوم</item>
+        <item quantity="one">بقيت صفحة واحدة اليوم</item>
+        <item quantity="two">بقيت صفحتان اليوم</item>
+        <item quantity="few">بقيت %1$d صفحات اليوم</item>
+        <item quantity="many">بقيت %1$d صفحة اليوم</item>
+        <item quantity="other">بقيت %1$d صفحة اليوم</item>
+    </plurals>
+    <string name="goal_today_done">أتممت قراءة اليوم</string>
+    <plurals name="goal_starts_in">
+        <item quantity="zero">يبدأ بعد %1$d يوم</item>
+        <item quantity="one">يبدأ غدًا</item>
+        <item quantity="two">يبدأ بعد يومين</item>
+        <item quantity="few">يبدأ بعد %1$d أيام</item>
+        <item quantity="many">يبدأ بعد %1$d يومًا</item>
+        <item quantity="other">يبدأ بعد %1$d يوم</item>
+    </plurals>
+    <string name="goal_complete">اكتمل، والحمد لله. حدّد هدفًا جديدًا</string>
+    <string name="goal_overdue">انقضى الوقت. حدّد هدفًا جديدًا</string>
+    <string name="goal_progress">الصفحات: %1$d من %2$d</string>
+    <plurals name="goal_read_today">
+        <item quantity="zero">قرأت اليوم %1$d صفحة</item>
+        <item quantity="one">قرأت اليوم صفحة واحدة</item>
+        <item quantity="two">قرأت اليوم صفحتين</item>
+        <item quantity="few">قرأت اليوم %1$d صفحات</item>
+        <item quantity="many">قرأت اليوم %1$d صفحة</item>
+        <item quantity="other">قرأت اليوم %1$d صفحة</item>
+    </plurals>
+    <string name="goal_none_today">لم تقرأ شيئًا بعد اليوم</string>
+    <plurals name="goal_days_left">
+        <item quantity="zero">بقي %1$d يوم</item>
+        <item quantity="one">اليوم الأخير</item>
+        <item quantity="two">بقي يومان</item>
+        <item quantity="few">بقيت %1$d أيام</item>
+        <item quantity="many">بقي %1$d يومًا</item>
+        <item quantity="other">بقي %1$d يوم</item>
+    </plurals>
+    <string name="goal_open_page">افتح المصحف</string>
+    <string name="portion_title">ما ستقرؤه</string>
+    <string name="portion_surahs">السور</string>
+    <string name="portion_juz">الأجزاء</string>
+    <string name="portion_hizb">الأحزاب</string>
+    <string name="portion_none">لم تختر شيئًا بعد</string>
+    <plurals name="portion_count">
+        <item quantity="zero">المختار: %1$d · الصفحات: %2$d</item>
+        <item quantity="one">المختار: %1$d · الصفحات: %2$d</item>
+        <item quantity="two">المختار: %1$d · الصفحات: %2$d</item>
+        <item quantity="few">المختار: %1$d · الصفحات: %2$d</item>
+        <item quantity="many">المختار: %1$d · الصفحات: %2$d</item>
+        <item quantity="other">المختار: %1$d · الصفحات: %2$d</item>
+    </plurals>
+    <plurals name="portion_meta">
+        <item quantity="zero">من %1$s · %2$d صفحة</item>
+        <item quantity="one">من %1$s · صفحة واحدة</item>
+        <item quantity="two">من %1$s · صفحتان</item>
+        <item quantity="few">من %1$s · %2$d صفحات</item>
+        <item quantity="many">من %1$s · %2$d صفحة</item>
+        <item quantity="other">من %1$s · %2$d صفحة</item>
+    </plurals>
+    <string name="portion_hizb_n">الحزب %1$d</string>
+</resources>

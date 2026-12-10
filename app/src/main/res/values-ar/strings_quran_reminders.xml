@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <plurals name="quran_notif_daily_title">
+        <item quantity="zero">حان وقت قرآن اليوم: %1$d صفحة</item>
+        <item quantity="one">حان وقت قرآن اليوم: صفحة واحدة</item>
+        <item quantity="two">حان وقت قرآن اليوم: صفحتان</item>
+        <item quantity="few">حان وقت قرآن اليوم: %1$d صفحات</item>
+        <item quantity="many">حان وقت قرآن اليوم: %1$d صفحة</item>
+        <item quantity="other">حان وقت قرآن اليوم: %1$d صفحة</item>
+    </plurals>
+    <string name="quran_notif_daily_text">المس لتقرأ من صفحة %1$d. تُحسب كل صفحة حين تقرؤها.</string>
+    <plurals name="quran_notif_behind_text">
+        <item quantity="zero">تأخرت %1$d صفحة. وقراءة %2$d في اليوم من الآن تُتمّ الهدف في وقته.</item>
+        <item quantity="one">تأخرت صفحة واحدة. وقراءة %2$d في اليوم من الآن تُتمّ الهدف في وقته.</item>
+        <item quantity="two">تأخرت صفحتين. وقراءة %2$d في اليوم من الآن تُتمّ الهدف في وقته.</item>
+        <item quantity="few">تأخرت %1$d صفحات. وقراءة %2$d في اليوم من الآن تُتمّ الهدف في وقته.</item>
+        <item quantity="many">تأخرت %1$d صفحة. وقراءة %2$d في اليوم من الآن تُتمّ الهدف في وقته.</item>
+        <item quantity="other">تأخرت %1$d صفحة. وقراءة %2$d في اليوم من الآن تُتمّ الهدف في وقته.</item>
+    </plurals>
+    <string name="quran_notif_mulk_title">سورة الملك قبل أن تنام</string>
+    <string name="quran_notif_mulk_text">كان النبي ﷺ لا ينام حتى يقرأ سورة الملك (الترمذي ٢٨٩٢). المس لقراءتها.</string>
+    <string name="quran_held_title">قرآن اليوم</string>
+    <string name="quran_held_text">قراءتك تنتظرك · صفحات قليلة وتنتهي</string>
+    <string name="quran_held_cover">صفحات القرآن</string>
+    <string name="quran_pause">إيقاف مؤقت</string>
+    <string name="quran_pause_title">أوقف القراءة مؤقتًا</string>
+    <string name="quran_pause_hint">تعود القراءة حين ينتهي الإيقاف المؤقت.</string>
+    <string name="quran_pause_none">ينتهي التذكير قريبًا. اقرأ قليلًا بعد، ويتركك.</string>
+    <string name="quran_pause_for">لمدة %1$d د</string>
+    <string name="settings_quran_reminder">القرآن اليومي</string>
+    <string name="settings_quran_hint">تذكير بقراءة اليوم</string>
+    <string name="settings_quran_between">في وقت عشوائي، %1$s – %2$s</string>
+    <string name="collection_mode_hint_quran">الوضع اللطيف إشعار. وملء الشاشة يُظهر الصفحة ويمكنك إغلاقها. والقفل يُبقيها ظاهرة حتى ساعة، إلى أن تُقرأ حصة اليوم؛ ويمكنك إيقافه مؤقتًا.</string>
+    <string name="quran_set_level">كيف يذكّرك</string>
+    <string name="quran_lockdown_needs">يحتاج القفل إلى %1$s. المس للسماح.</string>
+</resources>

@@ -206,7 +206,7 @@ fun CounterOrb(
             } else {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        "$value",
+                        digits(value),
                         style = Type.stat.copy(fontSize = 44.sp, lineHeight = 48.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-1.5).sp),
                     )
                     Text(stringResource(R.string.counter_of_target, target), style = Type.caption)

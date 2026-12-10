@@ -1,5 +1,7 @@
 package org.adhkaar.app.ui.quran
 
+import org.adhkaar.app.ui.components.digits
+import org.adhkaar.app.ui.components.appLocale
 import androidx.compose.foundation.Canvas
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -138,6 +140,7 @@ fun QuranScreen(
     onOpenSettings: () -> Unit,
     onOpenGoal: () -> Unit,
     initialQuery: String? = null,
+    onOpenHifz: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val mushaf = remember { Mushaf.get(context) }
@@ -215,6 +218,9 @@ fun QuranScreen(
             // The leaves beneath the page hang 12dp below it.
             Spacer(Modifier.height(12.dp))
         }
+
+        // Memorisation: what it asks of today, or how to begin.
+        item(key = "hifz") { HifzEntry(onOpen = onOpenHifz) }
 
         // The last pages you were on: a lookup, or a reading left half done.
         val recentPages = recent.filter { it != start }.take(4)
@@ -674,7 +680,7 @@ private fun SurahRow(surah: Int, page: Int, accent: Color, onClick: () -> Unit) 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(38.dp).background(accent.copy(alpha = 0.12f), CircleShape), contentAlignment = Alignment.Center) {
-            Text("$surah", style = Type.caption.copy(color = accent, fontSize = 13.sp))
+            Text(digits(surah), style = Type.caption.copy(color = accent, fontSize = 13.sp))
         }
         Spacer(Modifier.width(Space.m))
         Column(Modifier.weight(1f)) {

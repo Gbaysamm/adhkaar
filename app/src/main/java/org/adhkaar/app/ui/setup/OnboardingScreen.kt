@@ -54,6 +54,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -103,7 +104,7 @@ import org.adhkaar.app.ui.theme.Nur
 import org.adhkaar.app.ui.theme.Space
 import org.adhkaar.app.ui.theme.Type
 
-private const val STEPS = 3
+private const val STEPS = 4
 
 @Composable
 fun OnboardingScreen(onFinished: () -> Unit) {
@@ -149,8 +150,9 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                 },
             ) {
                 when (current) {
-                    1 -> ModeStep()
-                    2 -> TimesStep()
+                    1 -> PaceStep()
+                    2 -> ModeStep()
+                    3 -> TimesStep()
                     else -> {
                         SetupIntro()
                         Spacer(Modifier.height(Space.xl))
@@ -435,6 +437,21 @@ private fun StepIndicator(step: Int) {
             )
         }
     }
+}
+
+/** How to begin: the complete adhkaar, or the essentials first, growing as they are kept. */
+@Composable
+private fun PaceStep() {
+    val context = LocalContext.current
+    val pace = remember { org.adhkaar.app.data.PaceStore.get(context) }
+    var chosen by remember { mutableStateOf(pace.start) }
+    // Set on arrival too, so continuing without a tap keeps the default.
+    LaunchedEffect(Unit) { pace.begin(chosen) }
+    Text(stringResource(R.string.onboarding_pace_title), style = Type.displayL)
+    Spacer(Modifier.height(Space.m))
+    Text(stringResource(R.string.onboarding_pace_body), style = Type.bodyL)
+    Spacer(Modifier.height(Space.xl))
+    org.adhkaar.app.ui.settings.PaceOptions(chosen) { s -> chosen = s; pace.begin(s) }
 }
 
 @Composable

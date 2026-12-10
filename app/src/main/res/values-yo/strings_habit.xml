@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <plurals name="nudge_streak_title">
+        <item quantity="one">Ẹ tọ́jú ìtẹ̀léra ọjọ́ %1$d yín</item>
+        <item quantity="other">Ẹ tọ́jú ìtẹ̀léra ọjọ́ %1$d yín</item>
+    </plurals>
+    <string name="nudge_streak_text_morning">Adhkaar àárọ̀ yín ṣí sílẹ̀ títí di %1$s. Ìṣẹ́jú díẹ̀ ti tó.</string>
+    <string name="nudge_streak_text_evening">Adhkaar ìrọ̀lẹ́ yín ṣí sílẹ̀ títí di %1$s. Ìṣẹ́jú díẹ̀ ti tó.</string>
+    <string name="nudge_open_morning">Adhkaar àárọ̀ yín ṣì ṣí sílẹ̀</string>
+    <string name="nudge_open_evening">Adhkaar ìrọ̀lẹ́ yín ṣì ṣí sílẹ̀</string>
+    <string name="nudge_open_text">Títí di %1$s. Ìṣẹ́jú díẹ̀ ti tó.</string>
+    <string name="nudge_comeback_one">Àná kọjá. Ẹ tún bẹ̀rẹ̀ lónìí: ìṣẹ́jú díẹ̀ ti tó.</string>
+    <string name="nudge_comeback_more">Ọjọ́ díẹ̀ ti kọjá. Ẹ padà wá jẹ́jẹ́: ẹ bẹ̀rẹ̀ pẹ̀lú adhkaar àárọ̀ yìí.</string>
+    <string name="nudge_comeback_short">Ọjọ́ díẹ̀ ti kọjá. Ẹ padà wá jẹ́jẹ́: adhkaar %1$d ní àárọ̀ yìí, bí ìṣẹ́jú %2$d.</string>
+    <plurals name="lapse_grace_title">
+        <item quantity="one">Ìtẹ̀léra ọjọ́ %1$d yín wà lórí ọjọ́ àánú</item>
+        <item quantity="other">Ìtẹ̀léra ọjọ́ %1$d yín wà lórí ọjọ́ àánú</item>
+    </plurals>
+    <string name="lapse_grace_text">Kò sí nǹkan tí ẹ ṣe fún ọjọ́ méjì, nítorí náà ọjọ́ àánú kan ń di ìtẹ̀léra yín mú. Ẹ ṣe ti òní, yóò sì máa bá a lọ.</string>
+    <plurals name="lapse_ended_title">
+        <item quantity="one">Ìtẹ̀léra ọjọ́ %1$d yín ti parí</item>
+        <item quantity="other">Ìtẹ̀léra ọjọ́ %1$d yín ti parí</item>
+    </plurals>
+    <string name="lapse_ended_text_no_mend">Ọjọ́ méjì tí ẹ kò ṣe nǹkan ló parí rẹ̀. Tuntun yóò bẹ̀rẹ̀ pẹ̀lú adhkaar òní.</string>
+    <string name="lapse_ended_text">Ọjọ́ méjì tí ẹ kò ṣe nǹkan ló parí rẹ̀, ṣùgbọ́n a lè tún un ṣe: ẹ ka adhkaar àárọ̀ àti ìrọ̀lẹ́ lónìí àti lọ́la.</string>
+    <string name="lapse_two_title">Ọjọ́ méjì láìsí adhkaar yín</string>
+    <string name="lapse_two_text">Ó máa ń yọ̀ lọ díẹ̀díẹ̀, ọjọ́ kan lẹ́yìn òmíràn. Ẹ sọ dhikr kan lónìí, a ó sì ka ọjọ́ náà.</string>
+    <string name="lapse_two_text_goal">Adhkaar yín àti Kùránì yín ti dúró fún ọjọ́ méjì. Dhikr kan tàbí ojú-ìwé kan lónìí ti tó láti ka ọjọ́ náà.</string>
+    <string name="lapse_three_title">Ọjọ́ mẹ́ta báyìí</string>
+    <string name="lapse_three_text">Ọjọ́ mẹ́ta láìsí adhkaar yín. Ẹ má ṣe jẹ́ kí fífi sílẹ̀ di àṣà: ẹ sọ dhikr kan lónìí.</string>
+    <string name="lapse_three_text_goal">Ọjọ́ mẹ́ta láìsí adhkaar yín tàbí Kùránì yín. Ẹ má ṣe jẹ́ kí fífi sílẹ̀ di àṣà: dhikr kan tàbí ojú-ìwé kan lónìí.</string>
+    <plurals name="lapse_days_title">
+        <item quantity="one">Ọjọ́ %1$d láìsí adhkaar yín</item>
+        <item quantity="other">Ọjọ́ %1$d láìsí adhkaar yín</item>
+    </plurals>
+    <string name="lapse_few_text_shield">Adhkaar àárọ̀ jẹ́ ààbò fún ọjọ́, ó sì ti tó ọjọ́ %1$d tí ẹ ti wà láìsí rẹ̀. Ẹ gbà á padà ní àárọ̀ yìí.</string>
+    <string name="lapse_few_text_back">Ẹ ti ń yọ̀ sẹ́yìn díẹ̀. Ìṣẹ́jú díẹ̀ lónìí, ẹ ó sì padà sójú ọ̀nà.</string>
+    <string name="lapse_week_title">Ọ̀sẹ̀ kan tí ẹ kò sí</string>
+    <string name="lapse_two_weeks_title">Ọ̀sẹ̀ méjì tí ẹ kò sí</string>
+    <string name="lapse_week_text_hadith">\"Iṣẹ́ tí Allah fẹ́ràn jù ni èyí tí a ń ṣe déédéé, bí ó tilẹ̀ kéré.\" Ẹ tún bẹ̀rẹ̀ ní kékeré: ìjókòó kan lónìí.</string>
+    <string name="lapse_week_text_sky">Ojú ọ̀run yín ti ṣókùnkùn fún òru %1$d. Ẹ tan ìràwọ̀ kan lónìí pẹ̀lú ìjókòó kan.</string>
+    <string name="lapse_long_text">Kò pẹ́ jù láé. Allah sọ pé: \"Ẹ rántí Mi; Èmi yóò rántí yín.\" (al-Baqarah 2:152)</string>
+    <string name="lapse_month_text">Ìgbàkígbà tí ẹ bá padà, ilẹ̀kùn ṣí sílẹ̀. Ẹ bẹ̀rẹ̀ pẹ̀lú Ayat al-Kursi ní àárọ̀ yìí; ìyẹn ti tó.</string>
+    <string name="lapse_quran_two_title">Àfojúsùn Kùránì yín ń dúró dè yín</string>
+    <string name="lapse_quran_two_text">Ọjọ́ méjì láìsí kíkà. Ẹ ti ṣe adhkaar yín; ẹ fi ojú-ìwé kan ṣoṣo kún un lónìí.</string>
+    <plurals name="lapse_quran_title">
+        <item quantity="one">Ọjọ́ %1$d láìsí àfojúsùn Kùránì yín</item>
+        <item quantity="other">Ọjọ́ %1$d láìsí àfojúsùn Kùránì yín</item>
+    </plurals>
+    <string name="lapse_quran_text_few">Ẹ ti ṣe adhkaar yín, ẹ kú iṣẹ́. Kùránì yín ti dúró fún ọjọ́ %1$d: ẹ ka ojú-ìwé kan lónìí.</string>
+    <string name="lapse_quran_text_week">\"Ẹ máa ka Kùránì, nítorí yóò wá ní Ọjọ́ Àjíǹde gẹ́gẹ́ bí olùṣìpẹ̀ fún àwọn tó ń kà á.\" (Muslim 804) Ojú-ìwé kan lónìí.</string>
+    <plurals name="mend_title">
+        <item quantity="one">Ẹ tún ìtẹ̀léra ọjọ́ %1$d yín ṣe</item>
+        <item quantity="other">Ẹ tún ìtẹ̀léra ọjọ́ %1$d yín ṣe</item>
+    </plurals>
+    <string name="mend_text_start">Ẹ ka adhkaar àárọ̀ àti ìrọ̀lẹ́ lónìí àti lọ́la, ìtẹ̀léra yín yóò sì padà.</string>
+    <string name="mend_text_today_done">Ẹ ti ṣe òní ní pípé. Ẹ ṣe bẹ́ẹ̀ lọ́la, ìtẹ̀léra yín yóò sì padà.</string>
+    <string name="mend_text_yesterday_done">Ẹ ṣe àná ní pípé. Ẹ ṣe òní ní pípé, ìtẹ̀léra yín yóò sì padà.</string>
+    <string name="comeback_title_one">Ẹ tún bẹ̀rẹ̀ lónìí</string>
+    <string name="comeback_text_one">Àná kọjá. Adhkaar òní yóò tún ìtẹ̀léra yín bẹ̀rẹ̀.</string>
+    <string name="comeback_title_more">Ẹ padà wá jẹ́jẹ́</string>
+    <string name="comeback_title_welcome">Ẹ kú àbọ̀</string>
+    <string name="comeback_text_welcome">Kò sí gbèsè láti san. Ẹ bẹ̀rẹ̀ pẹ̀lú ìjókòó kan lónìí.</string>
+    <string name="comeback_text_welcome_lighter">Kò sí gbèsè láti san. Adhkaar yín fúyẹ́ báyìí, wọn yóò sì máa pọ̀ sí i bí ẹ ti ń ṣe wọ́n.</string>
+    <string name="comeback_hadith">“Ẹ gbé iṣẹ́ tí ẹ lè máa ṣe; Allah kò níí sú títí ẹ̀yin yóò fi sú.”</string>
+    <string name="comeback_hadith_ref">al-Bukhari 43</string>
+    <plurals name="comeback_text_more">
+        <item quantity="one">Ó ti tó ọjọ́ %1$d. Ẹ bẹ̀rẹ̀ pẹ̀lú ìjókòó kan lónìí; ìyókù yóò tẹ̀lé e.</item>
+        <item quantity="other">Ó ti tó ọjọ́ %1$d. Ẹ bẹ̀rẹ̀ pẹ̀lú ìjókòó kan lónìí; ìyókù yóò tẹ̀lé e.</item>
+    </plurals>
+    <plurals name="ramadan_in">
+        <item quantity="one">Ọjọ́ %1$d ló kù kí Ramadan dé</item>
+        <item quantity="other">Ọjọ́ %1$d ló kù kí Ramadan dé</item>
+    </plurals>
+    <string name="ramadan_begun">Ramadan ti bẹ̀rẹ̀</string>
+    <string name="ramadan_goal_title">Ẹ ṣètò àfojúsùn Kùránì Ramadan yín</string>
+    <string name="ramadan_goal_text">Juz kan lójúmọ́ yóò parí gbogbo Kùránì nínú oṣù náà. Ẹ yan ohun tí ẹ lè máa ṣe.</string>
+</resources>

@@ -230,4 +230,10 @@
     <string name="collection_daily">أدعية كل يوم</string>
     <string name="collection_daily_subtitle">للحظات اليوم</string>
     <string name="library_morning_subtitle_until">بعد الفجر حتى %1$s</string>
+
+    <string name="session_volume_count">العدّ بأزرار الصوت</string>
+    <string name="share_text_both">العربية والإنجليزية</string>
+    <string name="share_text_arabic">العربية</string>
+    <string name="share_text_english">الإنجليزية</string>
+    <string name="share_quran">القرآن الكريم</string>
 </resources>

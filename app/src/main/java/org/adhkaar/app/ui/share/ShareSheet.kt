@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -95,6 +96,10 @@ fun ShareSheet(dhikr: SessionDhikr, quran: Boolean = false, onDismiss: () -> Uni
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val layer = rememberGraphicsLayer()
+    // Arabic and English, or either alone (when both are there to choose from).
+    val canChoose = dhikr.arabic.isNotBlank() && dhikr.translation.isNotBlank()
+    var text by rememberSaveable { mutableStateOf(ShareText.BOTH) }
+    val shown = remember(dhikr, text) { dhikr.forShare(text) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(
             Modifier
@@ -110,25 +115,30 @@ fun ShareSheet(dhikr: SessionDhikr, quran: Boolean = false, onDismiss: () -> Uni
                     .clickable(remember { MutableInteractionSource() }, null) {},
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                // What is sent is the card alone: a plain rectangle, its night edge to edge, like
+                // the day card. No frame around it and no rounded corners to show as a box.
                 ShareCard(
-                    dhikr,
+                    shown,
                     quran = quran,
                     // A tall card is shown a little narrower, so it and the buttons fit on the screen.
                     modifier = Modifier
-                        .fillMaxWidth(if (isLong(dhikr)) 0.8f else 1f)
-                        .clip(RoundedCornerShape(CARD_RADIUS))
+                        .fillMaxWidth(if (isLong(shown)) 0.72f else 1f)
                         .drawWithContent {
                             layer.record { this@drawWithContent.drawContent() }
                             drawLayer(layer)
                         },
                 )
-                Spacer(Modifier.height(Space.xl))
+                if (canChoose) {
+                    Spacer(Modifier.height(Space.l))
+                    TextChoice(text) { text = it }
+                }
+                Spacer(Modifier.height(Space.l))
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
                     SecondaryButton(stringResource(R.string.share_cancel), Modifier.weight(1f), onClick = onDismiss)
                     PrimaryButton(stringResource(R.string.share_action), Modifier.weight(1f), icon = Icons.Rounded.IosShare) {
                         scope.launch {
                             val bitmap = layer.toImageBitmap().asAndroidBitmap()
-                            share(context, dhikr, bitmap)
+                            share(context, shown, bitmap)
                             onDismiss()
                         }
                     }
@@ -137,8 +147,6 @@ fun ShareSheet(dhikr: SessionDhikr, quran: Boolean = false, onDismiss: () -> Uni
         }
     }
 }
-
-private val CARD_RADIUS = 28.dp
 
 /**
  * The card: a 4:5 poster in the look of Today's "Reminder for today". Night glass lit warm from
@@ -152,7 +160,7 @@ fun ShareCard(dhikr: SessionDhikr, modifier: Modifier = Modifier, quran: Boolean
     // A long ayah or dua (Ayat al-Kursi, the end of al-Baqarah) gets a tall story-shaped card, so
     // its words stay a size that can be read instead of shrinking to fit the usual 4:5.
     val long = isLong(dhikr)
-    val arabicShare = if (dhikr.arabic.isBlank()) 0f else
+    val arabicShare = if (dhikr.arabic.isBlank()) 0f else if (dhikr.translation.isBlank()) 1f else
         (dhikr.arabic.length / (dhikr.arabic.length + dhikr.translation.length * 0.75f)).coerceIn(0.40f, 0.62f)
     Box(
         modifier
@@ -160,7 +168,7 @@ fun ShareCard(dhikr: SessionDhikr, modifier: Modifier = Modifier, quran: Boolean
             .background(Brush.verticalGradient(listOf(Color(0xFF1A1726), Color(0xFF110F1B), Color(0xFF0B0A12)))),
     ) {
         // A warm light from the top edge, gone by the middle; a breath of the evening's colour
-        // low in a corner; the glass's fine rim.
+        // low in a corner.
         Canvas(Modifier.fillMaxSize()) {
             drawRect(
                 Brush.radialGradient(
@@ -173,12 +181,6 @@ fun ShareCard(dhikr: SessionDhikr, modifier: Modifier = Modifier, quran: Boolean
                     0f to Auras.evening.glows[0].copy(alpha = 0.18f), 1f to Color.Transparent,
                     center = Offset(size.width, size.height), radius = size.width * 0.9f,
                 ),
-            )
-            val r = CARD_RADIUS.toPx()
-            drawRoundRect(
-                Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.04f))),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(r),
-                style = Stroke(1.dp.toPx()),
             )
         }
 
@@ -211,7 +213,7 @@ fun ShareCard(dhikr: SessionDhikr, modifier: Modifier = Modifier, quran: Boolean
                 val room = maxHeight - gap
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     if (dhikr.arabic.isNotBlank()) {
-                        Box(Modifier.fillMaxWidth().heightIn(max = room * arabicShare), contentAlignment = Alignment.Center) {
+                        Box(Modifier.fillMaxWidth().heightIn(max = if (dhikr.translation.isBlank()) room + gap else room * arabicShare), contentAlignment = Alignment.Center) {
                             BasicText(
                                 dhikr.arabic,
                                 // An ayah is set in the mushaf's own script.
@@ -220,16 +222,21 @@ fun ShareCard(dhikr: SessionDhikr, modifier: Modifier = Modifier, quran: Boolean
                                     fontFamily = if (quran) org.adhkaar.app.ui.theme.UthmanicHafs else Type.arabicReading.fontFamily,
                                 ),
                                 // A short dhikr or ayah fills the card as print would; a long one steps down to fit.
+                                // In proportion with the rest of the card (owner: 46 sp read as shouting): a
+                                // short line a little above the meaning, never a poster headline.
                                 autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = when {
-                                    dhikr.arabic.length <= 45 -> 46.sp
-                                    long -> 30.sp
-                                    else -> 34.sp
-                                }, stepSize = 1.sp),
+                                    dhikr.translation.isBlank() && dhikr.arabic.length <= 45 -> 34.sp
+                                    dhikr.arabic.length <= 45 -> 30.sp
+                                    dhikr.translation.isBlank() -> 30.sp
+                                    long -> 26.sp
+                                    else -> 28.sp
+                                    // The mushaf's face is drawn smaller for its size: a step up to sit level.
+                                }.let { if (quran) (it.value + 3).sp else it }, stepSize = 1.sp),
                             )
                         }
-                        Spacer(Modifier.height(gap))
+                        if (dhikr.translation.isNotBlank()) Spacer(Modifier.height(gap))
                     }
-                    Box(
+                    if (dhikr.translation.isNotBlank()) Box(
                         Modifier.fillMaxWidth().heightIn(max = if (dhikr.arabic.isNotBlank()) room * (1f - arabicShare) else room + gap),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -276,6 +283,51 @@ fun ShareCard(dhikr: SessionDhikr, modifier: Modifier = Modifier, quran: Boolean
                 NurOrb(10.dp, float = false)
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.app_name), style = Type.caption.copy(color = Nur.textTertiary, fontSize = 10.sp))
+            }
+        }
+    }
+}
+
+/** What a card carries: the Arabic and its meaning, or either alone. */
+enum class ShareText { BOTH, ARABIC, ENGLISH }
+
+/** [this] with only what [text] keeps; Arabic alone drops the translation's credit with it. */
+internal fun SessionDhikr.forShare(text: ShareText): SessionDhikr = when (text) {
+    ShareText.BOTH -> this
+    ShareText.ARABIC -> copy(translation = "", reference = reference.substringBeforeLast(" · "))
+    ShareText.ENGLISH -> copy(arabic = "")
+}
+
+/** Arabic and English, Arabic, or English: three glass pills, the chosen one lit. */
+@Composable
+private fun TextChoice(selected: ShareText, onSelect: (ShareText) -> Unit) {
+    val view = androidx.compose.ui.platform.LocalView.current
+    Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+        ShareText.entries.forEach { option ->
+            val on = option == selected
+            val edge by animateColorAsState(if (on) Nur.gold.copy(alpha = 0.8f) else Color.Transparent, label = "textEdge")
+            Box(
+                Modifier
+                    .height(40.dp)
+                    .glass(RoundedCornerShape(50), level = if (on) 2 else 1)
+                    .border(1.dp, edge, RoundedCornerShape(50))
+                    .pressable(scale = 0.95f) {
+                        org.adhkaar.app.ui.components.Haptics.tick(view)
+                        onSelect(option)
+                    }
+                    .padding(horizontal = Space.l),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    stringResource(
+                        when (option) {
+                            ShareText.BOTH -> R.string.share_text_both
+                            ShareText.ARABIC -> R.string.share_text_arabic
+                            ShareText.ENGLISH -> R.string.share_text_english
+                        },
+                    ),
+                    style = Type.label.copy(fontSize = 13.sp, color = if (on) Nur.textPrimary else Nur.textSecondary),
+                )
             }
         }
     }

@@ -81,4 +81,5 @@
     <string name="hijri_month_date_format">%1$d ga %2$s %3$d</string>
 
     <!-- Lockdown overlay, drawn over other apps until the session is completed. -->
+    <string name="event_dhul_hijjah_ten_eve_body">Babu kwanakin da aikin alheri a cikinsu ya fi soyuwa ga Allah fiye da waɗannan goma. Ƙara kabbara, tahlili da tahmidi; idan za ka yi layya, kada ka yanke gashi ko farce daga daren yau. (al-Bukhari 969, Muslim 1977)</string>
 </resources>

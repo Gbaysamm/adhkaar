@@ -154,4 +154,9 @@
     <string name="collection_daily">Àdúà ojoojúmọ́</string>
     <string name="collection_daily_subtitle">Fún àwọn àkókò ọjọ́</string>
     <string name="library_morning_subtitle_until">Lẹ́yìn Suubi, títí di %1$s</string>
+    <string name="session_volume_count">Ka iye pẹ̀lú bọ́tìnnì ohùn</string>
+    <string name="share_text_both">Lárúbáwá &amp; Gẹ̀ẹ́sì</string>
+    <string name="share_text_arabic">Lárúbáwá</string>
+    <string name="share_text_english">Gẹ̀ẹ́sì</string>
+    <string name="share_quran">Kùránì Alápọ̀n-ọ́nlé</string>
 </resources>

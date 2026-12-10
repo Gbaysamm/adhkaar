@@ -27,4 +27,8 @@
     <string name="kit_toast">Ń bọ̀ ní ìṣẹ́jú-àáyá 10. Ṣí ohun èlò mìíràn tàbí ti ojú iboju.</string>
     <string name="kit_missed">Adhkaar tó kọjá</string>
     <string name="kit_missed_expect">Ní ìṣẹ́jú-àáyá 10: káàdì tó ń wá nígbà tí àkókò adhkaar bá tán láìkà, lórí ohun tó ṣí.</string>
+    <string name="kit_quran">Ìránlétí Kùránì</string>
+    <string name="kit_quran_expect">Ní ìṣẹ́jú-àáyá 10: ìránlétí Kùránì òní, kódà bí ẹ bá ti ka ojú-ìwé òní. Títẹ̀ ẹ́ yóò ṣí ibi kíkà sí ojú-ìwé tó kàn.</string>
+    <string name="kit_mulk">Surah al-Mulk lóru</string>
+    <string name="kit_mulk_expect">Ní ìṣẹ́jú-àáyá 10: ìránlétí òru jẹ́jẹ́ fún al-Mulk. Títẹ̀ ẹ́ yóò ṣí ibi kíkà sí al-Mulk.</string>
 </resources>

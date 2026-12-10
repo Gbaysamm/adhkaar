@@ -38,4 +38,10 @@
     <string name="break_confirm_stay">Dúró kí o parí</string>
     <string name="session_end_test">Ìdánwò · Parí ìdánwò</string>
     <string name="break_confirm_hold">Tẹ̀ mọ́lẹ̀ láti dúró fún %1$s</string>
+    <string name="leave_confirm_title">Ṣé ẹ fẹ́ fi adhkaar yín sílẹ̀?</string>
+    <string name="leave_confirm_hold">Tẹ̀ ẹ́ mọ́lẹ̀ láti lọ</string>
+    <string name="skip_title">Ṣé kí ẹ fo ìyókù èyí?</string>
+    <string name="skip_text">Ẹ ti sọ ọ́ ní ìgbà %1$d nínú %2$d. Ó dára jù kí ẹ parí iye rẹ̀, ṣùgbọ́n bí àkókò kò bá tó, ẹ lè tẹ̀síwájú, a ó sì ka adhkaar òní sí èyí tí ó ti parí.</string>
+    <string name="skip_keep">Máa ka iye lọ</string>
+    <string name="skip_confirm">Fo ìyókù</string>
 </resources>

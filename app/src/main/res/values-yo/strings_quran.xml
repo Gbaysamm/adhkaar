@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoruba translation. DRAFT by Claude: must be reviewed by a native Yoruba speaker before release. -->
+<resources>
+    <string name="tab_quran">Kùránì</string>
+    <string name="quran_title">Kùránì</string>
+    <string name="quran_subtitle">Ojú-ìwé kan lójúmọ́, láti inú mushaf.</string>
+    <string name="quran_settings">Ètò kíkà</string>
+    <string name="quran_close">Pa á dé</string>
+    <string name="quran_page_loading">A ń pèsè ojú-ìwé yìí… ẹ tẹ̀ ẹ́ láti tún gbìyànjú bí ẹ kò bá sí lórí íńtánẹ́ẹ̀tì</string>
+    <!-- %1$d = page, %2$d = juz. -->
+    <string name="quran_page_juz">Ojú-ìwé %1$d · Juz %2$d</string>
+    <string name="quran_set_reminder">Ìránlétí ojoojúmọ́</string>
+    <string name="quran_set_reminder_hint">Ìránlétí fún kíkà òní, tí yóò ṣí sí ojú-ìwé yín tó kàn</string>
+    <string name="quran_rem_fixed">Ní àkókò kan pàtó</string>
+    <string name="quran_rem_random">Ní àkókò àìròtẹ́lẹ̀</string>
+    <string name="quran_rem_time">Àkókò</string>
+    <string name="quran_rem_between">Láàrín</string>
+    <string name="quran_rem_between_hint">Àkókò tó yàtọ̀ lójoojúmọ́</string>
+    <string name="quran_set_mulk">Al-Mulk lóru</string>
+    <string name="quran_set_mulk_hint">Ìránlétí láti ka Surah Al-Mulk kí ẹ tó sùn</string>
+    <string name="quran_mulk_after_isha">Lẹ́yìn Iṣai</string>
+    <string name="quran_mulk_set">Ṣètò àkókò</string>
+    <string name="quran_pick_title">Àwọn surah yín</string>
+    <string name="quran_pick_search">Wá surah kan, pẹ̀lú orúkọ tàbí nọ́ńbà</string>
+    <string name="quran_pick_none">Kò tíì sí èyí tí ẹ yàn</string>
+    <string name="quran_pick_all">Gbogbo Kùránì, tàbí ẹ yan díẹ̀</string>
+    <string name="quran_pick_field">Àwọn surah yín</string>
+    <string name="quran_pick_button">Yàn</string>
+    <plurals name="quran_pick_count">
+        <item quantity="one">Surah %1$d · ojú-ìwé %2$d</item>
+        <item quantity="other">Surah %1$d · ojú-ìwé %2$d</item>
+    </plurals>
+    <string name="quran_today_progress">Òní · %1$d nínú ojú-ìwé %2$d</string>
+    <string name="quran_today">Òní</string>
+    <string name="quran_today_left">%1$d sí i ló kù láti kà lónìí</string>
+    <string name="quran_today_done">Kíkà òní ti parí</string>
+    <!-- %1$d = page, %2$s = surah name. -->
+    <string name="quran_page_of">Ojú-ìwé %1$d · %2$s</string>
+    <string name="quran_read_today">Ka ojú-ìwé òní</string>
+    <string name="quran_continue">Tẹ̀síwájú nínú kíkà</string>
+    <string name="quran_pass">Jákèjádò Kùránì</string>
+    <string name="quran_pass_pages">%1$d nínú ojú-ìwé %2$d</string>
+    <string name="quran_pass_finish">Bí ẹ bá ń bá a lọ báyìí, ẹ ó parí ní %1$s</string>
+    <string name="quran_pass_start">Ẹ ka ojú-ìwé kan, ọjọ́ ìparí yóò sì hàn níbí</string>
+    <string name="quran_passes_done">Ẹ ti parí rẹ̀ ní ìgbà %1$d, alhamdulillah</string>
+    <string name="quran_sunnah_kahf">Fún Jímọ̀</string>
+    <string name="quran_sunnah_mulk">Kí ẹ tó sùn</string>
+    <string name="quran_saved_title">Ayah tí ẹ fi pamọ́ · %1$d</string>
+    <string name="quran_surahs">Àwọn surah</string>
+    <string name="quran_juz">Juz</string>
+    <string name="quran_juz_n">Juz %1$d</string>
+    <string name="quran_page_n">Ojú-ìwé %1$d</string>
+    <string name="quran_surah_meta">Ayah %1$d · ojú-ìwé %2$d</string>
+    <string name="quran_save">Fi pamọ́</string>
+    <string name="quran_saved">A ti fi pamọ́</string>
+    <string name="quran_copy">Ṣẹ̀dà</string>
+    <string name="quran_share">Pín</string>
+    <string name="quran_done">Parí</string>
+    <string name="quran_set_daily">Ojú-ìwé lójúmọ́</string>
+    <string name="quran_set_daily_hint">Ó kéré tán ọ̀kan, lójoojúmọ́</string>
+    <string name="quran_set_time">Àkókò lórí ojú-ìwé</string>
+    <string name="quran_set_time_hint">Bí ojú-ìwé ṣe gbọ́dọ̀ pẹ́ tó ní ṣíṣí kí a tó kà á sí èyí tí a ti kà</string>
+    <string name="quran_set_theme">Ojú-ìwé</string>
+    <string name="quran_theme_auto">Aládàáṣe</string>
+    <string name="quran_theme_sepia">Sepia</string>
+    <string name="quran_theme_night">Òru</string>
+    <string name="quran_theme_white">Funfun</string>
+    <string name="quran_set_order">Ọjọ́ kọ̀ọ̀kan yóò ṣí sí</string>
+    <string name="quran_set_order_hint">Ibi tí ẹ dúró sí, tàbí ojú-ìwé àìròtẹ́lẹ̀. Àfojúsùn àwọn surah tí ẹ yàn yóò ṣí sí ojú-ìwé rẹ̀ tó kàn.</string>
+    <string name="quran_order_continue">Ibi tí mo dúró sí</string>
+    <string name="quran_order_chosen">Àwọn surah mi</string>
+    <string name="quran_order_random">Àìròtẹ́lẹ̀</string>
+    <string name="quran_set_sunnah">Àwọn surah ọjọ́ náà</string>
+    <string name="quran_set_sunnah_hint">Lójú ìbẹ̀rẹ̀: al-Kahf ní ọjọ́ Jímọ̀, al-Mulk lóru</string>
+</resources>

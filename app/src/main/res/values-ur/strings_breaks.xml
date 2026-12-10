@@ -40,4 +40,12 @@
     <string name="break_confirm_stay">رکیں اور مکمل کریں</string>
     <string name="session_end_test">ٹیسٹ · ٹیسٹ ختم کریں</string>
     <string name="break_confirm_hold">%1$s روکنے کے لیے دبائے رکھیں</string>
+    <!-- Closing a session the reminder opened (Full screen): asked first, and leaving takes a hold. -->
+    <string name="leave_confirm_title">اذکار چھوڑ کر جانا چاہتے ہیں؟</string>
+    <string name="leave_confirm_hold">جانے کے لیے دبائے رکھیں</string>
+    <!-- The hidden skip: holding the counter on a repeated dhikr. %1$d = said so far, %2$d = its count. -->
+    <string name="skip_title">اس ذکر کا باقی حصہ چھوڑ دیں؟</string>
+    <string name="skip_text">آپ اسے %2$d میں سے %1$d بار پڑھ چکے ہیں۔ گنتی پوری کرنا بہتر ہے، لیکن اگر وقت کم ہو تو آگے بڑھ سکتے ہیں، اور آج کے اذکار پھر بھی مکمل شمار ہوں گے۔</string>
+    <string name="skip_keep">گنتی جاری رکھیں</string>
+    <string name="skip_confirm">باقی چھوڑ دیں</string>
 </resources>

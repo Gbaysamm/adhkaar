@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Urdu translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <!-- Nudges from the habit (HabitNudges): quiet notifications, at most a few a day. -->
+    <!-- Before the adhkaar time ends, with a streak going. %1$d = days in the streak. -->
+    <plurals name="nudge_streak_title">
+        <item quantity="one">اپنا %1$d دن کا تسلسل قائم رکھیں</item>
+        <item quantity="other">اپنا %1$d دن کا تسلسل قائم رکھیں</item>
+    </plurals>
+    <!-- %1$s = when the time ends, e.g. 7:50 PM. -->
+    <string name="nudge_streak_text_morning">آپ کے صبح کے اذکار %1$s تک کھلے ہیں۔ چند منٹ کافی ہیں۔</string>
+    <string name="nudge_streak_text_evening">آپ کے شام کے اذکار %1$s تک کھلے ہیں۔ چند منٹ کافی ہیں۔</string>
+    <string name="nudge_open_morning">آپ کے صبح کے اذکار ابھی کھلے ہیں</string>
+    <string name="nudge_open_evening">آپ کے شام کے اذکار ابھی کھلے ہیں</string>
+    <!-- %1$s = when the time ends. -->
+    <string name="nudge_open_text">%1$s تک۔ چند منٹ کافی ہیں۔</string>
+    <!-- The morning reminder's words after a day slipped. -->
+    <string name="nudge_comeback_one">کل کا دن چھوٹ گیا۔ آج پھر سے شروع کریں: چند منٹ کافی ہیں۔</string>
+    <string name="nudge_comeback_more">کچھ دن ہو گئے۔ نرمی سے واپس آئیں: آج صبح کے اذکار سے شروع کریں۔</string>
+    <!-- %1$d = adhkaar in this morning's (lighter) set, %2$d = about how many minutes. -->
+    <string name="nudge_comeback_short">کچھ دن ہو گئے۔ نرمی سے واپس آئیں: آج صبح %1$d اذکار، تقریباً %2$d منٹ۔</string>
+    <!-- The daily word when days go by with nothing done (HabitNudges.onLapseCheck). Chosen by how
+         long it has been, what slipped (adhkaar, the Qur'an goal, or both) and the streak. -->
+    <!-- A grace day is holding the streak. %1$d = days in the streak. -->
+    <plurals name="lapse_grace_title">
+        <item quantity="one">آپ کا %1$d دن کا تسلسل رعایتی دن پر ہے</item>
+        <item quantity="other">آپ کا %1$d دن کا تسلسل رعایتی دن پر ہے</item>
+    </plurals>
+    <string name="lapse_grace_text">دو دن کچھ نہیں ہوا، اس لیے ایک رعایتی دن آپ کا تسلسل تھامے ہوئے ہے۔ آج کا دن قائم رکھیں تو یہ جاری رہے گا۔</string>
+    <!-- The streak just ended. %1$d = how long it was. -->
+    <plurals name="lapse_ended_title">
+        <item quantity="one">آپ کا %1$d دن کا تسلسل ٹوٹ گیا</item>
+        <item quantity="other">آپ کا %1$d دن کا تسلسل ٹوٹ گیا</item>
+    </plurals>
+    <!-- When a mend was already used in the last 30 days: no promise of one. -->
+    <string name="lapse_ended_text_no_mend">دو خاموش دنوں نے اسے ختم کر دیا۔ نیا تسلسل آج کے اذکار سے شروع ہوتا ہے۔</string>
+    <string name="lapse_ended_text">دو خاموش دنوں نے اسے ختم کر دیا، لیکن اسے بحال کیا جا سکتا ہے: آج اور کل صبح و شام کے اذکار پڑھیں۔</string>
+    <string name="lapse_two_title">اذکار کے بغیر دو دن</string>
+    <string name="lapse_two_text">یہ چپکے سے چھوٹتا ہے، ایک ایک دن کر کے۔ آج ایک ذکر پڑھ لیں اور دن قائم رہے گا۔</string>
+    <string name="lapse_two_text_goal">آپ کے اذکار اور آپ کا قرآن دو دن سے منتظر ہیں۔ آج ایک ذکر یا ایک صفحہ دن کو قائم رکھتا ہے۔</string>
+    <string name="lapse_three_title">اب تین دن ہو گئے</string>
+    <string name="lapse_three_text">اذکار کے بغیر تین دن۔ چھوڑ دینا عادت نہ بننے دیں: آج ایک ذکر پڑھ لیں۔</string>
+    <string name="lapse_three_text_goal">اذکار اور قرآن کے بغیر تین دن۔ چھوڑ دینا عادت نہ بننے دیں: آج ایک ذکر یا ایک صفحہ۔</string>
+    <!-- %1$d = days with nothing done. -->
+    <plurals name="lapse_days_title">
+        <item quantity="one">اذکار کے بغیر %1$d دن</item>
+        <item quantity="other">اذکار کے بغیر %1$d دن</item>
+    </plurals>
+    <string name="lapse_few_text_shield">صبح کے اذکار دن بھر کی ڈھال ہیں، اور اس ڈھال کے بغیر %1$d دن گزر گئے۔ آج صبح اسے واپس تھام لیں۔</string>
+    <string name="lapse_few_text_back">آپ پیچھے رہ رہے ہیں۔ آج چند منٹ، اور آپ پھر راستے پر ہیں۔</string>
+    <string name="lapse_week_title">ایک ہفتے کی دوری</string>
+    <string name="lapse_two_weeks_title">دو ہفتوں کی دوری</string>
+    <string name="lapse_week_text_hadith">”اللہ کو سب سے محبوب عمل وہ ہیں جو سب سے زیادہ پابندی سے کیے جائیں، چاہے تھوڑے ہوں۔“ تھوڑے سے پھر شروع کریں: آج ایک نشست۔</string>
+    <string name="lapse_week_text_sky">آپ کا آسمان %1$d راتوں سے تاریک ہے۔ آج ایک نشست سے ایک ستارہ روشن کریں۔</string>
+    <string name="lapse_long_text">کبھی دیر نہیں ہوتی۔ اللہ فرماتا ہے: ”تم مجھے یاد کرو، میں تمہیں یاد کروں گا۔“ (البقرہ ۲:۱۵۲)</string>
+    <string name="lapse_month_text">جب بھی آپ لوٹیں، دروازہ کھلا ہے۔ آج صبح آیت الکرسی سے شروع کریں؛ اتنا کافی ہے۔</string>
+    <!-- The adhkaar are kept but the Qur'an goal is left. %1$d = days without reading. -->
+    <string name="lapse_quran_two_title">آپ کا قرآن کا ہدف منتظر ہے</string>
+    <string name="lapse_quran_two_text">دو دن سے تلاوت نہیں ہوئی۔ آپ نے اذکار قائم رکھے ہیں؛ آج بس ایک صفحہ شامل کر لیں۔</string>
+    <plurals name="lapse_quran_title">
+        <item quantity="one">قرآن کے ہدف کے بغیر %1$d دن</item>
+        <item quantity="other">قرآن کے ہدف کے بغیر %1$d دن</item>
+    </plurals>
+    <string name="lapse_quran_text_few">آپ کے اذکار قائم ہیں، ماشاءاللہ۔ آپ کا قرآن %1$d دن سے منتظر ہے: آج ایک صفحہ پڑھ لیں۔</string>
+    <string name="lapse_quran_text_week">”قرآن پڑھا کرو، کیونکہ یہ قیامت کے دن اپنے پڑھنے والوں کے لیے سفارشی بن کر آئے گا۔“ (صحیح مسلم ۸۰۴) آج ایک صفحہ۔</string>
+    <!-- Mending a broken streak (Habit.mend): two days in full bring it back. %1$d = the streak lost. -->
+    <plurals name="mend_title">
+        <item quantity="one">اپنا %1$d دن کا تسلسل بحال کریں</item>
+        <item quantity="other">اپنا %1$d دن کا تسلسل بحال کریں</item>
+    </plurals>
+    <string name="mend_text_start">آج اور کل صبح و شام کے اذکار پڑھیں، اور آپ کا تسلسل واپس آ جائے گا۔</string>
+    <string name="mend_text_today_done">آج کا دن پورا قائم رہا۔ کل بھی ایسا ہی کریں اور آپ کا تسلسل واپس آ جائے گا۔</string>
+    <string name="mend_text_yesterday_done">کل کا دن پورا قائم رہا۔ آج بھی پورا قائم رکھیں اور آپ کا تسلسل واپس آ جائے گا۔</string>
+    <!-- On Today, after days that slipped. -->
+    <string name="comeback_title_one">آج پھر سے شروع کریں</string>
+    <string name="comeback_text_one">کل کا دن چھوٹ گیا۔ آج کے اذکار آپ کا تسلسل پھر سے شروع کریں گے۔</string>
+    <string name="comeback_title_more">نرمی سے واپس آئیں</string>
+    <!-- After three or more days away. -->
+    <string name="comeback_title_welcome">خوش آمدید، پھر سے</string>
+    <string name="comeback_text_welcome">پچھلا پورا کرنے کی ضرورت نہیں۔ آج ایک نشست سے شروع کریں۔</string>
+    <string name="comeback_text_welcome_lighter">پچھلا پورا کرنے کی ضرورت نہیں۔ فی الحال آپ کے اذکار ہلکے ہیں، اور پابندی کے ساتھ بڑھتے جائیں گے۔</string>
+    <string name="comeback_hadith">”اتنا عمل اختیار کرو جتنا نبھا سکو؛ اللہ نہیں تھکتا یہاں تک کہ تم تھک جاؤ۔“</string>
+    <string name="comeback_hadith_ref">صحیح بخاری ۴۳</string>
+    <!-- %1$d = days missed in a row. -->
+    <plurals name="comeback_text_more">
+        <item quantity="one">%1$d دن ہو گیا۔ آج ایک نشست سے شروع کریں؛ باقی خود آ جائے گا۔</item>
+        <item quantity="other">%1$d دن ہو گئے۔ آج ایک نشست سے شروع کریں؛ باقی خود آ جائے گا۔</item>
+    </plurals>
+    <!-- On Today before Ramadan (and in its first days) while no goal is set for it. %1$d = days to go. -->
+    <plurals name="ramadan_in">
+        <item quantity="one">رمضان میں %1$d دن</item>
+        <item quantity="other">رمضان میں %1$d دن</item>
+    </plurals>
+    <string name="ramadan_begun">رمضان شروع ہو گیا ہے</string>
+    <string name="ramadan_goal_title">رمضان کے لیے قرآن کا ہدف مقرر کریں</string>
+    <string name="ramadan_goal_text">روزانہ ایک پارہ پڑھنے سے مہینے میں پورا قرآن ختم ہو جاتا ہے۔ وہ چنیں جو آپ نبھا سکیں۔</string>
+</resources>

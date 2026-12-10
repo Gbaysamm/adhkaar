@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hausa translation. DRAFT by Claude: must be reviewed by a native Hausa speaker before release. -->
+<resources>
+    <!-- At the foot of the reader while a page was opened from a list or a search. -->
+    <string name="quran_looking">Ana dubawa · ci gaba da karatu, zai ƙidayu</string>
+    <!-- Shown when two pages in a row were read through while looking up. -->
+    <string name="quran_counted_auto">An ƙidaya shi a matsayin karatunka</string>
+    <string name="quran_counted_undo">Soke</string>
+    <!-- Under the page's ring, when it's tapped. -->
+    <string name="quran_ring_counting">Wannan shafi zai ƙidayu an karanta idan zoben ya cika. Lokacin da aya ke buɗe ba ya ƙidayuwa.</string>
+    <string name="quran_ring_looking">Ka buɗe wannan shafi don duba wani abu, don haka ba a ƙidaya shi ba tukuna. Karanta shafuka biyu a jere gaba ɗaya, za su ƙidayu da kansu.</string>
+    <string name="quran_count_from_here">Ƙirga daga wannan shafi</string>
+    <!-- Under the ring as the mushaf opens, for a few seconds, with the other choice beside it. -->
+    <string name="quran_hint_counting">Ana ƙirga shi a matsayin karatu</string>
+    <string name="quran_hint_looking">Dubawa kawai</string>
+    <string name="quran_hint_to_looking">Dubawa kawai</string>
+    <string name="quran_hint_to_counting">Ƙirga shi</string>
+    <!-- The Qur'an tab. -->
+    <string name="quran_search">Nema</string>
+    <string name="quran_search_hint">Sura, 2:255, shafi, ko kalmomi</string>
+    <string name="quran_search_prompt">Nema a cikin Alƙur\'ani</string>
+    <string name="quran_search_close">Rufe nema</string>
+    <string name="quran_search_clear">Share</string>
+    <string name="quran_search_try">Gwada</string>
+    <string name="quran_search_tips">Nema da sunan sura ko lambarta, aya kamar 2:255, shafi ko juz\'i, ko kalmomi da Larabci ko Turanci.</string>
+    <!-- %1$s = what was searched for. -->
+    <string name="quran_search_none">Ba a samu komai ba don “%1$s”</string>
+    <string name="quran_search_surahs">Surori</string>
+    <string name="quran_search_go">Je zuwa</string>
+    <!-- %1$d = ayahs found. -->
+    <plurals name="quran_search_ayahs">
+        <item quantity="one">Aya %1$d</item>
+        <item quantity="other">Ayoyi %1$d</item>
+    </plurals>
+    <!-- %1$d = the most shown. -->
+    <string name="quran_search_capped">Ana nuna na farko %1$d. Ƙara kalma don taƙaita shi.</string>
+    <!-- An ayah found: %1$s = surah, %2$d:%3$d = surah:ayah, %4$d = page. -->
+    <string name="quran_search_where">%1$s %2$d:%3$d · shafi %4$d</string>
+    <!-- %1$s = surah, %2$d = surah number, %3$d = ayah. -->
+    <string name="quran_search_ayah">%1$s, aya ta %3$d (%2$d:%3$d)</string>
+    <string name="quran_recent">Na baya-bayan nan</string>
+    <!-- Heads the goal part of the page card, before the goal's name. -->
+    <string name="quran_todays_goal">Burin yau</string>
+    <!-- Today's share on the page card. %1$d = read, %2$d = share. -->
+    <plurals name="quran_today_of">
+        <item quantity="one">Shafi %1$d cikin %2$d yau</item>
+        <item quantity="other">Shafuka %1$d cikin %2$d yau</item>
+    </plurals>
+    <string name="quran_goal_complete">An cika buri, alhamdulillah</string>
+    <string name="quran_goal_overdue">Lokacin burin ya wuce</string>
+    <!-- The goal and progress page (the flag). -->
+    <string name="reading_title">Karatunka</string>
+    <string name="reading_subtitle">Burinka, inda ka kai, da lokacin da za a tunatar da kai.</string>
+    <string name="reading_goal">Buri</string>
+    <string name="reading_change_goal">Canza buri</string>
+    <string name="reading_new_goal">Saita sabon buri</string>
+    <string name="reading_reminders">Tunatarwa</string>
+    <string name="reading_history">Buruka na baya</string>
+    <!-- The surah of the moment, on the home page, beside the adhkaar of the moment. -->
+    <string name="home_surah_mulk">Suratul Mulk</string>
+    <string name="home_surah_kahf">Suratul Kahfi</string>
+    <string name="home_surah_mulk_when">Kafin ka yi barci</string>
+    <string name="home_surah_kahf_when">Juma\'a</string>
+    <string name="home_surah_mulk_line">sunnah ce kowane dare</string>
+    <string name="home_surah_kahf_line">haske tsakanin Juma\'a biyu</string>
+    <!-- %1$d = pages in the surah. -->
+    <plurals name="home_surah_pages">
+        <item quantity="one">Shafi %1$d</item>
+        <item quantity="other">Shafuka %1$d</item>
+    </plurals>
+    <!-- Today's Qur'an on the home page. %1$s = the goal, e.g. "3 pages a day". -->
+    <string name="home_quran_overline">Alƙur\'ani · %1$s</string>
+    <!-- %1$s = surah, %2$d = page. -->
+    <string name="home_quran_next">Ci gaba daga %1$s, shafi %2$d</string>
+    <string name="home_quran_more">Ƙara karatu daga %1$s, shafi %2$d</string>
+    <plurals name="reading_history_finished">
+        <item quantity="one">buri da ya cika</item>
+        <item quantity="other">buruka da suka cika</item>
+    </plurals>
+    <plurals name="reading_history_pages">
+        <item quantity="one">shafin da aka karanta dominsu</item>
+        <item quantity="other">shafukan da aka karanta dominsu</item>
+    </plurals>
+    <string name="reading_history_all">Nuna duka %1$s</string>
+    <string name="reading_history_fewer">Nuna kaɗan</string>
+</resources>

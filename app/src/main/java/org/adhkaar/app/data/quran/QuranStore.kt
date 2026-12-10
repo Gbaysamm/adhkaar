@@ -211,6 +211,7 @@ class QuranStore private constructor(context: Context) {
             val next = (logState.value + key).sortedBy { it.substringBefore('|') }.takeLast(8000).toSet()
             prefs.edit().putStringSet(KEY_LOG, next).apply()
             logState.value = next
+            org.adhkaar.app.session.ProgressNotes.onPageRead(appContext, today)
         }
         if (page !in passState.value) {
             val next = passState.value + page

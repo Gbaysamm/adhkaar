@@ -172,4 +172,19 @@
     <string name="widget_tomorrow">Gobe</string>
     <!-- After the countdown: "6:52 left". -->
     <string name="today_now_prayer">Yanzu</string>
+
+    <string name="insights_section_adhkaar">Azkar</string>
+    <string name="insights_section_quran">Alƙur\'ani</string>
+    <!-- Under the number of days in a row with Qur'an read. -->
+    <plurals name="insights_quran_streak">
+        <item quantity="one">Kwanan karatu a jere</item>
+        <item quantity="other">Kwanakin karatu a jere</item>
+    </plurals>
+    <string name="insights_quran_pages_month">Shafuka a wannan wata</string>
+    <string name="insights_quran_30_days">Kwanaki 30 da suka wuce</string>
+    <!-- %1$d = the longest run of reading days. -->
+    <plurals name="insights_quran_best">
+        <item quantity="one">Mafi tsawon jere: kwana %1$d</item>
+        <item quantity="other">Mafi tsawon jere: kwanaki %1$d</item>
+    </plurals>
 </resources>

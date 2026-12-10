@@ -184,6 +184,8 @@ fun AppRoot(
         var quranAyah by rememberSaveable { mutableStateOf<Int?>(null) }
         // Your reading: the goal, the pass, the reminders.
         var showQuranGoal by rememberSaveable { mutableStateOf(false) }
+        // Memorisation: reviews due, what's being learned, the archive.
+        var showHifz by rememberSaveable { mutableStateOf(false) }
         // A Qur'an reminder (the day's reading, al-Mulk) opens the mushaf on its page.
         LaunchedEffect(quranRequest) {
             quranRequest?.let { (page, counting) ->
@@ -197,7 +199,11 @@ fun AppRoot(
         // A shelf Today asked the Adhkaar tab to open (Everyday duas is a list, not a session).
         var shelfRequest by rememberSaveable { mutableStateOf<String?>(null) }
         LaunchedEffect(openCollectionRequest) {
-            if (openCollectionRequest != null) {
+            if (openCollectionRequest == org.adhkaar.app.session.HifzNotes.OPEN) {
+                tab = 2
+                showHifz = true
+                onRequestHandled()
+            } else if (openCollectionRequest != null) {
                 // A reference list (Everyday duas) opens in the Adhkaar tab; the rest are sessions.
                 val list = CollectionsRepository.all(context).firstOrNull { it.id == openCollectionRequest }?.mode == CollectionMode.REFERENCE ||
                     SessionType.fromKey(openCollectionRequest) != null
@@ -211,10 +217,11 @@ fun AppRoot(
             }
         }
         val haze = remember { HazeState() }
-        BackHandler(enabled = showSetup || showPrayerTimes || showGuide || showTestKit || showContact || tab != 0 || openCollection != null || quranPage != null || showQuranGoal) {
+        BackHandler(enabled = showSetup || showPrayerTimes || showGuide || showTestKit || showContact || tab != 0 || openCollection != null || quranPage != null || showQuranGoal || showHifz) {
             when {
                 quranPage != null -> quranPage = null
                 showQuranGoal -> showQuranGoal = false
+                showHifz -> showHifz = false
                 openCollection != null -> openCollection = null
                 showPrayerTimes -> showPrayerTimes = false
                 showGuide -> showGuide = false
@@ -273,6 +280,7 @@ fun AppRoot(
                                 onRead = { page, counting, ayah -> quranCounting = counting; quranAyah = ayah; quranPage = page },
                                 onOpenSettings = { showQuranSettings = true },
                                 onOpenGoal = { showQuranGoal = true },
+                                onOpenHifz = { showHifz = true },
                             )
                             3 -> InsightsScreen()
                             else -> SettingsScreen(onOpenSetup = { showSetup = true }, onOpenPrayerTimes = { showPrayerTimes = true }, onOpenGuide = { showGuide = true }, onOpenContact = { showContact = true }, onOpenTestKit = { showTestKit = true })
@@ -354,6 +362,17 @@ fun AppRoot(
                 exit = slideOutHorizontally(Motion.enter()) { it } + fadeOut(Motion.exit()),
             ) {
                 AuraBackground(Modifier.fillMaxSize()) { org.adhkaar.app.ui.quran.GoalPage(onBack = { showQuranGoal = false }) }
+            }
+
+            // Memorisation, pushed like Your reading.
+            AnimatedVisibility(
+                visible = showHifz,
+                enter = slideInHorizontally(Motion.enter()) { it } + fadeIn(Motion.enter()),
+                exit = slideOutHorizontally(Motion.enter()) { it } + fadeOut(Motion.exit()),
+            ) {
+                AuraBackground(Modifier.fillMaxSize()) {
+                    org.adhkaar.app.ui.quran.HifzPage(onBack = { showHifz = false }, onRead = { page -> quranCounting = false; quranAyah = null; quranPage = page })
+                }
             }
 
             // The mushaf rises over everything, like a collection.

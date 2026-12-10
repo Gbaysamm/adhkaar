@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igbo translation. DRAFT by Claude: must be reviewed by a native Igbo speaker before release. -->
+<resources>
+    <plurals name="nudge_streak_title">
+        <item quantity="one">Debe usoro ụbọchị %1$d gị</item>
+        <item quantity="other">Debe usoro ụbọchị %1$d gị</item>
+    </plurals>
+    <string name="nudge_streak_text_morning">Adhkaar ụtụtụ gị ka mepere ruo %1$s. Nkeji ole na ole ezuola.</string>
+    <string name="nudge_streak_text_evening">Adhkaar mgbede gị ka mepere ruo %1$s. Nkeji ole na ole ezuola.</string>
+    <string name="nudge_open_morning">Adhkaar ụtụtụ gị ka mepere emepe</string>
+    <string name="nudge_open_evening">Adhkaar mgbede gị ka mepere emepe</string>
+    <string name="nudge_open_text">Ruo %1$s. Nkeji ole na ole ezuola.</string>
+    <string name="nudge_comeback_one">Ụnyaahụ gafere. Malite ọzọ taa: nkeji ole na ole ezuola.</string>
+    <string name="nudge_comeback_more">Ụbọchị ole na ole agaala. Jiri nwayọọ lọghachi: malite na adhkaar ụtụtụ a.</string>
+    <string name="nudge_comeback_short">Ụbọchị ole na ole agaala. Jiri nwayọọ lọghachi: adhkaar %1$d n\'ụtụtụ a, ihe dịka nkeji %2$d.</string>
+    <plurals name="lapse_grace_title">
+        <item quantity="one">Usoro ụbọchị %1$d gị nọ n\'ụbọchị amara</item>
+        <item quantity="other">Usoro ụbọchị %1$d gị nọ n\'ụbọchị amara</item>
+    </plurals>
+    <string name="lapse_grace_text">Ọ dịghị ihe e mere ụbọchị abụọ, ya mere ụbọchị amara na-ejide usoro gị. Debe taa, ọ ga-aga n\'ihu.</string>
+    <plurals name="lapse_ended_title">
+        <item quantity="one">Usoro ụbọchị %1$d gị akwụsịla</item>
+        <item quantity="other">Usoro ụbọchị %1$d gị akwụsịla</item>
+    </plurals>
+    <string name="lapse_ended_text_no_mend">Ụbọchị abụọ dị jụụ kwụsịrị ya. Nke ọhụrụ na-amalite na adhkaar taa.</string>
+    <string name="lapse_ended_text">Ụbọchị abụọ dị jụụ kwụsịrị ya, mana a ka nwere ike idozi ya: gụọ adhkaar ụtụtụ na mgbede taa na echi.</string>
+    <string name="lapse_two_title">Ụbọchị abụọ na-enweghị adhkaar gị</string>
+    <string name="lapse_two_text">Ọ na-apụ nwayọọ, otu ụbọchị n\'otu oge. Kwuo otu dhikr taa, a ga-edebe ụbọchị ahụ.</string>
+    <string name="lapse_two_text_goal">Adhkaar gị na Kur\'an gị echerela ụbọchị abụọ. Otu dhikr ma ọ bụ otu peeji taa na-edebe ụbọchị ahụ.</string>
+    <string name="lapse_three_title">Ụbọchị atọ ugbu a</string>
+    <string name="lapse_three_text">Ụbọchị atọ na-enweghị adhkaar gị. Ekwela ka ịhapụ ya ghọọ omume: kwuo otu dhikr taa.</string>
+    <string name="lapse_three_text_goal">Ụbọchị atọ na-enweghị adhkaar gị ma ọ bụ Kur\'an gị. Ekwela ka ịhapụ ya ghọọ omume: otu dhikr ma ọ bụ otu peeji taa.</string>
+    <plurals name="lapse_days_title">
+        <item quantity="one">Ụbọchị %1$d na-enweghị adhkaar gị</item>
+        <item quantity="other">Ụbọchị %1$d na-enweghị adhkaar gị</item>
+    </plurals>
+    <string name="lapse_few_text_shield">Adhkaar ụtụtụ bụ ọta maka ụbọchị, ọ bụkwa ụbọchị %1$d i nweghị ya. Were ya laghachi n\'ụtụtụ a.</string>
+    <string name="lapse_few_text_back">Ị na-adaba azụ. Nkeji ole na ole taa, ị laghachiri n\'ụzọ.</string>
+    <string name="lapse_week_title">Otu izu i nọghị</string>
+    <string name="lapse_two_weeks_title">Izu abụọ i nọghị</string>
+    <string name="lapse_week_text_hadith">\"Omume Allah kacha hụ n\'anya bụ nke a na-eme mgbe niile, ọ bụrụgodị na ọ dị ntakịrị.\" Jiri obere malite ọzọ: otu nnọkọ taa.</string>
+    <string name="lapse_week_text_sky">Mbara igwe gị agbaala ọchịchịrị abalị %1$d. Mụnye otu kpakpando taa site n\'otu nnọkọ.</string>
+    <string name="lapse_long_text">Ọ dịghị mgbe ọ na-adị anya. Allah sịrị: \"Chetanụ M; M ga-echetakwa unu.\" (al-Baqarah 2:152)</string>
+    <string name="lapse_month_text">Mgbe ọ bụla ị lọghachiri, ọnụ ụzọ mepere emepe. Malite na Ayat al-Kursi n\'ụtụtụ a; nke ahụ ezuola.</string>
+    <string name="lapse_quran_two_title">Ebumnuche Kur\'an gị na-eche gị</string>
+    <string name="lapse_quran_two_text">Ụbọchị abụọ na-agụghị. Ị debela adhkaar gị; tinye naanị otu peeji taa.</string>
+    <plurals name="lapse_quran_title">
+        <item quantity="one">Ụbọchị %1$d na-enweghị ebumnuche Kur\'an gị</item>
+        <item quantity="other">Ụbọchị %1$d na-enweghị ebumnuche Kur\'an gị</item>
+    </plurals>
+    <string name="lapse_quran_text_few">E debela adhkaar gị, i mere nke ọma. Kur\'an gị echerela ụbọchị %1$d: gụọ otu peeji taa.</string>
+    <string name="lapse_quran_text_week">\"Gụọnụ Kur\'an, n\'ihi na ọ ga-abịa n\'Ụbọchị Mbilite n\'Ọnwụ dị ka onye na-arịọrọ ndị nwe ya arịrịọ.\" (Muslim 804) Otu peeji taa.</string>
+    <plurals name="mend_title">
+        <item quantity="one">Dozie usoro ụbọchị %1$d gị</item>
+        <item quantity="other">Dozie usoro ụbọchị %1$d gị</item>
+    </plurals>
+    <string name="mend_text_start">Gụọ adhkaar ụtụtụ na mgbede taa na echi, usoro gị ga-alọghachi.</string>
+    <string name="mend_text_today_done">E debela taa n\'uju. Mee otu ihe ahụ echi, usoro gị ga-alọghachi.</string>
+    <string name="mend_text_yesterday_done">E debere ụnyaahụ n\'uju. Debe taa n\'uju, usoro gị ga-alọghachi.</string>
+    <string name="comeback_title_one">Malite ọzọ taa</string>
+    <string name="comeback_text_one">Ụnyaahụ gafere. Adhkaar taa na-amalitegharị usoro gị.</string>
+    <string name="comeback_title_more">Jiri nwayọọ lọghachi</string>
+    <string name="comeback_title_welcome">Nnọọ ọzọ</string>
+    <string name="comeback_text_welcome">Ọ dịghị ihe ị ga-akwụghachi. Malite na otu nnọkọ taa.</string>
+    <string name="comeback_text_welcome_lighter">Ọ dịghị ihe ị ga-akwụghachi. Adhkaar gị dị mfe ugbu a, ha ga-eto ka ị na-edebe ha.</string>
+    <string name="comeback_hadith">“Were ihe ị nwere ike idebe; ike anaghị agwụ Allah ruo mgbe ike gwụrụ unu.”</string>
+    <string name="comeback_hadith_ref">al-Bukhari 43</string>
+    <plurals name="comeback_text_more">
+        <item quantity="one">Ụbọchị %1$d agaala. Malite na otu nnọkọ taa; ndị fọdụrụ ga-eso.</item>
+        <item quantity="other">Ụbọchị %1$d agaala. Malite na otu nnọkọ taa; ndị fọdụrụ ga-eso.</item>
+    </plurals>
+    <plurals name="ramadan_in">
+        <item quantity="one">Ramadan n\'ime ụbọchị %1$d</item>
+        <item quantity="other">Ramadan n\'ime ụbọchị %1$d</item>
+    </plurals>
+    <string name="ramadan_begun">Ramadan amalitela</string>
+    <string name="ramadan_goal_title">Tọọ ebumnuche Kur\'an Ramadan gị</string>
+    <string name="ramadan_goal_text">Otu juz kwa ụbọchị na-agụcha Kur\'an niile n\'ime ọnwa ahụ. Họrọ ihe ị nwere ike idebe.</string>
+</resources>

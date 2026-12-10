@@ -14,4 +14,6 @@
     <string name="moment_title_waking">أذكار الاستيقاظ</string>
     <string name="hero_best_until">الأفضل قبل %1$s</string>
     <string name="hero_best_read_times">الأفضل قراءتها من %1$s حتى %2$s.</string>
+
+    <string name="hero_best_read_until">الأفضل قراءتها قبل %1$s</string>
 </resources>

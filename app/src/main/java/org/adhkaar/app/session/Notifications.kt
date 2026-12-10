@@ -45,6 +45,8 @@ object Notifications {
     const val MISSED_ID = 1006
     const val QURAN_ID = 1007
     const val MULK_ID = 1008
+    /** Not 1009–1012 (HabitNudges, ProgressNotes) or 1014 (HifzNotes). */
+    const val RAMADAN_ID = 1013
     const val EXTRA_OPEN_COLLECTION = "open_collection"
     /** MainActivity: open the Qur'an reader at this page (Int, 1-based). Sent by the Qur'an reminders. */
     const val EXTRA_QURAN_PAGE = "quran_page"
@@ -103,8 +105,8 @@ object Notifications {
             .build())
     }
 
-    fun showCalendar(context: Context, title: String, body: String) {
-        post(context, CALENDAR_ID, NotificationCompat.Builder(context, CHANNEL_GENTLE)
+    fun showCalendar(context: Context, title: String, body: String, id: Int = CALENDAR_ID) {
+        post(context, id, NotificationCompat.Builder(context, CHANNEL_GENTLE)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
@@ -241,6 +243,22 @@ object Notifications {
             .build())
     }
 
+    /** Good news (a milestone, a goal half read or done): in the shade without a sound; opens the app. */
+    fun showProgress(context: Context, id: Int, title: String, text: String) {
+        post(context, id, NotificationCompat.Builder(context, CHANNEL_GENTLE)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setSilent(true)
+            .setAutoCancel(true)
+            .setContentIntent(PendingIntent.getActivity(
+                context, 321, Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            ))
+            .build())
+    }
+
     private fun reminderCard(context: Context, requestCode: Int, kind: ReminderPopup.Kind): PendingIntent =
         PendingIntent.getActivity(
             context, requestCode, org.adhkaar.app.ui.ReminderActivity.intent(context, kind),
@@ -280,7 +298,24 @@ object Notifications {
         if (pending?.collection != null) return context.getString(R.string.notif_collection_text)
         // The morning after a day slipped: start again, kindly.
         HabitNudges.comeback(context, type)?.let { return it }
+        // The pace changed today: say so here, in the reminder, rather than in a note of its own.
+        paceNews(context, type)?.let { return it }
         return context.getString(if (type == SessionType.MORNING) R.string.notif_session_text_morning else R.string.notif_session_text_evening)
+    }
+
+    /** "2 new adhkaar today", "Lighter today", or "the complete adhkaar" reached; null when the set is as it was. */
+    fun paceNews(context: Context, type: SessionType): String? {
+        val pace = org.adhkaar.app.data.PaceStore.get(context)
+        pace.evaluate()
+        val change = pace.change(type)
+        if (change == 0) return null
+        val (size, total) = pace.progress(type)
+        val res = context.resources
+        return when {
+            change > 0 && size >= total -> context.getString(if (type == SessionType.MORNING) R.string.pace_news_complete_morning else R.string.pace_news_complete_evening)
+            change > 0 -> res.getQuantityString(R.plurals.pace_news_grew, change, change, size, total)
+            else -> res.getQuantityString(R.plurals.pace_news_lighter, size, size)
+        }
     }
 
     private fun clock(context: Context, millis: Long): String =

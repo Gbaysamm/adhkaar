@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translation. Draft by Claude; please have a native speaker review before release. -->
+<resources>
+    <string name="quran_looking">تصفّح للبحث · تابع القراءة لتُحسب</string>
+    <string name="quran_counted_auto">حُسبت من قراءتك</string>
+    <string name="quran_counted_undo">تراجع</string>
+    <string name="quran_ring_counting">تُحسب هذه الصفحة مقروءة حين تمتلئ الحلقة. ولا يُحسب الوقت الذي تكون فيه آية مفتوحة.</string>
+    <string name="quran_ring_looking">فتحت هذه الصفحة لتبحث عن شيء، لذا لا تُحسب بعد. اقرأ صفحتين كاملتين متتاليتين فتُحسبان تلقائيًا.</string>
+    <string name="quran_count_from_here">احسب من هذه الصفحة</string>
+    <string name="quran_hint_counting">تُحسب قراءةً</string>
+    <string name="quran_hint_looking">تصفّح فقط</string>
+    <string name="quran_hint_to_looking">تصفّح فقط</string>
+    <string name="quran_hint_to_counting">احسبها</string>
+    <string name="quran_search">بحث</string>
+    <string name="quran_search_hint">سورة، 2:255، صفحة، أو كلمات</string>
+    <string name="quran_search_prompt">ابحث في القرآن</string>
+    <string name="quran_search_close">إغلاق البحث</string>
+    <string name="quran_search_clear">مسح</string>
+    <string name="quran_search_try">جرّب</string>
+    <string name="quran_search_tips">ابحث باسم السورة أو رقمها، أو بآية مثل 2:255، أو بصفحة أو جزء، أو بكلمات بالعربية أو الإنجليزية.</string>
+    <string name="quran_search_none">لا نتائج لـ«%1$s»</string>
+    <string name="quran_search_surahs">السور</string>
+    <string name="quran_search_go">انتقل إلى</string>
+    <plurals name="quran_search_ayahs">
+        <item quantity="zero">%1$d آية</item>
+        <item quantity="one">آية واحدة</item>
+        <item quantity="two">آيتان</item>
+        <item quantity="few">%1$d آيات</item>
+        <item quantity="many">%1$d آيةً</item>
+        <item quantity="other">%1$d آية</item>
+    </plurals>
+    <string name="quran_search_capped">تُعرض النتائج الأولى (%1$d). أضف كلمة لتضييق البحث.</string>
+    <string name="quran_search_where">%1$s %2$d:%3$d · صفحة %4$d</string>
+    <string name="quran_search_ayah">%1$s، الآية %3$d (%2$d:%3$d)</string>
+    <string name="quran_recent">الأخيرة</string>
+    <string name="quran_todays_goal">هدف اليوم</string>
+    <plurals name="quran_today_of">
+        <item quantity="zero">صفحات اليوم: %1$d من %2$d</item>
+        <item quantity="one">صفحات اليوم: %1$d من %2$d</item>
+        <item quantity="two">صفحات اليوم: %1$d من %2$d</item>
+        <item quantity="few">صفحات اليوم: %1$d من %2$d</item>
+        <item quantity="many">صفحات اليوم: %1$d من %2$d</item>
+        <item quantity="other">صفحات اليوم: %1$d من %2$d</item>
+    </plurals>
+    <string name="quran_goal_complete">اكتمل الهدف، والحمد لله</string>
+    <string name="quran_goal_overdue">انقضى وقت الهدف</string>
+    <string name="reading_title">قراءتك</string>
+    <string name="reading_subtitle">هدفك، وما بلغته، ومتى تُذكَّر.</string>
+    <string name="reading_goal">الهدف</string>
+    <string name="reading_change_goal">غيّر الهدف</string>
+    <string name="reading_new_goal">حدّد هدفًا جديدًا</string>
+    <string name="reading_reminders">التذكيرات</string>
+    <string name="reading_history">أهداف سابقة</string>
+    <string name="home_surah_mulk">سورة الملك</string>
+    <string name="home_surah_kahf">سورة الكهف</string>
+    <string name="home_surah_mulk_when">قبل أن تنام</string>
+    <string name="home_surah_kahf_when">الجمعة</string>
+    <string name="home_surah_mulk_line">سنّة كل ليلة</string>
+    <string name="home_surah_kahf_line">نور ما بين الجمعتين</string>
+    <plurals name="home_surah_pages">
+        <item quantity="zero">%1$d صفحة</item>
+        <item quantity="one">صفحة واحدة</item>
+        <item quantity="two">صفحتان</item>
+        <item quantity="few">%1$d صفحات</item>
+        <item quantity="many">%1$d صفحة</item>
+        <item quantity="other">%1$d صفحة</item>
+    </plurals>
+    <string name="home_quran_overline">القرآن · %1$s</string>
+    <string name="home_quran_next">تابع من %1$s، صفحة %2$d</string>
+    <string name="home_quran_more">واصل القراءة من %1$s، صفحة %2$d</string>
+    <plurals name="reading_history_finished">
+        <item quantity="zero">هدف مكتمل</item>
+        <item quantity="one">هدف مكتمل</item>
+        <item quantity="two">هدفان مكتملان</item>
+        <item quantity="few">أهداف مكتملة</item>
+        <item quantity="many">هدفًا مكتملًا</item>
+        <item quantity="other">هدف مكتمل</item>
+    </plurals>
+    <plurals name="reading_history_pages">
+        <item quantity="zero">صفحة قُرئت لها</item>
+        <item quantity="one">صفحة قُرئت لها</item>
+        <item quantity="two">صفحتان قُرئتا لها</item>
+        <item quantity="few">صفحات قُرئت لها</item>
+        <item quantity="many">صفحةً قُرئت لها</item>
+        <item quantity="other">صفحة قُرئت لها</item>
+    </plurals>
+    <string name="reading_history_all">عرض الكل (%1$s)</string>
+    <string name="reading_history_fewer">عرض أقل</string>
+</resources>

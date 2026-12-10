@@ -27,4 +27,8 @@
     <string name="kit_toast">Ọ na-abịa na sekọnd 10. Mepee ngwa ọzọ ma ọ bụ kpọchie ihuenyo.</string>
     <string name="kit_missed">Adhkaar gafere</string>
     <string name="kit_missed_expect">Na sekọnd 10: kaadị na-abịa mgbe oge adhkaar gwụrụ na a gụghị ha, n’elu ihe mepere emepe.</string>
+    <string name="kit_quran">Ncheta Kur\'an</string>
+    <string name="kit_quran_expect">Na sekọnd 10: ncheta Kur\'an taa, ọbụna ma a gụchaala peeji taa. Ịpị ya na-emepe ọgụgụ na peeji na-esote.</string>
+    <string name="kit_mulk">Surah al-Mulk n\'abalị</string>
+    <string name="kit_mulk_expect">Na sekọnd 10: ncheta abalị dị jụụ maka al-Mulk. Ịpị ya na-emepe ọgụgụ na al-Mulk.</string>
 </resources>

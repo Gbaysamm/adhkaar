@@ -19,6 +19,7 @@
     <string name="session_transliteration">Transliteration</string>
     <string name="session_translation">Translation</string>
     <string name="session_auto_advance">Auto-advance</string>
+    <string name="session_volume_count">Count with volume keys</string>
     <string name="session_auto_play_recitation">Auto-play recitation</string>
     <string name="session_haptics">Haptics</string>
     <!-- Pill on a dhikr card once it has been said the required number of times -->
@@ -177,6 +178,10 @@
     <string name="share_style_midnight">Midnight</string>
     <string name="share_style_dawn">Dawn</string>
     <string name="share_style_parchment">Parchment</string>
+    <!-- What a shared card carries. -->
+    <string name="share_text_both">Arabic &amp; English</string>
+    <string name="share_text_arabic">Arabic</string>
+    <string name="share_text_english">English</string>
     <!-- On a shared ayah card, under its name. -->
     <string name="share_quran">The Noble Qur\'an</string>
     <string name="library_done_today">Done today</string>

@@ -16,10 +16,70 @@
     <!-- The morning reminder's words after a day slipped. -->
     <string name="nudge_comeback_one">Yesterday slipped. Start again today: a few minutes is enough.</string>
     <string name="nudge_comeback_more">It has been a few days. Come back gently: start with this morning\'s adhkaar.</string>
+    <!-- %1$d = adhkaar in this morning's (lighter) set, %2$d = about how many minutes. -->
+    <string name="nudge_comeback_short">It has been a few days. Come back gently: %1$d adhkaar this morning, about %2$d min.</string>
+    <!-- The daily word when days go by with nothing done (HabitNudges.onLapseCheck). Chosen by how
+         long it has been, what slipped (adhkaar, the Qur'an goal, or both) and the streak. -->
+    <!-- A grace day is holding the streak. %1$d = days in the streak. -->
+    <plurals name="lapse_grace_title">
+        <item quantity="one">Your %1$d-day streak is on a grace day</item>
+        <item quantity="other">Your %1$d-day streak is on a grace day</item>
+    </plurals>
+    <string name="lapse_grace_text">Nothing was done for two days, so a grace day is holding your streak. Keep today and it carries on.</string>
+    <!-- The streak just ended. %1$d = how long it was. -->
+    <plurals name="lapse_ended_title">
+        <item quantity="one">Your %1$d-day streak ended</item>
+        <item quantity="other">Your %1$d-day streak ended</item>
+    </plurals>
+    <!-- When a mend was already used in the last 30 days: no promise of one. -->
+    <string name="lapse_ended_text_no_mend">Two quiet days ended it. A new one begins with today\'s adhkaar.</string>
+    <string name="lapse_ended_text">Two quiet days ended it, but it can be mended: read the morning and evening adhkaar today and tomorrow.</string>
+    <string name="lapse_two_title">Two days without your adhkaar</string>
+    <string name="lapse_two_text">It slips quietly, a day at a time. Say one dhikr today and the day is kept.</string>
+    <string name="lapse_two_text_goal">Your adhkaar and your Qur\'an have waited two days. One dhikr or one page today keeps the day.</string>
+    <string name="lapse_three_title">Three days now</string>
+    <string name="lapse_three_text">Three days without your adhkaar. Don\'t let leaving become the habit: say one dhikr today.</string>
+    <string name="lapse_three_text_goal">Three days without your adhkaar or your Qur\'an. Don\'t let leaving become the habit: one dhikr or one page today.</string>
+    <!-- %1$d = days with nothing done. -->
+    <plurals name="lapse_days_title">
+        <item quantity="one">%1$d day without your adhkaar</item>
+        <item quantity="other">%1$d days without your adhkaar</item>
+    </plurals>
+    <string name="lapse_few_text_shield">The morning adhkaar are a shield for the day, and it has been %1$d days without it. Take it back this morning.</string>
+    <string name="lapse_few_text_back">You\'ve been slipping. A few minutes today and you\'re back on track.</string>
+    <string name="lapse_week_title">A week away</string>
+    <string name="lapse_two_weeks_title">Two weeks away</string>
+    <string name="lapse_week_text_hadith">\"The most beloved deeds to Allah are the most consistent, even if small.\" Begin again small: one session today.</string>
+    <string name="lapse_week_text_sky">Your sky has been dark for %1$d nights. Light a star today with one session.</string>
+    <string name="lapse_long_text">It\'s never too late. Allah says: \"Remember Me; I will remember you.\" (al-Baqarah 2:152)</string>
+    <string name="lapse_month_text">Whenever you return, the door is open. Begin with Ayat al-Kursi this morning; that is enough.</string>
+    <!-- The adhkaar are kept but the Qur'an goal is left. %1$d = days without reading. -->
+    <string name="lapse_quran_two_title">Your Qur\'an goal is waiting</string>
+    <string name="lapse_quran_two_text">Two days without reading. You\'ve kept your adhkaar; add a single page today.</string>
+    <plurals name="lapse_quran_title">
+        <item quantity="one">%1$d day without your Qur\'an goal</item>
+        <item quantity="other">%1$d days without your Qur\'an goal</item>
+    </plurals>
+    <string name="lapse_quran_text_few">Your adhkaar are kept, well done. Your Qur\'an has waited %1$d days: read a page today.</string>
+    <string name="lapse_quran_text_week">\"Read the Qur\'an, for it will come on the Day of Resurrection as an intercessor for its companions.\" (Muslim 804) A page today.</string>
+    <!-- Mending a broken streak (Habit.mend): two days in full bring it back. %1$d = the streak lost. -->
+    <plurals name="mend_title">
+        <item quantity="one">Mend your %1$d-day streak</item>
+        <item quantity="other">Mend your %1$d-day streak</item>
+    </plurals>
+    <string name="mend_text_start">Read the morning and evening adhkaar today and tomorrow, and your streak comes back.</string>
+    <string name="mend_text_today_done">Today is kept in full. Do the same tomorrow and your streak comes back.</string>
+    <string name="mend_text_yesterday_done">Yesterday was kept in full. Keep today in full and your streak comes back.</string>
     <!-- On Today, after days that slipped. -->
     <string name="comeback_title_one">Start again today</string>
     <string name="comeback_text_one">Yesterday slipped. Today\'s adhkaar begin your streak again.</string>
     <string name="comeback_title_more">Come back gently</string>
+    <!-- After three or more days away. -->
+    <string name="comeback_title_welcome">Welcome back</string>
+    <string name="comeback_text_welcome">No catching up. Begin with one session today.</string>
+    <string name="comeback_text_welcome_lighter">No catching up. Your adhkaar are lighter for now and grow as you keep them.</string>
+    <string name="comeback_hadith">“Take on what you can keep; Allah does not tire until you do.”</string>
+    <string name="comeback_hadith_ref">al-Bukhari 43</string>
     <!-- %1$d = days missed in a row. -->
     <plurals name="comeback_text_more">
         <item quantity="one">It has been %1$d day. Begin with one session today; the rest will follow.</item>

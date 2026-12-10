@@ -18,6 +18,9 @@ import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.rounded.IosShare
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.text.style.TextDirection
@@ -137,6 +140,11 @@ fun QuranReader(
     val page = curl.current + 1
     var chrome by rememberSaveable { mutableStateOf(true) }
     var selected by rememberSaveable { mutableStateOf<Int?>(null) }
+    // After a screenshot's Share: the next ayah tapped opens straight to its card, since a page
+    // holds many ayahs and only the reader knows which one they meant.
+    var picking by remember { mutableStateOf(org.adhkaar.app.ui.share.ScreenshotPreview.picking) }
+    var shareNow by remember { mutableStateOf(false) }
+    val shots = org.adhkaar.app.ui.share.rememberScreenshots()
     var flash by remember { mutableStateOf(focusAyah) }
     LaunchedEffect(Unit) {
         if (flash != null) {
@@ -153,7 +161,7 @@ fun QuranReader(
     var pausing by rememberSaveable { mutableStateOf(false) }
     // Held by Lockdown, back asks how long to pause instead of leaving.
     val leave = { if (locked()) pausing = true else onClose() }
-    BackHandler { if (selected != null) selected = null else leave() }
+    BackHandler { if (selected != null) selected = null else if (picking) picking = false else leave() }
     KeepScreenOn()
 
     // Full-screen reading: the bars step aside a few seconds after they appear, and the phone's
@@ -282,8 +290,14 @@ fun QuranReader(
         // Turned like paper: right to left, as in a printed mushaf.
         CurlPager(
             curl, mushaf, layouts, colors, selected ?: flash,
-            onAyah = { selected = it },
-            onBackground = { chrome = !chrome },
+            onAyah = {
+                if (picking) {
+                    picking = false
+                    shareNow = true
+                }
+                selected = it
+            },
+            onBackground = { if (picking) picking = false else chrome = !chrome },
             onTurnStart = { chrome = false },
             // Inset by the phone's bars even while they're hidden, so the page never jumps.
             pageModifier = Modifier.windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
@@ -434,9 +448,51 @@ fun QuranReader(
                 )
             }
         }
+
+        // The first time: ayahs can be tapped.
+        val (ayahTip, hideAyahTip) = org.adhkaar.app.ui.components.rememberTip(org.adhkaar.app.ui.components.Tips.AYAH_TAP, ready = !picking)
+        org.adhkaar.app.ui.components.TipBubble(
+            stringResource(R.string.tip_ayah_tap), ayahTip && !picking,
+            Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility).padding(bottom = 14.dp),
+            arrow = org.adhkaar.app.ui.components.TipArrow.NONE, onDismiss = hideAyahTip,
+        )
+
+        // A screenshot of the page: offer a clean card of one of its ayahs instead.
+        org.adhkaar.app.ui.share.ScreenshotNudge(
+            shots = if (selected == null && !picking) shots else 0,
+            subject = stringResource(R.string.shot_subject_ayah),
+            modifier = Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility).padding(top = 60.dp),
+        ) {
+            chrome = false
+            picking = true
+        }
+        // Which ayah: asked plainly, at the foot of the page, until one is tapped (or let go).
+        AnimatedVisibility(
+            picking,
+            enter = fadeIn() + androidx.compose.animation.slideInVertically { it / 2 },
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility).padding(bottom = Space.xl),
+        ) {
+            val pulse by androidx.compose.animation.core.rememberInfiniteTransition(label = "pick").animateFloat(
+                0.55f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900), androidx.compose.animation.core.RepeatMode.Reverse), label = "pickPulse",
+            )
+            Row(
+                Modifier.background(colors.ink, RoundedCornerShape(50)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.TouchApp, null, tint = colors.paper, modifier = Modifier.size(16.dp).graphicsLayer { alpha = pulse })
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.shot_pick), style = Type.caption.copy(color = colors.paper, fontSize = 13.sp))
+                Spacer(Modifier.width(6.dp))
+                Icon(
+                    Icons.Rounded.Close, stringResource(R.string.quran_done), tint = colors.paper.copy(alpha = 0.7f),
+                    modifier = Modifier.clip(RoundedCornerShape(50)).pressable { picking = false }.padding(8.dp).size(16.dp),
+                )
+            }
+        }
     }
 
-    selected?.let { ayah -> AyahSheet(ayah, onDismiss = { selected = null }) }
+    selected?.let { ayah -> AyahSheet(ayah, startSharing = shareNow, onDismiss = { selected = null; shareNow = false }) }
     if (pausing) PauseDialog(breakOptions(), onDismiss = { pausing = false }) { minutes ->
         pausing = false
         onBreak?.invoke(minutes)
@@ -558,7 +614,7 @@ private fun TimerNote(counting: Boolean, colors: PageColors, onCount: () -> Unit
  * the same width.
  */
 @Composable
-private fun AyahSheet(ayah: Int, onDismiss: () -> Unit) {
+private fun AyahSheet(ayah: Int, startSharing: Boolean = false, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val mushaf = remember { Mushaf.get(context) }
     val meanings = remember { Meanings.get(context) }
@@ -568,7 +624,7 @@ private fun AyahSheet(ayah: Int, onDismiss: () -> Unit) {
     val meaning = remember(ayah) { meanings.of(ayah) }
     val arabic = mushaf.ayahs[ayah].joinToString(" ")
     val accent = LocalAura.current.accent
-    var sharing by remember { mutableStateOf(false) }
+    var sharing by remember { mutableStateOf(startSharing) }
     GlassDialog("${Quran.latinNames[surah - 1]} · $surah:$number", onDismiss) {
         Column(Modifier.fillMaxWidth().heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {

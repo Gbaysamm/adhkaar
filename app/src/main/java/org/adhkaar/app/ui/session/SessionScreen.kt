@@ -1,5 +1,7 @@
 package org.adhkaar.app.ui.session
 
+import org.adhkaar.app.ui.components.digits
+import org.adhkaar.app.ui.components.appLocale
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
@@ -86,6 +88,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.material.icons.rounded.FitnessCenter
+import androidx.compose.material.icons.rounded.Balance
+import androidx.compose.material.icons.rounded.Air
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.togetherWith
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -139,13 +150,37 @@ fun SessionScreen(type: SessionType, onFinish: () -> Unit) {
     val state = remember { SessionState.get(context) }
     val settings by SettingsStore.get(context).flow.collectAsState()
     val pending by state.pendingFlow.collectAsState()
-    // The user's own duas for this session come last, after the adhkaar of the Sunnah.
-    val items = remember(type) { AdhkaarRepository.forSession(context, type) + UserDuaStore.get(context).forSession(type) }
+    // Today's set at the user's pace (the complete adhkaar unless it has grown lighter, see
+    // PaceStore), then the user's own duas. The rest can be read after, from the completion.
+    val pace = remember { org.adhkaar.app.data.PaceStore.get(context) }
+    val items = remember(type) { pace.sessionItems(type) }
+    val rest = remember(type, items) {
+        org.adhkaar.app.data.Pace.rest(AdhkaarRepository.forSession(context, type), items) {
+            org.adhkaar.app.data.Pacing.minMillisPerCount(it.arabic, it.translation) * it.count
+        }
+    }
+    // The rest after the set, read in batches of [REST_BATCH]: rest[restStart until restEnd] is on screen.
+    var restStart by rememberSaveable(type) { mutableIntStateOf(0) }
+    var restEnd by rememberSaveable(type) { mutableIntStateOf(0) }
+    // After every session: the person's own word on it. Only noted here; after a few days the
+    // answers (with sessions left halfway or missed) make a suggestion (see Behaviour.verdict).
+    val ask = state.pending?.test != true
+    val sessionDate = state.pending?.takeIf { it.type == type }?.date ?: LocalDate.now()
+    val behaviour = remember { org.adhkaar.app.data.BehaviourStore.get(context) }
+    val onFeel: (org.adhkaar.app.data.Feel) -> Unit = { feel -> behaviour.update(type, sessionDate) { it.copy(feel = feel) } }
 
     // Only when this screen first shows the session: recreated after the process was killed, a
     // session finished meanwhile stays finished (its completion is shown again) rather than restarting.
     var begun by rememberSaveable(type) { mutableStateOf(false) }
     LaunchedEffect(type) {
+        if (!begun) {
+            // Opened by the reminder when it started this session (it fixes a closing time); by hand otherwise.
+            val waiting = state.pending?.takeIf { it.type == type && it.collection == null }
+            if (waiting?.test != true) {
+                val byReminder = waiting?.closesAtMillis != null
+                behaviour.update(type, waiting?.date ?: LocalDate.now()) { if (it.fromReminder == null) it.copy(fromReminder = byReminder) else it }
+            }
+        }
         if (!begun && state.pending?.type != type) state.start(type, LocalDate.now(), System.currentTimeMillis(), enforced = false)
         begun = true
     }
@@ -153,13 +188,72 @@ fun SessionScreen(type: SessionType, onFinish: () -> Unit) {
     // Breaks belong to a session the alarm started; one opened by hand can simply be closed.
     val enforced = pending?.takeIf { it.enforced }
     val morning = type == SessionType.MORNING
+    // After the set: more of the adhkaar, a few at a time, the quickest first, open to leave at any point.
+    if (restEnd > restStart) {
+        val batch = rest.subList(restStart, restEnd)
+        val began = rememberSaveable(type) { System.currentTimeMillis() }
+        DhikrSession(
+            key = "${type.key}_rest_$restStart",
+            overline = stringResource(R.string.rest_overline),
+            items = batch,
+            initialProgress = emptyMap(),
+            onProgress = { progress -> pace.recordExtra(type, sessionDate, restStart + batch.count { (progress[it.id] ?: 0) >= it.count }) },
+            initialPage = -1,
+            onPage = {},
+            showClose = true,
+            closeConfirmTitle = null,
+            bottomControls = null,
+            onComplete = {
+                Summary(
+                    adhkaar = items.size + restEnd,
+                    minutes = ((System.currentTimeMillis() - began) / 60_000L).toInt().coerceAtLeast(1),
+                    streak = org.adhkaar.app.data.Habit.of(context).streak,
+                )
+            },
+            // More left: offer the next few before the completion.
+            afterSet = if (restEnd < rest.size) {
+                { done, proceed ->
+                    val left = rest.subList(restEnd, rest.size)
+                    AfterSetDialog(
+                        type, done, question = false, onFeel = {},
+                        next = left.take(REST_BATCH), all = left,
+                        onNext = { restStart = restEnd; restEnd = minOf(rest.size, restEnd + REST_BATCH) },
+                        onAll = { restStart = restEnd; restEnd = rest.size },
+                        onDone = proceed,
+                    )
+                }
+            } else null,
+            completion = { summary -> CompletionView(type, summary, onDone = onFinish) },
+            onFinish = onFinish,
+        )
+        return
+    }
     DhikrSession(
         key = type.key,
         overline = stringResource(if (morning) R.string.session_overline_morning else R.string.session_overline_evening),
         items = items,
         // Only this session's own counts: kept counts of another day or session are never carried in.
         initialProgress = if (state.pending?.let { it.type == type && it.collection == null } == true) state.progress() else emptyMap(),
-        onProgress = { state.saveProgress(it) },
+        onSkip = { id -> if (state.pending?.test != true) behaviour.update(type, sessionDate) { it.copy(skipped = it.skipped + id) } },
+        onProgress = { progress ->
+            state.saveProgress(progress)
+            pace.recordDone(type, sessionDate, items.count { (progress[it.id] ?: 0) >= it.count })
+            if (state.pending?.test != true) {
+                behaviour.update(type, sessionDate) { r ->
+                    r.copy(
+                        startMinute = r.startMinute ?: minuteNow(),
+                        done = items.count { (progress[it.id] ?: 0) >= it.count },
+                        total = items.size,
+                        stoppedAt = items.firstOrNull { (progress[it.id] ?: 0) < it.count }?.id,
+                    )
+                }
+            }
+            // One dhikr said in full makes it a session read in part: it keeps the day once its time ends.
+            val p = state.pending
+            if (p != null && p.type == type && p.collection == null && !p.test && items.any { (progress[it.id] ?: 0) >= it.count }) {
+                state.markPartial(type, p.date)
+            }
+        },
         // The page kept belongs to the pending session; one about to be started opens as usual.
         initialPage = if (state.pending?.type == type) state.page() else -1,
         onPage = { state.savePage(it) },
@@ -190,6 +284,9 @@ fun SessionScreen(type: SessionType, onFinish: () -> Unit) {
         },
         onComplete = {
             val started = state.pending?.startedAtMillis ?: System.currentTimeMillis()
+            state.pending?.takeIf { !it.test }?.let { p ->
+                behaviour.update(type, sessionDate) { it.copy(endMinute = minuteNow(), breaks = p.breaks, stoppedAt = null) }
+            }
             SessionLauncher.complete(context, type)
             Summary(
                 adhkaar = items.size,
@@ -197,6 +294,19 @@ fun SessionScreen(type: SessionType, onFinish: () -> Unit) {
                 streak = org.adhkaar.app.data.Habit.of(context).streak,
             )
         },
+        // Before the completion: how it was, and whether to read a few more.
+        afterSet = if (ask || rest.isNotEmpty()) {
+            { done, proceed ->
+                AfterSetDialog(
+                    type, done, question = ask,
+                    onFeel = onFeel,
+                    next = rest.take(REST_BATCH), all = rest,
+                    onNext = { restStart = 0; restEnd = minOf(rest.size, REST_BATCH) },
+                    onAll = { restStart = 0; restEnd = rest.size },
+                    onDone = proceed,
+                )
+            }
+        } else null,
         completion = { summary -> CompletionView(type, summary, onDone = onFinish) },
         onFinish = onFinish,
     )
@@ -230,6 +340,9 @@ fun DhikrSession(
     onFinish: () -> Unit,
     holdToLeave: Boolean = false,
     streak: () -> Int = { 0 },
+    onSkip: (String) -> Unit = {},
+    /** Shown over the finished session before [completion]; it calls proceed to go on. */
+    afterSet: (@Composable (summary: Summary, proceed: () -> Unit) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -302,7 +415,9 @@ fun DhikrSession(
         counts[d.id] = c + 1
         onProgress(counts.toMap())
         if (c + 1 < d.count) {
-            Haptics.tap(view)
+            // Felt without looking: a firm click at each 33 of a long count (every 25 of a hundred),
+            // a light one for the rest.
+            if (countMarker(c + 1, d.count)) Haptics.confirm(view) else Haptics.tap(view)
             return
         }
         val next = nextIncomplete(index)
@@ -315,6 +430,15 @@ fun DhikrSession(
             if (settings.autoAdvance) scope.launch { delay(450); pager.animateScrollToPage(next, animationSpec = Motion.enter()) }
         }
     }
+
+    // Eyes-free: the volume keys count one while a session is open and counting (Settings).
+    val tapNow by androidx.compose.runtime.rememberUpdatedState { tap(pager.currentPage) }
+    val keysOn = settings.volumeKeysCount && summary == null
+    androidx.compose.runtime.DisposableEffect(keysOn) {
+        CountKeys.active = keysOn
+        onDispose { CountKeys.active = false }
+    }
+    LaunchedEffect(Unit) { CountKeys.presses.collect { tapNow() } }
 
     // Leaving part-way loses the counts, so ask first; with nothing counted or all said, just close.
     val remaining = items.count { !isDone(it) }
@@ -358,6 +482,7 @@ fun DhikrSession(
                 Spacer(Modifier.height(Space.s))
                 QuietButton(stringResource(R.string.skip_confirm)) {
                     skipping = null
+                    onSkip(d.id)
                     hasTapped = true
                     counts[d.id] = d.count
                     onProgress(counts.toMap())
@@ -413,6 +538,8 @@ fun DhikrSession(
                     favorite = items[page].id in favorites,
                     onToggleFavorite = { state.toggleFavorite(items[page].id) },
                     modifier = Modifier.pageEffect(pager, page),
+                    // The second dhikr, the first time: say that any can be shared as a card.
+                    shareTip = page >= 1 && page == pager.currentPage && summary == null,
                     onTap = { tap(page) },
                 )
             }
@@ -420,6 +547,11 @@ fun DhikrSession(
                 Modifier.fillMaxWidth().padding(top = Space.xl, bottom = Space.l),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                // Part-way through a repeated dhikr, the first time: holding the circle moves on.
+                val holdReady = current.count > 1 && currentCount in 1 until current.count && summary == null
+                val (holdTip, hideHoldTip) = org.adhkaar.app.ui.components.rememberTip(org.adhkaar.app.ui.components.Tips.HOLD_TO_SKIP, holdReady, after = org.adhkaar.app.ui.components.Tips.SHARE_CARD)
+                Box(contentAlignment = Alignment.TopCenter) {
+                if (holdReady || holdTip) org.adhkaar.app.ui.components.TipAbove(stringResource(R.string.tip_hold_skip), holdTip, hideHoldTip)
                 OrbWithRecitation(
                     audioId = current.audioId.takeIf { AudioLibrary.has(context, it) },
                 ) {
@@ -438,6 +570,7 @@ fun DhikrSession(
                         onTap = { tap(pager.currentPage) },
                     )
                 }
+                }
                 // Fixed-height hint slot so the counter never shifts between pages. The gentle
                 // word after a too-early tap takes the same place, over the first-time hint.
                 Box(Modifier.padding(top = Space.m).height(20.dp), contentAlignment = Alignment.Center) {
@@ -449,7 +582,20 @@ fun DhikrSession(
             }
         }
 
-        AnimatedVisibility(visible = summary != null, enter = fadeIn(tween(600)), exit = fadeOut()) {
+        // A screenshot of a dhikr offers the clean card for it instead.
+        val shots = org.adhkaar.app.ui.share.rememberScreenshots()
+        var sharingShot by remember { mutableStateOf<SessionDhikr?>(null) }
+        org.adhkaar.app.ui.share.ScreenshotNudge(
+            shots = if (summary == null) shots else 0,
+            subject = stringResource(R.string.shot_subject_dhikr),
+            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 56.dp),
+        ) { sharingShot = items[pager.currentPage] }
+        sharingShot?.let { ShareSheet(it, onDismiss = { sharingShot = null }) }
+
+        var proceeded by rememberSaveable(key) { mutableStateOf(false) }
+        val gate = summary != null && afterSet != null && !proceeded
+        if (gate) summary?.let { done -> afterSet?.invoke(done) { proceeded = true } }
+        AnimatedVisibility(visible = summary != null && !gate, enter = fadeIn(tween(600)), exit = fadeOut()) {
             summary?.let { completion(it) }
         }
     }
@@ -771,6 +917,8 @@ private fun TopBar(
                     Spacer(Modifier.height(Space.m))
                     GlassSwitchRow(stringResource(R.string.session_auto_advance), settings.autoAdvance) { v -> onChange { it.copy(autoAdvance = v) } }
                     Spacer(Modifier.height(Space.m))
+                    GlassSwitchRow(stringResource(R.string.session_volume_count), settings.volumeKeysCount) { v -> onChange { it.copy(volumeKeysCount = v) } }
+                    Spacer(Modifier.height(Space.m))
                     GlassSwitchRow(stringResource(R.string.session_auto_play_recitation), settings.autoPlayRecitation) { v -> onChange { it.copy(autoPlayRecitation = v) } }
                     Spacer(Modifier.height(Space.m))
                     GlassSwitchRow(stringResource(R.string.session_haptics), settings.haptics) { v -> onChange { it.copy(haptics = v) } }
@@ -788,6 +936,7 @@ private fun DhikrPanel(
     favorite: Boolean,
     onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
+    shareTip: Boolean = false,
     onTap: () -> Unit,
 ) {
     val showTransliteration = settings.showTransliteration
@@ -826,7 +975,9 @@ private fun DhikrPanel(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            if (showTransliteration || showTranslation) {
+            // In Arabic there is no meaning to show (the words are the meaning): it is left empty.
+            val meaning = showTranslation && dhikr.arabic.isNotBlank() && dhikr.translation.isNotBlank()
+            if (showTransliteration || meaning) {
                 Spacer(Modifier.height(Space.xl))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.08f)))
             }
@@ -837,7 +988,7 @@ private fun DhikrPanel(
                     textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
                 )
             }
-            if (showTranslation && dhikr.arabic.isNotBlank()) {
+            if (meaning) {
                 Spacer(Modifier.height(Space.m))
                 Text(withHonorifics(dhikr.translation), style = Type.bodyL, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
@@ -864,6 +1015,12 @@ private fun DhikrPanel(
         }
         FavoriteButton(favorite, Modifier.align(Alignment.TopEnd).padding(Space.s), onToggleFavorite)
         ShareButton(Modifier.align(Alignment.TopStart).padding(Space.s)) { sharing = true }
+        val (tipOn, hideTip) = org.adhkaar.app.ui.components.rememberTip(org.adhkaar.app.ui.components.Tips.SHARE_CARD, shareTip)
+        org.adhkaar.app.ui.components.TipBubble(
+            stringResource(R.string.tip_share_card), tipOn,
+            Modifier.align(Alignment.TopStart).padding(start = Space.s, top = 54.dp),
+            arrowAt = Alignment.Start, arrowInset = 22.dp, onDismiss = hideTip,
+        )
         if (sharing) ShareSheet(dhikr, onDismiss = { sharing = false })
         // Fade at the bottom while there is more to read.
         val fade by animateFloatAsState(if (scroll.canScrollForward) 1f else 0f, tween(250), label = "fade")
@@ -924,9 +1081,229 @@ internal fun CompletionView(type: SessionType, summary: Summary, onDone: () -> U
     )
 }
 
+/** How many of the rest are offered at a time. */
+private const val REST_BATCH = 3
+
+/**
+ * Over the finished set, before the completion. A lit moment for the set just done; then, after
+ * every session, how it felt (three tiles); then, when adhkaar are left, the next few by name
+ * with the time they take. The day is already kept whatever is chosen.
+ */
+@Composable
+internal fun AfterSetDialog(
+    type: SessionType,
+    summary: Summary,
+    question: Boolean,
+    onFeel: (org.adhkaar.app.data.Feel) -> Unit,
+    next: List<SessionDhikr>,
+    all: List<SessionDhikr>,
+    onNext: () -> Unit,
+    onAll: () -> Unit,
+    onDone: () -> Unit,
+    startStep: Int = 0,
+    startFeel: org.adhkaar.app.data.Feel? = null,
+) {
+    val morning = type == SessionType.MORNING
+    val headline = stringResource(if (morning) R.string.after_set_done_morning else R.string.after_set_done_evening)
+    val view = LocalView.current
+    // Two steps, one decision each: how it felt, then whether to keep going.
+    val steps = listOfNotNull(0.takeIf { question }, 1.takeIf { next.isNotEmpty() })
+    var step by rememberSaveable { mutableStateOf(startStep.coerceAtMost(steps.lastIndex.coerceAtLeast(0))) }
+    var chosen by rememberSaveable { mutableStateOf(startFeel) }
+    org.adhkaar.app.ui.settings.GlassDialog(headline, onDismiss = onDone, hero = { AfterSetHero(headline, summary) }) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (steps.size > 1) {
+                StepDots(steps.size, step)
+                Spacer(Modifier.height(Space.m))
+            }
+            AnimatedContent(
+                targetState = steps.getOrNull(step),
+                transitionSpec = {
+                    (androidx.compose.animation.slideInHorizontally(tween(320, easing = Motion.emphasized)) { it / 3 } + fadeIn(tween(240)))
+                        .togetherWith(androidx.compose.animation.slideOutHorizontally(tween(260)) { -it / 3 } + fadeOut(tween(180)))
+                },
+                label = "afterSetStep",
+            ) { page ->
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    when (page) {
+                        0 -> {
+                            Text(stringResource(R.string.feel_question), style = Type.titleM, textAlign = TextAlign.Center)
+                            Spacer(Modifier.height(Space.xs))
+                            Text(stringResource(R.string.feel_hint), style = Type.caption, textAlign = TextAlign.Center)
+                            Spacer(Modifier.height(Space.l))
+                            FeelChoice(chosen) { chosen = it; onFeel(it) }
+                            Spacer(Modifier.height(Space.xl))
+                            val last = step == steps.lastIndex
+                            PrimaryButton(
+                                stringResource(if (last) R.string.rest_continue else R.string.feel_next),
+                                Modifier.fillMaxWidth(),
+                                icon = if (last) null else Icons.AutoMirrored.Rounded.ArrowForward,
+                                enabled = chosen != null,
+                            ) {
+                                Haptics.tick(view)
+                                if (last) onDone() else step++
+                            }
+                            Spacer(Modifier.height(Space.xs))
+                            QuietButton(stringResource(R.string.feel_skip)) { if (last) onDone() else step++ }
+                        }
+                        1 -> {
+                            Text(stringResource(R.string.rest_title), style = Type.titleM, textAlign = TextAlign.Center)
+                            Spacer(Modifier.height(Space.xs))
+                            // Where the extra comes from: what was read already counts; these are the rest of the full set.
+                            Text(
+                                pluralStringResource(
+                                    if (morning) R.plurals.rest_hint_morning else R.plurals.rest_hint_evening,
+                                    all.size, all.size, summary.adhkaar,
+                                ),
+                                style = Type.caption, textAlign = TextAlign.Center,
+                            )
+                            Spacer(Modifier.height(Space.l))
+                            Text(
+                                stringResource(R.string.rest_next_label).uppercase(),
+                                style = Type.caption.copy(color = Nur.textTertiary, letterSpacing = 1.2.sp),
+                                modifier = Modifier.fillMaxWidth().padding(start = Space.xs, bottom = Space.xs),
+                            )
+                            NextList(next)
+                            Spacer(Modifier.height(Space.l))
+                            val nextMinutes = remember(next) { restMinutes(next) }
+                            PrimaryButton(
+                                pluralStringResource(R.plurals.rest_offer_next, next.size, next.size, nextMinutes),
+                                Modifier.fillMaxWidth(), icon = null, onClick = onNext,
+                            )
+                            if (all.size > next.size) {
+                                Spacer(Modifier.height(Space.s))
+                                val allMinutes = remember(all) { restMinutes(all) }
+                                SecondaryButton(pluralStringResource(R.plurals.rest_offer, all.size, all.size, allMinutes), onClick = onAll)
+                            }
+                            Spacer(Modifier.height(Space.xs))
+                            QuietButton(stringResource(R.string.rest_done), onClick = onDone)
+                        }
+                        else -> PrimaryButton(stringResource(R.string.rest_continue), Modifier.fillMaxWidth(), icon = null, onClick = onDone)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Where you are in the steps: a lit bar for this one, dots for the rest. */
+@Composable
+private fun StepDots(count: Int, at: Int) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        repeat(count) { i ->
+            val width by androidx.compose.animation.core.animateDpAsState(if (i == at) 22.dp else 6.dp, tween(320, easing = Motion.emphasized), label = "dotW")
+            val color by animateColorAsState(if (i == at) Nur.gold else Color.White.copy(alpha = 0.22f), label = "dotC")
+            Box(Modifier.width(width).height(6.dp).background(color, RoundedCornerShape(50)))
+        }
+    }
+}
+
+/** The next few as they're said: their opening Arabic, which is what's recognised, and the count. */
+@Composable
+private fun NextList(next: List<SessionDhikr>) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(Color.White.copy(alpha = 0.04f), shape)
+            .border(1.dp, Color.White.copy(alpha = 0.07f), shape)
+            .padding(horizontal = Space.m, vertical = 2.dp),
+    ) {
+        next.forEachIndexed { i, d ->
+            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.06f)))
+            Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (d.count > 1) "×" + digits(d.count) else "", style = Type.label.copy(color = Nur.gold), modifier = Modifier.width(32.dp))
+                // Its opening words, so it always begins where it begins (an ellipsis would cut the start).
+                val words = d.arabic.trim().split(Regex("\\s+"))
+                Text(
+                    if (d.arabic.isBlank()) d.title else words.take(4).joinToString(" ") + if (words.size > 4) " …" else "",
+                    style = Type.arabicAccent.copy(fontSize = 18.sp, lineHeight = 1.5.em, textDirection = androidx.compose.ui.text.style.TextDirection.Rtl),
+                    textAlign = TextAlign.Right,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+/** The set just done, lit: the session's own light, the orb, and what was said in how long. */
+@Composable
+private fun AfterSetHero(headline: String, summary: Summary) {
+    val aura = LocalAura.current
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(aura.glows.first().copy(alpha = 0.55f), aura.glows.last().copy(alpha = 0.25f), Color.Transparent)))
+            .padding(top = Space.l, bottom = Space.m),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(contentAlignment = Alignment.Center) {
+                Celebration(Modifier.size(84.dp))
+                NurOrb(38.dp, float = false)
+            }
+            Spacer(Modifier.height(Space.s))
+            Text(headline, style = Type.displayM, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(Space.xs))
+            Text(
+                pluralStringResource(R.plurals.after_set_summary, summary.adhkaar, summary.adhkaar, summary.minutes),
+                style = Type.caption.copy(color = Nur.textSecondary),
+            )
+        }
+    }
+}
+
+/** Easy, just right, too much: three tiles, each with its sign; once chosen, a quiet thank-you beneath. */
+@Composable
+private fun FeelChoice(chosen: org.adhkaar.app.data.Feel?, onChoose: (org.adhkaar.app.data.Feel) -> Unit) {
+    val view = LocalView.current
+    Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+        listOf(
+            Triple(org.adhkaar.app.data.Feel.EASY, R.string.feel_easy, Icons.Rounded.Air),
+            Triple(org.adhkaar.app.data.Feel.RIGHT, R.string.feel_right, Icons.Rounded.Balance),
+            Triple(org.adhkaar.app.data.Feel.HEAVY, R.string.feel_heavy, Icons.Rounded.FitnessCenter),
+        ).forEach { (feel, label, icon) ->
+            val on = chosen == feel
+            val edge by animateColorAsState(if (on) Nur.gold.copy(alpha = 0.85f) else Color.Transparent, label = "feelEdge")
+            val tint by animateColorAsState(if (on) Nur.gold else Nur.textPrimary, label = "feelTint")
+            val shape = RoundedCornerShape(20.dp)
+            // Raised glass like the buttons beside it, so it reads as something to press.
+            org.adhkaar.app.ui.components.GlassSurface(
+                Modifier.weight(1f).height(64.dp).border(1.5.dp, edge, shape),
+                shape, level = 2, haptic = false,
+                onClick = {
+                    if (chosen == null) Haptics.confirm(view) else Haptics.tick(view)
+                    onChoose(feel)
+                },
+            ) {
+                Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(icon, null, tint = tint, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.height(4.dp))
+                    Text(stringResource(label), style = Type.label.copy(color = tint), maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+private fun minuteNow(): Int = java.time.LocalTime.now().let { it.hour * 60 + it.minute }
+
+/** About how long [rest] takes to say, from the pace each dhikr asks for (with a little time to read). */
+private fun restMinutes(rest: List<SessionDhikr>): Int =
+    (rest.sumOf { org.adhkaar.app.data.Pacing.minMillisPerCount(it.arabic, it.translation) * it.count } * 1.3 / 60_000.0)
+        .let { kotlin.math.ceil(it).toInt() }.coerceAtLeast(1)
+
 /** The completion moment: light, gratitude, the promise in the words of the hadith, and the numbers. */
 @Composable
-internal fun CompletionView(headline: String, quote: String, reference: String, summary: Summary, onDone: () -> Unit) {
+internal fun CompletionView(
+    headline: String,
+    quote: String,
+    reference: String,
+    summary: Summary,
+    onDone: () -> Unit,
+) {
     val bloom = remember { Animatable(0f) }
     val text = remember { Animatable(0f) }
     val card = remember { Animatable(0f) }
@@ -994,4 +1371,21 @@ internal fun CompletionView(headline: String, quote: String, reference: String, 
 private fun Modifier.rise(progress: Float) = graphicsLayer {
     alpha = progress
     translationY = (1f - progress) * 16.dp.toPx()
+}
+
+/**
+ * Volume key presses in a session, for counting without looking. [active] while a session that
+ * counts with them is open; SessionActivity then takes the keys from the volume.
+ */
+object CountKeys {
+    @Volatile var active = false
+    val presses = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 8)
+}
+
+/** Whether count [n] of [total] gets the firm click: each 33 of a long count, each 25 of a hundred. Not the last (it has its own). */
+internal fun countMarker(n: Int, total: Int): Boolean = when {
+    n >= total -> false
+    total > 33 && total % 33 == 0 -> n % 33 == 0
+    total >= 100 -> n % 25 == 0
+    else -> false
 }
