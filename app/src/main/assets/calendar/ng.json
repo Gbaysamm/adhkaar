@@ -35,7 +35,7 @@
       "hijri": "1448-07",
       "start": "2026-12-11",
       "decided": "reports",
-      "source": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://tribuneonlineng.com/sultan-announces-friday-as-first-day-of-rajab-1448ah/ https://www.annahda.com.ng/2026/12/sultan-announces-friday-as-first-day-of.html https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/"
+      "source": "https://blueprint.ng/sultan-announces-first-day-of-rajab-1448ah/ https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://tribuneonlineng.com/sultan-announces-friday-as-first-day-of-rajab-1448ah/ https://www.annahda.com.ng/2026/12/sultan-announces-friday-as-first-day-of.html https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/"
     }
   ],
   "reports": [
@@ -152,6 +152,13 @@
       "title": "Sultan declares Friday first day of Rabi'ul Awwal 1448 AH after confirmed moon sighting"
     },
     {
+      "date": "2026-09-12",
+      "site": "eagleonline",
+      "kind": "lookout",
+      "url": "https://theeagleonline.com.ng/sultan-urges-muslims-to-look-out-for-jumadal-ula-crescent/",
+      "title": "Sultan urges Muslims to look out for Jumadal Ula Crescent"
+    },
+    {
       "date": "2026-09-13",
       "site": "annahda",
       "kind": "lookout",
@@ -216,6 +223,13 @@
       "kind": "declaration",
       "url": "https://www.annahda.com.ng/2026/12/sultan-announces-friday-as-first-day-of.html",
       "title": "Sultan Announces Friday as First Day of Rajab 1448AH in Nigeria"
+    },
+    {
+      "date": "2026-12-11",
+      "site": "blueprint",
+      "kind": "declaration",
+      "url": "https://blueprint.ng/sultan-announces-first-day-of-rajab-1448ah/",
+      "title": "Sultan announces first day of Rajab 1448AH"
     },
     {
       "date": "2026-12-11",
