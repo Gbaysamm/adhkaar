@@ -4,7 +4,6 @@
     <string name="break_take">خذ استراحة</string>
     <string name="break_title">تحتاج لحظة؟</string>
     <string name="break_rings_again">هاتفك حرّ حتى تنتهي الاستراحة، ثم يرنّ التنبيه من جديد.</string>
-    <string name="break_no_time">لم يبقَ وقت كافٍ لاستراحة</string>
     <string name="break_done_by">يجب إتمامها قبل %1$s</string>
     <plurals name="break_option_minutes">
         <item quantity="zero">%1$d دقيقة</item>
@@ -67,4 +66,11 @@
     <string name="skip_text">قلته %1$d من أصل %2$d. إتمام العدد أفضل، ولكن إن ضاق بك الوقت فلك أن تنتقل، وتبقى أذكار اليوم محسوبة.</string>
     <string name="skip_keep">واصل العدّ</string>
     <string name="skip_confirm">تخطَّ الباقي</string>
+    <!-- Where the break pill was, once no break would end before the window closes. %1$s = that time -->
+    <string name="break_last_title">الفرصة الأخيرة اليوم</string>
+    <string name="break_last_text">لم يبقَ وقت لاستراحة. أتمّها قبل %1$s.</string>
+    <!-- Back button under Lockdown when no break is left -->
+    <string name="session_lockdown_toast_last">أتمّ أذكارك. لم يبقَ وقت لاستراحة.</string>
+    <!-- The Lockdown cover's caption when no break is left. %1$s = when the window closes -->
+    <string name="block_last_body">لم يبقَ وقت لاستراحة. أتمّها قبل %1$s، وتعود إليك تطبيقاتك.</string>
 </resources>

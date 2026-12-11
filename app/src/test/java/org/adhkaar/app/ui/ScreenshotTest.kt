@@ -225,6 +225,18 @@ class ScreenshotTest {
         shoot("session-morning") { AdhkaarTheme(Auras.dawn) { SessionScreen(SessionType.MORNING, onFinish = {}) } }
     }
 
+    /** The last minutes of a reminder's window: in place of "Take a break", the last call. */
+    @Test
+    fun sessionLastCall() {
+        val now = System.currentTimeMillis()
+        val state = SessionState.get(context)
+        state.start(SessionType.MORNING, LocalDate.now(), now - 30 * 60_000L, enforced = true)
+        state.fix(now + 8 * 60_000L, org.adhkaar.app.data.Strictness.LOCKDOWN)
+        val items = AdhkaarRepository.forSession(context, SessionType.MORNING)
+        state.saveProgress(mapOf(items[0].id to items[0].count, items[1].id to items[1].count, items[2].id to 1))
+        shoot("session-last-call") { AdhkaarTheme(Auras.dawn) { SessionScreen(SessionType.MORNING, onFinish = {}) } }
+    }
+
     @Test
     fun sessionScreenshot() {
         startSessionWithProgress(SessionType.MORNING)
@@ -393,6 +405,20 @@ class ScreenshotTest {
         }
     }
 
+    /** The cover in the last minutes: no break left, so it says this is the last call. */
+    @Test
+    fun lockdownBlockLastCall() = shoot("lockdown-last-call") {
+        AdhkaarTheme(Auras.of(SessionType.MORNING)) {
+            org.adhkaar.app.enforce.BlockScreen(SessionType.MORNING, remaining = 14, started = true, onReturn = {}, onCall = {}, lastCall = "8:52 AM")
+        }
+    }
+
+    /** The Qur'an reminder under Lockdown: Pause tapped with no pause left before it lets go. */
+    @Test
+    fun quranPauseNone() = shoot("quran-pause-none") {
+        Screen(SessionType.MORNING) { org.adhkaar.app.ui.quran.PauseDialog(emptyList(), onDismiss = {}) {} }
+    }
+
     @Test
     fun leaveDialog() = shoot("session-leave") {
         Screen(SessionType.MORNING) { org.adhkaar.app.ui.session.LeaveDialog("Morning adhkaar", remaining = 9, total = 24, onStay = {}, onLeave = {}) }
@@ -413,6 +439,16 @@ class ScreenshotTest {
         compose.mainClock.advanceTimeBy(3_000)
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("../docs/screenshots/session-break-confirm.png")
+    }
+
+    /** Under ten minutes before the window closes: no break fits, so the last call shows instead. */
+    @Test
+    fun breakLastCall() {
+        val end = System.currentTimeMillis() + 8 * 60_000L
+        compose.setContent { Screen(SessionType.MORNING) { org.adhkaar.app.ui.session.BreakControl(end, remaining = { 9 }, streak = { 22 }) {} } }
+        compose.mainClock.advanceTimeBy(3_000)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("../docs/screenshots/session-break-last.png")
     }
 
     /** The morning shelf once today's morning adhkaar are done (see setUp). */

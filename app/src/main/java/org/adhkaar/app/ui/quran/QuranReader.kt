@@ -501,12 +501,18 @@ fun QuranReader(
 
 /** How long to pause a held reading: the pauses that end before the reminder's hour does. */
 @Composable
-private fun PauseDialog(options: List<Int>, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+internal fun PauseDialog(options: List<Int>, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+    if (options.isEmpty()) {
+        // No pause left before the reminder lets go: said plainly, with one way on.
+        org.adhkaar.app.ui.settings.GlassDialog(stringResource(R.string.break_last_title), onDismiss) {
+            Text(stringResource(R.string.quran_pause_none), style = Type.bodyM.copy(color = Nur.textSecondary))
+            Spacer(Modifier.height(Space.xl))
+            org.adhkaar.app.ui.components.PrimaryButton(stringResource(R.string.break_keep_reading), Modifier.fillMaxWidth(), icon = null, onClick = onDismiss)
+        }
+        return
+    }
     org.adhkaar.app.ui.settings.GlassDialog(stringResource(R.string.quran_pause_title), onDismiss) {
-        Text(
-            stringResource(if (options.isEmpty()) R.string.quran_pause_none else R.string.quran_pause_hint),
-            style = Type.bodyM,
-        )
+        Text(stringResource(R.string.quran_pause_hint), style = Type.bodyM)
         Spacer(Modifier.height(Space.l))
         options.forEach { minutes ->
             org.adhkaar.app.ui.components.SecondaryButton(stringResource(R.string.quran_pause_for, minutes)) { onPick(minutes) }

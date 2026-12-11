@@ -10,7 +10,6 @@
     <!-- In the break dialog: what a break does -->
     <string name="break_rings_again">Your phone is free until the break ends. Then the alert rings again.</string>
     <!-- In the break dialog when every break would end after the window closes -->
-    <string name="break_no_time">Not enough time left for a break</string>
     <!-- Under the break pill and in the dialog. %1$s = time the window closes, e.g. "7:30 PM" -->
     <string name="break_done_by">Must be done by %1$s</string>
     <!-- A break choice. %1$d = minutes (10, 20 or 30) -->
@@ -59,4 +58,11 @@
     <string name="break_confirm_stay">Stay and finish</string>
     <string name="session_end_test">Test · End test</string>
     <string name="break_confirm_hold">Hold to pause for %1$s</string>
+    <!-- Where the break pill was, once no break would end before the window closes. %1$s = that time -->
+    <string name="break_last_title">Last call for today</string>
+    <string name="break_last_text">No time is left for a break. Finish by %1$s.</string>
+    <!-- Back button under Lockdown when no break is left -->
+    <string name="session_lockdown_toast_last">Complete your adhkaar. No time is left for a break.</string>
+    <!-- The Lockdown cover's caption when no break is left. %1$s = when the window closes -->
+    <string name="block_last_body">No time is left for a break. Finish by %1$s, and other apps are yours again.</string>
 </resources>

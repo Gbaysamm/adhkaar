@@ -4,7 +4,6 @@
     <string name="break_take">Zuru ike ntakịrị</string>
     <string name="break_title">Ị chọrọ obere oge?</string>
     <string name="break_rings_again">Ekwentị gị nọ n’efu ruo mgbe izu ike ahụ gwụrụ. Mgbe ahụ, mkpu ga-ada ọzọ.</string>
-    <string name="break_no_time">Oge fọdụrụ ezughị maka izu ike</string>
     <string name="break_done_by">A ga-emecha ya tupu %1$s</string>
     <plurals name="break_option_minutes">
         <item quantity="other">Nkeji %1$d</item>
@@ -44,4 +43,11 @@
     <string name="skip_text">Ị kwuola ya ugboro %1$d n\'ime %2$d. Imecha ọnụ ọgụgụ ka mma, mana ọ bụrụ na oge adịghị, ị nwere ike ịga n\'ihu, a ka na-agụkwa adhkaar taa dị ka nke emechara.</string>
     <string name="skip_keep">Gaa n\'ihu ịgụ ọnụ</string>
     <string name="skip_confirm">Wụfee ndị fọdụrụ</string>
+    <!-- Where the break pill was, once no break would end before the window closes. %1$s = that time -->
+    <string name="break_last_title">Ohere ikpeazụ taa</string>
+    <string name="break_last_text">Oge izu ike fọdụghị. Mechaa ya tupu %1$s.</string>
+    <!-- Back button under Lockdown when no break is left -->
+    <string name="session_lockdown_toast_last">Mechaa adhkaar gị. Oge izu ike fọdụghị.</string>
+    <!-- The Lockdown cover's caption when no break is left. %1$s = when the window closes -->
+    <string name="block_last_body">Oge izu ike fọdụghị. Mechaa ya tupu %1$s, ngwa ndị ọzọ ga-abụ nke gị ọzọ.</string>
 </resources>

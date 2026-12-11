@@ -4,7 +4,6 @@
     <string name="break_take">Ẹ sinmi díẹ̀</string>
     <string name="break_title">Ṣé o nílò ìṣẹ́jú díẹ̀?</string>
     <string name="break_rings_again">Fóònù yín wà ní òmìnira títí ìsinmi yóò fi parí. Lẹ́yìn náà, ìkìlọ̀ yóò tún dún.</string>
-    <string name="break_no_time">Àkókò kò tó fún ìsinmi mọ́</string>
     <string name="break_done_by">Ó gbọ́dọ̀ parí kí ó tó di %1$s</string>
     <plurals name="break_option_minutes">
         <item quantity="other">Ìṣẹ́jú %1$d</item>
@@ -44,4 +43,11 @@
     <string name="skip_text">Ẹ ti sọ ọ́ ní ìgbà %1$d nínú %2$d. Ó dára jù kí ẹ parí iye rẹ̀, ṣùgbọ́n bí àkókò kò bá tó, ẹ lè tẹ̀síwájú, a ó sì ka adhkaar òní sí èyí tí ó ti parí.</string>
     <string name="skip_keep">Máa ka iye lọ</string>
     <string name="skip_confirm">Fo ìyókù</string>
+    <!-- Where the break pill was, once no break would end before the window closes. %1$s = that time -->
+    <string name="break_last_title">Àǹfààní ìkẹyìn lónìí</string>
+    <string name="break_last_text">Kò sí àkókò fún ìsinmi mọ́. Parí rẹ̀ kí ó tó di %1$s.</string>
+    <!-- Back button under Lockdown when no break is left -->
+    <string name="session_lockdown_toast_last">Parí adhkaar rẹ. Kò sí àkókò fún ìsinmi mọ́.</string>
+    <!-- The Lockdown cover's caption when no break is left. %1$s = when the window closes -->
+    <string name="block_last_body">Kò sí àkókò fún ìsinmi mọ́. Parí rẹ̀ kí ó tó di %1$s, àwọn áàpù yòókù á sì di tìrẹ padà.</string>
 </resources>

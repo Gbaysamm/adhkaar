@@ -245,12 +245,20 @@ class EnforcementService : Service() {
         handler.postDelayed(tick, delayMs)
     }
 
+    /** The time the window closes, formatted, once no break would end before it; null while one would. */
+    private fun lastCall(): String? {
+        val pending = SessionState.get(this).pending ?: return null
+        val end = AlertPolicy.windowEndMillis(pending, SessionLauncher.windowMinutes(this, pending))
+        if (AlertPolicy.breakOptions(System.currentTimeMillis(), end).isNotEmpty()) return null
+        return org.adhkaar.app.ui.components.formatTime(this, java.time.Instant.ofEpochMilli(end).atZone(java.time.ZoneId.systemDefault()))
+    }
+
     private fun showOverlay(type: SessionType) {
         if (overlay.isShowing) return
         val collection = SessionState.get(this).pending?.collection
         if (collection == org.adhkaar.app.session.QuranReminders.QURAN) {
             // The Qur'an's share is counted in pages, not adhkaar: the cover just names it.
-            overlay.show(type, 0, started = false, title = getString(org.adhkaar.app.R.string.quran_held_cover))
+            overlay.show(type, 0, started = false, title = getString(org.adhkaar.app.R.string.quran_held_cover), lastCall = lastCall())
             return
         }
         val targets = if (collection != null) {
@@ -259,7 +267,7 @@ class EnforcementService : Service() {
             org.adhkaar.app.data.PaceStore.get(this).sessionItems(type).map { it.id to it.count }
         }
         val progress = SessionState.get(this).progress()
-        overlay.show(type, AlertPolicy.remaining(targets, progress), started = progress.values.any { it > 0 }, title = Notifications.title(this, type))
+        overlay.show(type, AlertPolicy.remaining(targets, progress), started = progress.values.any { it > 0 }, title = Notifications.title(this, type), lastCall = lastCall())
     }
 
     private fun returnToSession() {

@@ -4,7 +4,6 @@
     <string name="break_take">Ɗauki hutu</string>
     <string name="break_title">Kana bukatar ɗan lokaci?</string>
     <string name="break_rings_again">Wayarka a buɗe take har hutun ya ƙare. Sannan ƙararrawa za ta sake yin ƙara.</string>
-    <string name="break_no_time">Babu isasshen lokaci da ya rage don hutu</string>
     <string name="break_done_by">Dole a kammala kafin %1$s</string>
     <plurals name="break_option_minutes">
         <item quantity="one">Minti %1$d</item>
@@ -49,4 +48,11 @@
     <string name="skip_text">Ka faɗe shi sau %1$d cikin %2$d. Cika ƙirgar ya fi kyau, amma idan lokaci ya yi ƙaranci za ka iya wucewa, kuma azkar na yau za su ƙidayu a matsayin an gama.</string>
     <string name="skip_keep">Ci gaba da ƙirgawa</string>
     <string name="skip_confirm">Tsallake sauran</string>
+    <!-- Where the break pill was, once no break would end before the window closes. %1$s = that time -->
+    <string name="break_last_title">Dama ta ƙarshe yau</string>
+    <string name="break_last_text">Babu sauran lokacin hutu. Ka gama kafin %1$s.</string>
+    <!-- Back button under Lockdown when no break is left -->
+    <string name="session_lockdown_toast_last">Ka kammala adhkaar ɗinka. Babu sauran lokacin hutu.</string>
+    <!-- The Lockdown cover's caption when no break is left. %1$s = when the window closes -->
+    <string name="block_last_body">Babu sauran lokacin hutu. Ka gama kafin %1$s, sannan sauran manhajoji naka ne.</string>
 </resources>

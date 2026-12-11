@@ -67,7 +67,8 @@ class BlockOverlay(
 
     /** [remaining] = adhkaar not yet finished in this session. */
     /** [started]: the user has counted before, so the button says Return rather than Start. */
-    fun show(type: SessionType, remaining: Int, started: Boolean, title: String? = null) {
+    /** [lastCall]: the time the window closes, when no break is left before it; then the cover says so. */
+    fun show(type: SessionType, remaining: Int, started: Boolean, title: String? = null, lastCall: String? = null) {
         if (view != null || !Settings.canDrawOverlays(context)) return
         val owner = OverlayOwner()
         val root = ComposeView(context).apply {
@@ -75,7 +76,7 @@ class BlockOverlay(
             setViewTreeSavedStateRegistryOwner(owner)
             setContent {
                 AdhkaarTheme(aura = Auras.evening) {
-                    BlockScreen(type, remaining, started, onReturn, onCall, title)
+                    BlockScreen(type, remaining, started, onReturn, onCall, title, lastCall)
                 }
             }
         }
@@ -138,7 +139,7 @@ internal class OverlayOwner : SavedStateRegistryOwner {
 }
 
 @Composable
-internal fun BlockScreen(type: SessionType, remaining: Int, started: Boolean, onReturn: () -> Unit, onCall: () -> Unit, title: String? = null) {
+internal fun BlockScreen(type: SessionType, remaining: Int, started: Boolean, onReturn: () -> Unit, onCall: () -> Unit, title: String? = null, lastCall: String? = null) {
     val sessionAura = Auras.of(type)
     AuraBackground(Modifier.fillMaxSize()) {
         Column(
@@ -152,11 +153,19 @@ internal fun BlockScreen(type: SessionType, remaining: Int, started: Boolean, on
             NurOrb(128.dp, aura = sessionAura)
             Spacer(Modifier.height(Space.xxl))
             Text(
-                title?.let { stringResource(R.string.block_title_collection, it) } ?: stringResource(if (type == SessionType.MORNING) R.string.block_title_morning else R.string.block_title_evening),
+                when {
+                    // The last time it will ask today: the title says so, the caption says by when.
+                    lastCall != null -> stringResource(R.string.break_last_title)
+                    title != null -> stringResource(R.string.block_title_collection, title)
+                    else -> stringResource(if (type == SessionType.MORNING) R.string.block_title_morning else R.string.block_title_evening)
+                },
                 style = Type.displayM, textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(Space.m))
-            Text(stringResource(R.string.block_body), style = Type.bodyL, textAlign = TextAlign.Center)
+            Text(
+                lastCall?.let { stringResource(R.string.block_last_body, it) } ?: stringResource(R.string.block_body),
+                style = Type.bodyL, textAlign = TextAlign.Center,
+            )
             if (remaining > 0) {
                 Spacer(Modifier.height(Space.xl))
                 GlassPill(pluralStringResource(R.plurals.block_remaining, remaining, remaining), dot = sessionAura.accent)

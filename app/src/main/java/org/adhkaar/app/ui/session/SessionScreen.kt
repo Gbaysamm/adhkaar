@@ -69,6 +69,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -646,33 +647,44 @@ internal fun BreakControl(
     var choosing by rememberSaveable { mutableStateOf(false) }
     var chosen by rememberSaveable { mutableStateOf<Int?>(null) }
     var confirming by rememberSaveable { mutableStateOf(false) }
-    val doneBy = stringResource(
-        R.string.break_done_by,
-        formatTime(context, Instant.ofEpochMilli(windowEndMillis).atZone(ZoneId.systemDefault())),
-    )
-    Column(
-        Modifier.fillMaxWidth().padding(top = Space.s, start = Space.gutter, end = Space.gutter),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        // A 48dp touch target around the small pill.
-        Box(Modifier.height(48.dp).pressable { choosing = true }, contentAlignment = Alignment.Center) {
-            GlassPill(stringResource(R.string.break_take), icon = Icons.Rounded.Pause)
+    val closes = formatTime(context, Instant.ofEpochMilli(windowEndMillis).atZone(ZoneId.systemDefault()))
+    val doneBy = stringResource(R.string.break_done_by, closes)
+    // Checked as the minutes pass: once no break would end before the window closes, this is the
+    // last call, and it says so plainly instead of offering a pause that isn't there.
+    var last by remember { mutableStateOf(AlertPolicy.breakOptions(System.currentTimeMillis(), windowEndMillis).isEmpty()) }
+    LaunchedEffect(windowEndMillis) {
+        while (!last) {
+            delay(15_000)
+            last = AlertPolicy.breakOptions(System.currentTimeMillis(), windowEndMillis).isEmpty()
         }
-        Text(doneBy, style = Type.caption)
+    }
+    AnimatedContent(last, transitionSpec = { fadeIn(tween(400)) togetherWith fadeOut(tween(250)) }, label = "break") { isLast ->
+        if (isLast) {
+            LastCall(closes)
+        } else {
+            Column(
+                Modifier.fillMaxWidth().padding(top = Space.s, start = Space.gutter, end = Space.gutter),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                // A 48dp touch target around the small pill.
+                Box(Modifier.height(48.dp).pressable { choosing = true }, contentAlignment = Alignment.Center) {
+                    GlassPill(stringResource(R.string.break_take), icon = Icons.Rounded.Pause)
+                }
+                Text(doneBy, style = Type.caption)
+            }
+        }
     }
     val close = { choosing = false; confirming = false; chosen = null }
     if (choosing && !confirming) {
         // Read when the dialog opens, so the choices fit the time actually left.
         val options = remember { AlertPolicy.breakOptions(System.currentTimeMillis(), windowEndMillis) }
         val left = remember { remaining() }
-        GlassDialog(stringResource(R.string.break_title), onDismiss = close) {
-            Text(
-                if (options.isEmpty()) stringResource(R.string.break_no_time) else pluralStringResource(R.plurals.break_left, left, left),
-                style = Type.bodyM.copy(color = Nur.textSecondary),
-            )
+        // The window can close while the screen sits open: then there's nothing to choose.
+        if (options.isEmpty()) SideEffect { last = true; choosing = false } else GlassDialog(stringResource(R.string.break_title), onDismiss = close) {
+            Text(pluralStringResource(R.plurals.break_left, left, left), style = Type.bodyM.copy(color = Nur.textSecondary))
             Spacer(Modifier.height(Space.m))
             GlassPill(doneBy, icon = Icons.Rounded.Schedule)
-            if (options.isNotEmpty()) {
+            run {
                 Spacer(Modifier.height(Space.l))
                 options.chunked(2).forEach { pair ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
@@ -695,7 +707,7 @@ internal fun BreakControl(
             }
             Spacer(Modifier.height(Space.xl))
             PrimaryButton(stringResource(R.string.break_keep_reading), Modifier.fillMaxWidth(), icon = null, onClick = close)
-            if (options.isNotEmpty()) {
+            run {
                 Spacer(Modifier.height(Space.s))
                 QuietButton(
                     chosen?.let { breakLength(it) }?.let { stringResource(R.string.break_pause_for, it) } ?: stringResource(R.string.break_pick_time),
@@ -718,6 +730,23 @@ internal fun BreakControl(
             close()
             onBreak(minutes)
         }
+    }
+}
+
+/**
+ * The last call, where the break pill and its caption were: the same two lines, saying this is the
+ * last time today and the time it must be done by. No box of its own.
+ */
+@Composable
+private fun LastCall(closes: String) {
+    Column(
+        Modifier.fillMaxWidth().padding(top = Space.s, start = Space.gutter, end = Space.gutter),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.height(48.dp), contentAlignment = Alignment.Center) {
+            Text(stringResource(R.string.break_last_title), style = Type.label.copy(color = LocalAura.current.accent))
+        }
+        Text(stringResource(R.string.break_last_text, closes), style = Type.caption, textAlign = TextAlign.Center)
     }
 }
 

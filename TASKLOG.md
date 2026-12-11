@@ -469,3 +469,12 @@ Caveat: in Arabic search, Bismillah is drawn as one ligature by the Uthmanic fon
 - Blanks are slim keys drawn round the letters' body, not full-line blocks; first-letter keys are taller so vowel marks stay inside. Line height 1.6 at the large size.
 - Reciter label no longer flips to "Stop" (it turns gold while playing; the button says Stop for TalkBack).
 - Renders: hifz-03…06, 10, 16.
+
+## Lockdown: the last call, 2026-12-11
+- Breaks aren't counted; one is offered only if it ends before the window closes. In the last minutes the screen still showed "Take a break", and tapping it opened a near-empty dialog ("Not enough time left").
+- Now, once no break fits (checked every 15 s), the pill becomes a "Last call for today · No time is left for a break. Finish by 8:52 AM" card, faded in. No dialog. `break_no_time` removed; `break_last_title/text` and `session_lockdown_toast_last` added in all six languages.
+- The back-button toast under Lockdown no longer points to a break when none is left.
+- Renders: session-last-call, session-break-last.
+- The Lockdown cover (BlockOverlay, over other apps) now shows the same last-call card when no break is left (`EnforcementService.lastCall()`); render lockdown-last-call.
+- The Qur'an reminder's Pause with no pause left: a titled "Last call for today" dialog with Keep reading, instead of a bare line; render quran-pause-none.
+- Owner: the extra card was bad UI. Now no container: on the cover the title becomes "Last call for today" and the caption "No time is left for a break. Finish by 8:52 AM, and other apps are yours again." (`block_last_body`, six languages); in the session the pill and caption become "Last call for today" (accent) and "…Finish by 9:07 AM."

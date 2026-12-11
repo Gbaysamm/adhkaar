@@ -4,7 +4,6 @@
     <string name="break_take">وقفہ لیں</string>
     <string name="break_title">تھوڑی دیر چاہیے؟</string>
     <string name="break_rings_again">وقفہ ختم ہونے تک آپ کا فون آزاد ہے، پھر الارم دوبارہ بجے گا۔</string>
-    <string name="break_no_time">وقفے کے لیے کافی وقت باقی نہیں</string>
     <string name="break_done_by">%1$s تک مکمل کرنا ضروری ہے</string>
     <plurals name="break_option_minutes">
         <item quantity="one">%1$d منٹ</item>
@@ -48,4 +47,11 @@
     <string name="skip_text">آپ اسے %2$d میں سے %1$d بار پڑھ چکے ہیں۔ گنتی پوری کرنا بہتر ہے، لیکن اگر وقت کم ہو تو آگے بڑھ سکتے ہیں، اور آج کے اذکار پھر بھی مکمل شمار ہوں گے۔</string>
     <string name="skip_keep">گنتی جاری رکھیں</string>
     <string name="skip_confirm">باقی چھوڑ دیں</string>
+    <!-- Where the break pill was, once no break would end before the window closes. %1$s = that time -->
+    <string name="break_last_title">آج کا آخری موقع</string>
+    <string name="break_last_text">وقفے کا وقت نہیں بچا۔ %1$s سے پہلے مکمل کریں۔</string>
+    <!-- Back button under Lockdown when no break is left -->
+    <string name="session_lockdown_toast_last">اپنے اذکار مکمل کریں۔ وقفے کا وقت نہیں بچا۔</string>
+    <!-- The Lockdown cover's caption when no break is left. %1$s = when the window closes -->
+    <string name="block_last_body">وقفے کا وقت نہیں بچا۔ %1$s سے پہلے مکمل کریں، پھر باقی ایپس آپ کی ہیں۔</string>
 </resources>

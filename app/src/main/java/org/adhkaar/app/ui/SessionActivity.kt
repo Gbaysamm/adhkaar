@@ -77,7 +77,9 @@ class SessionActivity : ComponentActivity() {
 
         onBackPressedDispatcher.addCallback(this) {
             if (SessionLauncher.isLockdownActive(this@SessionActivity)) {
-                Toast.makeText(this@SessionActivity, getString(R.string.session_lockdown_toast), Toast.LENGTH_SHORT).show()
+                // With no break left, the toast doesn't point to one.
+                val text = if (breakOptions().isEmpty()) R.string.session_lockdown_toast_last else R.string.session_lockdown_toast
+                Toast.makeText(this@SessionActivity, getString(text), Toast.LENGTH_SHORT).show()
             } else {
                 closeQuranReminder()
                 finish()
