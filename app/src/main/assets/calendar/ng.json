@@ -17,7 +17,25 @@
       "hijri": "1448-04",
       "start": "2026-09-13",
       "decided": "reports",
-      "source": "https://x.com/moonsightingng https://x.com/moonsightingng/status/2098916457165840678 https://x.com/moonsightingng/status/2102545422296506868"
+      "source": "https://www.annahda.com.ng/2026/10/sultan-directs-muslims-to-search-for.html https://x.com/moonsightingng https://x.com/moonsightingng/status/2098916457165840678 https://x.com/moonsightingng/status/2102545422296506868"
+    },
+    {
+      "hijri": "1448-05",
+      "start": "2026-10-12",
+      "decided": "30-day rule",
+      "source": ""
+    },
+    {
+      "hijri": "1448-06",
+      "start": "2026-11-11",
+      "decided": "reports",
+      "source": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/"
+    },
+    {
+      "hijri": "1448-07",
+      "start": "2026-12-11",
+      "decided": "reports",
+      "source": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://tribuneonlineng.com/sultan-announces-friday-as-first-day-of-rajab-1448ah/ https://www.annahda.com.ng/2026/12/sultan-announces-friday-as-first-day-of.html https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/"
     }
   ],
   "reports": [
@@ -135,6 +153,13 @@
     },
     {
       "date": "2026-09-13",
+      "site": "annahda",
+      "kind": "lookout",
+      "url": "https://www.annahda.com.ng/2026/10/sultan-directs-muslims-to-search-for.html",
+      "title": "Sultan Directs Muslims to Search for Jumadal Ula Crescent on Sunday"
+    },
+    {
+      "date": "2026-09-13",
       "site": "moonsightingng",
       "kind": "committee",
       "url": "https://x.com/moonsightingng/status/2102545422296506868",
@@ -156,6 +181,62 @@
       "url": "https://x.com/moonsightingng",
       "title": "Today's date is Tuesday 10th Rabi'ul Thani 1448H/22nd September 2026",
       "hijri": "1448-04"
+    },
+    {
+      "date": "2026-11-11",
+      "site": "punch",
+      "kind": "previous",
+      "url": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web",
+      "title": "Sultan declares Friday first day of Rajab 1448AH"
+    },
+    {
+      "date": "2026-11-11",
+      "site": "vanguard",
+      "kind": "previous",
+      "url": "https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/",
+      "title": "Sultan declares December 11 as first day of Rajab 1448AH"
+    },
+    {
+      "date": "2026-11-12",
+      "site": "annahda",
+      "kind": "previous",
+      "url": "https://www.annahda.com.ng/2026/12/sultan-announces-friday-as-first-day-of.html",
+      "title": "Sultan Announces Friday as First Day of Rajab 1448AH in Nigeria"
+    },
+    {
+      "date": "2026-11-12",
+      "site": "tribune",
+      "kind": "previous",
+      "url": "https://tribuneonlineng.com/sultan-announces-friday-as-first-day-of-rajab-1448ah/",
+      "title": "Sultan announces Friday as first day of Rajab 1448AH"
+    },
+    {
+      "date": "2026-12-11",
+      "site": "annahda",
+      "kind": "declaration",
+      "url": "https://www.annahda.com.ng/2026/12/sultan-announces-friday-as-first-day-of.html",
+      "title": "Sultan Announces Friday as First Day of Rajab 1448AH in Nigeria"
+    },
+    {
+      "date": "2026-12-11",
+      "site": "punch",
+      "kind": "declaration",
+      "url": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web",
+      "title": "Sultan declares Friday first day of Rajab 1448AH"
+    },
+    {
+      "date": "2026-12-11",
+      "site": "tribune",
+      "kind": "declaration",
+      "url": "https://tribuneonlineng.com/sultan-announces-friday-as-first-day-of-rajab-1448ah/",
+      "title": "Sultan announces Friday as first day of Rajab 1448AH"
+    },
+    {
+      "date": "2026-12-11",
+      "site": "vanguard",
+      "kind": "declaration",
+      "url": "https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/",
+      "title": "Sultan declares December 11 as first day of Rajab 1448AH"
     }
   ]
 }
