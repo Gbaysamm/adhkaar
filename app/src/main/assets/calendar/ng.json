@@ -11,7 +11,7 @@
       "hijri": "1448-03",
       "start": "2026-08-14",
       "decided": "reports",
-      "source": "https://leadership.ng/sultan-calls-for-sighting-of-rabial-thani-crescent/ https://newsclickng.com/news/sultan-declares-friday-first-day-of-rabiul-awwal-1448-ah-after-confirmed-moon-sighting/ https://x.com/moonsightingng/status/2088083103784841253 https://x.com/moonsightingng/status/2088767217336729670 https://x.com/moonsightingng/status/2096735525432410602"
+      "source": "https://leadership.ng/sultan-calls-for-sighting-of-rabial-thani-crescent/ https://newsclickng.com/news/sultan-declares-friday-first-day-of-rabiul-awwal-1448-ah-after-confirmed-moon-sighting/ https://x.com/moonsightingng/status/2088083103784841253 https://x.com/moonsightingng/status/2088440463502008397 https://x.com/moonsightingng/status/2088767217336729670 https://x.com/moonsightingng/status/2094959571659858077 https://x.com/moonsightingng/status/2096735525432410602 https://x.com/moonsightingng?lang="
     },
     {
       "hijri": "1448-04",
@@ -29,13 +29,13 @@
       "hijri": "1448-06",
       "start": "2026-11-11",
       "decided": "reports",
-      "source": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/"
+      "source": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/ https://x.com/moonsightingng/status/2123555896429093347"
     },
     {
       "hijri": "1448-07",
       "start": "2026-12-11",
       "decided": "reports",
-      "source": "https://blueprint.ng/sultan-announces-first-day-of-rajab-1448ah/ https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://tribuneonlineng.com/sultan-announces-friday-as-first-day-of-rajab-1448ah/ https://www.annahda.com.ng/2026/12/sultan-announces-friday-as-first-day-of.html https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/"
+      "source": "https://blueprint.ng/sultan-announces-first-day-of-rajab-1448ah/ https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://tribuneonlineng.com/sultan-announces-friday-as-first-day-of-rajab-1448ah/ https://www.annahda.com.ng/2026/12/sultan-announces-friday-as-first-day-of.html https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/ https://x.com/moonsightingng/status/2131527621791879270"
     }
   ],
   "reports": [
@@ -108,6 +108,14 @@
     },
     {
       "date": "2026-07-16",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2084799967592644998",
+      "title": "Today's date is Wednesday 21st Safar 1448H/5th August 2026",
+      "hijri": "1448-02"
+    },
+    {
+      "date": "2026-07-16",
       "site": "newsclick",
       "kind": "previous",
       "url": "https://newsclickng.com/news/sultan-declares-friday-first-day-of-rabiul-awwal-1448-ah-after-confirmed-moon-sighting/",
@@ -142,6 +150,30 @@
       "kind": "committee",
       "url": "https://x.com/moonsightingng/status/2088083103784841253",
       "title": "Today's date is Friday 1st Rabi'ul Awwal 1448H/14th August 2026",
+      "hijri": "1448-03"
+    },
+    {
+      "date": "2026-08-14",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng?lang=",
+      "title": "Today's date is Sunday 3rd Rabi'ul Awwal 1448H/16th August 2026",
+      "hijri": "1448-03"
+    },
+    {
+      "date": "2026-08-14",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2094959571659858077",
+      "title": "Today's date is Wednesday 20th Rabi'ul Awwal 1448H/2nd September 2026",
+      "hijri": "1448-03"
+    },
+    {
+      "date": "2026-08-14",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2088440463502008397",
+      "title": "Today's date is Saturday 2nd Rabi'ul Awwal 1448H/15th August 2026",
       "hijri": "1448-03"
     },
     {
@@ -191,6 +223,14 @@
     },
     {
       "date": "2026-11-11",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2123555896429093347",
+      "title": "Today's date is Friday 10th Jumadal Akhirah 1448H/20th November 2026",
+      "hijri": "1448-06"
+    },
+    {
+      "date": "2026-11-11",
       "site": "punch",
       "kind": "previous",
       "url": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web",
@@ -230,6 +270,14 @@
       "kind": "declaration",
       "url": "https://blueprint.ng/sultan-announces-first-day-of-rajab-1448ah/",
       "title": "Sultan announces first day of Rajab 1448AH"
+    },
+    {
+      "date": "2026-12-11",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2131527621791879270",
+      "title": "Today's date is Saturday 2nd Rajab 1448H/12th December 2026",
+      "hijri": "1448-07"
     },
     {
       "date": "2026-12-11",
