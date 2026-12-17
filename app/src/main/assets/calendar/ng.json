@@ -17,7 +17,7 @@
       "hijri": "1448-04",
       "start": "2026-09-13",
       "decided": "reports",
-      "source": "https://www.annahda.com.ng/2026/10/sultan-directs-muslims-to-search-for.html https://x.com/moonsightingng https://x.com/moonsightingng/status/2098916457165840678 https://x.com/moonsightingng/status/2102545422296506868 https://x.com/moonsightingng/status/2107245971348283708"
+      "source": "https://www.annahda.com.ng/2026/10/sultan-directs-muslims-to-search-for.html https://x.com/moonsightingng https://x.com/moonsightingng/status/2098916457165840678 https://x.com/moonsightingng/status/2102200010838585766 https://x.com/moonsightingng/status/2102545422296506868 https://x.com/moonsightingng/status/2107245971348283708"
     },
     {
       "hijri": "1448-05",
@@ -29,7 +29,7 @@
       "hijri": "1448-06",
       "start": "2026-11-11",
       "decided": "reports",
-      "source": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/ https://x.com/moonsightingng/status/2123555896429093347"
+      "source": "https://punchng.com/sultan-declares-friday-first-day-of-rajab-1448ah/?utm_source=rss.punchng.com&utm_medium=web https://www.vanguardngr.com/2026/12/sultan-declares-december-11-as-first-day-of-rajab-1448ah/ https://x.com/moonsightingng/status/2123555896429093347 https://x.com/moonsightingng/status/2130800014092124613"
     },
     {
       "hijri": "1448-07",
@@ -246,11 +246,27 @@
       "hijri": "1448-04"
     },
     {
+      "date": "2026-09-13",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2102200010838585766",
+      "title": "Today's date is Tuesday 10th Rabi'ul Thani 1448H/22nd September 2026",
+      "hijri": "1448-04"
+    },
+    {
       "date": "2026-11-11",
       "site": "moonsightingng",
       "kind": "committee",
       "url": "https://x.com/moonsightingng/status/2123555896429093347",
       "title": "Today's date is Friday 10th Jumadal Akhirah 1448H/20th November 2026",
+      "hijri": "1448-06"
+    },
+    {
+      "date": "2026-11-11",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2130800014092124613",
+      "title": "Today's date is Thursday 30th Jumadal Akhirah 1448H/10th December 2026",
       "hijri": "1448-06"
     },
     {
