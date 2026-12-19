@@ -11,7 +11,7 @@
       "hijri": "1448-03",
       "start": "2026-08-14",
       "decided": "reports",
-      "source": "https://leadership.ng/sultan-calls-for-sighting-of-rabial-thani-crescent/ https://newsclickng.com/news/sultan-declares-friday-first-day-of-rabiul-awwal-1448-ah-after-confirmed-moon-sighting/ https://x.com/moonsightingng/status/2088083103784841253 https://x.com/moonsightingng/status/2088440463502008397 https://x.com/moonsightingng/status/2088767217336729670 https://x.com/moonsightingng/status/2094565164930547791 https://x.com/moonsightingng/status/2094959571659858077 https://x.com/moonsightingng/status/2096735525432410602 https://x.com/moonsightingng?lang="
+      "source": "https://leadership.ng/sultan-calls-for-sighting-of-rabial-thani-crescent/ https://newsclickng.com/news/sultan-declares-friday-first-day-of-rabiul-awwal-1448-ah-after-confirmed-moon-sighting/ https://x.com/moonsightingng/status/2088083103784841253 https://x.com/moonsightingng/status/2088440463502008397 https://x.com/moonsightingng/status/2088767217336729670 https://x.com/moonsightingng/status/2094565164930547791 https://x.com/moonsightingng/status/2094959571659858077 https://x.com/moonsightingng/status/2096735525432410602 https://x.com/moonsightingng/status/2097099529845653828 https://x.com/moonsightingng/status/2097462011776888905 https://x.com/moonsightingng?lang="
     },
     {
       "hijri": "1448-04",
@@ -124,6 +124,14 @@
     },
     {
       "date": "2026-07-16",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2080811776359444565",
+      "title": "Today's date is Saturday 10th Safar 1448H/25th July 2026",
+      "hijri": "1448-02"
+    },
+    {
+      "date": "2026-07-16",
       "site": "newsclick",
       "kind": "previous",
       "url": "https://newsclickng.com/news/sultan-declares-friday-first-day-of-rabiul-awwal-1448-ah-after-confirmed-moon-sighting/",
@@ -190,6 +198,22 @@
       "kind": "committee",
       "url": "https://x.com/moonsightingng/status/2094565164930547791",
       "title": "Today's date is Tuesday 19th Rabi'ul Awwal 1448H/1st September 2026",
+      "hijri": "1448-03"
+    },
+    {
+      "date": "2026-08-14",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2097462011776888905",
+      "title": "Today's date is Wednesday 27th Rabi'ul Awwal 1448H/9th September 2026",
+      "hijri": "1448-03"
+    },
+    {
+      "date": "2026-08-14",
+      "site": "moonsightingng",
+      "kind": "committee",
+      "url": "https://x.com/moonsightingng/status/2097099529845653828",
+      "title": "Today's date is Tuesday 26th Rabi'ul Awwal 1448H/8th September 2026",
       "hijri": "1448-03"
     },
     {
